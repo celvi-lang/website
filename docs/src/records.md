@@ -32,7 +32,7 @@ main: fun
 13 4
 ```
 
-`p.x` reads or writes the field `x` of `p`. Fields can be numbers, pointers, arrays, enums, function types and other records. A field that holds a borrow, such as a `str`, needs a `ref rec`, covered in [Borrows](borrows.md).
+`p.x` reads or writes the field `x` of `p`. Fields can be numbers, pointers, arrays, enums, function types and other records. A field that points to something else, such as an `imm[T]` or a `str`, doesn't keep it alive, as [Pointers](pointers.md#storing-and-returning-pointers) explains.
 
 Fields can also share one line, separated by commas, as in `Point: rec { x: i32, y: i32 }`. Either way works, but one body uses one style: [Lexical structure](lexical-structure.md) has the rules.
 
@@ -667,7 +667,7 @@ drop 40
 
 ### Overloading constructors
 
-A record can have any number of constructors, as long as no two can be called with the same arguments. The rules are the same as for overloaded functions (see [Functions](functions.md)): constructors that differ only in parameter modes conflict, and so do constructors that accept the same arguments through default parameter values:
+A record can have any number of constructors, as long as no two can be called with the same arguments. The rules are the same as for overloaded functions (see [Functions](functions.md)): constructors conflict when default parameter values let one call reach both:
 
 ```cella error
 ~ mod example
@@ -817,7 +817,7 @@ main: fun
 
 ## Copying records
 
-A record whose fields can all be copied is copied whenever it's assigned, passed to a parameter without a mode or returned. The copy is independent of the original:
+A record whose fields can all be copied is copied whenever it's assigned, passed to a function or returned. The copy is independent of the original:
 
 ```cella
 ~ mod example
@@ -852,7 +852,7 @@ main: fun
 1 11
 ```
 
-A record copies however large it is. A record with a destructor, or with a field that can't be copied, is declared `own rec` and isn't copied: it moves. [Ownership and destructors](ownership.md) covers moves, and [Parameter modes](parameter-modes.md) covers `imm` and `mut` parameters, which borrow a record instead of copying it.
+A record copies however large it is. A record with a destructor, or with a field that can't be copied, is declared `own rec` and isn't copied: it moves. [Ownership and destructors](ownership.md) covers moves, and [Pointers](pointers.md#pointer-parameters) covers pointer parameters, which let a function use the caller's record instead of a copy.
 
 ### `own rec`
 

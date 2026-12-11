@@ -54,7 +54,7 @@ The initial value of 'total' must be a constant
 
 ## What a body can do
 
-A constant function's body is an ordinary function body. It can declare `val`, `var` and `const` locals, assign to them, branch, loop, match, take `mut` and `imm` parameters and call other constant functions:
+A constant function's body is an ordinary function body. It can declare `val`, `var` and `const` locals, assign to them, branch, loop, match, change its locals through pointers and call other constant functions:
 
 ```cella
 ~ mod example
@@ -84,9 +84,9 @@ crcTable: const fun -> array[u32, 8]
 	ret table
 }
 
-bump: const fun(mut value: i32, by: i32 = 1)
+bump: const fun(value: ptr[i32], by: i32 = 1)
 {
-	value += by
+	*value += by
 }
 
 countTo: const fun(limit: i32) -> i32
@@ -94,7 +94,7 @@ countTo: const fun(limit: i32) -> i32
 	var n = 0
 	while true
 	{
-		bump(mut n)
+		bump(@n)
 		if n == limit
 			break
 	}
@@ -433,7 +433,7 @@ A trait member declared `const` is constant for every type that implements the t
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-Bits: trait req copy + noref
+Bits: trait req copy
 {
 	|: const op(a: Self, b: Self) -> Self
 }
@@ -457,7 +457,7 @@ main: fun
 ```cella error
 ~ mod example
 ~
-Bits: trait req copy + noref
+Bits: trait req copy
 {
 	|: const op(a: Self, b: Self) -> Self
 }
@@ -478,7 +478,7 @@ main: fun
 '|' must be 'const' to match 'Bits.|'
 ```
 
-Property requirements work the same way: `width: const get(imm self) -> u32` in a trait needs a constant getter, and a missing `const` gets "'width' must be 'const' to match 'Sized.width'". For a `prop` with both accessors, the message names the accessor, as in 'depth.get'.
+Property requirements work the same way: `width: const get(self) -> u32` in a trait needs a constant getter, and a missing `const` gets "'width' must be 'const' to match 'Sized.width'". For a `prop` with both accessors, the message names the accessor, as in 'depth.get'.
 
 ### Constant implementations and bounds
 

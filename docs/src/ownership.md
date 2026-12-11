@@ -49,7 +49,7 @@ Most examples in this chapter use this `File` record. Later examples hide its de
 
 ## Destructors
 
-A destructor is a member named `drop`, declared as `drop: op` with a body. It takes no parameters and returns nothing. Inside it, `self` is the value being destroyed, and the destructor can read and change its fields and pass it to other functions.
+A destructor is a member named `drop`, declared as `drop: op` with a body. It takes no parameters and returns nothing. Inside it, `self` is the value being destroyed. The destructor can read and change its fields, call its methods, and pass its address to other functions with `@self`.
 
 The usual job of a destructor is to give back something the value holds. This `Buffer` gets memory from C's `malloc` in its constructor and returns it with `free`:
 
@@ -360,8 +360,8 @@ Some types copy and others move. A copy makes a second, independent value, and b
 These types copy:
 
 - Numbers, `bool` and `char`.
-- `str`, `cstr` and pointers (`ptr[T]`). Copying a pointer copies the address, not what it points to.
-- Function values with a plain function type, such as `fun[i32 -> i32]`.
+- `str`, `cstr` and pointers (`ptr[T]` and `imm[T]`). Copying one copies the address, not what it points to.
+- Functions, and lambdas whose captured values all copy ([Function values and closures](closures.md)).
 - Records, arrays and enums whose fields, elements or payloads all copy, unless they're declared `own`.
 
 Everything else moves: the records and enums declared `own rec` and `own enum`, and any array or generic record that holds one of them.
@@ -437,11 +437,11 @@ Cannot store owning values in enums that aren't 'own'
 
 An `own rec` doesn't need a destructor. Its values still move instead of copying, which suits a value that stands for something unique, like a ticket that must be used once.
 
-A generic record whose fields have its type parameters' types needs no `own`; each use follows its type arguments. `Pair[A, B]` with fields of types `A` and `B` copies as `Pair[i32, i32]` and moves as `Pair[File, File]`. A field whose type owns whatever the arguments are, such as an `Option[File]` or a field of another `own` type, still needs `own`. A record that both holds borrows and owns a value is declared `own ref rec` ([Borrows](borrows.md)).
+A generic record whose fields have its type parameters' types needs no `own`; each use follows its type arguments. `Pair[A, B]` with fields of types `A` and `B` copies as `Pair[i32, i32]` and moves as `Pair[File, File]`. A field whose type owns whatever the arguments are, such as an `Option[File]` or a field of another `own` type, still needs `own`.
 
 ## Moving values
 
-A value that can't be copied moves wherever it's taken by value: into a parameter without a mode, into a constructor or an enum payload, into an element of an array literal, into the left side of an assignment, or into a new variable. Nothing extra is written at the move:
+A value that can't be copied moves wherever it's taken by value: into a parameter, into a constructor or an enum payload, into an element of an array literal, into the left side of an assignment, or into a new variable. Nothing extra is written at the move:
 
 ```cella
 ~ mod example
@@ -533,9 +533,9 @@ close 1
 
 `current = next` destroys `File(3)`, the value `current` held, before the new one is stored; [assignment](#assignment-destroys-the-old-value) is covered below.
 
-A declaration moves only out of a place the function owns: a local variable, a parameter taken by value, or a field or element of one. Anywhere else, such as an `imm` or `mut` parameter or a value reached through a borrow, `val view = report` borrows the value instead, which [Borrows](borrows.md) explains. To borrow a value the function does own, write `val view = imm report`.
+To let a function use a value without giving it away, pass its address instead, as in `describe(@report)`. The function gets a pointer, and the value stays where it is. [Pointers](pointers.md) covers this.
 
-The keyword `own` marks a move only where a plain use wouldn't move: taking a value out of a `mut` parameter ([Parameter modes](parameter-modes.md)), out of memory behind a [pointer](pointers.md), and out of a field of `self` in a method that consumes a value with a destructor ([Methods](methods.md)).
+A value moves by its name only out of a place the function owns: a local variable, a parameter, or a field or element of one. Anything reached through a pointer belongs to someone else, so using it where it would move is an error ("Cannot move 'File' values implicitly"). Where that move is really meant, such as inside a container, it's written with the keyword `own`, as in `own *p` ([Pointers](pointers.md#pointers-and-ownership)).
 
 ### Using a moved value
 
@@ -734,7 +734,7 @@ close 1
 
 ## Temporaries
 
-A value that isn't stored in a variable is a temporary: the result of a call used as an argument, a record built inline, or a call whose field is read, as in `open(1).id`. A temporary is destroyed at the end of the statement that made it, after everything else in the statement has run. Several temporaries in one statement are destroyed in the reverse of the order they were made:
+A value that isn't stored in a variable is a temporary: a record built inline, or the result of a call, as in `open(1).id`. A temporary is destroyed at the end of the statement that made it, after everything else in the statement has run. Several temporaries in one statement are destroyed in the reverse of the order they were made:
 
 ```cella
 ~ mod example
@@ -824,6 +824,8 @@ close 2
 end
 ```
 
+A temporary whose address is taken with `@` lives longer. `describe(@File(1))` stores the file as if in a `val`, so it's destroyed at the end of the block ([Pointers](pointers.md#pointers-to-temporaries-and-constants) explains why). So does every temporary whose address is taken without `@`: one used as a `self` receiver, as in `open(1).describe()`, one in a hole of a [string template](templates.md#templates-as-values), and one that a loop or a match points into.
+
 ## Assignment destroys the old value
 
 Assigning to a place that already holds a value destroys the old value. The right side is computed first, then the old value is destroyed, then the new one is stored, so the right side can still read the old value:
@@ -873,11 +875,11 @@ close 11
 close 2
 ```
 
-The same holds for fields, array elements and places reached through a `mut` parameter (see [Parameter modes](parameter-modes.md)). A place that holds nothing yet, such as a moved variable, has nothing to destroy, and the assignment only stores.
+The same holds for fields, array elements and places reached through a pointer, as in `*p = File(2)`. A place that holds nothing yet, such as a moved variable, has nothing to destroy, and the assignment only stores.
 
 ## Destroying a value early
 
-`drop` destroys a value only through a pointer, as in `drop *p` (see [Pointers](pointers.md)). Variables are always destroyed by the compiler when their owner lets go of them, so `drop` on a variable is an error:
+`drop` destroys a value only through a pointer, as in `drop *p` (see [Raw memory](raw-memory.md#values-with-destructors)). Variables are always destroyed by the compiler when their owner lets go of them, so `drop` on a variable is an error:
 
 ```cella error
 ~ mod example
@@ -1096,7 +1098,7 @@ Pair: own rec
 	right: File
 }
 
-show: fun(imm pair: Pair)
+show: fun(pair: imm[Pair])
 {
 	printf("pair %d %d\n", pair.left.id, pair.right.id)
 }
@@ -1107,7 +1109,7 @@ main: fun
 	val left = pair.left
 	printf("right is still %d\n", pair.right.id)
 	pair.left = File(left.id + 10)
-	show(imm pair)
+	show(@pair)
 }
 ```
 
@@ -1119,7 +1121,7 @@ close 2
 close 11
 ```
 
-`show` takes the pair with `imm`, which lends it to the function without moving it ([Parameter modes](parameter-modes.md) covers this). Using the whole record while a field is missing is an error:
+`show` takes a pointer, so the pair stays in `main`. Using the whole record while a field is missing is an error, and taking its address counts as using it:
 
 ```cella error
 ~ mod example
@@ -1139,7 +1141,7 @@ Pair: own rec
 	right: File
 }
 
-show: fun(imm pair: Pair)
+show: fun(pair: imm[Pair])
 {
 }
 
@@ -1147,7 +1149,7 @@ main: fun
 {
 	val pair = Pair(File(1), File(2))
 	val left = pair.left
-	show(imm pair)
+	show(@pair)
 }
 ```
 
@@ -1354,7 +1356,7 @@ Pair: own rec
 	right: File
 }
 
-show: fun(imm pair: Pair)
+archive: fun(pair: Pair)
 {
 }
 
@@ -1362,8 +1364,7 @@ main: fun
 {
 	var pair: Pair = undef
 	pair.left = File(1)
-	show(imm pair)
-	pair.right = File(2)
+	archive(pair)
 }
 ```
 
@@ -1422,4 +1423,4 @@ filled
 close 1
 ```
 
-[Variables](variables.md) covers declarations without a value and `undef` in general. The rules for parameters, including what a function must do with a `mut` parameter it moves out of, are in [Parameter modes](parameter-modes.md).
+[Variables](variables.md) covers declarations without a value and `undef` in general, and [Raw memory](raw-memory.md#filling-undef-storage) covers filling `undef` storage through a pointer, which the compiler can't follow in this detail.

@@ -18,12 +18,10 @@ These are the types the language provides. Everything else, such as records, enu
 | `char` | 4 | 4 | the character with code 0 |
 | `str` | 16 | 8 | the empty string |
 | `cstr` | 8 | 8 | `null` |
-| `ptr`, `ptr[T]` | 8 | 8 | `null` |
-| `ptr[dyn[K]]` | 16 | 8 | `null` |
+| `ptr`, `ptr[T]`, `imm`, `imm[T]` | 8 | 8 | `null` |
+| `ptr[dyn[K]]`, `imm[dyn[K]]` | 16 | 8 | `null` |
 | `array[T, N]` | `N` times the size of `T` | the alignment of `T` | every element at its default |
-| `imm[T]`, `mut[T]` | 8 | 8 | none |
-| `imm[dyn[K]]`, `mut[dyn[K]]` | 16 | 8 | none |
-| `fun[...]`, `ref fun[...]` | 16 | 8 | none |
+| `fun[...]` | 16 | 8 | none |
 | `ext fun[...]` | 8 | 8 | none |
 | `fstr[K]` | 24 | 8 | none |
 | `dyn[K]` | no fixed size | | none |
@@ -84,27 +82,23 @@ Signed integers use two's complement. `isize` and `usize` are as wide as a point
 
 ## `str` and `cstr`
 
-A `str` is a run of UTF-8 bytes it doesn't own, with two read-only properties: `data`, a `ptr[u8]` to the first byte, and `byteLength`, a `usize`. A `cstr` is a single pointer to zero-terminated bytes, the form C functions take. A string literal becomes either, depending on the type it's given. [Bool, char and strings](text.md) covers both.
+A `str` is a run of UTF-8 bytes it doesn't own, with two read-only properties: `data`, an `imm[u8]` to the first byte, and `byteLength`, a `usize`. A `cstr` is a single pointer to zero-terminated bytes, the form C functions take. A string literal becomes either, depending on the type it's given. [Bool, char and strings](text.md) covers both.
 
 ## Pointers
 
-`ptr[T]` points to a `T`, and `ptr` points to memory of no particular type. Nothing is checked through a pointer. A pointer to a trait object, `ptr[dyn[K]]`, also carries what it needs to call the trait's members, so it's twice as large. [Pointers](pointers.md) covers them.
+`ptr[T]` points to a `T` that can be read and written through it, and `imm[T]` to a `T` that can only be read. `ptr` and `imm` without a type point to memory of no particular type. Whether a pointer is still good to use is never checked. A pointer to a trait object, such as `ptr[dyn[K]]`, also carries what it needs to call the trait's members, so it's twice as large. [Pointers](pointers.md) covers them.
 
 ## Arrays
 
 `array[T, N]` holds `N` values of type `T` in a row, with no padding between them, so its size is `N` times the size of `T`. `N` is a `usize` known at compile time and can be 0. [Arrays](arrays.md) covers them.
 
-## Borrow types
-
-`imm[T]` and `mut[T]` borrow a `T` that lives somewhere else, without and with the right to write it. A borrow is the size of a pointer, or twice that when it borrows a trait object. [Borrows](borrows.md) covers them.
-
 ## Function types
 
-`fun[A, B -> R]` holds a function that takes `A` and `B` and returns `R`. `ref fun[...]` can also hold closures, which borrow the variables they capture. `ext fun[...]` holds a C function pointer, the only kind C can call. [Function values and closures](closures.md#function-types) covers them.
+`fun[A, B -> R]` holds a function that takes `A` and `B` and returns `R`. It holds code only, so a closure, which carries the values it captured, has a type of its own instead. `ext fun[...]` holds a C function pointer, the only kind C can call. [Function values and closures](closures.md#function-types) covers them.
 
 ## Trait objects
 
-`dyn[K]` is a value of some type that implements the trait `K`, chosen at run time. Its size depends on that type, so it's used only behind a borrow or a pointer, never by value. [Trait objects](trait-objects.md) covers it.
+`dyn[K]` is a value of some type that implements the trait `K`, chosen at run time. Its size depends on that type, so it's used only behind a pointer, `ptr[dyn[K]]` or `imm[dyn[K]]`, never by value. [Trait objects](trait-objects.md) covers it.
 
 ## Templates
 
@@ -142,7 +136,7 @@ main: fun
 0 5 0
 ```
 
-Borrows, function values, templates and trait objects have no default, since all zero bytes isn't a valid value of them. A variable of one of these types must be given a value before it's used:
+Function values, templates and trait objects have no default, since all zero bytes isn't a valid value of them. A variable of one of these types must be given a value before it's used:
 
 ```cella error
 ~ mod example
@@ -165,27 +159,9 @@ Cannot use uninitialized values
 
 The types with a default meet the `T: default` constraint, and an array has one when its element type does. [Generics](generics.md#constraints) covers constraints.
 
-## Copies and borrows
+## Copies
 
-Every built-in type other than `dyn[K]` and `never` can be copied, so they meet `T: copy`. Borrow types, `str`, `ref fun[...]`, `fstr[K]`, borrowed trait objects and arrays of any of them hold borrows, so they don't meet `T: noref`:
-
-```cella error
-~ mod example
-~
-keep[T: noref]: fun(value: T) -> T => value
-
-main: fun
-{
-	val word: str = "hi"
-	val kept = keep(word)
-}
-```
-
-```errors
-'keep' requires 'T: noref'
-```
-
-`cstr` and pointers hold no borrows: nothing is checked through them. [Borrows](borrows.md) explains what holding a borrow means.
+Every built-in type can be copied, except `dyn[K]` and `never`, which have no values of their own, and an `array[T, N]` whose elements can't be. They all meet `T: copy`. Copying a pointer or a `str` copies the address, not what it points to, so both copies refer to the same memory ([Pointers](pointers.md) explains what that means for values that get destroyed).
 
 ## Built-in names
 

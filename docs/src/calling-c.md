@@ -317,7 +317,7 @@ main: fun
 3 remainder 2
 ```
 
-C functions that take a pointer to fill in can be declared with a `ptr[T]` parameter and called with `@x`, or declared with a `mut` parameter and called with `mut x`, which passes the address the same way. An `imm` parameter passes the address of a value C only reads. C's `modf` splits a number and stores the whole part through its second parameter:
+A C function that takes a pointer to fill in is declared with a `ptr[T]` parameter and called with `@x`. A `const` pointer in C, to a value the function only reads, is an `imm[T]`; plain `imm` is C's `const void*`, as plain `ptr` is its `void*`. C's `modf` splits a number and stores the whole part through its second parameter:
 
 ```cella
 ~ mod example
@@ -329,18 +329,18 @@ C functions that take a pointer to fill in can be declared with a `ptr[T]` param
 ~
 ext
 {
-	modf: fun(value: f64, mut whole: f64) -> f64
-	strlen: fun(imm text: array[u8, 8]) -> usize
+	modf: fun(value: f64, whole: ptr[f64]) -> f64
+	strlen: fun(text: imm[array[u8, 8]]) -> usize
 }
 
 main: fun
 {
 	var whole = 0.0
-	val fraction = modf(3.75, mut whole)
+	val fraction = modf(3.75, @whole)
 	printf("%.1f %.2f\n", whole, fraction)
 
 	val text: array[u8, 8] = [104, 105, 0, 0, 0, 0, 0, 0]
-	printf("%zu\n", strlen(imm text))
+	printf("%zu\n", strlen(@text))
 }
 ```
 
@@ -349,7 +349,7 @@ main: fun
 2
 ```
 
-An array can't be passed by value, as in C. Pass its address with `imm`, `mut` or a pointer instead. [Parameter modes](parameter-modes.md) covers `imm` and `mut`.
+An array can't be passed by value, as in C. Pass its address instead: `@text` points to the whole array, and `@text[0]` to its first element. `@` also works on a record built inline, as in `draw(@Rect(0, 0, 10, 10))`, which suits C functions that take a structure by `const` pointer. [Pointers](pointers.md) covers both.
 
 ## `ext enum`
 
@@ -557,10 +557,10 @@ main: fun
 ```
 
 ```errors
-Cannot capture 'sign' in 'ext fun[ptr, ptr -> i32]'
+Cannot convert a lambda with captures to 'ext fun[ptr, ptr -> i32]'
 ```
 
-`ext fun` values can be stored in variables, fields and arrays and called like functions. An `ext fun` converts to the matching Cella function type `fun[...]`, but a `fun` value doesn't convert to an `ext fun`, since it may be a closure:
+`ext fun` values can be stored in variables, fields and arrays and called like functions. An `ext fun` converts to the matching Cella function type `fun[...]`, but a `fun` value doesn't convert to an `ext fun`, since C would call it the wrong way:
 
 ```cella
 ~ mod example
@@ -681,7 +681,7 @@ Without the constraint, the signature is rejected:
 ```cella error
 ~ mod example
 ~
-call[T]: fun(f: ext fun[T -> i32], imm value: T) -> i32 => f(value)
+call[T]: fun(f: ext fun[T -> i32], value: T) -> i32 => f(value)
 
 main: fun
 {
@@ -718,16 +718,16 @@ main: fun
 'call' requires 'T: ext'
 ```
 
-The error's note says why: "'Token' can't be used in 'ext' signatures". Types that cross into C can always be copied and never hold borrows, so a `T: ext` meets `copy` and `noref` bounds, and `ext` can't be combined with `drop`.
+The error's note says why: "'Token' can't be used in 'ext' signatures". Types that cross into C can always be copied, so a `T: ext` meets a `copy` bound, and `ext` can't be combined with `drop`.
 
 ## What can't cross into C
 
-C knows nothing about Cella's ownership, borrows, traits or closures, so types that depend on them can't appear in `ext` signatures. That covers `ext` block members, `ext fun` definitions and `ext fun` types, and every field, element and payload of the types they use:
+C knows nothing about Cella's ownership, traits or closures, so types that depend on them can't appear in `ext` signatures. That covers `ext` block members, `ext fun` definitions and `ext fun` types, and every field, element and payload of the types they use:
 
 - types with destructors, since C would copy them bit by bit and never drop them
 - plain `enum`s, since C can hand back a value that isn't a case
-- `str`, borrow types (`imm[T]`, `mut[T]`) and records that hold borrows
-- Cella function types (`fun[...]`, `ref fun[...]` and owned closures), trait objects (`dyn[...]`) and templates (`fstr[...]`)
+- `str`, which is a pointer and a length rather than a C string
+- Cella function types (`fun[...]`) and closures, trait objects (`dyn[...]`), also behind a pointer, and templates (`fstr[...]`)
 - arrays by value
 
 ```cella error
@@ -760,7 +760,7 @@ ext
 	release: fun(buffer: Buffer)
 	keep: fun(holder: Holder)
 	pick: fun -> Team
-	sort: fun(imm compare: fun[i32, i32 -> i32])
+	sort: fun(compare: fun[i32, i32 -> i32])
 	fill: fun(values: array[i32, 4])
 }
 

@@ -496,7 +496,7 @@ The elements of this array have incompatible types: 'array[i32, 2]', 'array[i32,
 
 ## Copying and moving arrays
 
-An array copies when its element type copies. Assigning it, passing it to a parameter without a mode, or returning it makes a new array with the same elements, and changing one leaves the other alone:
+An array copies when its element type copies. Assigning it, passing it to a parameter, or returning it makes a new array with the same elements, and changing one leaves the other alone:
 
 ```cella
 ~ mod example
@@ -568,7 +568,7 @@ drop 1
 back in main
 ```
 
-`keep` takes the array by value, so the array moves into it and is dropped when `keep` returns. A function that only reads the array takes it with `imm`.
+`keep` takes the array by value, so the array moves into it and is dropped when `keep` returns. A function that only reads the array takes an `imm[array[...]]`, a read-only pointer to it.
 
 A single element can be moved out, as in `keepOne(names[1])`, when the index is a constant. The moved element is dropped by its new owner, and the rest of the array is still dropped when it goes out of scope:
 
@@ -652,19 +652,18 @@ Cannot move array elements at computed indices
 Cannot use partly moved values
 ```
 
-[Ownership and destructors](ownership.md) covers moves and drops in general, and [Parameter modes](parameter-modes.md) covers `imm` and `mut` parameters, which let a function read or change an array without copying it.
+[Ownership and destructors](ownership.md) covers moves and drops in general, and [Pointers](pointers.md#pointer-parameters) covers pointer parameters, which let a function read or change an array without copying it.
 
 ## Looping over arrays
 
-`for x in a` runs its body once for each element, from the first to the last. How the loop variable holds the element depends on the word before it:
+`for x in a` runs its body once for each element, from the first to the last. The loop variable is either the element itself or, with an `@` before its name, a pointer to it:
 
-| Loop | The variable | Needs |
-| --- | --- | --- |
-| `for x in a` | the element by value: a copy, or the element moved out of the array | `a` can be moved, for elements that don't copy |
-| `for imm x in a` | a read-only borrow of the element | nothing |
-| `for mut x in a` | a mutable borrow of the element | `a` can be changed |
+| Loop | The variable |
+| --- | --- |
+| `for x in a` | the element by value: a copy, or the element moved out of the array if it can't be copied |
+| `for @x in a` | a pointer to the element: a `ptr[T]` if `a` can be changed, and an `imm[T]` if it can't |
 
-A copy is enough for plain data. `mut` changes the elements in place:
+A copy is enough for plain data. A pointer changes the elements in place:
 
 ```cella
 ~ mod example
@@ -683,15 +682,15 @@ Point: rec
 main: fun
 {
 	var values = [1, 2, 3]
-	for mut v in values
-		v *= 10
+	for @v in values
+		*v *= 10
 
 	var total = 0
 	for v in values
 		total += v
 
 	var points = [Point(1, 2), Point(3, 4)]
-	for mut p in points
+	for @p in points
 		p.y += p.x
 
 	printf("%d %d %d\n", total, points[0].y, points[1].y)
@@ -702,7 +701,9 @@ main: fun
 60 3 7
 ```
 
-Elements with a destructor can't be copied, so `for n in names` would move them out of the array. To look at them, the loop takes them with `imm`:
+Fields are reached through the pointer with `.`, as in `p.y`, and the whole element with `*`, as in `*v`.
+
+Elements with a destructor can't be copied, so `for n in names` would move them out of the array. To look at them where they are, the loop takes pointers:
 
 ```cella
 ~ mod example
@@ -726,7 +727,7 @@ main: fun
 {
 	val names = [Name(4), Name(9), Name(2)]
 	var best = 0
-	for imm n in names
+	for @n in names
 	{
 		if n.id > best
 			best = n.id
@@ -795,11 +796,11 @@ drop 4
 after the loop
 ```
 
-After the loop the array has been moved and can't be used. An array the function doesn't own, such as an `imm` parameter, can't be moved out of, so a plain `for x in a` over it borrows each element instead, as `for imm x in a` would.
+After the loop the array has been moved and can't be used. An array reached through a pointer can't be moved out of, so a function that takes `names: imm[array[Name, 4]]` loops with `for @n in *names`. Without the `@`, the loop is an error, "Cannot copy 'Name'".
 
 ### Loops over temporaries
 
-The array can be any expression, such as a call. A temporary array lives until the loop ends, so `imm` elements stay valid for the whole loop:
+The array can be any expression, such as a call. The loop owns a temporary array, so it takes the elements by value:
 
 ```cella
 ~ mod example
@@ -823,7 +824,46 @@ names: fun -> array[Name, 2] => [Name(7), Name(8)]
 
 main: fun
 {
-	for imm n in names()
+	for n in names()
+		printf("name %d\n", n.id)
+
+	printf("done\n")
+}
+```
+
+```output
+name 7
+drop 7
+name 8
+drop 8
+done
+```
+
+`for @n in names()` points into the temporary array instead. The array is then kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants), and the pointers are read-only:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ Name: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("drop %d\n", self.id)
+~ 	}
+~ }
+~
+~ names: fun -> array[Name, 2] => [Name(7), Name(8)]
+~
+main: fun
+{
+	for @n in names()
 		printf("name %d\n", n.id)
 
 	printf("done\n")
@@ -833,32 +873,14 @@ main: fun
 ```output
 name 7
 name 8
+done
 drop 8
 drop 7
-done
 ```
 
 ### What the loop rejects
 
-For an array, the word goes before the variable, never before the array:
-
-```cella error
-~ mod example
-~
-main: fun
-{
-	var counts = [1, 2, 3]
-	for c in mut counts
-	{
-	}
-}
-```
-
-```errors
-Cannot use 'mut' on 'array[i32, 3]' loop sources
-```
-
-`for mut` changes the array, so the array must be a `var`:
+The pointers into a `val` array are read-only, and a variable that holds the element by value can't be assigned:
 
 ```cella error
 ~ mod example
@@ -866,13 +888,17 @@ Cannot use 'mut' on 'array[i32, 3]' loop sources
 main: fun
 {
 	val fixed = [4, 5, 6]
-	for mut c in fixed
+	for @c in fixed
+		*c += 1
+
+	for c in fixed
 		c += 1
 }
 ```
 
 ```errors
-Cannot mutably borrow values
+Cannot write through read-only pointers
+Cannot reassign read-only loop variables
 ```
 
 Records can define their own `for` loops with loop operators; see [Operators](operators.md).

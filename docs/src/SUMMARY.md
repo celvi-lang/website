@@ -22,9 +22,8 @@
 
 # Memory
 - [Ownership and destructors](ownership.md)
-- [Parameter modes](parameter-modes.md)
-- [Borrows](borrows.md)
-- [Pointers and raw memory](pointers.md)
+- [Pointers](pointers.md)
+- [Raw memory](raw-memory.md)
 
 # Abstraction
 - [Generics](generics.md)

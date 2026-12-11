@@ -1,10 +1,14 @@
-# Pointers and raw memory
+# Pointers
 
-`ptr[T]` is a raw pointer to a `T`, like `T *` in C. Pointers are for the places borrows can't go: memory from an allocator, structures that point into themselves, and data shared with C. The compiler doesn't check what a pointer points to. A pointer can be null, can outlive its target, and can be freed twice, and what happens then is undefined, as in C.
+A pointer holds the address of a value that is stored somewhere else. Pointers are how a function reads or changes a variable that belongs to its caller, how one value refers to another, and how a program reaches memory from an allocator. They work as they do in C: a pointer is a plain address, and the compiler doesn't check that what it points to is still there.
+
+There are two pointer types. `ptr[T]` can read and write its target, and `imm[T]` can only read it. This chapter covers both, and how to pass values to functions with them. [Raw memory](raw-memory.md) covers pointer arithmetic, allocation and storage without a value.
+
+Examples that need a value that can't be copied use the `File` record from [Ownership](ownership.md), with its declaration hidden: one `id` field and a destructor that prints `close` and the id.
 
 ## Addresses and dereferencing
 
-`@place` gives the address of a place: a variable, a field, an array element, or a value behind another pointer. `*p` is the value `p` points to, which can be read, assigned or borrowed:
+`@place` is the address of a place: a variable, a field, an array element, or a value behind another pointer. `*p` is the place `p` points to, which can be read and assigned:
 
 ```cella
 ~ mod example
@@ -29,58 +33,279 @@ main: fun
 1 15
 ```
 
-The type of `@score` is `ptr[i32]`. A pointer is plain data: it copies, it can be stored in any record or module variable, and it has no destructor.
+`*p` and `score` are the same place, so a change through one is visible through the other. `val copy = *p` reads the value at that moment, and the later change doesn't affect it.
 
-Constants have no storage, so they have no address. Taking the address of a value that was moved away, or of a variable that hasn't been given a value, is an error too:
+A pointer is plain data. It copies, it can be stored in any variable, field or array, and it has no destructor. Assigning to a pointer variable points it somewhere else, while assigning to `*p` changes the target:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+main: fun
+{
+	var a = 1
+	var b = 2
+	var p = @a
+	*p = 10
+	p = @b
+	*p = 20
+	printf("%d %d\n", a, b)
+}
+```
+
+```output
+10 20
+```
+
+## Read-only pointers
+
+The type of `@place` depends on the place. The address of something writable, like a `var`, is a `ptr[T]`. The address of something that can't be assigned, like a `val`, is an `imm[T]`:
+
+| Type | Points to | In C |
+| --- | --- | --- |
+| `ptr[T]` | a `T` that can be read and written | `T *` |
+| `imm[T]` | a `T` that can only be read | `const T *` |
+
+Writing through an `imm[T]` is an error. A `ptr[T]` converts to an `imm[T]` by itself, but not the other way around:
 
 ```cella error
 ~ mod example
 ~
-Buffer: own rec
+main: fun
 {
-	id: i32
-
-	drop: op
-	{
-	}
+	var score = 10
+	val limit = 50
+	val reader: imm[i32] = @score
+	*reader = 5
+	val writer: ptr[i32] = @limit
 }
-
-limit: const i32 = 4
-
-constant: fun
-{
-	val p = @limit
-}
-
-moved: fun
-{
-	val b = Buffer(1)
-	val c = own b
-	val q = @b
-}
-
-unset: fun
-{
-	var later: Buffer
-	val r = @later
-}
-~
-~ main: fun
-~ {
-~ }
 ```
 
 ```errors
-Cannot take the address of constants
-Cannot use moved values
-Cannot use uninitialized values
+Cannot write through read-only pointers
+Cannot convert type 'imm[i32]' to 'ptr[i32]'
 ```
 
-[Filling `undef` storage](#filling-undef-storage) shows the one way to take the address of storage that has no value yet.
+`imm` only says that this pointer doesn't write. The target can still change through its own name or through another pointer, and a read-only pointer to it sees the change:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+main: fun
+{
+	var score = 10
+	val reader: imm[i32] = @score
+	score = 11
+	printf("%d\n", *reader)
+}
+```
+
+```output
+11
+```
+
+`imm` also covers only the value it points to, not what that value points to in turn. This is how `const` works in C. Here `team` can't be changed, but the number its field points to can:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+Team: rec
+{
+	score: ptr[i32]
+}
+
+win: fun(team: imm[Team])
+{
+	*team.score += 1
+}
+
+main: fun
+{
+	var score = 2
+	val team = Team(@score)
+	win(@team)
+	printf("%d\n", score)
+}
+```
+
+```output
+3
+```
+
+## Pointer parameters
+
+A parameter takes its argument by value ([Functions](functions.md#parameters)). For a type that copies, the function gets its own copy. A type that can't be copied moves into the function, and the caller can't use it afterwards. Often neither is what's needed: the function should look at the caller's value, or change it, and leave it where it is. Then it takes a pointer, and the call passes an address:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
+describe: fun(file: imm[File])
+{
+	printf("file %d\n", file.id)
+}
+
+renumber: fun(file: ptr[File], id: i32)
+{
+	file.id = id
+}
+
+main: fun
+{
+	var file = File(1)
+	describe(@file)
+	renumber(@file, 5)
+	describe(@file)
+	printf("end of main\n")
+}
+```
+
+```output
+file 1
+file 5
+end of main
+close 5
+```
+
+`main` still owns `file` after the calls, so the file is closed once, at the end of `main`. The parameter's type says what the function may do with it:
+
+| The function | Parameter | Call |
+| --- | --- | --- |
+| needs its own value, or takes the value over | `file: File` | `f(file)` |
+| reads the caller's value | `file: imm[File]` | `f(@file)` |
+| changes the caller's value | `file: ptr[File]` | `f(@file)` |
+
+Small values that copy, like numbers, are usually passed by value even when the function only reads them, as in `fun(n: i32)`.
+
+The `@` is never added by the compiler, so a call always shows which arguments the function can reach. Leaving it out is an error, and so is passing the address of something that can't be written to a function that writes:
+
+```cella error
+~ mod example
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 	}
+~ }
+~
+describe: fun(file: imm[File])
+{
+}
+
+renumber: fun(file: ptr[File], id: i32)
+{
+	file.id = id
+}
+
+main: fun
+{
+	val file = File(1)
+	describe(file)
+	renumber(@file, 5)
+}
+```
+
+```errors
+Cannot convert type 'File' to 'imm[File]'
+Cannot convert type 'imm[File]' to 'ptr[File]'
+```
+
+The pointer must point to exactly the parameter's type, because the function reads and writes the memory as that type. An `i64` can't stand in for an `i32`:
+
+```cella error
+~ mod example
+~
+damage: fun(health: ptr[i32], amount: i32)
+{
+	*health -= amount
+}
+
+main: fun
+{
+	var health: i64 = 10
+	damage(@health, 3)
+}
+```
+
+```errors
+Cannot convert type 'ptr[i64]' to 'ptr[i32]'
+```
+
+### Replacing the caller's value
+
+Assigning to `*p` replaces the whole value it points to. As with any assignment, the old value is destroyed first:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
+reopen: fun(file: ptr[File])
+{
+	*file = File(file.id + 1)
+}
+
+main: fun
+{
+	var file = File(1)
+	reopen(@file)
+	printf("now %d\n", file.id)
+}
+```
+
+```output
+close 1
+now 2
+close 2
+```
 
 ## Members through pointers
 
-`.` looks through one pointer, like C's `->`. Fields, methods and properties of the target are reached directly, and they can be assigned, borrowed and have their address taken:
+`.` looks through one pointer, like C's `->`. Fields, methods and properties of the target are reached directly, and fields can be assigned and have their own address taken:
 
 ```cella
 ~ mod example
@@ -95,7 +320,7 @@ Point: rec
 	x: i32
 	y: i32
 
-	sum: fun(imm self) -> i32 => self.x + self.y
+	sum: fun(self) -> i32 => self.x + self.y
 }
 
 shift: fun(p: ptr[Point], dx: i32)
@@ -103,23 +328,26 @@ shift: fun(p: ptr[Point], dx: i32)
 	p.x += dx
 }
 
-grow: fun(mut n: i32) => n *= 2
+double: fun(n: ptr[i32])
+{
+	*n *= 2
+}
 
 main: fun
 {
 	var point = Point(1, 2)
 	val p = @point
 	shift(p, 3)
-	grow(mut p.y)
-	val y = @p.y
-	*y += 1
+	double(@p.y)
 	printf("%d %d %d\n", point.x, point.y, p.sum())
 }
 ```
 
 ```output
-4 5 9
+4 4 8
 ```
+
+`p` is already a pointer, so `shift(p, 3)` passes it as it is. `@p.y` is the address of the field `y` of the point, not of anything in `p`.
 
 Chains of pointers work the same way, one level per `.`:
 
@@ -134,7 +362,7 @@ Chains of pointers work the same way, one level per `.`:
 Node: rec
 {
 	value: i32
-	next: ptr[Node]
+	next: imm[Node]
 }
 
 main: fun
@@ -173,6 +401,107 @@ main: fun
 Type 'ptr[Point]' has no member 'x'
 ```
 
+## Receivers
+
+A method reaches its value without a pointer in its signature. The way `self` is written says what the method does with it:
+
+| Receiver | `self` is | The method can |
+| --- | --- | --- |
+| `self` | the caller's value | read it |
+| `mut self` | the caller's value | read and change it |
+| `own self` | the method's own value | take it over: copied if it copies, moved if it doesn't |
+
+A call doesn't write `@`. `x.m()` reaches `x` in the way the method declares:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+Account: own rec
+{
+	id: i32
+	balance: i32
+
+	drop: op
+	{
+		printf("close %d\n", self.id)
+	}
+
+	report: fun(self) => printf("account %d has %d\n", self.id, self.balance)
+
+	deposit: fun(mut self, amount: i32)
+	{
+		self.balance += amount
+	}
+
+	finish: fun(own self) -> i32
+	{
+		printf("finishing %d\n", self.id)
+		ret self.balance
+	}
+}
+
+main: fun
+{
+	var account = Account(1, 10)
+	account.deposit(5)
+	account.report()
+	val left = account.finish()
+	printf("left %d\n", left)
+}
+```
+
+```output
+account 1 has 15
+finishing 1
+close 1
+left 15
+```
+
+`account.finish()` moves `account` into the method, and `account` can't be used after it.
+
+`self` is the value itself, not a pointer to it. A method that needs a pointer to its receiver writes `@self`, which is an `imm[Account]` in a `self` method and a `ptr[Account]` in a `mut self` method. The method can't change a plain `self`, and can't move it or its fields away, because the value belongs to the caller. A `mut self` method needs a receiver that can be changed:
+
+```cella error
+~ mod example
+~
+Counter: rec
+{
+	count: i32
+
+	reset: fun(self)
+	{
+		self.count = 0
+	}
+
+	bump: fun(mut self)
+	{
+		self.count += 1
+	}
+}
+
+make: fun -> Counter => Counter(1)
+
+main: fun
+{
+	val fixed = Counter(1)
+	fixed.bump()
+	make().bump()
+}
+```
+
+```errors
+Cannot reassign read-only parameters
+Cannot modify values
+Cannot modify unstored values
+```
+
+[Methods](methods.md) covers methods in full.
+
 ## Null
 
 `null` is the pointer that points nowhere. It converts to every pointer type, and a pointer compares with it using `==` and `!=`. A pointer starts as null when its storage is zeroed, as in a `var` declared without a value or a record built with `T()`:
@@ -188,10 +517,10 @@ Type 'ptr[Point]' has no member 'x'
 Node: rec
 {
 	value: i32
-	next: ptr[Node]
+	next: imm[Node]
 }
 
-length: fun(head: ptr[Node]) -> i32
+length: fun(head: imm[Node]) -> i32
 {
 	var count = 0
 	var node = head
@@ -206,7 +535,7 @@ length: fun(head: ptr[Node]) -> i32
 
 main: fun
 {
-	var last: ptr[Node]
+	var last: imm[Node]
 	val empty = Node()
 	val second = Node(2, last)
 	val first = Node(1, @second)
@@ -220,37 +549,9 @@ main: fun
 
 Nothing stops a null pointer from being dereferenced. Reading or writing through one is undefined and usually crashes the program, as in C.
 
-## The untyped pointer `ptr`
+## Pointers to temporaries and constants
 
-`ptr` without a type argument is an untyped pointer, like C's `void *`. Every `ptr[T]` converts to `ptr` implicitly, and `ptr[T](raw)` converts back. An untyped pointer has no target type, so it can't be dereferenced, indexed or used with `.`:
-
-```cella error
-~ mod example
-~
-Point: rec
-{
-	x: i32
-}
-
-main: fun
-{
-	var point = Point(1)
-	val raw: ptr = @point
-	val value = *raw
-	val x = raw.x
-	val first = raw[0]
-}
-```
-
-```errors
-Cannot dereference untyped pointers
-Type 'ptr' has no member 'x'
-Cannot index into type 'ptr'
-```
-
-## Pointer arithmetic
-
-Adding an integer to a `ptr[T]` moves it by that many elements, as in C, and subtracting one moves it back. `p[i]` is `*(p + i)`, and the index can be negative:
+`@` also works on a value that isn't stored in a variable, such as a literal, a record built inline or the result of a call. The value is stored in a variable without a name, exactly as if a `val` on the line before held it:
 
 ```cella
 ~ mod example
@@ -260,27 +561,29 @@ Adding an integer to a `ptr[T]` moves it by that many elements, as in C, and sub
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
+Size: rec
+{
+	width: i32
+	height: i32
+}
+
+area: fun(size: imm[Size]) -> i32 => size.width * size.height
+
+first: fun(values: imm[array[u8, 3]]) -> i32 => i32((*values)[0])
+
 main: fun
 {
-	var values = [10, 20, 30, 40]
-	var p = @values[0]
-	p[1] = 25
-	val third = p + 2
-	printf("%d %d %d %d\n", *third, third[-1], p[3], *(1 + p))
-	p += 3
-	p -= 1
-	printf("%d\n", *p)
+	printf("%d\n", area(@Size(3, 4)))
+	printf("%d\n", first(@[7, 8, 9]))
 }
 ```
 
 ```output
-30 25 40 25
-30
+12
+7
 ```
 
-The offset can be any integer type that converts to `isize` or `usize` without loss on every target: the integer types up to 32 bits, `isize` and `usize`. An `i64` or `u64` offset needs a conversion, as in `p + isize(n)`.
-
-Subtracting two pointers of the same type gives the number of elements between them, as an `isize`:
+Because it stands for a `val`, the pointer is an `imm`, and the value lives until the end of the block, not the end of the statement. For a type with a destructor, that's when the destructor runs:
 
 ```cella
 ~ mod example
@@ -290,264 +593,194 @@ Subtracting two pointers of the same type gives the number of elements between t
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-main: fun
-{
-	var values = [10, 20, 30, 40]
-	val first = @values[0]
-	val last = @values[3]
-	val count = last - first
-	printf("%lld %d %d\n", count, i32(first < last), i32(last == first + 3))
-}
-```
-
-```output
-3 1 1
-```
-
-Arithmetic on the untyped `ptr` counts bytes. A difference between pointers to a type of size zero has no answer, so it's an error where the size is known and a panic in generic code where it turns out to be zero:
-
-```cella error
-~ mod example
-~
-Empty: rec
-
-main: fun
-{
-	var marks: array[Empty, 3]
-	val gap = @marks[2] - @marks[0]
-}
-```
-
-```errors
-Cannot subtract pointers to zero-size type 'Empty'
-```
-
-## Comparing pointers
-
-Pointers of the same type compare with `==`, `!=`, `<`, `<=`, `>` and `>=` by address. The untyped `ptr` compares with any pointer using `==` and `!=`. Pointers to different types don't compare or subtract:
-
-```cella error
-~ mod example
-~
-main: fun
-{
-	var wide: array[i64, 3]
-	var small: array[i32, 3]
-	val q = @wide[0]
-	val p = @small[0]
-	val gap = q - p
-	val same = q == p
-}
-```
-
-```errors
-No operation defined for '-' between 'ptr[i64]' and 'ptr[i32]'
-No operation defined for '==' between 'ptr[i64]' and 'ptr[i32]'
-```
-
-## Converting pointers
-
-Conversions between pointer types are written out, except to `ptr`:
-
-| From | To | Written |
-| --- | --- | --- |
-| `ptr[T]` | `ptr` | implicit, or `ptr(p)` |
-| `ptr` | `ptr[T]` | `ptr[T](raw)` |
-| `ptr[T]` | `ptr[U]` | `ptr[U](p)` |
-| `ptr[T]` | `usize` or `isize` | `usize(p)` |
-| `usize` or `isize` | `ptr[T]` | `ptr[T](address)` |
-| `cstr` | `ptr[u8]` | `ptr[u8](text)` |
-| `ptr[u8]` | `cstr` | `cstr(bytes)` |
-
-A converted pointer holds the same address, and reading through it reads the memory there as its new type.
-
-```cella
-~ mod example
-~
-~ ext
+~ File: own rec
 ~ {
-~ 	printf: fun(format: cstr, ...) -> i32
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
 ~ }
 ~
-main: fun
+describe: fun(file: imm[File])
 {
-	var value: u32 = 0x07070707
-	val p = @value
-	val bytes = ptr[u8](p)
-	val address = usize(p)
-	val again = ptr[u32](address)
-	printf("%d %d\n", i32(bytes[0]), i32(*again == value))
-	val text: cstr = "hello"
-	val letters = ptr[u8](text)
-	printf("%c\n", i32(letters[1]))
-}
-```
-
-```output
-7 1
-e
-```
-
-A typed pointer never becomes a pointer to a different type on its own:
-
-```cella error
-~ mod example
-~
-main: fun
-{
-	var value: u32 = 1
-	val bytes: ptr[u8] = @value
-}
-```
-
-```errors
-Cannot convert type 'ptr[u32]' to 'ptr[u8]'
-```
-
-## Allocating memory
-
-Cella has no allocator of its own. Programs call C's `malloc` and `free`, declared in an `ext` block (see [Calling C](calling-c.md)), and size the request with `sizeOf`:
-
-```cella
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-ext
-{
-	malloc: fun(size: usize) -> ptr
-	free: fun(memory: ptr)
+	printf("file %d\n", file.id)
 }
 
 main: fun
 {
-	val count: usize = 5
-	val squares = ptr[i32](malloc(count * sizeOf(i32)))
-	for i in 0..count
-		squares[i] = i32(i * i)
-
-	var total = 0
-	for i in 0..count
-		total += squares[i]
-
-	printf("%d\n", total)
-	free(squares)
-}
-```
-
-```output
-30
-```
-
-`squares` converts to `ptr` implicitly when it's passed to `free`.
-
-## Values with destructors
-
-Assigning through a pointer is an assignment like any other: `*p = v` drops the value that was there before storing the new one. Memory fresh from `malloc` holds no value yet, so dropping it would run a destructor on garbage. Four forms handle values with destructors in raw memory:
-
-- `own *p = v` stores `v` without dropping anything first.
-- `own *p` moves the value out, leaving the memory without one.
-- `drop *p` runs the value's destructor in place.
-- `*p = v` drops the old value, then stores `v`.
-
-```cella
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-~ ext
-~ {
-~ 	malloc: fun(size: usize) -> ptr
-~ 	free: fun(memory: ptr)
-~ }
-~
-Buffer: own rec
-{
-	id: i32
-
-	drop: op
+	describe(@File(1))
+	printf("next statement\n")
 	{
-		printf("drop %d\n", self.id)
+		describe(@File(2))
+	}
+
+	printf("end of main\n")
+}
+```
+
+```output
+file 1
+next statement
+file 2
+close 2
+end of main
+close 1
+```
+
+A value that must be released early, like a file or a lock, goes in a block of its own, as `File(2)` does here. Naming it wouldn't release it any sooner, since a `val` lives just as long.
+
+The block is the one the expression is in. The body of an `if`, an `else` or a loop counts as a block even without braces, so each pass of a loop destroys its own values. A value in the condition of a `while` lives until that pass ends. A value in an arm of a `match` that gives a value belongs to the block around the `match`, so the pointer stays good after it:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
+main: fun
+{
+	for i in 1..3
+		printf("loop %d\n", (@File(i)).id)
+
+	val small = false
+	val file = match small
+	{
+		true => @File(10)
+		false => @File(20)
+	}
+
+	printf("chose %d\n", file.id)
+}
+```
+
+```output
+loop 1
+close 1
+loop 2
+close 2
+chose 20
+close 20
+```
+
+A constant works the same way. `@limit` copies the constant into a variable without a name, just as writing the constant's value there would:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+Size: rec
+{
+	width: i32
+	height: i32
+}
+
+standard: const Size = Size(640, 480)
+
+area: fun(size: imm[Size]) -> i32 => size.width * size.height
+
+main: fun
+{
+	printf("%d\n", area(@standard))
+}
+```
+
+```output
+307200
+```
+
+Copying a large constant on every call is rarely wanted, so a copy of more than 256 bytes is a warning, "Copies 1024 bytes". In generic code, where the size depends on a type parameter, it reads "May copy 1024 bytes or more". A module variable declared with `val` is stored once, and its address copies nothing, so it suits large tables better. It can't be used where a constant is needed, such as an array's length.
+
+The same holds wherever a pointer to a value without a name is made without writing `@`. A method, property, indexer or [conversion](conversions.md#receivers) with a `self` receiver gets the address of its value, so `open(1).describe()` keeps the file until the end of the block. So do a loop such as `for @x in names()` and a match with `@` bindings on the result of a call. A receiver taken with `own self` is moved instead, and destroyed by the method.
+
+Some things look like stored values but aren't, and `@` rejects them: a property, and the result of a `[]` operator that returns a value instead of a pointer ([Operators](operators.md)).
+
+```cella error
+~ mod example
+~
+Gauge: rec
+{
+	level: i32
+
+	percent: prop i32
+	{
+		get(self) => self.level * 100
+		set(mut self, value)
+		{
+			self.level = value / 100
+		}
 	}
 }
 
 main: fun
 {
-	val p = ptr[Buffer](malloc(sizeOf(Buffer)))
-	own *p = Buffer(1)
-	*p = Buffer(2)
-	val taken = own *p
-	printf("took %d\n", taken.id)
-	own *p = Buffer(3)
-	drop *p
-	free(p)
-	printf("end\n")
-}
-```
-
-```output
-drop 1
-took 2
-drop 3
-end
-drop 2
-```
-
-The compiler doesn't track what the memory holds. After `own *p` or `drop *p`, reading `*p` again, or forgetting to destroy what's there before `free`, isn't an error.
-
-The same forms work on fields and elements reached through a pointer, as in `own h.buffer = Buffer(4)` and `own items[0] = Buffer(5)`. `own` assignment only works through pointers, and never on compound assignments. Reading `*p` without `own` borrows the value, as a declaration does for any value the function doesn't own (see [Borrows](borrows.md)), so moving it needs `own`:
-
-```cella error
-~ mod example
-~
-~ ext
-~ {
-~ 	malloc: fun(size: usize) -> ptr
-~ }
-~
-Buffer: own rec
-{
-	id: i32
-
-	drop: op
-	{
-	}
-}
-
-take: fun(b: Buffer)
-{
-}
-
-main: fun
-{
-	val p = ptr[Buffer](malloc(sizeOf(Buffer)))
-	own *p = Buffer(1)
-	val seen = *p
-	take(*p)
-	var b = Buffer(2)
-	own b = Buffer(3)
-	val q = ptr[i32](malloc(4))
-	own *q += 1
+	var gauge = Gauge(1)
+	val p = @gauge.percent
 }
 ```
 
 ```errors
-Cannot move 'Buffer' values implicitly
-Cannot assign with 'own' except through pointers
-Cannot use 'own' on compound assignments
+Cannot take the address of properties
 ```
 
-A generic function can do the same with a `ptr[T]` for any `T`, as in `drop *memory` on a `memory: ptr[T]` parameter. `drop *p` on a pointer to a trait object is covered in [Trait objects](trait-objects.md).
+## Pointers and ownership
 
-## Filling `undef` storage
+A pointer doesn't own its target. Nothing happens to the target when the pointer goes away, and a function that gets a pointer isn't responsible for destroying what it points to.
 
-A variable declared `= undef` has storage but no value (see [Variables and constants](variables.md)). Taking its address with `@` doesn't count as reading it. Once its address has been taken, the compiler treats the storage as filled, so C functions with out-parameters, like `memset`, and loops through a pointer can fill it:
+It also can't take the value by accident. A plain use of `*p` moves nothing: copying is fine for a type that copies, and for any other type it's an error.
+
+```cella error
+~ mod example
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 	}
+~ }
+~
+archive: fun(file: File)
+{
+}
+
+store: fun(file: ptr[File])
+{
+	archive(*file)
+	val kept = *file
+}
+
+main: fun
+{
+}
+```
+
+```errors
+Cannot move 'File' values implicitly
+Cannot move 'File' values implicitly
+```
+
+Looking at the value in place needs no move: `file.id` reads a field, and `@file.id` or `file` itself passes a pointer on.
+
+To move a value out from behind a pointer, write `own *p`. That leaves the target without a value, and the compiler doesn't keep track of it. The code must put a new value there with `own *p = value`, which stores without destroying anything first. `swap` is the usual example:
 
 ```cella
 ~ mod example
@@ -557,83 +790,158 @@ A variable declared `= undef` has storage but no value (see [Variables and const
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-ext
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
+swap: fun(a: ptr[File], b: ptr[File])
 {
-	memset: fun(target: ptr, value: i32, size: usize) -> ptr
+	val kept = own *a
+	own *a = own *b
+	own *b = kept
 }
-
-fill: fun(target: ptr[i32]) => *target = 42
 
 main: fun
 {
-	var cleared: array[i32, 4] = undef
-	memset(@cleared, 0, sizeOf(array[i32, 4]))
-	var counted: array[i32, 4] = undef
-	val first = @counted[0]
-	for i in 0..4
-		first[i] = i32(i) * 3
-	var answer: i32 = undef
-	fill(@answer)
-	printf("%d %d %d\n", cleared[3], counted[2], answer)
+	var first = File(1)
+	var second = File(2)
+	swap(@first, @second)
+	printf("%d %d\n", first.id, second.id)
 }
 ```
 
 ```output
-0 6 42
+2 1
+close 1
+close 2
 ```
 
-The address of an element covers the whole array, and the address of a field covers only that field. Elements with destructors are stored with `own`, as in `own first[i] = Buffer(i32(i))`. Anything else that would read the storage before it's filled is still an error, including a `mut` borrow and a fill that happens on only some paths:
+Forgetting to fill the place again isn't an error here. The owner still destroys the old value at the end of its scope, after it was already moved somewhere else. [Raw memory](raw-memory.md#values-with-destructors) has the full set of these operations.
+
+Taking the address of a variable after its value was moved, or before it has one, is checked:
 
 ```cella error
 ~ mod example
 ~
-fill: fun(target: ptr[i32]) => *target = 42
-
-bump: fun(mut n: i32) => n += 1
-
-Pair: rec
-{
-	left: i32
-	right: i32
-}
-
-borrowed: fun -> i32
-{
-	var n: i32 = undef
-	bump(mut n)
-	ret 0
-}
-
-sometimes: fun(flag: bool) -> i32
-{
-	var x: i32 = undef
-	if flag
-		fill(@x)
-
-	ret x
-}
-
-field: fun -> i32
-{
-	var pair: Pair = undef
-	fill(@pair.left)
-	ret pair.right
-}
+~ File: own rec
+~ {
+~ 	id: i32
 ~
+~ 	drop: op
+~ 	{
+~ 	}
+~ }
+~
+archive: fun(file: File)
+{
+}
+
+main: fun
+{
+	val file = File(1)
+	archive(file)
+	val p = @file
+	var later: File
+	val q = @later
+}
+```
+
+```errors
+Cannot use moved values
+Cannot use uninitialized values
+```
+
+## Storing and returning pointers
+
+A pointer can be kept in a record, an array or a module variable, and returned from a function. This function returns whichever of its arguments points to the larger value:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+larger: fun(a: ptr[i32], b: ptr[i32]) -> ptr[i32]
+{
+	if *a > *b
+		ret a
+
+	ret b
+}
+
+main: fun
+{
+	var red = 3
+	var blue = 7
+	*larger(@red, @blue) = 0
+	printf("%d %d\n", red, blue)
+}
+```
+
+```output
+3 0
+```
+
+Returning the address of something that ends with the function is always a mistake, and the compiler rejects it when the returned expression shows it: the address of a local variable, of a parameter taken by value, of a field or element of one, or of a value without a name, and a pointer that a match binds with `@` into one of them. A constructor that keeps such an address in `self` is rejected too:
+
+```cella error
+~ mod example
+~
+Holder: rec
+{
+	value: imm[i32]
+
+	new: op
+	{
+		val n = 1
+		self.value = @n
+	}
+}
+
+local: fun -> imm[i32]
+{
+	val n = 1
+	ret @n
+}
+
+parameter: fun(n: i32) -> ptr[i32] => @n
+
+temporary: fun -> imm[i32] => @5
+
+Slot: enum
+{
+	none
+	held(value: i32)
+}
+
+bound: fun(slot: Slot) -> imm[i32] => match slot { held(@value) => value, else => null }
+
 ~ main: fun
 ~ {
 ~ }
 ```
 
 ```errors
-Cannot use uninitialized values
-Cannot use uninitialized values
-Cannot use uninitialized values
+Cannot keep addresses of locals
+Cannot return addresses of locals
+Cannot return addresses of locals
+Cannot return addresses of locals
+Cannot return addresses of locals
 ```
 
-## `sizeOf` and `alignOf`
+This check only looks at the returned expression itself. An address that takes a detour, through a variable or another function, isn't noticed ([What isn't checked](#what-isnt-checked)).
 
-`sizeOf(X)` is the size of a type or of an expression's type in bytes, and `alignOf(X)` its alignment. Both are compile-time constants of type `usize`, so they can size arrays and module constants, and they print with `%zu`:
+## Pointers in loops and patterns
+
+A loop and a pattern can bind a pointer to an element or a payload instead of its value. `for @x in values` points `x` at each element in turn, which is how a loop changes elements, or looks at elements that can't be copied:
 
 ```cella
 ~ mod example
@@ -643,62 +951,296 @@ Cannot use uninitialized values
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-Mixed: rec
-{
-	flag: bool
-	count: u16
-	total: f64
-}
-
-alignUp: fun(offset: usize, alignment: usize) -> usize => (offset + alignment - 1) / alignment * alignment
-
-place[T]: fun(offset: usize) -> usize => alignUp(offset, alignOf(T))
-
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
 main: fun
 {
-	val value: u16 = 7
-	printf("%zu %zu %zu %zu\n", sizeOf(Mixed), alignOf(Mixed), sizeOf(value), alignOf(array[u16, 5]))
-	printf("%zu %zu %zu\n", place[u8](3), place[i32](3), place[f64](3))
+	var scores = [1, 2, 3]
+	for @score in scores
+		*score *= 10
+
+	printf("%d %d %d\n", scores[0], scores[1], scores[2])
+	val files = [File(1), File(2)]
+	for @file in files
+		printf("file %d\n", file.id)
 }
 ```
 
 ```output
-16 8 2 2
-3 4 8
+10 20 30
+file 1
+file 2
+close 2
+close 1
 ```
 
-`place` rounds an offset up to the alignment of `T`, which is what an allocator other than `malloc`, such as an arena, needs before handing out memory for a `T`. Since they're `usize`, storing them in a narrower type needs a conversion, as in `i32(sizeOf(Mixed))`. How records are laid out is covered in [Records](records.md).
+`full(@file)` does the same for the payload of an enum case:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
+Slot: own enum
+{
+	empty
+	full(file: File)
+}
+
+main: fun
+{
+	var slot = Slot.full(File(1))
+	if slot is full(@file)
+		file.id += 10
+
+	if slot is full(@file)
+		printf("holds %d\n", file.id)
+}
+```
+
+```output
+holds 11
+close 11
+```
+
+As with `@` on a variable, the pointers are `ptr` when the array or enum can be written, and `imm` otherwise. [Arrays](arrays.md) and [Pattern matching](pattern-matching.md) cover these forms.
+
+## Pointers in function types
+
+A function type lists its parameters' types, and pointers are types like any other: `fun[ptr[i32], i32]` takes a pointer to an `i32` and an `i32`. A function value is called like the function:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+damage: fun(health: ptr[i32], amount: i32)
+{
+	*health -= amount
+}
+
+apply: fun(action: fun[ptr[i32], i32], target: ptr[i32])
+{
+	action(target, 4)
+}
+
+main: fun
+{
+	var health = 20
+	val hurt = damage
+	hurt(@health, 3)
+	apply(damage, @health)
+	printf("%d\n", health)
+}
+```
+
+```output
+13
+```
+
+The parameter types must match exactly. A function that takes an `imm[i32]` isn't a `fun[ptr[i32]]`, even though a `ptr[i32]` converts to an `imm[i32]` in a call:
+
+```cella error
+~ mod example
+~
+look: fun(n: imm[i32])
+{
+}
+
+main: fun
+{
+	val action: fun[ptr[i32]] = look
+}
+```
+
+```errors
+Cannot convert type 'fun[imm[i32]]' to 'fun[ptr[i32]]'
+```
+
+[Function values and closures](closures.md) covers function types in full.
+
+## Comparing pointers
+
+`==` and `!=` compare two addresses, not the values they point to. To compare the values, dereference both sides:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+main: fun
+{
+	val a = 5
+	val b = 5
+	val p = @a
+	val q = @b
+	printf("%d %d %d\n", i32(p == q), i32(*p == *q), i32(p == @a))
+}
+```
+
+```output
+0 1 1
+```
+
+A `ptr[T]` and an `imm[T]` compare with each other, and any pointer compares with `null` and with the [untyped pointer](raw-memory.md#the-untyped-pointer). Pointers of one type also have an order by address, with `<`, `<=`, `>` and `>=`, which is useful within one array or allocation. Pointers to different types don't compare:
+
+```cella error
+~ mod example
+~
+main: fun
+{
+	val wide: i64 = 1
+	val small: i32 = 1
+	val same = @wide == @small
+}
+```
+
+```errors
+No operation defined for '==' between 'imm[i64]' and 'imm[i32]'
+```
+
+## Evaluation order
+
+Arguments are evaluated from left to right, and an argument passed by value is read when its turn comes. An `@` argument runs its own expressions in that order, such as the index in `@values[pick()]`, but the place itself is reached only when the call starts, after all the other arguments:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+pick: fun -> usize
+{
+	printf("pick\n")
+	ret 1
+}
+
+reset: fun(values: ptr[array[i32, 3]]) -> i32
+{
+	printf("reset\n")
+	*values = [7, 8, 9]
+	ret 5
+}
+
+show: fun(value: i32, extra: i32)
+{
+	printf("value %d\n", value)
+}
+
+add: fun(slot: ptr[i32], amount: i32)
+{
+	*slot += amount
+}
+
+main: fun
+{
+	var values = [1, 2, 3]
+	show(values[pick()], reset(@values))
+	values = [1, 2, 3]
+	add(@values[pick()], reset(@values))
+	printf("%d %d %d\n", values[0], values[1], values[2])
+}
+```
+
+```output
+pick
+reset
+value 2
+pick
+reset
+7 13 9
+```
+
+`show` gets the `2` that was read before `reset` ran. `add` gets the address of the element, so it changes the new array.
+
+A value can't be moved and pointed to in the same call, since the pointer would be left pointing at nothing:
+
+```cella error
+~ mod example
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 	}
+~ }
+~
+merge: fun(first: imm[File], second: File)
+{
+}
+
+main: fun
+{
+	val file = File(1)
+	merge(@file, file)
+}
+```
+
+```errors
+Cannot use moved values
+```
 
 ## What isn't checked
 
-The compiler doesn't follow pointers. This program compiles, and calling `dangle` returns the address of a variable that no longer exists:
+Apart from the checks in this chapter, the compiler doesn't follow pointers. This program compiles, and `p` points at a variable that no longer exists:
 
 ```cella norun
 ~ mod example
 ~
-dangle: fun -> ptr[i32]
+pass: fun(p: imm[i32]) -> imm[i32] => p
+
+dangle: fun -> imm[i32]
 {
-	var local = 5
-	ret @local
+	val local = 5
+	ret pass(@local)
 }
 
 main: fun
 {
-	dangle()
+	val p = dangle()
+	pass(p)
 }
 ```
 
-None of these are errors, and all of them are undefined at run time, as in C:
+None of these are errors, and using the pointer afterwards is undefined, as in C:
 
-- dereferencing a null or dangling pointer;
-- reading or writing past the end of an allocation, through `*` or `[]`;
-- freeing memory twice, or using it after `free`;
-- writing through a pointer to storage that is read-only elsewhere;
-- reinterpreting memory through a converted pointer.
+- keeping a pointer to a variable after the variable's block ends, or after its value was moved or replaced;
+- keeping a pointer into something that moves its contents, such as an element of a list that grows;
+- dereferencing a null pointer;
+- turning an `imm[T]` into a `ptr[T]` with a conversion ([Raw memory](raw-memory.md#converting-pointers)) and writing through it to something in read-only memory, such as a string literal.
 
-Pointers also take no part in [ownership](ownership.md): a `ptr[T]` doesn't own its target, and nothing drops what it points to unless the code does it with `drop *p` or `own *p`. A borrow made through a pointer, like `imm *p`, counts as a borrow of a variable when `p` was taken from that variable with `@` in the same function, as in `val p = @b`. A borrow through a pointer that came back from a call, or from an allocator, is tied to nothing, so it stays usable after the memory is freed.
-
-Structures that point into themselves, like circular lists, are built with pointers for this reason. A borrow could never point at its own record (see [Borrows](borrows.md)), but a pointer can:
+The compiler doesn't check how pointers overlap either. The same variable can be passed to several parameters of one call, and a change made through one pointer is visible through the others at once, while a copy keeps the value from the time of the call:
 
 ```cella
 ~ mod example
@@ -708,53 +1250,21 @@ Structures that point into themselves, like circular lists, are built with point
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-Link: rec
+watch: fun(target: ptr[i32], seen: imm[i32], copied: i32)
 {
-	next: ptr[Link]
-	prev: ptr[Link]
-}
-
-initialize: fun(mut head: Link)
-{
-	head.next = @head
-	head.prev = @head
-}
-
-append: fun(mut head: Link, mut node: Link)
-{
-	node.next = @head
-	node.prev = head.prev
-	head.prev.next = @node
-	head.prev = @node
-}
-
-length: fun(head: ptr[Link]) -> i32
-{
-	var total = 0
-	var node = head.next
-	while node != head
-	{
-		total += 1
-		node = node.next
-	}
-
-	ret total
+	*target = 100
+	printf("%d %d %d\n", *target, *seen, copied)
 }
 
 main: fun
 {
-	var head = Link()
-	initialize(mut head)
-	var first = Link()
-	var second = Link()
-	append(mut head, mut first)
-	append(mut head, mut second)
-	printf("%d\n", length(@head))
+	var n = 1
+	watch(@n, @n, n)
 }
 ```
 
 ```output
-2
+100 100 1
 ```
 
-The list stays correct only while `head`, `first` and `second` stay where they are. Moving any of them would leave the others pointing at the old place, and the compiler wouldn't notice.
+A function that takes two pointers can't assume they point to different values.

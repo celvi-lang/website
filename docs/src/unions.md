@@ -350,7 +350,7 @@ main: fun
 1 5 21
 ```
 
-A union can't declare a destructor or `req` members and can't be a `ref union`:
+A union can't declare a destructor or `req` members:
 
 ```cella error
 ~ mod example
@@ -365,11 +365,6 @@ Holder: union
 	}
 }
 
-Shared: ref union
-{
-	value: i32
-}
-
 main: fun
 {
 }
@@ -378,12 +373,11 @@ main: fun
 ```errors
 Cannot declare required fields in unions
 Cannot declare destructors in unions
-Cannot declare 'ref' unions
 ```
 
 ## What a union can hold
 
-A union holds only plain data: integers, floats, `bool`, `char`, pointers, `cstr`, `ext enum` values, and arrays and records made of them. A member can't have a destructor, hold a borrow, or be a type with no all-zero value such as a function value. Plain enums can't be members either, and neither can records with fields that the union's module can't see or write, such as `pvt` and `pvt set` fields:
+A union holds only plain data: integers, floats, `bool`, `char`, pointers, `cstr`, `ext enum` values, and arrays and records made of them. A member can't have a destructor, or be a type with no all-zero value such as a function value. Plain enums can't be members either, and neither can records with fields that the union's module can't see or write, such as `pvt` and `pvt set` fields:
 
 ```cella error
 ~ mod example
@@ -560,7 +554,7 @@ Plain[T: ext]: union
 ```
 
 ```errors
-Cannot store borrows in unions
+Cannot store values with destructors in unions
 Cannot store values without defaults in unions
 ```
 

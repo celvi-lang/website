@@ -75,15 +75,15 @@ Members can be declared in any order, and a method can call methods declared aft
 
 ### Receivers
 
-`self` is the method's receiver, and like any parameter it has a mode. The mode says what the method can do with the value it's called on:
+`self` is the method's receiver. A word in front of it says what the method can do with the value it's called on:
 
 | Receiver | `self` is | The method can |
 | --- | --- | --- |
-| `self` | the value itself: a copy, or the value moved into the method | read, change and consume it |
-| `imm self` | a read-only borrow of the value | read it |
-| `mut self` | a mutable borrow of the value | read and change it |
+| `self` | the value it's called on | read it |
+| `mut self` | the value it's called on | read and change it |
+| `own self` | the method's own value | read, change and consume it |
 
-The call is written the same way for every receiver: `r.area()`, `r.grow(1)`. Unlike other arguments, the receiver never needs `imm` or `mut` at the call site. [Parameter modes](parameter-modes.md) explains the modes in general.
+The call is written the same way for every receiver: `r.area()`, `r.grow(1)`. There's no `@` as there is for a [pointer parameter](pointers.md#pointer-parameters), because a method reaches the value it's called on by itself.
 
 A `mut self` method changes the value it's called on, so the value must be something that can change, such as a `var`:
 
@@ -106,12 +106,12 @@ main: fun
 ```
 
 ```errors
-Cannot mutably borrow values
+Cannot modify values
 ```
 
-It can't be called on a temporary either, such as `Rect(2, 3).grow(1)`, since the change would be lost; that is the error "Cannot mutably borrow unstored values". The other receivers work on temporaries.
+It can't be called on a temporary either, such as `Rect(2, 3).grow(1)`, since the change would be lost; that is the error "Cannot modify unstored values". The other receivers work on temporaries. With `self`, the temporary is kept until the end of the block, because the method has its address ([Pointers](pointers.md#pointers-to-temporaries-and-constants)); with `own self`, it moves into the method.
 
-With `imm self`, the method can't change the value. Assigning to one of its fields is an error:
+With a plain `self`, the method can't change the value. Assigning to one of its fields is an error:
 
 ```cella error
 ~ mod example
@@ -121,7 +121,7 @@ Rect: rec
 	width: i32
 	height: i32
 
-	reset: fun(imm self)
+	reset: fun(self)
 	{
 		self.width = 0
 	}
@@ -136,11 +136,11 @@ main: fun
 Cannot reassign read-only parameters
 ```
 
-A `self` method has the value to itself, so it can change it; for a type that copies, the caller's value stays as it was.
+Inside the method, `self` stands for the value itself, not for a pointer to it. `@self` is its address, for passing the value on to a function that takes a pointer: an `imm[Rect]` in a `self` method, and a `ptr[Rect]` in a `mut self` method.
 
-### Copy or borrow
+### Working on a copy
 
-For a type that copies, `self` and `imm self` both read the value, and the difference only shows when the value changes during the call. A copy keeps the value as it was when the call started, while a borrow sees it as it is now:
+For a type that copies, an `own self` method gets a copy. It can change the copy freely, and the value it was called on stays as it was. That suits a method that returns a changed version:
 
 ```cella
 ~ mod example
@@ -155,38 +155,28 @@ Point: rec
 	x: i32
 	y: i32
 
-	before: fun(self, mut x: i32) -> i32
+	moved: fun(own self, dx: i32) -> Point
 	{
-		x = 99
-		ret self.x
-	}
-
-	after: fun(imm self, mut x: i32) -> i32
-	{
-		x = 99
-		ret self.x
+		self.x += dx
+		ret self
 	}
 }
 
 main: fun
 {
-	var p = Point(1, 2)
-	val first = p.before(mut p.x)
-	p.x = 1
-	val second = p.after(mut p.x)
-	printf("%d %d\n", first, second)
+	val p = Point(1, 2)
+	val q = p.moved(5)
+	printf("%d %d\n", p.x, q.x)
 }
 ```
 
 ```output
-1 99
+1 6
 ```
-
-A type that can't be copied moves into a `self` method instead, so a method that only reads such a value takes `imm self`.
 
 ### Consuming the value
 
-A `self` method on a type that can't be copied takes the value over. The value is dropped at the end of the method unless the method moves it on, and the caller can't use it afterwards:
+An `own self` method on a type that can't be copied takes the value over. The value is destroyed at the end of the method unless the method moves it on, and the caller can't use it afterwards:
 
 ```cella
 ~ mod example
@@ -200,7 +190,7 @@ Letter: own rec
 {
 	id: i32
 
-	send: fun(self) -> i32
+	send: fun(own self) -> i32
 	{
 		printf("sending %d\n", self.id)
 		ret self.id
@@ -238,7 +228,7 @@ sent 7
 ~ {
 ~ 	id: i32
 ~
-~ 	send: fun(self) -> i32 => self.id
+~ 	send: fun(own self) -> i32 => self.id
 ~
 ~ 	drop: op
 ~ 	{
@@ -257,7 +247,7 @@ main: fun
 Cannot use moved values
 ```
 
-Only a value the caller owns can be consumed. Through an `imm` or `mut` borrow, such a method can't be called:
+Only a value the caller owns can be consumed. Through a pointer, such a method can't be called, since the value belongs to someone else:
 
 ```cella error
 ~ mod example
@@ -266,14 +256,14 @@ Only a value the caller owns can be consumed. Through an `imm` or `mut` borrow, 
 ~ {
 ~ 	id: i32
 ~
-~ 	send: fun(self) -> i32 => self.id
+~ 	send: fun(own self) -> i32 => self.id
 ~
 ~ 	drop: op
 ~ 	{
 ~ 	}
 ~ }
 ~
-post: fun(imm letter: Letter) -> i32 => letter.send()
+post: fun(letter: ptr[Letter]) -> i32 => letter.send()
 
 main: fun
 {
@@ -281,7 +271,7 @@ main: fun
 ```
 
 ```errors
-Cannot move read-only parameters
+Cannot move 'Letter' values implicitly
 ```
 
 A method that consumes a value with a destructor can take a field out of `self` with `own self.field`. The value then counts as taken apart: its destructor doesn't run at the end of the method, and only the fields left in it are destroyed. This is how a value hands over what it holds:
@@ -313,7 +303,7 @@ Envelope: own rec
 		printf("drop envelope\n")
 	}
 
-	open: fun(self) -> Letter
+	open: fun(own self) -> Letter
 	{
 		val letter = own self.letter
 		printf("opened\n")
@@ -335,11 +325,57 @@ got 3
 drop 3
 ```
 
-Without `own`, `val letter = self.letter` would only look at the field, since a field of a value with a destructor can't be moved out any other way.
+Without `own`, `val letter = self.letter` is an error, since a field of a value with a destructor can't be moved out any other way.
 
-### Calling through pointers and borrows
+### Reading and writing versions
 
-A method call through a pointer or a borrow reaches the value it points to, like `->` in C:
+A type can declare the same method twice, once with `self` and once with `mut self`. A value that can change uses the `mut self` version, and any other uses the `self` version. This is how a container hands out pointers that match the way it's held, writable from a `var` and read-only from a `val`:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+Scores: rec
+{
+	values: array[i32, 3]
+
+	at: fun(self, index: usize) -> imm[i32]
+	{
+		printf("read\n")
+		ret @self.values[index]
+	}
+
+	at: fun(mut self, index: usize) -> ptr[i32]
+	{
+		printf("write\n")
+		ret @self.values[index]
+	}
+}
+
+main: fun
+{
+	var scores = Scores([1, 2, 3])
+	*scores.at(1) = 20
+	val fixed = scores
+	printf("%d\n", *fixed.at(1))
+}
+```
+
+```output
+write
+read
+20
+```
+
+Only these two can share a signature. An `own self` method next to a `self` or `mut self` method with the same parameters is the error "'Scores.at' overloads cannot differ only in receivers".
+
+### Calling through pointers
+
+A method call through a pointer reaches the value it points to, like `->` in C:
 
 ```cella
 ~ mod example
@@ -363,14 +399,14 @@ A method call through a pointer or a borrow reaches the value it points to, like
 ~ 	}
 ~ }
 ~
-enlarge: fun(mut rect: Rect) => rect.grow(2)
+enlarge: fun(rect: ptr[Rect]) => rect.grow(2)
 
 main: fun
 {
 	var r = Rect(1, 1)
 	val pointer = @r
 	pointer.grow(1)
-	enlarge(mut r)
+	enlarge(@r)
 	printf("%d\n", r.area())
 }
 ```
@@ -379,7 +415,7 @@ main: fun
 16
 ```
 
-[Pointers and raw memory](pointers.md) covers `@` and pointers.
+Through an `imm[Rect]`, only `self` methods can be called. [Pointers](pointers.md) covers both kinds.
 
 ## Static functions
 
@@ -733,7 +769,7 @@ One name has one form: two standalone accessors with the same name conflict, and
 
 ### Accessor rules
 
-Either accessor's receiver can be `self`, `imm self` or `mut self`, and `self` only for a type that copies. A setter usually takes `mut self`, since it changes the value. A getter with `mut self` can change the value while it's read, so reading it needs a value that can change, as with a `mut self` method. Getters take no parameters, and setters take exactly one, which can't have a mode:
+Either accessor's receiver can be `self` or `mut self`, or `own self` for a type that copies. A setter usually takes `mut self`, since it changes the value. A getter with `mut self` can change the value while it's read, so reading it needs a value that can change, as with a `mut self` method. Getters take no parameters, and setters take exactly one:
 
 ```cella error
 ~ mod example
@@ -760,7 +796,7 @@ Setters must take one parameter
 Setters cannot return values
 ```
 
-A property isn't stored anywhere, so it can't be borrowed, moved or have its address taken. Passing `mut hero.health` to a function is the error "Cannot mutably borrow properties". Read it into a variable, change that, and assign it back.
+A property isn't stored anywhere, so it has no address. Passing `@hero.health` to a function is the error "Cannot take the address of properties". Read it into a variable, change that, and assign it back.
 
 An assignment to a property has no value, so `val x = (hero.health = 5)` is an error, unlike an assignment to a field. Accessors can be constant, usable at compile time; [Constant functions](constant-functions.md#properties) covers `const get`, `const set` and `const prop`.
 
@@ -902,12 +938,12 @@ main: fun
 2
 ```
 
-Writing the field outside the type, or anything that could change it, such as passing it as `mut` or calling a `mut self` method on it, is an error:
+Writing the field outside the type is an error, and its address there is an `imm`, so nothing else can write it either:
 
 ```cella error
 ~ mod example
 ~
-~ addOne: fun(mut value: usize) => value += 1
+~ addOne: fun(value: ptr[usize]) => *value += 1
 ~
 ~ Stack: rec
 ~ {
@@ -920,14 +956,14 @@ main: fun
 	var s = Stack()
 	s.count = 0
 	s.count += 1
-	addOne(mut s.count)
+	addOne(@s.count)
 }
 ```
 
 ```errors
 'count' is read-only outside its type
 'count' is read-only outside its type
-'count' is read-only outside its type
+Cannot convert type 'imm[usize]' to 'ptr[usize]'
 ```
 
 `pvt set` and `mod set` work on fields and on `var` static fields. A `val` can't be written anywhere, so they aren't allowed on one, and they aren't allowed on functions.
@@ -982,7 +1018,7 @@ Score: rec
 	add: fun(mut self, points: i32) => self.points += points + self.bonus
 }
 
-reward: fun(mut score: Score) => score.bonus = 5
+reward: fun(score: ptr[Score]) => score.bonus = 5
 ```
 
 ```cella error group=modVisibility file=main.ce
@@ -993,7 +1029,7 @@ use game.*
 main: fun
 {
 	var score = Score()
-	reward(mut score)
+	reward(@score)
 	score.add(10)
 	score.points = 0
 }

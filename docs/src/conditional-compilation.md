@@ -524,7 +524,7 @@ take: fun(text: Text)
 {
 }
 
-log: fun(imm text: Text) when release
+log: fun(text: imm[Text]) when release
 {
 }
 
@@ -532,7 +532,7 @@ main: fun
 {
 	val text = Text(1)
 	take(text)
-	log(imm text)
+	log(@text)
 }
 ```
 
@@ -540,38 +540,26 @@ main: fun
 Cannot use moved values
 ```
 
+For the same reason, a value moved into such a call is gone afterwards even when the call is removed. It's destroyed where the call would have been.
+
 To leave code out unchecked, put it in a `when` block instead.
 
 Methods and static functions can be `when` functions too, and generic functions and functions taking templates work the same way. Since calls to them may vanish, `when` functions are limited to what a removed call can't miss:
 
 - They return nothing, and they can't be `-> never`.
-- Their parameters without a mode must have types that copy, since a removed call would leave a moved value unmoved.
 - They can't be used as values.
 - `main`, constructors, destructors, getters, setters, operators and `ext` functions can't be `when` functions, a trait can't require one, and one can't implement a trait's member.
 
 ```cella error
 ~ mod example
 ~
-~ File: own rec
-~ {
-~ 	id: i32
-~
-~ 	drop: op
-~ 	{
-~ 	}
-~ }
-~
 total: fun(value: i32) -> i32 when debug => value
-
-keep: fun(file: File) when debug
-{
-}
 
 trace: fun(value: i32) when debug
 {
 }
 
-apply: fun(imm action: fun[i32]) => action(1)
+apply: fun(action: fun[i32]) => action(1)
 
 main: fun
 {
@@ -581,7 +569,6 @@ main: fun
 
 ```errors
 Cannot return values from 'when' functions
-Cannot copy 'File'
 Cannot use 'when' functions as values
 ```
 

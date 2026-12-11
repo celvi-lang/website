@@ -105,7 +105,7 @@ Parameter 'a' is declared more than once
 Parameter 'a' is declared more than once
 ```
 
-A parameter can also borrow its argument, with the modes `imm` and `mut` written before its name, and a parameter without a mode takes over a value that can't be copied. [Parameter modes](parameter-modes.md) covers them.
+A parameter holds its argument by value: a copy, or the argument itself, moved in, when its type can't be copied ([Ownership](ownership.md#moving-values)). To work on the caller's variable instead, a function takes a pointer to it: `ptr[T]` to change it, `imm[T]` to only read it ([Pointers](pointers.md#pointer-parameters)).
 
 ## Results and `ret`
 
@@ -298,7 +298,6 @@ Arguments fill parameters from the left, so a call can't skip a parameter and pa
 
 - A default must be a constant: a literal, a named `const`, an enum case, `null` or a function's name. It can't call a function.
 - Every parameter after one with a default needs a default too.
-- `mut` parameters can't have defaults, since they need a place to change.
 
 ```cella error
 ~ mod example
@@ -306,8 +305,6 @@ Arguments fill parameters from the left, so a call can't skip a parameter and pa
 limit: fun -> i32 => 10
 
 clamp: fun(value: i32, low: i32 = 0, high: i32) -> i32 => value
-
-reset: fun(mut value: i32 = 0) => value = 0
 
 cap: fun(value: i32, high: i32 = limit()) -> i32 => value
 ~
@@ -318,7 +315,6 @@ cap: fun(value: i32, high: i32 = limit()) -> i32 => value
 
 ```errors
 Cannot take parameters without defaults after parameters with defaults
-Cannot declare defaults for 'mut' parameters
 The default value of 'high' must be a constant
 ```
 
@@ -425,7 +421,7 @@ No overload of 'scale' accepts these arguments
 
 ### Overloads that conflict
 
-Overloads must be told apart by the arguments of a call. Parameter names and result types don't count; parameter modes do, through the call's marks ([Parameter modes](parameter-modes.md#overloads-and-modes)). Two overloads also conflict when defaults let one call reach both. Each of these is an error on every declaration involved:
+Overloads must be told apart by the arguments of a call. Parameter names and result types don't count. Pointer types do: `x: i32`, `x: ptr[i32]` and `x: imm[i32]` are three different parameters. Two overloads also conflict when defaults let one call reach both. Each of these is an error on every declaration involved:
 
 ```cella error
 ~ mod example
@@ -658,7 +654,7 @@ main: fun
 a b c d e = 20
 ```
 
-Arguments passed with `mut` or `imm` reach their place at the call, after the other arguments have run. [Parameter modes](parameter-modes.md#evaluation-order) shows where that matters.
+An argument such as `@n` passes an address, so the function sees what `n` holds when it runs, after the other arguments have changed it. [Pointers](pointers.md#evaluation-order) shows where that matters.
 
 ## The `main` function
 
@@ -766,11 +762,11 @@ red green blue
 3 arguments, last blue
 ```
 
-A type with a destructor is taken by value or with `imm`, as in `main: fun(args: Arguments)`, and its destructor runs when `main` ends. [Records](records.md) covers constructors.
+If the type has a destructor, it runs when `main` ends. [Records](records.md) covers constructors.
 
 ### Rules for `main`
 
-`main` must have one of the shapes above, with no defaults, no type parameters and no `mut` parameter:
+`main` must have one of the shapes above, with no defaults and no type parameters:
 
 ```cella error
 ~ mod example

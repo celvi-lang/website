@@ -1,6 +1,6 @@
 # String templates
 
-A template is a string with holes, handed to a function that writes it out. The language doesn't format anything itself. It gives the receiving function the literal pieces of the string, a format spec for each hole, and a borrow of each hole's value, and that function decides how to turn the values into text and where to put it.
+A template is a string with holes, handed to a function that writes it out. The language doesn't format anything itself. It gives the receiving function the literal pieces of the string, a format spec for each hole, and a pointer to each hole's value, and that function decides how to turn the values into text and where to put it.
 
 ## A first template
 
@@ -16,7 +16,7 @@ A parameter of type `fstr[K]` takes a template. `K` is a [trait](traits.md) that
 ~
 Display: trait
 {
-	print: fun(imm self)
+	print: fun(self)
 }
 
 str: impl Display
@@ -65,7 +65,7 @@ An `fstr[K]` has four members:
 | `holes` | `usize` | the number of holes |
 | `piece(i)` | `str` | the literal text before hole `i`; `piece(holes)` is the text after the last hole |
 | `spec(i)` | `str` | the format spec of hole `i`, empty when it has none |
-| `value(i)` | `imm[dyn[K]]` | a read-only borrow of hole `i`'s value |
+| `value(i)` | `imm[dyn[K]]` | a read-only pointer to hole `i`'s value |
 
 There is always one more piece than there are holes, and a piece can be empty. This function prints a template's parts instead of its text:
 
@@ -79,7 +79,7 @@ There is always one more piece than there are holes, and a piece can be empty. T
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ i32: impl Display
@@ -125,7 +125,7 @@ The indexes are `usize` values, and an index past the end panics like any other 
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 first: fun(text: fstr[Display]) -> usize => text.spec(0).byteLength
@@ -147,7 +147,7 @@ The members can't be assigned to:
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 clear: fun(text: fstr[Display])
@@ -178,7 +178,7 @@ A hole holds any expression: a name, arithmetic, a call, a comparison, a string 
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ str: impl Display
@@ -202,16 +202,16 @@ A hole holds any expression: a name, arithmetic, a call, a comparison, a string 
 ~ 	text.piece(text.holes).print()
 ~ }
 ~
-next: fun(mut counter: i32) -> i32
+next: fun(counter: ptr[i32]) -> i32
 {
-	counter += 1
-	ret counter
+	*counter += 1
+	ret *counter
 }
 
 main: fun
 {
 	var counter = 0
-	say("{next(mut counter)} {next(mut counter)} {counter}\n")
+	say("{next(@counter)} {next(@counter)} {counter}\n")
 	say("{"quoted"} {match counter { 2 => 20, else => 0 }}\n")
 }
 ```
@@ -228,7 +228,7 @@ Every hole's type must implement the template's trait:
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ i32: impl Display
@@ -276,7 +276,7 @@ This `Display` takes the spec as a parameter, and `i32` prints in hex when the s
 ~
 Display: trait
 {
-	print: fun(imm self, spec: str)
+	print: fun(self, spec: str)
 }
 
 str: impl Display
@@ -331,7 +331,7 @@ A template parameter also takes a string literal without holes or a `str` value.
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ str: impl Display
@@ -374,7 +374,7 @@ Nothing else converts to a template, not even a `cstr`:
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 say: fun(text: fstr[Display])
@@ -408,7 +408,7 @@ When a function is overloaded for `str` and for a template, a string without hol
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ str: impl Display
@@ -443,7 +443,7 @@ template, holes: 2
 
 ## Templates and traits
 
-`value(i)` gives each hole as a borrowed [trait object](trait-objects.md), so the receiving code can call the trait's members on it, and the members of the traits it requires. A record takes part by implementing the trait, and its implementation can use a template itself:
+`value(i)` gives a pointer to each hole's value as a [trait object](trait-objects.md), so the receiving code can call the trait's members on it, and the members of the traits it requires. A record takes part by implementing the trait, and its implementation can use a template itself:
 
 ```cella
 ~ mod example
@@ -455,7 +455,7 @@ template, holes: 2
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ str: impl Display
@@ -487,17 +487,17 @@ Point: rec impl Display
 	print: fun(self) => say("({self.x}, {self.y})")
 }
 
-log[T: Display]: fun(label: str, imm value: T) => say("{label}: {value}\n")
+log[T: Display]: fun(label: str, value: T) => say("{label}: {value}\n")
 
-relay: fun(imm value: dyn[Display]) => say("relayed {value}\n")
+relay: fun(value: imm[dyn[Display]]) => say("relayed {*value}\n")
 
 main: fun
 {
 	val spot = Point(3, 4)
 	say("at {spot}\n")
-	log("point", imm spot)
+	log("point", spot)
 	log("number", 5)
-	relay(imm spot)
+	relay(@spot)
 }
 ```
 
@@ -508,7 +508,7 @@ number: 5
 relayed (3, 4)
 ```
 
-A hole can hold a generic value whose bound is the template's trait, as in `log`, or a `dyn` value of that trait, as in `relay`.
+A hole can hold a generic value whose bound is the template's trait, as in `log`, or what a pointer to a trait object points to, as in `relay`. The pointer itself doesn't implement the trait, so the hole dereferences it.
 
 The argument of `fstr` must be a trait, exactly one:
 
@@ -517,7 +517,7 @@ The argument of `fstr` must be a trait, exactly one:
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 a: fun(text: fstr[i32])
@@ -555,7 +555,7 @@ A generic function can leave the trait open with a `K: trait` parameter, written
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ i32: impl Display
@@ -590,7 +590,7 @@ main: fun
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ str: impl Display
@@ -614,7 +614,7 @@ main: fun
 ~ 	text.piece(text.holes).print()
 ~ }
 ~
-Message: ref rec
+Message: rec
 {
 	text: fstr[Display]
 }
@@ -638,14 +638,71 @@ main: fun
 message 3
 ```
 
-A template borrows its hole values, so it follows the rules for [borrows](borrows.md). It can't outlive the values in its holes, a record that holds one must be a `ref rec`, and a module variable can't hold one:
+A template doesn't hold its holes' values. It holds pointers to them, so it's only good as long as they are, and the compiler doesn't check that. The result of a call or a calculation in a hole isn't stored in a variable, so it's kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants):
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ Display: trait
+~ {
+~ 	print: fun(self)
+~ }
+~
+~ say: fun(text: fstr[Display])
+~ {
+~ 	for i in 0..text.holes
+~ 		text.value(i).print()
+~
+~ 	printf("\n")
+~ }
+~
+File: own rec impl Display
+{
+	id: i32
+
+	print: fun(self) => printf("file %d", self.id)
+
+	drop: op
+	{
+		printf("close %d\n", self.id)
+	}
+}
+
+open: fun(id: i32) -> File => File(id)
+
+main: fun
+{
+	for id in 1..3
+	{
+		val template = fstr[Display]("{open(id)}")
+		say(template)
+		printf("end of pass\n")
+	}
+}
+```
+
+```output
+file 1
+end of pass
+close 1
+file 2
+end of pass
+close 2
+```
+
+The list of pointers belongs to the function that made the template, so a template with holes can't be returned, not even when its holes are module variables. A constructor can't keep one it made in `self` either:
 
 ```cella error
 ~ mod example
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ~ i32: impl Display
@@ -655,49 +712,42 @@ A template borrows its hole values, so it follows the rules for [borrows](borrow
 ~ 	}
 ~ }
 ~
-Holder: rec
+limit: val i32 = 8
+
+describe: fun -> fstr[Display] => "at most {limit}"
+
+Message: rec
 {
 	text: fstr[Display]
+
+	new: op(count: i32)
+	{
+		self.text = "{count} items"
+	}
 }
-
-saved: var fstr[Display] = "x"
-
-make: fun -> fstr[Display]
-{
-	val local = 5
-	ret "{local}"
-}
-
-compute: fun -> i32 => 4
-
-show: fun(text: fstr[Display])
-{
-}
-
-main: fun
-{
-	val later: fstr[Display] = "{compute()}"
-	show(later)
-}
+~
+~ main: fun
+~ {
+~ 	val text = describe()
+~ 	val message = Message(1)
+~ }
 ```
 
 ```errors
-Cannot store borrows in records that aren't 'ref'
-Cannot store borrows in module variables
-Cannot return borrows of local variables
-Cannot borrow unstored values
+Cannot return templates with holes
+Cannot keep templates with holes
 ```
 
-The last error is about `compute()`: its result is a temporary that ends with its statement, so a template that keeps it can't be used afterwards.
+As with `@`, only mistakes the expression itself shows are caught. A function can still return a template it was given, as `pass` does above, and that template must not be used after the block that made it.
 
-Since a template holds borrows of Cella values, it can't appear in an `ext` signature:
+C has no such type, so a template can't appear in an `ext` signature:
 
 ```cella error
 ~ mod example
 ~
 ~ Display: trait
 ~ {
-~ 	print: fun(imm self)
+~ 	print: fun(self)
 ~ }
 ~
 ext

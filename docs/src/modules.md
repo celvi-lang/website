@@ -650,6 +650,8 @@ main: fun
 
 `keep` is fine: it's `pvt` like `Node`, so it's never visible where `Node` isn't. The same holds for types built from a hidden type, like `ptr[Node]` or `array[Node, 4]`, and for traits named in bounds and `dyn` types.
 
+A member that implements a trait in an `impl` block is only as visible as that trait, so for a `pvt` trait its signature can use `pvt` types, even when the type itself is `pub`. Written in the type's own body, the same member is an ordinary member of the type, and the rule above applies to it.
+
 ## Libraries
 
 A project can reference a library project, as [Projects and building](projects.md) shows, and use its declarations. Only the library's `pub` declarations cross over; everything else is private to the library's project. The library's modules are reached by name, exactly like the program's own:

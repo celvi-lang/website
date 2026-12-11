@@ -147,10 +147,10 @@ Names are usually written in camelCase for values and functions and PascalCase f
 Keywords are words with a meaning of their own. Reserved keywords can never be names:
 
 ```text
-alignOf  atomic   break    const    cont     default  do       drop
-dyn      else     false    for      fun      if       imm      in
-is       loop     match    mut      nameOf   new      null     own
-panic    ref      ret      self     sizeOf   true     undef    val
+alignOf  atomic   break    const    cont     default  defer    do
+drop     dyn      else     false    for      fun      if       imm
+in       is       loop     match    mut      nameOf   new      null
+own      panic    ret      self     sizeOf   true     undef    val
 var      when     while
 ```
 
@@ -172,9 +172,9 @@ main: fun
 Contextual keywords mean something only in certain places, such as the start of a declaration or after a declaration's colon. Everywhere else they are ordinary names, such as the fields of this record ([Records](records.md) covers records):
 
 ```text
-as       copy     enum     ext      get      impl     mod      noref
-op       prop     pub      pvt      rec      req      set      trait
-union    use
+as       copy     enum     ext      get      impl     mod      op
+prop     pub      pvt      rec      req      set      trait    union
+use
 ```
 
 ```cella
@@ -227,6 +227,8 @@ main: fun
 ```output
 12
 ```
+
+Whitespace matters only where the language needs it. Two statements can share a line as long as it's clear where the second one starts, as in `val width = 3 val height = 4`. Declarations and the members of a type do need separating, as [Separating members](#separating-members) shows.
 
 ### Wrapping long lines
 
@@ -512,7 +514,7 @@ Literals write values directly in the source. Each kind has its own chapter:
 | Strings | `"hello"`, `"tab\there"` | [Bool, char and strings](text.md) |
 | Interpolated strings | `"{count} items"` | [Bool, char and strings](text.md#interpolated-strings), [String templates](templates.md) |
 | Arrays | `[1, 2, 3]` | [Arrays](arrays.md) |
-| Null pointers | `null` | [Pointers and raw memory](pointers.md) |
+| Null pointers | `null` | [Pointers](pointers.md#null) |
 | Uninitialized storage | `undef` | [Variables and constants](variables.md) |
 
 A character that can't start any token is an error:

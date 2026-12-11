@@ -177,12 +177,12 @@ A typed variadic parameter is written with `...` before its name, as the last pa
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-View[T]: ref rec
+View[T]: rec
 {
-	data: ptr[T]
+	data: imm[T]
 	length: usize
 
-	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 }
 
 sum: fun(...values: View[i32]) -> i32
@@ -204,7 +204,7 @@ main: fun
 0 5 10
 ```
 
-At each call, the compiler stores the extra arguments in a temporary array and builds the parameter from the array's address and its length. The parameter's type can be any type with a constructor that takes a `ptr[T]` and a `usize`, the constraint `new(ptr[T], usize)` from [Generics](generics.md); its `T` is the element type. Cella has no built-in type for this, so the program declares one. `View` here is a record holding a pointer and a count. Its field-by-field constructor takes exactly those two values, and its `[]` [operator](operators.md) reads one element. Declaring it as a `ref rec` makes the compiler check that a `View` never outlives the arguments it points to; [Borrows](borrows.md) explains how. The examples below use this `View` without showing it again.
+At each call, the compiler stores the extra arguments in a temporary array and builds the parameter from the array's address and its length. The parameter's type can be any type with a constructor that takes a pointer to the elements and a `usize`, the constraint `new(imm[T], usize)` from [Generics](generics.md#new); its `T` is the element type. A constructor that takes a `ptr[T]` counts as well, for a function that changes the array it was given. The language has no built-in type for this, so the program declares one or takes one from a library. `View` here is a record holding a pointer and a count. Its field-by-field constructor takes exactly those two values, and its `[]` [operator](operators.md#indexers) gives one element. The examples below use this `View` without showing it again.
 
 The type must meet that constraint exactly once:
 
@@ -236,8 +236,8 @@ main: fun
 ```
 
 ```errors
-'i32' doesn't meet 'new(ptr[T], usize)'
-'Bytes' meets 'new(ptr[T], usize)' more than once
+'i32' doesn't meet 'new(imm[T], usize)'
+'Bytes' meets 'new(imm[T], usize)' more than once
 ```
 
 ### Arguments
@@ -247,9 +247,9 @@ Each extra argument is converted to the element type, the way the elements of an
 ```cella error
 ~ mod example
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -278,12 +278,12 @@ Since every argument has the element type, a lambda argument gets its parameter 
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~
-~ 	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+~ 	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 ~ }
 ~
 apply: fun(start: i32, ...steps: View[fun[i32 -> i32]]) -> i32
@@ -317,12 +317,12 @@ Arguments are evaluated left to right, as in any call:
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~
-~ 	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+~ 	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 ~ }
 ~
 say: fun(n: i32) -> i32
@@ -350,14 +350,14 @@ main: fun
 1 2 3 | 1 2 3
 ```
 
-A variadic argument is passed like a parameter without a mode, so writing `mut` at the call is an error, and so is passing a value of the parameter's own type. To pass one, spread it, as the next section shows.
+A variadic argument is passed by value, so a pointer to an element type isn't an element, and neither is a value of the parameter's own type. To pass one of those, [spread](#spreading) it.
 
 ```cella error
 ~ mod example
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -368,14 +368,14 @@ all: fun(...values: View[i32])
 main: fun
 {
 	var n = 1
-	all(mut n)
+	all(@n)
 	val v = View[i32](null, 0)
 	all(v)
 }
 ```
 
 ```errors
-'values' isn't a 'mut' parameter
+Cannot convert type 'ptr[i32]' to 'i32'
 Cannot convert type 'View[i32]' to 'i32'
 ```
 
@@ -391,15 +391,15 @@ All arguments share one element type, but an enum with implicit [conversions](co
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~
-~ 	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+~ 	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 ~ }
 ~
-Arg: ref enum
+Arg: enum
 {
 	int(value: i32)
 	text(value: str)
@@ -436,8 +436,6 @@ player: Ada 30 hp
 empty:
 ```
 
-`Arg` is a `ref enum` because its `text` case holds a `str`, which borrows its bytes.
-
 ### Values with destructors
 
 The temporary array lives until the end of the statement that made the call. Arguments with [destructors](ownership.md) are moved into it, and the array drops its elements, last first, when the statement ends:
@@ -450,9 +448,9 @@ The temporary array lives until the end of the statement that made the call. Arg
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -491,9 +489,9 @@ A named argument moves into the array too, so it can't be used after the call:
 ```cella error
 ~ mod example
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -520,53 +518,22 @@ main: fun
 Cannot use moved values
 ```
 
-Because the array is gone after the statement, a function can return its variadic parameter, but the caller can't keep the result:
-
-```cella error
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-~ View[T]: ref rec
-~ {
-~ 	data: ptr[T]
-~ 	length: usize
-~ }
-~
-first: fun(...values: View[i32]) -> View[i32] => values
-
-main: fun
-{
-	val kept = first(1, 2)
-	printf("%zu\n", kept.length)
-}
-```
-
-```errors
-Cannot borrow unstored values
-```
+Because the array is gone after the statement, the parameter's value must not be kept past the call. A function can return it or store it, since it's an ordinary value with a pointer in it, but using it later reads memory that no longer holds the arguments. The compiler doesn't check this, as with any [pointer](pointers.md#what-isnt-checked).
 
 ### Declaration rules
 
-The variadic parameter comes last, a function has at most one, and it takes no mode:
+The variadic parameter comes last, so a function has at most one:
 
 ```cella error
 ~ mod example
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
 after: fun(...values: View[i32], last: i32)
-{
-}
-
-writes: fun(mut ...values: View[i32])
 {
 }
 
@@ -577,7 +544,6 @@ main: fun
 
 ```errors
 Cannot take parameters after variadic parameters
-Cannot take 'mut' variadic parameters
 ```
 
 Operators can't be variadic, and neither can `ext` functions, whether written in Cella or declared in `ext` blocks, which take C's `...` instead:
@@ -585,9 +551,9 @@ Operators can't be variadic, and neither can `ext` functions, whether written in
 ```cella error
 ~ mod example
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -628,12 +594,12 @@ Methods, static functions and constructors take variadic parameters too, and gen
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~
-~ 	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+~ 	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 ~ }
 ~
 Totals: rec
@@ -684,9 +650,9 @@ A variadic function can be overloaded like any other. Since a variadic parameter
 ```cella error
 ~ mod example
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -718,9 +684,9 @@ An overload taking a different type is fine, and so is one that takes the parame
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -748,7 +714,7 @@ text
 
 ## Spreading
 
-`...` before an argument spreads it into the variadic part of a call. The spread value has the variadic parameter's own type and is passed as it is, so its elements become the arguments. This is how one variadic function forwards its arguments to another. A value that converts to the parameter's type spreads too; here `View` gets an `as` member that converts any array of `T` into a view of its elements, so arrays can be spread:
+`...` before an argument spreads it into the variadic part of a call. The spread value has the variadic parameter's own type and is passed as it is, so its elements become the arguments. This is how one variadic function forwards its arguments to another. A value that converts to the parameter's type spreads too; here `View` gets an `as` member that converts the address of any array of `T` into a view of its elements, so an array can be spread by its address:
 
 ```cella
 ~ mod example
@@ -758,14 +724,14 @@ text
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-View[T]: ref rec
+View[T]: rec
 {
-	data: ptr[T]
+	data: imm[T]
 	length: usize
 
-	as[const count: usize]: op(imm values: array[T, count]) -> View[T] => View(@values[0], count)
+	as[const count: usize]: op(values: imm[array[T, count]]) -> View[T] => View(@(*values)[0], count)
 
-	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 }
 
 sum: fun(...values: View[i32]) -> i32
@@ -782,7 +748,7 @@ twice: fun(...values: View[i32]) -> i32 => sum(...values) * 2
 main: fun
 {
 	val three = [1, 2, 3]
-	printf("%d %d %d\n", sum(...three), sum(...[4, 5]), twice(1, 2))
+	printf("%d %d %d\n", sum(...@three), sum(...@[4, 5]), twice(1, 2))
 }
 ```
 
@@ -801,9 +767,9 @@ A spread is the whole variadic part of a call: it can't be mixed with other vari
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -844,14 +810,14 @@ Variadic functions are values like other functions, and their [function types](c
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~
-~ 	as[const count: usize]: op(imm values: array[T, count]) -> View[T] => View(@values[0], count)
+~ 	as[const count: usize]: op(values: imm[array[T, count]]) -> View[T] => View(@(*values)[0], count)
 ~
-~ 	[]: op(self, i: usize) -> imm[T] => imm self.data[i]
+~ 	[]: op(self, i: usize) -> imm[T] => @self.data[i]
 ~ }
 ~
 sum: fun(...values: View[i32]) -> i32
@@ -870,7 +836,7 @@ main: fun
 
 	val total: fun[...View[i32] -> i32] = sum
 	val numbers = [4, 5]
-	printf("%d %d %d\n", total(1, 2, 3), total(), total(...numbers))
+	printf("%d %d %d\n", total(1, 2, 3), total(), total(...@numbers))
 }
 ```
 
@@ -879,7 +845,7 @@ main: fun
 6 0 9
 ```
 
-A lambda takes the `...` from the type it's given, like its parameter types and modes. Its parameter receives the built value:
+A lambda takes the `...` from the type it's given, like its parameter types. Its parameter receives the built value:
 
 ```cella
 ~ mod example
@@ -889,9 +855,9 @@ A lambda takes the `...` from the type it's given, like its parameter types and 
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -916,9 +882,9 @@ The `...` is part of the type, so a variadic function type and the same type wit
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-~ View[T]: ref rec
+~ View[T]: rec
 ~ {
-~ 	data: ptr[T]
+~ 	data: imm[T]
 ~ 	length: usize
 ~ }
 ~
@@ -939,4 +905,4 @@ Cannot convert type 'fun[View[i32] -> i32]' to 'fun[...View[i32] -> i32]'
 Cannot convert type 'ext fun[cstr, ... -> i32]' to 'ext fun[cstr -> i32]'
 ```
 
-The rules for declarations apply to types as well: the `...` comes last, takes no mode, and a typed one can't appear in an `ext fun` type.
+The rules for declarations apply to types as well: the `...` comes last, and a typed one can't appear in an `ext fun` type.

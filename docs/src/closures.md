@@ -13,7 +13,7 @@ A function type lists the parameter types and the result type between brackets, 
 | `fun[-> bool]` | takes nothing and returns a `bool` |
 | `fun[]` | takes nothing and returns nothing |
 
-A parameter can have a mode, as in a declaration: `fun[mut i32, i32]` takes its first argument as a writable borrow, and `fun[imm Text -> i32]` borrows its argument to read it (see [Parameter modes](parameter-modes.md)).
+The parameters can be pointers, as in any function: `fun[ptr[i32], i32]` takes a pointer it can write through and an `i32`, and `fun[imm[Text] -> i32]` reads a `Text` through a pointer (see [Pointers](pointers.md)).
 
 ## Functions as values
 
@@ -94,7 +94,7 @@ negate -4 -5
 16
 ```
 
-`handler.run(4)` calls the function stored in the field. A function value is 16 bytes: the address of the code and a pointer to the data a closure carries, which is null for a plain function.
+`handler.run(4)` calls the function stored in the field. A value of type `fun[...]` stands for code only, and it's 16 bytes. A closure, which also carries data, has a type of its own, as [Captures](#captures) explains.
 
 A function value always holds a function, so it can't be `null`. Function values also can't be compared, can't be passed to C's variadic functions, and a declared function can't be assigned to:
 
@@ -173,9 +173,9 @@ Reference to 'half' is ambiguous
 No overload of 'half' matches 'fun[i32 -> i64]'
 ```
 
-### Modes in function types
+### Pointers in function types
 
-A function value with mode parameters is called the way the function is, with `imm` or `mut` written at the call:
+A function that takes pointers is called through a function value with `@`, as it is directly:
 
 ```cella
 ~ mod example
@@ -185,22 +185,22 @@ A function value with mode parameters is called the way the function is, with `i
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-damage: fun(mut hp: i32, amount: i32)
+damage: fun(hp: ptr[i32], amount: i32)
 {
-	hp -= amount
+	*hp -= amount
 }
 
-apply: fun(imm action: fun[mut i32, i32], mut target: i32)
+apply: fun(action: fun[ptr[i32], i32], target: ptr[i32])
 {
-	action(mut target, 4)
+	action(target, 4)
 }
 
 main: fun
 {
 	var hp = 20
 	val hurt = damage
-	hurt(mut hp, 3)
-	apply(damage, mut hp)
+	hurt(@hp, 3)
+	apply(damage, @hp)
 	printf("%d\n", hp)
 }
 ```
@@ -209,11 +209,11 @@ main: fun
 13
 ```
 
-The modes are part of the type: `damage` is a `fun[mut i32, i32]`, and it doesn't fit a `fun[i32, i32]`.
+The parameter types are part of the type and must match exactly: `damage` is a `fun[ptr[i32], i32]`, and it doesn't fit a `fun[i32, i32]` or a `fun[imm[i32], i32]`.
 
 ## `ext fun` types
 
-`ext fun[A -> R]` is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no closure data. It's the type for callbacks that C code calls, like `qsort`'s comparison. A function declared with `ext fun`, a function from an `ext` block and any Cella function named directly all give `ext fun` values:
+`ext fun[A -> R]` is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like `qsort`'s comparison. A function declared with `ext fun`, a function from an `ext` block and any Cella function named directly all give `ext fun` values:
 
 ```cella
 ~ mod example
@@ -245,7 +245,7 @@ main: fun
 8
 ```
 
-An `ext fun` value converts to the matching `fun` type, as `applyFun(abs, -7)` shows. The other way, a `fun` value can't become an `ext fun`, since it may be a closure:
+An `ext fun` value converts to the matching `fun` type, as `applyFun(abs, -7)` shows. The other way, a `fun` value can't become an `ext fun`, since C would call it the wrong way:
 
 ```cella error
 ~ mod example
@@ -277,11 +277,11 @@ A lambda is a function without a name, written where it's used: `fun`, the param
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-apply: fun(imm f: fun[i32 -> i32], x: i32) -> i32 => f(x)
+apply: fun(f: fun[i32 -> i32], x: i32) -> i32 => f(x)
 
-call: fun(imm f: fun[-> i32]) -> i32 => f()
+call: fun(f: fun[-> i32]) -> i32 => f()
 
-run: fun(imm f: fun[]) => f()
+run: fun(f: fun[]) => f()
 
 main: fun
 {
@@ -303,7 +303,7 @@ A lambda with no parameters leaves out the parentheses: `fun => 42`, `fun { ... 
 
 ### Types come from the expected function type
 
-A lambda passed where a function type is expected, or stored in a variable of a function type, takes its parameter types, their modes and its result type from that type. They can also be written out, as long as they match:
+A lambda passed where a function type is expected, or stored in a variable of a function type, takes its parameter types and its result type from that type. They can also be written out, as long as they match:
 
 ```cella
 ~ mod example
@@ -313,17 +313,17 @@ A lambda passed where a function type is expected, or stored in a variable of a 
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-bumpAll: fun(mut values: array[i32, 3], imm bump: fun[mut i32])
+bumpAll: fun(values: ptr[array[i32, 3]], bump: fun[ptr[i32]])
 {
-	for mut value in values
-		bump(mut value)
+	for @value in *values
+		bump(value)
 }
 
 main: fun
 {
 	var values = [3, 1, 2]
-	bumpAll(mut values, fun(value) { value += 10 })
-	bumpAll(mut values, fun(mut value: i32) { value *= 2 })
+	bumpAll(@values, fun(value) { *value += 10 })
+	bumpAll(@values, fun(value: ptr[i32]) { *value *= 2 })
 	printf("%d %d %d\n", values[0], values[1], values[2])
 
 	val triple: fun[i32 -> i32] = fun(x) => x * 3
@@ -337,14 +337,14 @@ main: fun
 12 5
 ```
 
-In the first call, `value` is a `mut i32` because `bump` is a `fun[mut i32]`, so `value += 10` changes the array's element.
+In the first call, `value` is a `ptr[i32]` because `bump` is a `fun[ptr[i32]]`, so `*value += 10` changes the array's element.
 
 A lambda that doesn't fit the expected type is an error:
 
 ```cella error
 ~ mod example
 ~
-apply: fun(imm f: fun[i32 -> i32], x: i32) -> i32 => f(x)
+apply: fun(f: fun[i32 -> i32], x: i32) -> i32 => f(x)
 
 main: fun
 {
@@ -356,11 +356,11 @@ main: fun
 
 ```errors
 'fun[i32 -> i32]' takes one parameter
-Cannot convert type 'fun[i64]' to 'ref fun[i32 -> i32]'
+Cannot convert type 'fun[i64]' to 'fun[i32 -> i32]'
 Cannot convert type 'bool' to 'i32'
 ```
 
-A lambda whose written parameter types don't match keeps its own type, and without `-> R` that type returns nothing, so the second error calls it a `fun[i64]`. The `ref fun` in that message is covered under [Closure types](#closure-types).
+A lambda whose written parameter types don't match keeps its own type, and without `-> R` that type returns nothing, so the second error calls it a `fun[i64]`.
 
 ### Lambdas without an expected type
 
@@ -428,7 +428,7 @@ In a call to a generic function, the other arguments settle the type parameters 
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-transform[T: copy, U]: fun(value: T, imm f: fun[T -> U]) -> U => f(value)
+transform[T: copy, U]: fun(value: T, f: fun[T -> U]) -> U => f(value)
 
 main: fun
 {
@@ -448,7 +448,7 @@ A block body's result isn't used for inference, so it needs `-> R`:
 ```cella error
 ~ mod example
 ~
-transform[T: copy, U]: fun(value: T, imm f: fun[T -> U]) -> U => f(value)
+transform[T: copy, U]: fun(value: T, f: fun[T -> U]) -> U => f(value)
 
 main: fun
 {
@@ -472,7 +472,87 @@ A lambda can use the local variables and parameters of the function around it. I
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-each: fun(values: array[i32, 3], imm visit: fun[i32])
+apply[F: fun[i32 -> i32]]: fun(f: F, x: i32) -> i32 => f(x)
+
+main: fun
+{
+	var scale = 2
+	val scaled = fun(x: i32) -> i32 => x * scale
+	scale = 100
+	printf("%d %d\n", scaled(5), apply(fun(x) => x + scale, 1))
+}
+```
+
+```output
+10 101
+```
+
+A closure captures by value: it holds its own copy of each variable, taken when the closure is made. `scaled` got its `scale` while it was 2, so the later assignment doesn't change what it does. `apply` takes its callback as a type parameter, `F: fun[i32 -> i32]`; [Taking a callback](#taking-a-callback) explains why.
+
+The captured copies belong to the closure, and they last from one call to the next. A captured `var` or parameter can be changed inside, so a closure can keep count:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+main: fun
+{
+	var count = 0
+	val next = fun -> i32
+	{
+		count += 1
+		ret count
+	}
+
+	next()
+	next()
+	printf("%d\n", next())
+}
+```
+
+```output
+3
+```
+
+Inside the lambda, `count` is the closure's own copy, and `main`'s `count` is still 0. Since that's easy to get wrong, the compiler rejects it when the function goes on to use its own variable afterwards. A captured `val` can't be changed at all:
+
+```cella error
+~ mod example
+~
+~ run[F: fun[]]: fun(f: F) => f()
+~
+main: fun
+{
+	var total = 0
+	run(fun { total += 1 })
+	val kept = total
+	val base = 10
+	run(fun { base = 5 })
+}
+```
+
+```errors
+Cannot write captured copies of locals used later
+Cannot reassign values
+```
+
+### Changing a variable outside
+
+To let a closure change a variable of the function around it, capture a pointer to the variable. The copy of the pointer still points to the same place:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+each[F: fun[i32]]: fun(values: array[i32, 3], visit: F)
 {
 	for value in values
 		visit(value)
@@ -480,403 +560,22 @@ each: fun(values: array[i32, 3], imm visit: fun[i32])
 
 main: fun
 {
-	val bonus = 10
 	var total = 0
-	each([1, 2, 3], fun(value) { total += value + bonus })
+	val sum = @total
+	each([1, 2, 3], fun(value) { *sum += value })
 	printf("%d\n", total)
 }
 ```
 
 ```output
-36
+6
 ```
 
-`each` takes its callback as `imm visit: fun[i32]`, which lends it a closure for the call; [Closure types](#closure-types) explains why a callback that may capture is taken with `imm`.
+The closure is then only good as long as `total` is, like any [pointer](pointers.md#what-isnt-checked), and the compiler doesn't check that. A closure that captures only values has nothing to outlive.
 
-A closure captures by reference: it refers to the variable itself, not a copy. It sees the variable as it is when the closure is called, and when the variable is a `var`, it can change it, as `total += ...` does above:
+### Captures that can't be copied
 
-```cella
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-main: fun
-{
-	var scale = 2
-	val scaled = fun(x: i32) -> i32 => x * scale
-	scale = 3
-	printf("%d\n", scaled(5))
-
-	var count = 0
-	val tick = fun
-	{
-		count += 1
-	}
-
-	tick()
-	tick()
-	printf("%d\n", count)
-}
-```
-
-```output
-15
-2
-```
-
-A lambda inside a method can capture `self` the same way.
-
-A closure can change only what its function could change: a `var`, a `mut` parameter, or something reached through them. It can't move a captured variable out, since the variable stays with the function that owns it:
-
-```cella error
-~ mod example
-~
-Text: own rec
-{
-	id: i32
-
-	drop: op
-	{
-	}
-}
-
-call: fun(imm f: fun[-> i32]) -> i32 => f()
-
-consume: fun(text: Text)
-{
-}
-
-watch: fun(limit: i32) -> i32 => call(fun -> i32
-{
-	limit = 2
-	ret limit
-})
-
-change: fun
-{
-	val base = 10
-	call(fun -> i32
-	{
-		base = 5
-		ret 0
-	})
-}
-
-take: fun
-{
-	val text = Text(1)
-	call(fun -> i32
-	{
-		consume(text)
-		ret 0
-	})
-}
-
-main: fun
-{
-}
-```
-
-```errors
-Cannot reassign read-only parameters
-Cannot reassign values
-Cannot move captured variables
-```
-
-### Closure types
-
-A closure borrows the variables it captures, so it's a borrow itself, and a local that holds one has the type `ref fun[A -> R]`. A plain function fits a `ref fun` too. A `ref fun` follows the rules for borrows: it can be held in locals and in the fields of a `ref rec` (see [Borrows](borrows.md)), but not in a plain record or a module variable, and it doesn't convert to `fun`:
-
-```cella
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-Ticker: ref rec
-{
-	next: ref fun[-> i32]
-}
-
-triple: fun(x: i32) -> i32 => x * 3
-
-main: fun
-{
-	var count = 0
-	val ticker = Ticker(fun -> i32
-	{
-		count += 1
-		ret count
-	})
-
-	ticker.next()
-	val widened: ref fun[i32 -> i32] = triple
-	val base = 4
-	val steps: array[ref fun[-> i32], 2] = [fun => base, fun => count]
-	printf("%d %d %d %d\n", ticker.next(), widened(2), steps[0](), steps[1]())
-}
-```
-
-```output
-2 6 4 2
-```
-
-A lambda that captures nothing is a plain function, of type `fun[...]`.
-
-```cella error
-~ mod example
-~
-Plain: rec
-{
-	run: ref fun[]
-}
-
-saved: var ref fun[] = fun { }
-
-main: fun
-{
-	val base = 1
-	val closure = fun -> i32 => base
-	val plain: fun[-> i32] = closure
-}
-```
-
-```errors
-Cannot store borrows in records that aren't 'ref'
-Cannot store borrows in module variables
-Cannot convert type 'ref fun[-> i32]' to 'fun[-> i32]'
-```
-
-Parameters are never written as `ref fun`. A parameter that takes a closure is written `imm f: fun[...]`: it borrows the closure for the call, as `imm` does for any value (see [Parameter modes](parameter-modes.md)). That's why it accepts closures that capture, and why the function can call it but can't keep it. A named closure is passed to it with `imm`, as in `apply(imm add, 1)`; a lambda written in the call needs nothing:
-
-```cella error
-~ mod example
-~
-zero: fun -> i32 => 0
-
-saved: var fun[-> i32] = zero
-
-visit: fun(imm f: ref fun[i32])
-{
-}
-
-keep: fun(imm f: fun[-> i32])
-{
-	saved = f
-}
-
-main: fun
-{
-}
-```
-
-```errors
-Cannot use borrow types for parameters
-Cannot move read-only parameters
-```
-
-### Where closures can go
-
-Since a closure borrows its captures, it can't outlive them. It can't be returned from the function that made it, or stored anywhere that lasts longer than its captures, and it can't be used after a captured variable is moved away:
-
-```cella error
-~ mod example
-~
-Text: own rec
-{
-	id: i32
-
-	drop: op
-	{
-	}
-}
-
-Holder: ref rec
-{
-	run: ref fun[]
-}
-
-consume: fun(text: Text)
-{
-}
-
-make: fun -> ref fun[-> i32]
-{
-	val base = 1
-	ret fun => base
-}
-
-store: fun(mut holder: Holder)
-{
-	val base = 1
-	holder.run = fun { val copy = base }
-}
-
-main: fun
-{
-	val text = Text(1)
-	val show = fun -> i32 => text.id
-	consume(text)
-	show()
-}
-```
-
-```errors
-Cannot return closures that capture variables
-Cannot store new borrows in 'mut' parameters
-Cannot use borrows of moved values
-```
-
-A `fun[...]` parameter without a mode takes its argument by value and can keep it, so it accepts plain functions and lambdas that capture nothing, but no closures that capture. Neither does an `ext fun`, which has no room for captured data:
-
-```cella error
-~ mod example
-~
-~ ext
-~ {
-~ 	qsort: fun(base: ptr, count: usize, size: usize, compare: ext fun[ptr[i32], ptr[i32] -> i32])
-~ }
-~
-store: fun(f: fun[i32 -> i32])
-{
-}
-
-main: fun
-{
-	val base = 10
-	store(fun(x) => x + base)
-	var values = [3, 1, 2]
-	qsort(@values, 3, 4, fun(a, b) => (*a - *b) * base)
-}
-```
-
-```errors
-Cannot capture 'base' in 'fun[i32 -> i32]'
-Cannot capture 'base' in 'ext fun[ptr[i32], ptr[i32] -> i32]'
-```
-
-The same lambdas without `base` work in both places. To keep a closure past the function that made it, make it an owned closure, below.
-
-## Closures in loops
-
-A closure made in a loop's body can capture the loop's variable, and can be used during that pass:
-
-```cella
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-apply: fun(imm f: fun[-> i32]) -> i32 => f()
-
-main: fun
-{
-	val values = [10, 20, 30]
-	var total = 0
-	for v in values
-	{
-		val get = fun -> i32 => v
-		total += get() + apply(fun -> i32 => v)
-	}
-
-	printf("%d\n", total)
-}
-```
-
-```output
-120
-```
-
-Each pass has its own variables, which end with the pass, so a closure from one pass can't be used in a later one or after the loop:
-
-```cella error
-~ mod example
-~
-main: fun -> i32
-{
-	var later: ref fun[-> i32] = fun => 0
-	for i in 0..3
-		later = fun => i
-
-	ret later()
-}
-```
-
-```errors
-Cannot use closures from an earlier loop iteration
-```
-
-## Owned closures
-
-`own fun` makes a closure that holds its captures itself instead of borrowing them, so it can live on after the variables it used are gone. It takes each capture in by its kind:
-
-- a `val` or a parameter is copied;
-- a value with a destructor is moved in, and dropped with the closure;
-- a `var` is taken over: the closure owns it from then on, and the function can't use it again until it assigns a new value.
-
-```cella
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-main: fun
-{
-	var step = 3
-	val add = own fun(x: i32) -> i32 => x + step
-	step = 100
-	printf("%d %d\n", add(1), step)
-
-	var count = 10
-	val next = own fun -> i32
-	{
-		count += 1
-		ret count
-	}
-
-	next()
-	printf("%d\n", next())
-}
-```
-
-```output
-4 100
-12
-```
-
-`add` has its own `step`, still 3, and the function's `step` is a new value. `next` keeps its `count` between calls. Using `count` in `main` after the closure took it is an error:
-
-```cella error
-~ mod example
-~
-~ ext
-~ {
-~ 	printf: fun(format: cstr, ...) -> i32
-~ }
-~
-main: fun
-{
-	var total = 0
-	val add = own fun(value: i32) { total += value }
-	add(5)
-	printf("%d\n", total)
-}
-```
-
-```errors
-Cannot use moved values
-```
-
-A captured value with a destructor lives as long as the closure:
+A variable whose type can't be copied moves into the closure. The function can't use it afterwards, and it's destroyed with the closure:
 
 ```cella
 ~ mod example
@@ -899,7 +598,7 @@ Texture: own rec
 main: fun
 {
 	val grass = Texture(7)
-	val show = own fun { printf("texture %d\n", grass.id) }
+	val show = fun { printf("texture %d\n", grass.id) }
 	show()
 	val moved = show
 	moved()
@@ -914,30 +613,12 @@ end
 free texture 7
 ```
 
-An owned closure is moved like any value with a destructor. Its type has no name: each `own fun` lambda has a type of its own, so two of them can't be stored in the same variable, and one doesn't convert to `fun`. It can be passed to an `imm f: fun[...]` parameter, which borrows it for the call:
+A closure can be copied when everything it captured can, and the copy has captured values of its own. Otherwise it moves, as `show` moves into `moved` here. The closure may be called again, so a lambda can't move a captured value out:
 
 ```cella error
 ~ mod example
 ~
-main: fun
-{
-	val base = 1
-	val other = 2
-	var pick = own fun -> i32 => base
-	pick = own fun -> i32 => other
-	val plain: fun[-> i32] = pick
-}
-```
-
-```errors
-Cannot convert between 'own fun' closures
-Cannot convert type 'own fun[-> i32]' to 'fun[-> i32]'
-```
-
-An owned closure copies or takes in its captures, so it can't change a captured `val`, and it can't capture a read-only parameter whose type can't be copied:
-
-```cella error
-~ mod example
+~ run[F: fun[]]: fun(f: F) => f()
 ~
 Texture: own rec
 {
@@ -948,30 +629,30 @@ Texture: own rec
 	}
 }
 
-show: fun(imm texture: Texture)
+consume: fun(texture: Texture)
 {
-	val shown = own fun { val id = texture.id }
 }
 
 main: fun
 {
-	val base = 1
-	val step = own fun -> i32
-	{
-		base = 3
-		ret base
-	}
+	val grass = Texture(1)
+	run(fun { consume(grass) })
+	val stone = Texture(2)
+	val show = fun -> i32 => stone.id
+	val id = stone.id
 }
 ```
 
 ```errors
-Cannot move read-only parameters
-Cannot reassign values
+Cannot move captured variables
+Cannot use moved values
 ```
 
-## Function types as constraints
+To read such a value without giving it up, capture a pointer to it, as with `total` above.
 
-A function type also works as a constraint on a type parameter. `[F: fun[i32 -> i32]]` accepts any value that can be called that way: a function, an `ext fun`, a borrowing closure or an owned one. Generic code can call it, and keep it in a field:
+### Closures in loops
+
+Each pass of a loop has its own variables, and a closure made in one copies them, so closures from different passes don't affect each other:
 
 ```cella
 ~ mod example
@@ -979,16 +660,82 @@ A function type also works as a constraint on a type parameter. `[F: fun[i32 -> 
 ~ ext
 ~ {
 ~ 	printf: fun(format: cstr, ...) -> i32
-~ 	abs: fun(value: i32) -> i32
 ~ }
 ~
-twice[F: fun[i32 -> i32]]: fun(imm f: F, x: i32) -> i32 => f(f(x))
+call[F: fun[-> i32]]: fun(f: F) -> i32 => f()
+
+main: fun
+{
+	var total = 0
+	for v in [10, 20, 30]
+	{
+		val get = fun -> i32 => v
+		total += get() + call(fun => v)
+	}
+
+	printf("%d\n", total)
+}
+```
+
+```output
+120
+```
+
+## Taking a callback
+
+A lambda that captures nothing is plain code, and fits any `fun[...]` with its signature. A closure also holds data, and every closure has a type of its own, with the size its captures need. So a closure doesn't fit a `fun[...]`, and two closures never have the same type:
+
+```cella error
+~ mod example
+~
+call: fun(f: fun[-> i32]) -> i32 => f()
+
+main: fun
+{
+	val base = 1
+	call(fun => base)
+	var pick = fun -> i32 => base
+	pick = fun -> i32 => base + 1
+}
+```
+
+```errors
+Cannot convert a lambda with captures to 'fun[-> i32]'
+Cannot convert between different lambdas
+```
+
+There are three ways to take a callback. Which one fits depends on what it must accept:
+
+| The parameter | Accepts | The call costs |
+| --- | --- | --- |
+| `f: F`, with `F: fun[i32 -> i32]` | anything that can be called that way | nothing extra |
+| `f: fun[i32 -> i32]` | functions, and lambdas without captures | a call through an address |
+| `f: imm[dyn[fun[i32 -> i32]]]` | a pointer to anything that can be called that way | a call through a table |
+
+### A function type as a constraint
+
+`[F: fun[i32 -> i32]]` accepts any value that can be called that way: a function, an `ext fun`, or a closure. The generic function is compiled for each one, so the call goes straight to the code. This is the usual way to take a callback. Generic code can also keep the value in a field:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ ext
+~ {
+~ 	abs: fun(x: i32) -> i32
+~ }
+~
+twice[F: fun[i32 -> i32]]: fun(f: F, x: i32) -> i32 => f(f(x))
 
 Counter[F: fun[-> i32]]: rec
 {
 	next: F
 
-	take: fun(imm self) -> i32 => self.next() * 10
+	take: fun(self) -> i32 => self.next() * 10
 }
 
 double: fun(x: i32) -> i32 => x * 2
@@ -996,11 +743,10 @@ double: fun(x: i32) -> i32 => x * 2
 main: fun
 {
 	val step = 3
-	printf("%d %d %d ", twice(double, 1), twice(abs, -5), twice(fun(x) => x + step, 1))
-	printf("%d\n", twice(own fun(x: i32) -> i32 => x * step, 1))
+	printf("%d %d %d\n", twice(double, 1), twice(abs, -5), twice(fun(x) => x + step, 1))
 
 	var count = 0
-	val counter = Counter(own fun -> i32
+	val counter = Counter(fun -> i32
 	{
 		count += 1
 		ret count
@@ -1012,23 +758,25 @@ main: fun
 ```
 
 ```output
-4 5 7 9
+4 5 7
 2 30
 ```
 
-`Counter` holds an owned closure without knowing its type, which is how a record keeps one. [Generics](generics.md) covers constraints in general.
+`Counter` holds a closure without naming its type, which is how a record keeps one. Calling a closure never needs a value that can change, even when it changes what it captured, so `take` can use a plain `self`.
+
+A function that passes its callback on to more than one other function needs it to be copyable, as in `[F: copy + fun[i32 -> i32]]`, or takes a pointer to it, as in `f: imm[F]`, and calls it as `(*f)(x)`. [Generics](generics.md) covers constraints in general.
 
 A value that doesn't fit the function type is an error at the call:
 
 ```cella error
 ~ mod example
 ~
-twice[F: fun[i32 -> i32]]: fun(imm f: F, x: i32) -> i32 => f(f(x))
+twice[F: fun[i32 -> i32]]: fun(f: F, x: i32) -> i32 => f(f(x))
 
 main: fun
 {
-	val wrong = twice(5, 1)
-	val fewer = twice(fun => 4, 1)
+	twice(5, 1)
+	twice(fun(a, b) => a, 1)
 }
 ```
 
@@ -1036,6 +784,39 @@ main: fun
 'twice' requires 'F: fun[i32 -> i32]'
 'fun[i32 -> i32]' takes one parameter
 ```
+
+### Closures of different types together
+
+A function type also works as a trait, so `dyn[fun[i32]]` is a [trait object](trait-objects.md) for any function or closure with that signature. Pointers to it all have one type, whatever they point to, so closures of different types fit in one array, or in a variable that changes:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+main: fun
+{
+	var sum = 0
+	val target = @sum
+	val add = fun(x: i32) { *target += x }
+	val show = fun(x: i32) { printf("got %d\n", x) }
+	val handlers: array[imm[dyn[fun[i32]]], 2] = [@add, @show]
+	for handler in handlers
+		(*handler)(5)
+
+	printf("%d\n", sum)
+}
+```
+
+```output
+got 5
+5
+```
+
+A call through a pointer needs the `*`, as in `(*handler)(5)`. The pointers don't own the closures, so `add` and `show` must live as long as `handlers` is used.
 
 ## Calling through `*`
 
@@ -1053,10 +834,10 @@ Logged: rec
 {
 	callback: fun[i32 -> i32]
 
-	*: op(imm self) -> imm[fun[i32 -> i32]]
+	*: op(self) -> imm[fun[i32 -> i32]]
 	{
 		printf("call ")
-		ret imm self.callback
+		ret @self.callback
 	}
 }
 
@@ -1075,7 +856,7 @@ call 10
 call 12
 ```
 
-This is how a box type that owns a closure on the heap is called like the closure itself. A function type works as a trait, so `dyn[fun[-> i32]]` is a trait object for any function with that signature (see [Trait objects](trait-objects.md)), and a box of one can hold any owned closure. Returned from a function, it keeps the closure, and the variables the closure took over, alive:
+This is how a box type that owns a closure on the heap is called like the closure itself. Since a closure's type has no name, a function can't return a closure on its own. It can return a box that owns one, and the box keeps the closure and everything it captured alive:
 
 ```cella
 ~ mod example
@@ -1091,14 +872,14 @@ Boxed[K: trait]: own rec
 {
 	object: pvt ptr[dyn[K]]
 
-	of[T: K + noref]: fun(value: T) -> Boxed[K]
+	of[T: K]: fun(value: T) -> Boxed[K]
 	{
 		val memory = ptr[T](malloc(sizeOf(T)))
 		own *memory = value
 		ret Boxed[K](memory)
 	}
 
-	*: op(imm self) -> imm[dyn[K]] => imm *self.object
+	*: op(self) -> imm[dyn[K]] => self.object
 
 	drop: op
 	{
@@ -1110,7 +891,7 @@ Boxed[K: trait]: own rec
 makeCounter: fun(start: i32) -> Boxed[fun[-> i32]]
 {
 	var count = start
-	ret Boxed[fun[-> i32]].of(own fun -> i32
+	ret Boxed[fun[-> i32]].of(fun -> i32
 	{
 		count += 1
 		ret count
@@ -1130,4 +911,4 @@ main: fun
 12 13
 ```
 
-`Boxed.of` moves the closure into memory from `malloc`, and the destructor drops it there and frees the memory. A borrowing closure can't go into the box, because `of` requires `T: noref` and a `ref fun` holds borrows.
+`Boxed.of` moves the closure into memory from `malloc`, and the destructor destroys it there and frees the memory. [Trait objects](trait-objects.md#owning-a-trait-object) explains the box.

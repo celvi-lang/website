@@ -165,7 +165,7 @@ main: fun -> i32
 
 | Lint | Reports | Level |
 | --- | --- | --- |
-| `Redundant` | marks that change nothing, such as an `imm` where a value is borrowed anyway | hint |
+| `Redundant` | code that changes nothing, such as the `()` in `fun() => 1` | hint |
 | `RedundantImport` | imports of names the file can already use | hint |
 | `NeverChanged` | `var` variables that are never changed | hint |
 | `UnusedLocal` | local variables that are never used | hint |
@@ -174,6 +174,7 @@ main: fun -> i32
 | `Naming` | names that don't follow the [`[Naming]`](#naming) rules | hint |
 | `UnreachableCode` | code that can never run | warning |
 | `FloatPattern` | patterns that compare floats | warning |
+| `LargeConstantCopy` | `@` on a constant when that copies more than 256 bytes | warning |
 | `SelfConversion` | conversions that call themselves | warning |
 | `EndlessRecursion` | functions that call themselves on every path | warning |
 

@@ -50,7 +50,7 @@ main: fun
 Expected '*'
 ```
 
-The pointer has to be a typed `ptr[T]`. A borrow, a library pointer type with its own `*` operator and an untyped `ptr` can't be dereferenced atomically:
+The pointer has to be a typed one, `ptr[T]` or `imm[T]`. An untyped `ptr` and a library pointer type with its own `*` operator can't be dereferenced atomically:
 
 ```cella error
 ~ mod example
@@ -58,15 +58,12 @@ The pointer has to be a typed `ptr[T]`. A borrow, a library pointer type with it
 main: fun
 {
 	var count = 1
-	val view = imm count
-	val a = atomic *view
 	val raw: ptr = ptr(@count)
 	val b = atomic *raw
 }
 ```
 
 ```errors
-Cannot access values atomically through 'imm[i32]'
 Cannot access values atomically through 'ptr'
 ```
 
@@ -489,7 +486,7 @@ Slot[T]: rec
 {
 	value: T
 
-	load: fun(imm self) -> T => atomic *@self.value
+	load: fun(self) -> T => atomic *@self.value
 }
 
 main: fun
@@ -510,7 +507,7 @@ Slot[T: atomic]: rec
 {
 	value: T
 
-	load: fun(imm self) -> T => atomic acquire *@self.value
+	load: fun(self) -> T => atomic acquire *@self.value
 }
 
 Point: rec
@@ -573,7 +570,7 @@ Cannot combine 'atomic' and 'drop'
 
 ## An atomic counter type
 
-Atomic types are records that hold the value and do every access to it through `atomic`. Methods take `imm self`, because many threads share one counter and none of them owns it exclusively; the write goes through the pointer `@self.value`, which the borrow doesn't restrict:
+Atomic types are records that hold the value and do every access to it through `atomic`. Methods take a plain `self`, even the ones that change the value, because many threads share one counter and none of them has it to itself. That works because an atomic write is allowed through an `imm[T]`, which is what `@self.value` is here:
 
 ```cella
 ~ mod example
@@ -592,18 +589,18 @@ Atomic[T: atomic]: rec
 		self.value = value
 	}
 
-	load: fun(imm self) -> T => atomic acquire *@self.value
+	load: fun(self) -> T => atomic acquire *@self.value
 
-	store: fun(imm self, value: T)
+	store: fun(self, value: T)
 	{
 		atomic release *@self.value = value
 	}
 
-	add: fun(imm self, amount: T) -> T => atomic *@self.value += amount
+	add: fun(self, amount: T) -> T => atomic *@self.value += amount
 
-	compareSwap: fun(imm self, expected: T, desired: T) -> bool => atomic *@self.value == expected = desired
+	compareSwap: fun(self, expected: T, desired: T) -> bool => atomic *@self.value == expected = desired
 
-	swap: fun(imm self, value: T) -> T
+	swap: fun(self, value: T) -> T
 	{
 		loop
 		{

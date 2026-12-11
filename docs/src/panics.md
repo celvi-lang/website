@@ -114,7 +114,7 @@ a
 Panic at main.ce:8:47: index out of bounds
 ```
 
-Indexing through a pointer is never checked; see [Pointers](pointers.md#what-isnt-checked).
+Indexing through a pointer is never checked; see [Raw memory](raw-memory.md#what-isnt-checked).
 
 ### Overflow checks
 
@@ -625,7 +625,7 @@ A message type other than `str` lets `panic` take other values. Here the operato
 ~
 Print: trait
 {
-	print: fun(imm self)
+	print: fun(self)
 }
 
 str: impl Print
@@ -638,7 +638,7 @@ i32: impl Print
 	print: fun(self) => printf("%d", self)
 }
 
-panic[T: Print]: op(imm message: T, location: str) -> never
+panic[T: Print]: op(message: T, location: str) -> never
 {
 	printf("stopped: ")
 	message.print()

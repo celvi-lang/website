@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pointers and raw memory - Cella Documentation</title>
+<title>Pointers - Cella Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -29,15 +29,17 @@ try {
 </header>
 <div class="layout">
 <nav class="chapters">
-<ul><li><a href="index.html">Introduction</a></li><li class="part">Getting started</li><li><a href="hello-world.html"><span class="number">1.</span> Hello, World</a></li><li><a href="projects.html"><span class="number">2.</span> Projects and building</a></li><li class="part">Basics</li><li><a href="lexical-structure.html"><span class="number">3.</span> Lexical structure</a></li><li><a href="numbers.html"><span class="number">4.</span> Numbers and arithmetic</a></li><li><a href="text.html"><span class="number">5.</span> Bool, char and strings</a></li><li><a href="variables.html"><span class="number">6.</span> Variables and constants</a></li><li><a href="functions.html"><span class="number">7.</span> Functions</a></li><li><a href="control-flow.html"><span class="number">8.</span> Control flow</a></li><li class="part">Data</li><li><a href="arrays.html"><span class="number">9.</span> Arrays</a></li><li><a href="records.html"><span class="number">10.</span> Records</a></li><li><a href="methods.html"><span class="number">11.</span> Methods and properties</a></li><li><a href="enums.html"><span class="number">12.</span> Enums</a></li><li><a href="pattern-matching.html"><span class="number">13.</span> Pattern matching</a></li><li><a href="unions.html"><span class="number">14.</span> Unions</a></li><li class="part">Memory</li><li><a href="ownership.html"><span class="number">15.</span> Ownership and destructors</a></li><li><a href="parameter-modes.html"><span class="number">16.</span> Parameter modes</a></li><li><a href="borrows.html"><span class="number">17.</span> Borrows</a></li><li><a href="pointers.html" class="current"><span class="number">18.</span> Pointers and raw memory</a></li><li class="part">Abstraction</li><li><a href="generics.html"><span class="number">19.</span> Generics</a></li><li><a href="traits.html"><span class="number">20.</span> Traits</a></li><li><a href="trait-objects.html"><span class="number">21.</span> Trait objects</a></li><li><a href="operators.html"><span class="number">22.</span> Operators</a></li><li><a href="conversions.html"><span class="number">23.</span> Conversions</a></li><li><a href="constant-functions.html"><span class="number">24.</span> Constant functions</a></li><li><a href="closures.html"><span class="number">25.</span> Function values and closures</a></li><li><a href="variadics.html"><span class="number">26.</span> Variadic functions</a></li><li><a href="templates.html"><span class="number">27.</span> String templates</a></li><li class="part">Programs</li><li><a href="modules.html"><span class="number">28.</span> Modules and visibility</a></li><li><a href="conditional-compilation.html"><span class="number">29.</span> Conditional compilation</a></li><li><a href="calling-c.html"><span class="number">30.</span> Calling C</a></li><li><a href="panics.html"><span class="number">31.</span> Checks and panics</a></li><li><a href="atomics.html"><span class="number">32.</span> Atomics</a></li><li class="part">Reference</li><li><a href="keywords.html"><span class="number">33.</span> Keywords</a></li><li><a href="operator-reference.html"><span class="number">34.</span> Operators and precedence</a></li><li><a href="builtin-types.html"><span class="number">35.</span> Built-in types</a></li><li><a href="project-settings.html"><span class="number">36.</span> Project settings</a></li></ul>
+<ul><li><a href="index.html">Introduction</a></li><li class="part">Getting started</li><li><a href="hello-world.html"><span class="number">1.</span> Hello, World</a></li><li><a href="projects.html"><span class="number">2.</span> Projects and building</a></li><li class="part">Basics</li><li><a href="lexical-structure.html"><span class="number">3.</span> Lexical structure</a></li><li><a href="numbers.html"><span class="number">4.</span> Numbers and arithmetic</a></li><li><a href="text.html"><span class="number">5.</span> Bool, char and strings</a></li><li><a href="variables.html"><span class="number">6.</span> Variables and constants</a></li><li><a href="functions.html"><span class="number">7.</span> Functions</a></li><li><a href="control-flow.html"><span class="number">8.</span> Control flow</a></li><li class="part">Data</li><li><a href="arrays.html"><span class="number">9.</span> Arrays</a></li><li><a href="records.html"><span class="number">10.</span> Records</a></li><li><a href="methods.html"><span class="number">11.</span> Methods and properties</a></li><li><a href="enums.html"><span class="number">12.</span> Enums</a></li><li><a href="pattern-matching.html"><span class="number">13.</span> Pattern matching</a></li><li><a href="unions.html"><span class="number">14.</span> Unions</a></li><li class="part">Memory</li><li><a href="ownership.html"><span class="number">15.</span> Ownership and destructors</a></li><li><a href="pointers.html" class="current"><span class="number">16.</span> Pointers</a></li><li><a href="raw-memory.html"><span class="number">17.</span> Raw memory</a></li><li class="part">Abstraction</li><li><a href="generics.html"><span class="number">18.</span> Generics</a></li><li><a href="traits.html"><span class="number">19.</span> Traits</a></li><li><a href="trait-objects.html"><span class="number">20.</span> Trait objects</a></li><li><a href="operators.html"><span class="number">21.</span> Operators</a></li><li><a href="conversions.html"><span class="number">22.</span> Conversions</a></li><li><a href="constant-functions.html"><span class="number">23.</span> Constant functions</a></li><li><a href="closures.html"><span class="number">24.</span> Function values and closures</a></li><li><a href="variadics.html"><span class="number">25.</span> Variadic functions</a></li><li><a href="templates.html"><span class="number">26.</span> String templates</a></li><li class="part">Programs</li><li><a href="modules.html"><span class="number">27.</span> Modules and visibility</a></li><li><a href="conditional-compilation.html"><span class="number">28.</span> Conditional compilation</a></li><li><a href="calling-c.html"><span class="number">29.</span> Calling C</a></li><li><a href="panics.html"><span class="number">30.</span> Checks and panics</a></li><li><a href="atomics.html"><span class="number">31.</span> Atomics</a></li><li class="part">Reference</li><li><a href="keywords.html"><span class="number">32.</span> Keywords</a></li><li><a href="operator-reference.html"><span class="number">33.</span> Operators and precedence</a></li><li><a href="builtin-types.html"><span class="number">34.</span> Built-in types</a></li><li><a href="project-settings.html"><span class="number">35.</span> Project settings</a></li></ul>
 </nav>
 <main>
 <article class="content">
-<h1>Pointers and raw memory</h1>
-<p><code>ptr[T]</code> is a raw pointer to a <code>T</code>, like <code>T *</code> in C. Pointers are for the places borrows can't go: memory from an allocator, structures that point into themselves, and data shared with C. The compiler doesn't check what a pointer points to. A pointer can be null, can outlive its target, and can be freed twice, and what happens then is undefined, as in C.</p>
+<h1>Pointers</h1>
+<p>A pointer holds the address of a value that is stored somewhere else. Pointers are how a function reads or changes a variable that belongs to its caller, how one value refers to another, and how a program reaches memory from an allocator. They work as they do in C: a pointer is a plain address, and the compiler doesn't check that what it points to is still there.</p>
+<p>There are two pointer types. <code>ptr[T]</code> can read and write its target, and <code>imm[T]</code> can only read it. This chapter covers both, and how to pass values to functions with them. <a href="raw-memory.html">Raw memory</a> covers pointer arithmetic, allocation and storage without a value.</p>
+<p>Examples that need a value that can't be copied use the <code>File</code> record from <a href="ownership.html">Ownership</a>, with its declaration hidden: one <code>id</code> field and a destructor that prints <code>close</code> and the id.</p>
 <h2 id="addresses-and-dereferencing"><a class="anchor" href="#addresses-and-dereferencing">Addresses and dereferencing</a></h2>
-<p><code>@place</code> gives the address of a place: a variable, a field, an array element, or a value behind another pointer. <code>*p</code> is the value <code>p</code> points to, which can be read, assigned or borrowed:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1"></button><textarea hidden id="copy-1">mod example
+<p><code>@place</code> is the address of a place: a variable, a field, an array element, or a value behind another pointer. <code>*p</code> is the place <code>p</code> points to, which can be read and assigned:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-142"></button><textarea hidden id="copy-142">mod example
 
 ext
 {
@@ -54,11 +56,130 @@ main: fun
 	printf(&quot;%d %d\n&quot;, score, copy)
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> score = <span class="c-literal">10</span></span><span class="line">	<span class="c-keyword">val</span> p = @score</span><span class="line">	*p += <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">val</span> copy = *p</span><span class="line">	*p = <span class="c-literal">1</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, score, copy)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>1 15</pre></div>
-<p>The type of <code>@score</code> is <code>ptr[i32]</code>. A pointer is plain data: it copies, it can be stored in any record or module variable, and it has no destructor.</p>
-<p>Constants have no storage, so they have no address. Taking the address of a value that was moved away, or of a variable that hasn't been given a value, is an error too:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-2"></button><textarea hidden id="copy-2">mod example
+<p><code>*p</code> and <code>score</code> are the same place, so a change through one is visible through the other. <code>val copy = *p</code> reads the value at that moment, and the later change doesn't affect it.</p>
+<p>A pointer is plain data. It copies, it can be stored in any variable, field or array, and it has no destructor. Assigning to a pointer variable points it somewhere else, while assigning to <code>*p</code> changes the target:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-143"></button><textarea hidden id="copy-143">mod example
 
-Buffer: own rec
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	var a = 1
+	var b = 2
+	var p = @a
+	*p = 10
+	p = @b
+	*p = 20
+	printf(&quot;%d %d\n&quot;, a, b)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> a = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">var</span> b = <span class="c-literal">2</span></span><span class="line">	<span class="c-keyword">var</span> p = @a</span><span class="line">	*p = <span class="c-literal">10</span></span><span class="line">	p = @b</span><span class="line">	*p = <span class="c-literal">20</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, a, b)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>10 20</pre></div>
+<h2 id="read-only-pointers"><a class="anchor" href="#read-only-pointers">Read-only pointers</a></h2>
+<p>The type of <code>@place</code> depends on the place. The address of something writable, like a <code>var</code>, is a <code>ptr[T]</code>. The address of something that can't be assigned, like a <code>val</code>, is an <code>imm[T]</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Points to</th><th>In C</th></tr></thead><tbody><tr><td><code>ptr[T]</code></td><td>a <code>T</code> that can be read and written</td><td><code>T *</code></td></tr><tr><td><code>imm[T]</code></td><td>a <code>T</code> that can only be read</td><td><code>const T *</code></td></tr></tbody></table></div>
+<p>Writing through an <code>imm[T]</code> is an error. A <code>ptr[T]</code> converts to an <code>imm[T]</code> by itself, but not the other way around:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-144"></button><textarea hidden id="copy-144">mod example
+
+main: fun
+{
+	var score = 10
+	val limit = 50
+	val reader: imm[i32] = @score
+	*reader = 5
+	val writer: ptr[i32] = @limit
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> score = <span class="c-literal">10</span></span><span class="line">	<span class="c-keyword">val</span> limit = <span class="c-literal">50</span></span><span class="line">	<span class="c-keyword">val</span> reader: <span class="c-type">imm</span>[<span class="c-type">i32</span>] = @score</span><span class="line">	*reader = <span class="c-literal">5</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:7ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot write through read-only pointers</span></span><span class="line">	<span class="c-keyword">val</span> writer: <span class="c-type">ptr</span>[<span class="c-type">i32</span>] = @limit</span><span class="diagnostic"><span class="squiggle" style="margin-left:27ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:27ch">Cannot convert type &#x27;imm[i32]&#x27; to &#x27;ptr[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
+<p><code>imm</code> only says that this pointer doesn't write. The target can still change through its own name or through another pointer, and a read-only pointer to it sees the change:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-145"></button><textarea hidden id="copy-145">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	var score = 10
+	val reader: imm[i32] = @score
+	score = 11
+	printf(&quot;%d\n&quot;, *reader)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> score = <span class="c-literal">10</span></span><span class="line">	<span class="c-keyword">val</span> reader: <span class="c-type">imm</span>[<span class="c-type">i32</span>] = @score</span><span class="line">	score = <span class="c-literal">11</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, *reader)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>11</pre></div>
+<p><code>imm</code> also covers only the value it points to, not what that value points to in turn. This is how <code>const</code> works in C. Here <code>team</code> can't be changed, but the number its field points to can:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-146"></button><textarea hidden id="copy-146">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Team: rec
+{
+	score: ptr[i32]
+}
+
+win: fun(team: imm[Team])
+{
+	*team.score += 1
+}
+
+main: fun
+{
+	var score = 2
+	val team = Team(@score)
+	win(@team)
+	printf(&quot;%d\n&quot;, score)
+}</textarea><pre><code><span class="line"><span class="c-type">Team</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">score</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">win</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">team</span>: <span class="c-type">imm</span>[<span class="c-type">Team</span>])</span><span class="line">{</span><span class="line">	*<span class="c-parameter">team</span>.<span class="c-field">score</span> += <span class="c-literal">1</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> score = <span class="c-literal">2</span></span><span class="line">	<span class="c-keyword">val</span> team = <span class="c-type">Team</span>(@score)</span><span class="line">	<span class="c-function">win</span>(@team)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, score)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>3</pre></div>
+<h2 id="pointer-parameters"><a class="anchor" href="#pointer-parameters">Pointer parameters</a></h2>
+<p>A parameter takes its argument by value (<a href="functions.html#parameters">Functions</a>). For a type that copies, the function gets its own copy. A type that can't be copied moves into the function, and the caller can't use it afterwards. Often neither is what's needed: the function should look at the caller's value, or change it, and leave it where it is. Then it takes a pointer, and the call passes an address:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-147"></button><textarea hidden id="copy-147">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+describe: fun(file: imm[File])
+{
+	printf(&quot;file %d\n&quot;, file.id)
+}
+
+renumber: fun(file: ptr[File], id: i32)
+{
+	file.id = id
+}
+
+main: fun
+{
+	var file = File(1)
+	describe(@file)
+	renumber(@file, 5)
+	describe(@file)
+	printf(&quot;end of main\n&quot;)
+}</textarea><pre><code><span class="line"><span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">imm</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"file %d\n"</span>, <span class="c-parameter">file</span>.<span class="c-field">id</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">renumber</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>], <span class="c-parameter">id</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">file</span>.<span class="c-field">id</span> = <span class="c-parameter">id</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">describe</span>(@file)</span><span class="line">	<span class="c-function">renumber</span>(@file, <span class="c-literal">5</span>)</span><span class="line">	<span class="c-function">describe</span>(@file)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"end of main\n"</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>file 1
+file 5
+end of main
+close 5</pre></div>
+<p><code>main</code> still owns <code>file</code> after the calls, so the file is closed once, at the end of <code>main</code>. The parameter's type says what the function may do with it:</p>
+<div class="table-wrap"><table><thead><tr><th>The function</th><th>Parameter</th><th>Call</th></tr></thead><tbody><tr><td>needs its own value, or takes the value over</td><td><code>file: File</code></td><td><code>f(file)</code></td></tr><tr><td>reads the caller's value</td><td><code>file: imm[File]</code></td><td><code>f(@file)</code></td></tr><tr><td>changes the caller's value</td><td><code>file: ptr[File]</code></td><td><code>f(@file)</code></td></tr></tbody></table></div>
+<p>Small values that copy, like numbers, are usually passed by value even when the function only reads them, as in <code>fun(n: i32)</code>.</p>
+<p>The <code>@</code> is never added by the compiler, so a call always shows which arguments the function can reach. Leaving it out is an error, and so is passing the address of something that can't be written to a function that writes:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-148"></button><textarea hidden id="copy-148">mod example
+
+File: own rec
 {
 	id: i32
 
@@ -67,33 +188,70 @@ Buffer: own rec
 	}
 }
 
-limit: const i32 = 4
-
-constant: fun
+describe: fun(file: imm[File])
 {
-	val p = @limit
 }
 
-moved: fun
+renumber: fun(file: ptr[File], id: i32)
 {
-	val b = Buffer(1)
-	val c = own b
-	val q = @b
-}
-
-unset: fun
-{
-	var later: Buffer
-	val r = @later
+	file.id = id
 }
 
 main: fun
 {
-}</textarea><pre><code><span class="line"><span class="c-type">Buffer</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">id</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-constant">limit</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span> = <span class="c-literal">4</span></span><span class="line"> </span><span class="line"><span class="c-function">constant</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> p = @<span class="c-constant">limit</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot take the address of constants</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">moved</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> b = <span class="c-type">Buffer</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> c = <span class="c-keyword">own</span> b</span><span class="line">	<span class="c-keyword">val</span> q = @b</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use moved values<span class="diagnostic-note">Moved on line 22</span></span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">unset</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> later: <span class="c-type">Buffer</span></span><span class="line">	<span class="c-keyword">val</span> r = @later</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
-<p>[Filling <code>undef</code> storage](#filling-undef-storage) shows the one way to take the address of storage that has no value yet.</p>
+	val file = File(1)
+	describe(file)
+	renumber(@file, 5)
+}</textarea><pre><code><span class="line"><span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">imm</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">renumber</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>], <span class="c-parameter">id</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">file</span>.<span class="c-field">id</span> = <span class="c-parameter">id</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">describe</span>(file)</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot convert type &#x27;File&#x27; to &#x27;imm[File]&#x27;</span></span><span class="line">	<span class="c-function">renumber</span>(@file, <span class="c-literal">5</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot convert type &#x27;imm[File]&#x27; to &#x27;ptr[File]&#x27;</span></span><span class="line">}</span></code></pre></div>
+<p>The pointer must point to exactly the parameter's type, because the function reads and writes the memory as that type. An <code>i64</code> can't stand in for an <code>i32</code>:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-149"></button><textarea hidden id="copy-149">mod example
+
+damage: fun(health: ptr[i32], amount: i32)
+{
+	*health -= amount
+}
+
+main: fun
+{
+	var health: i64 = 10
+	damage(@health, 3)
+}</textarea><pre><code><span class="line"><span class="c-function">damage</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">health</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">amount</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	*<span class="c-parameter">health</span> -= <span class="c-parameter">amount</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> health: <span class="c-type">i64</span> = <span class="c-literal">10</span></span><span class="line">	<span class="c-function">damage</span>(@health, <span class="c-literal">3</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:11ch;width:7ch"></span><span class="diagnostic-text" style="margin-left:11ch">Cannot convert type &#x27;ptr[i64]&#x27; to &#x27;ptr[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
+<h3 id="replacing-the-callers-value"><a class="anchor" href="#replacing-the-callers-value">Replacing the caller's value</a></h3>
+<p>Assigning to <code>*p</code> replaces the whole value it points to. As with any assignment, the old value is destroyed first:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-150"></button><textarea hidden id="copy-150">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+reopen: fun(file: ptr[File])
+{
+	*file = File(file.id + 1)
+}
+
+main: fun
+{
+	var file = File(1)
+	reopen(@file)
+	printf(&quot;now %d\n&quot;, file.id)
+}</textarea><pre><code><span class="line"><span class="c-function">reopen</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	*<span class="c-parameter">file</span> = <span class="c-type">File</span>(<span class="c-parameter">file</span>.<span class="c-field">id</span> + <span class="c-literal">1</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">reopen</span>(@file)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"now %d\n"</span>, file.<span class="c-field">id</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>close 1
+now 2
+close 2</pre></div>
 <h2 id="members-through-pointers"><a class="anchor" href="#members-through-pointers">Members through pointers</a></h2>
-<p><code>.</code> looks through one pointer, like C's <code>-&gt;</code>. Fields, methods and properties of the target are reached directly, and they can be assigned, borrowed and have their address taken:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-3"></button><textarea hidden id="copy-3">mod example
+<p><code>.</code> looks through one pointer, like C's <code>-&gt;</code>. Fields, methods and properties of the target are reached directly, and fields can be assigned and have their own address taken:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-151"></button><textarea hidden id="copy-151">mod example
 
 ext
 {
@@ -105,7 +263,7 @@ Point: rec
 	x: i32
 	y: i32
 
-	sum: fun(imm self) -&gt; i32 =&gt; self.x + self.y
+	sum: fun(self) -&gt; i32 =&gt; self.x + self.y
 }
 
 shift: fun(p: ptr[Point], dx: i32)
@@ -113,21 +271,23 @@ shift: fun(p: ptr[Point], dx: i32)
 	p.x += dx
 }
 
-grow: fun(mut n: i32) =&gt; n *= 2
+double: fun(n: ptr[i32])
+{
+	*n *= 2
+}
 
 main: fun
 {
 	var point = Point(1, 2)
 	val p = @point
 	shift(p, 3)
-	grow(mut p.y)
-	val y = @p.y
-	*y += 1
+	double(@p.y)
 	printf(&quot;%d %d %d\n&quot;, point.x, point.y, p.sum())
-}</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">y</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-function">sum</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">imm</span> <span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">x</span> + <span class="c-keyword">self</span>.<span class="c-field">y</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">shift</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">p</span>: <span class="c-type">ptr</span>[<span class="c-type">Point</span>], <span class="c-parameter">dx</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">p</span>.<span class="c-field">x</span> += <span class="c-parameter">dx</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">grow</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-parameter">n</span>: <span class="c-type">i32</span>) =&gt; <span class="c-parameter">n</span> *= <span class="c-literal">2</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> point = <span class="c-type">Point</span>(<span class="c-literal">1</span>, <span class="c-literal">2</span>)</span><span class="line">	<span class="c-keyword">val</span> p = @point</span><span class="line">	<span class="c-function">shift</span>(p, <span class="c-literal">3</span>)</span><span class="line">	<span class="c-function">grow</span>(<span class="c-keyword">mut</span> p.<span class="c-field">y</span>)</span><span class="line">	<span class="c-keyword">val</span> y = @p.<span class="c-field">y</span></span><span class="line">	*y += <span class="c-literal">1</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, point.<span class="c-field">x</span>, point.<span class="c-field">y</span>, p.<span class="c-function">sum</span>())</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>4 5 9</pre></div>
+}</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">y</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-function">sum</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">x</span> + <span class="c-keyword">self</span>.<span class="c-field">y</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">shift</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">p</span>: <span class="c-type">ptr</span>[<span class="c-type">Point</span>], <span class="c-parameter">dx</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">p</span>.<span class="c-field">x</span> += <span class="c-parameter">dx</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">double</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>])</span><span class="line">{</span><span class="line">	*<span class="c-parameter">n</span> *= <span class="c-literal">2</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> point = <span class="c-type">Point</span>(<span class="c-literal">1</span>, <span class="c-literal">2</span>)</span><span class="line">	<span class="c-keyword">val</span> p = @point</span><span class="line">	<span class="c-function">shift</span>(p, <span class="c-literal">3</span>)</span><span class="line">	<span class="c-function">double</span>(@p.<span class="c-field">y</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, point.<span class="c-field">x</span>, point.<span class="c-field">y</span>, p.<span class="c-function">sum</span>())</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>4 4 8</pre></div>
+<p><code>p</code> is already a pointer, so <code>shift(p, 3)</code> passes it as it is. <code>@p.y</code> is the address of the field <code>y</code> of the point, not of anything in <code>p</code>.</p>
 <p>Chains of pointers work the same way, one level per <code>.</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-4"></button><textarea hidden id="copy-4">mod example
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-152"></button><textarea hidden id="copy-152">mod example
 
 ext
 {
@@ -137,7 +297,7 @@ ext
 Node: rec
 {
 	value: i32
-	next: ptr[Node]
+	next: imm[Node]
 }
 
 main: fun
@@ -146,10 +306,10 @@ main: fun
 	val second = Node(2, @third)
 	val head = Node(1, @second)
 	printf(&quot;%d\n&quot;, head.value + head.next.value + head.next.next.value)
-}</textarea><pre><code><span class="line"><span class="c-type">Node</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">next</span>: <span class="c-type">ptr</span>[<span class="c-type">Node</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> third = <span class="c-type">Node</span>(<span class="c-literal">4</span>, <span class="c-keyword">null</span>)</span><span class="line">	<span class="c-keyword">val</span> second = <span class="c-type">Node</span>(<span class="c-literal">2</span>, @third)</span><span class="line">	<span class="c-keyword">val</span> head = <span class="c-type">Node</span>(<span class="c-literal">1</span>, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, head.<span class="c-field">value</span> + head.<span class="c-field">next</span>.<span class="c-field">value</span> + head.<span class="c-field">next</span>.<span class="c-field">next</span>.<span class="c-field">value</span>)</span><span class="line">}</span></code></pre></div>
+}</textarea><pre><code><span class="line"><span class="c-type">Node</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">next</span>: <span class="c-type">imm</span>[<span class="c-type">Node</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> third = <span class="c-type">Node</span>(<span class="c-literal">4</span>, <span class="c-keyword">null</span>)</span><span class="line">	<span class="c-keyword">val</span> second = <span class="c-type">Node</span>(<span class="c-literal">2</span>, @third)</span><span class="line">	<span class="c-keyword">val</span> head = <span class="c-type">Node</span>(<span class="c-literal">1</span>, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, head.<span class="c-field">value</span> + head.<span class="c-field">next</span>.<span class="c-field">value</span> + head.<span class="c-field">next</span>.<span class="c-field">next</span>.<span class="c-field">value</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>7</pre></div>
 <p><code>.</code> looks through exactly one pointer. A <code>ptr[ptr[Point]]</code> needs a <code>*</code> first, as in <code>(*pp).x</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-5"></button><textarea hidden id="copy-5">mod example
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-153"></button><textarea hidden id="copy-153">mod example
 
 Point: rec
 {
@@ -163,9 +323,84 @@ main: fun
 	val pp = @p
 	val x = pp.x
 }</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> point = <span class="c-type">Point</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> p = @point</span><span class="line">	<span class="c-keyword">val</span> pp = @p</span><span class="line">	<span class="c-keyword">val</span> x = pp.x</span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:15ch">Type &#x27;ptr[Point]&#x27; has no member &#x27;x&#x27;</span></span><span class="line">}</span></code></pre></div>
+<h2 id="receivers"><a class="anchor" href="#receivers">Receivers</a></h2>
+<p>A method reaches its value without a pointer in its signature. The way <code>self</code> is written says what the method does with it:</p>
+<div class="table-wrap"><table><thead><tr><th>Receiver</th><th><code>self</code> is</th><th>The method can</th></tr></thead><tbody><tr><td><code>self</code></td><td>the caller's value</td><td>read it</td></tr><tr><td><code>mut self</code></td><td>the caller's value</td><td>read and change it</td></tr><tr><td><code>own self</code></td><td>the method's own value</td><td>take it over: copied if it copies, moved if it doesn't</td></tr></tbody></table></div>
+<p>A call doesn't write <code>@</code>. <code>x.m()</code> reaches <code>x</code> in the way the method declares:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-154"></button><textarea hidden id="copy-154">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Account: own rec
+{
+	id: i32
+	balance: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+
+	report: fun(self) =&gt; printf(&quot;account %d has %d\n&quot;, self.id, self.balance)
+
+	deposit: fun(mut self, amount: i32)
+	{
+		self.balance += amount
+	}
+
+	finish: fun(own self) -&gt; i32
+	{
+		printf(&quot;finishing %d\n&quot;, self.id)
+		ret self.balance
+	}
+}
+
+main: fun
+{
+	var account = Account(1, 10)
+	account.deposit(5)
+	account.report()
+	val left = account.finish()
+	printf(&quot;left %d\n&quot;, left)
+}</textarea><pre><code><span class="line"><span class="c-type">Account</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">id</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">balance</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"close %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>)</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">report</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"account %d has %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>, <span class="c-keyword">self</span>.<span class="c-field">balance</span>)</span><span class="line"> </span><span class="line">	<span class="c-function">deposit</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-keyword">self</span>, <span class="c-parameter">amount</span>: <span class="c-type">i32</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">balance</span> += <span class="c-parameter">amount</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">finish</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">own</span> <span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"finishing %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>)</span><span class="line">		<span class="c-keyword">ret</span> <span class="c-keyword">self</span>.<span class="c-field">balance</span></span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> account = <span class="c-type">Account</span>(<span class="c-literal">1</span>, <span class="c-literal">10</span>)</span><span class="line">	account.<span class="c-function">deposit</span>(<span class="c-literal">5</span>)</span><span class="line">	account.<span class="c-function">report</span>()</span><span class="line">	<span class="c-keyword">val</span> left = account.<span class="c-function">finish</span>()</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"left %d\n"</span>, left)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>account 1 has 15
+finishing 1
+close 1
+left 15</pre></div>
+<p><code>account.finish()</code> moves <code>account</code> into the method, and <code>account</code> can't be used after it.</p>
+<p><code>self</code> is the value itself, not a pointer to it. A method that needs a pointer to its receiver writes <code>@self</code>, which is an <code>imm[Account]</code> in a <code>self</code> method and a <code>ptr[Account]</code> in a <code>mut self</code> method. The method can't change a plain <code>self</code>, and can't move it or its fields away, because the value belongs to the caller. A <code>mut self</code> method needs a receiver that can be changed:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-155"></button><textarea hidden id="copy-155">mod example
+
+Counter: rec
+{
+	count: i32
+
+	reset: fun(self)
+	{
+		self.count = 0
+	}
+
+	bump: fun(mut self)
+	{
+		self.count += 1
+	}
+}
+
+make: fun -&gt; Counter =&gt; Counter(1)
+
+main: fun
+{
+	val fixed = Counter(1)
+	fixed.bump()
+	make().bump()
+}</textarea><pre><code><span class="line"><span class="c-type">Counter</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">count</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-function">reset</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">count</span> = <span class="c-literal">0</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:10ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot reassign read-only parameters</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">bump</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-keyword">self</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">count</span> += <span class="c-literal">1</span></span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">make</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">Counter</span> =&gt; <span class="c-type">Counter</span>(<span class="c-literal">1</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> fixed = <span class="c-type">Counter</span>(<span class="c-literal">1</span>)</span><span class="line">	fixed.<span class="c-function">bump</span>()</span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot modify values</span></span><span class="line">	<span class="c-function">make</span>().<span class="c-function">bump</span>()</span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot modify unstored values</span></span><span class="line">}</span></code></pre></div>
+<p><a href="methods.html">Methods</a> covers methods in full.</p>
 <h2 id="null"><a class="anchor" href="#null">Null</a></h2>
 <p><code>null</code> is the pointer that points nowhere. It converts to every pointer type, and a pointer compares with it using <code>==</code> and <code>!=</code>. A pointer starts as null when its storage is zeroed, as in a <code>var</code> declared without a value or a record built with <code>T()</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-6"></button><textarea hidden id="copy-6">mod example
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-156"></button><textarea hidden id="copy-156">mod example
 
 ext
 {
@@ -175,10 +410,10 @@ ext
 Node: rec
 {
 	value: i32
-	next: ptr[Node]
+	next: imm[Node]
 }
 
-length: fun(head: ptr[Node]) -&gt; i32
+length: fun(head: imm[Node]) -&gt; i32
 {
 	var count = 0
 	var node = head
@@ -193,99 +428,428 @@ length: fun(head: ptr[Node]) -&gt; i32
 
 main: fun
 {
-	var last: ptr[Node]
+	var last: imm[Node]
 	val empty = Node()
 	val second = Node(2, last)
 	val first = Node(1, @second)
 	printf(&quot;%d %d %d\n&quot;, length(@first), length(@empty), i32(empty.next == null))
-}</textarea><pre><code><span class="line"><span class="c-type">Node</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">next</span>: <span class="c-type">ptr</span>[<span class="c-type">Node</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">length</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">head</span>: <span class="c-type">ptr</span>[<span class="c-type">Node</span>]) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> count = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">var</span> node = <span class="c-parameter">head</span></span><span class="line">	<span class="c-keyword">while</span> node != <span class="c-keyword">null</span></span><span class="line">	{</span><span class="line">		count += <span class="c-literal">1</span></span><span class="line">		node = node.<span class="c-field">next</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> count</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> last: <span class="c-type">ptr</span>[<span class="c-type">Node</span>]</span><span class="line">	<span class="c-keyword">val</span> empty = <span class="c-type">Node</span>()</span><span class="line">	<span class="c-keyword">val</span> second = <span class="c-type">Node</span>(<span class="c-literal">2</span>, last)</span><span class="line">	<span class="c-keyword">val</span> first = <span class="c-type">Node</span>(<span class="c-literal">1</span>, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-function">length</span>(@first), <span class="c-function">length</span>(@empty), <span class="c-type">i32</span>(empty.<span class="c-field">next</span> == <span class="c-keyword">null</span>))</span><span class="line">}</span></code></pre></div>
+}</textarea><pre><code><span class="line"><span class="c-type">Node</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">next</span>: <span class="c-type">imm</span>[<span class="c-type">Node</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">length</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">head</span>: <span class="c-type">imm</span>[<span class="c-type">Node</span>]) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> count = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">var</span> node = <span class="c-parameter">head</span></span><span class="line">	<span class="c-keyword">while</span> node != <span class="c-keyword">null</span></span><span class="line">	{</span><span class="line">		count += <span class="c-literal">1</span></span><span class="line">		node = node.<span class="c-field">next</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> count</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> last: <span class="c-type">imm</span>[<span class="c-type">Node</span>]</span><span class="line">	<span class="c-keyword">val</span> empty = <span class="c-type">Node</span>()</span><span class="line">	<span class="c-keyword">val</span> second = <span class="c-type">Node</span>(<span class="c-literal">2</span>, last)</span><span class="line">	<span class="c-keyword">val</span> first = <span class="c-type">Node</span>(<span class="c-literal">1</span>, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-function">length</span>(@first), <span class="c-function">length</span>(@empty), <span class="c-type">i32</span>(empty.<span class="c-field">next</span> == <span class="c-keyword">null</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>2 1 1</pre></div>
 <p>Nothing stops a null pointer from being dereferenced. Reading or writing through one is undefined and usually crashes the program, as in C.</p>
-<h2 id="the-untyped-pointer-ptr"><a class="anchor" href="#the-untyped-pointer-ptr">The untyped pointer <code>ptr</code></a></h2>
-<p><code>ptr</code> without a type argument is an untyped pointer, like C's <code>void *</code>. Every <code>ptr[T]</code> converts to <code>ptr</code> implicitly, and <code>ptr[T](raw)</code> converts back. An untyped pointer has no target type, so it can't be dereferenced, indexed or used with <code>.</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-7"></button><textarea hidden id="copy-7">mod example
-
-Point: rec
-{
-	x: i32
-}
-
-main: fun
-{
-	var point = Point(1)
-	val raw: ptr = @point
-	val value = *raw
-	val x = raw.x
-	val first = raw[0]
-}</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> point = <span class="c-type">Point</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> raw: <span class="c-type">ptr</span> = @point</span><span class="line">	<span class="c-keyword">val</span> value = *raw</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:16ch">Cannot dereference untyped pointers</span></span><span class="line">	<span class="c-keyword">val</span> x = raw.x</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:16ch">Type &#x27;ptr&#x27; has no member &#x27;x&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> first = raw[<span class="c-literal">0</span>]</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:3ch"></span><span class="diagnostic-text" style="margin-left:16ch">Cannot index into type &#x27;ptr&#x27;</span></span><span class="line">}</span></code></pre></div>
-<h2 id="pointer-arithmetic"><a class="anchor" href="#pointer-arithmetic">Pointer arithmetic</a></h2>
-<p>Adding an integer to a <code>ptr[T]</code> moves it by that many elements, as in C, and subtracting one moves it back. <code>p[i]</code> is <code>*(p + i)</code>, and the index can be negative:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-8"></button><textarea hidden id="copy-8">mod example
+<h2 id="pointers-to-temporaries-and-constants"><a class="anchor" href="#pointers-to-temporaries-and-constants">Pointers to temporaries and constants</a></h2>
+<p><code>@</code> also works on a value that isn't stored in a variable, such as a literal, a record built inline or the result of a call. The value is stored in a variable without a name, exactly as if a <code>val</code> on the line before held it:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-157"></button><textarea hidden id="copy-157">mod example
 
 ext
 {
 	printf: fun(format: cstr, ...) -&gt; i32
 }
 
+Size: rec
+{
+	width: i32
+	height: i32
+}
+
+area: fun(size: imm[Size]) -&gt; i32 =&gt; size.width * size.height
+
+first: fun(values: imm[array[u8, 3]]) -&gt; i32 =&gt; i32((*values)[0])
+
 main: fun
 {
-	var values = [10, 20, 30, 40]
-	var p = @values[0]
-	p[1] = 25
-	val third = p + 2
-	printf(&quot;%d %d %d %d\n&quot;, *third, third[-1], p[3], *(1 + p))
-	p += 3
-	p -= 1
-	printf(&quot;%d\n&quot;, *p)
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> values = [<span class="c-literal">10</span>, <span class="c-literal">20</span>, <span class="c-literal">30</span>, <span class="c-literal">40</span>]</span><span class="line">	<span class="c-keyword">var</span> p = @values[<span class="c-literal">0</span>]</span><span class="line">	p[<span class="c-literal">1</span>] = <span class="c-literal">25</span></span><span class="line">	<span class="c-keyword">val</span> third = p + <span class="c-literal">2</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d %d\n"</span>, *third, third[-<span class="c-literal">1</span>], p[<span class="c-literal">3</span>], *(<span class="c-literal">1</span> + p))</span><span class="line">	p += <span class="c-literal">3</span></span><span class="line">	p -= <span class="c-literal">1</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, *p)</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>30 25 40 25
-30</pre></div>
-<p>The offset can be any integer type that converts to <code>isize</code> or <code>usize</code> without loss on every target: the integer types up to 32 bits, <code>isize</code> and <code>usize</code>. An <code>i64</code> or <code>u64</code> offset needs a conversion, as in <code>p + isize(n)</code>.</p>
-<p>Subtracting two pointers of the same type gives the number of elements between them, as an <code>isize</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-9"></button><textarea hidden id="copy-9">mod example
+	printf(&quot;%d\n&quot;, area(@Size(3, 4)))
+	printf(&quot;%d\n&quot;, first(@[7, 8, 9]))
+}</textarea><pre><code><span class="line"><span class="c-type">Size</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">width</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">height</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">size</span>: <span class="c-type">imm</span>[<span class="c-type">Size</span>]) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">size</span>.<span class="c-field">width</span> * <span class="c-parameter">size</span>.<span class="c-field">height</span></span><span class="line"> </span><span class="line"><span class="c-function">first</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">values</span>: <span class="c-type">imm</span>[<span class="c-type">array</span>[<span class="c-type">u8</span>, <span class="c-literal">3</span>]]) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-type">i32</span>((*<span class="c-parameter">values</span>)[<span class="c-literal">0</span>])</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">area</span>(@<span class="c-type">Size</span>(<span class="c-literal">3</span>, <span class="c-literal">4</span>)))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">first</span>(@[<span class="c-literal">7</span>, <span class="c-literal">8</span>, <span class="c-literal">9</span>]))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>12
+7</pre></div>
+<p>Because it stands for a <code>val</code>, the pointer is an <code>imm</code>, and the value lives until the end of the block, not the end of the statement. For a type with a destructor, that's when the destructor runs:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-158"></button><textarea hidden id="copy-158">mod example
 
 ext
 {
 	printf: fun(format: cstr, ...) -&gt; i32
 }
 
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+describe: fun(file: imm[File])
+{
+	printf(&quot;file %d\n&quot;, file.id)
+}
+
 main: fun
 {
-	var values = [10, 20, 30, 40]
-	val first = @values[0]
-	val last = @values[3]
-	val count = last - first
-	printf(&quot;%lld %d %d\n&quot;, count, i32(first &lt; last), i32(last == first + 3))
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> values = [<span class="c-literal">10</span>, <span class="c-literal">20</span>, <span class="c-literal">30</span>, <span class="c-literal">40</span>]</span><span class="line">	<span class="c-keyword">val</span> first = @values[<span class="c-literal">0</span>]</span><span class="line">	<span class="c-keyword">val</span> last = @values[<span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">val</span> count = last - first</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%lld %d %d\n"</span>, count, <span class="c-type">i32</span>(first &lt; last), <span class="c-type">i32</span>(last == first + <span class="c-literal">3</span>))</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>3 1 1</pre></div>
-<p>Arithmetic on the untyped <code>ptr</code> counts bytes. A difference between pointers to a type of size zero has no answer, so it's an error where the size is known and a panic in generic code where it turns out to be zero:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-10"></button><textarea hidden id="copy-10">mod example
+	describe(@File(1))
+	printf(&quot;next statement\n&quot;)
+	{
+		describe(@File(2))
+	}
 
-Empty: rec
+	printf(&quot;end of main\n&quot;)
+}</textarea><pre><code><span class="line"><span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">imm</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"file %d\n"</span>, <span class="c-parameter">file</span>.<span class="c-field">id</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">describe</span>(@<span class="c-type">File</span>(<span class="c-literal">1</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"next statement\n"</span>)</span><span class="line">	{</span><span class="line">		<span class="c-function">describe</span>(@<span class="c-type">File</span>(<span class="c-literal">2</span>))</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"end of main\n"</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>file 1
+next statement
+file 2
+close 2
+end of main
+close 1</pre></div>
+<p>A value that must be released early, like a file or a lock, goes in a block of its own, as <code>File(2)</code> does here. Naming it wouldn't release it any sooner, since a <code>val</code> lives just as long.</p>
+<p>The block is the one the expression is in. The body of an <code>if</code>, an <code>else</code> or a loop counts as a block even without braces, so each pass of a loop destroys its own values. A value in the condition of a <code>while</code> lives until that pass ends. A value in an arm of a <code>match</code> that gives a value belongs to the block around the <code>match</code>, so the pointer stays good after it:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-159"></button><textarea hidden id="copy-159">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
 
 main: fun
 {
-	var marks: array[Empty, 3]
-	val gap = @marks[2] - @marks[0]
-}</textarea><pre><code><span class="line"><span class="c-type">Empty</span>: <span class="c-keyword">rec</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> marks: <span class="c-type">array</span>[<span class="c-type">Empty</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">val</span> gap = @marks[<span class="c-literal">2</span>] - @marks[<span class="c-literal">0</span>]</span><span class="diagnostic"><span class="squiggle" style="margin-left:14ch;width:21ch"></span><span class="diagnostic-text" style="margin-left:14ch">Cannot subtract pointers to zero-size type &#x27;Empty&#x27;</span></span><span class="line">}</span></code></pre></div>
+	for i in 1..3
+		printf(&quot;loop %d\n&quot;, (@File(i)).id)
+
+	val small = false
+	val file = match small
+	{
+		true =&gt; @File(10)
+		false =&gt; @File(20)
+	}
+
+	printf(&quot;chose %d\n&quot;, file.id)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">1</span>..<span class="c-literal">3</span></span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"loop %d\n"</span>, (@<span class="c-type">File</span>(i)).<span class="c-field">id</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> small = <span class="c-keyword">false</span></span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-keyword">match</span> small</span><span class="line">	{</span><span class="line">		<span class="c-keyword">true</span> =&gt; @<span class="c-type">File</span>(<span class="c-literal">10</span>)</span><span class="line">		<span class="c-keyword">false</span> =&gt; @<span class="c-type">File</span>(<span class="c-literal">20</span>)</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"chose %d\n"</span>, file.<span class="c-field">id</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>loop 1
+close 1
+loop 2
+close 2
+chose 20
+close 20</pre></div>
+<p>A constant works the same way. <code>@limit</code> copies the constant into a variable without a name, just as writing the constant's value there would:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-160"></button><textarea hidden id="copy-160">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Size: rec
+{
+	width: i32
+	height: i32
+}
+
+standard: const Size = Size(640, 480)
+
+area: fun(size: imm[Size]) -&gt; i32 =&gt; size.width * size.height
+
+main: fun
+{
+	printf(&quot;%d\n&quot;, area(@standard))
+}</textarea><pre><code><span class="line"><span class="c-type">Size</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">width</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">height</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-constant">standard</span>: <span class="c-keyword">const</span> <span class="c-type">Size</span> = <span class="c-type">Size</span>(<span class="c-literal">640</span>, <span class="c-literal">480</span>)</span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">size</span>: <span class="c-type">imm</span>[<span class="c-type">Size</span>]) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">size</span>.<span class="c-field">width</span> * <span class="c-parameter">size</span>.<span class="c-field">height</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">area</span>(@<span class="c-constant">standard</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>307200</pre></div>
+<p>Copying a large constant on every call is rarely wanted, so a copy of more than 256 bytes is a warning, "Copies 1024 bytes". In generic code, where the size depends on a type parameter, it reads "May copy 1024 bytes or more". A module variable declared with <code>val</code> is stored once, and its address copies nothing, so it suits large tables better. It can't be used where a constant is needed, such as an array's length.</p>
+<p>The same holds wherever a pointer to a value without a name is made without writing <code>@</code>. A method, property, indexer or <a href="conversions.html#receivers">conversion</a> with a <code>self</code> receiver gets the address of its value, so <code>open(1).describe()</code> keeps the file until the end of the block. So do a loop such as <code>for @x in names()</code> and a match with <code>@</code> bindings on the result of a call. A receiver taken with <code>own self</code> is moved instead, and destroyed by the method.</p>
+<p>Some things look like stored values but aren't, and <code>@</code> rejects them: a property, and the result of a <code>[]</code> operator that returns a value instead of a pointer (<a href="operators.html">Operators</a>).</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-161"></button><textarea hidden id="copy-161">mod example
+
+Gauge: rec
+{
+	level: i32
+
+	percent: prop i32
+	{
+		get(self) =&gt; self.level * 100
+		set(mut self, value)
+		{
+			self.level = value / 100
+		}
+	}
+}
+
+main: fun
+{
+	var gauge = Gauge(1)
+	val p = @gauge.percent
+}</textarea><pre><code><span class="line"><span class="c-type">Gauge</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">level</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-field">percent</span>: <span class="c-keyword">prop</span> <span class="c-type">i32</span></span><span class="line">	{</span><span class="line">		<span class="c-keyword">get</span>(<span class="c-keyword">self</span>) =&gt; <span class="c-keyword">self</span>.<span class="c-field">level</span> * <span class="c-literal">100</span></span><span class="line">		<span class="c-keyword">set</span>(<span class="c-keyword">mut</span> <span class="c-keyword">self</span>, <span class="c-parameter">value</span>)</span><span class="line">		{</span><span class="line">			<span class="c-keyword">self</span>.<span class="c-field">level</span> = <span class="c-parameter">value</span> / <span class="c-literal">100</span></span><span class="line">		}</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> gauge = <span class="c-type">Gauge</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> p = @gauge.<span class="c-field">percent</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:13ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot take the address of properties</span></span><span class="line">}</span></code></pre></div>
+<h2 id="pointers-and-ownership"><a class="anchor" href="#pointers-and-ownership">Pointers and ownership</a></h2>
+<p>A pointer doesn't own its target. Nothing happens to the target when the pointer goes away, and a function that gets a pointer isn't responsible for destroying what it points to.</p>
+<p>It also can't take the value by accident. A plain use of <code>*p</code> moves nothing: copying is fine for a type that copies, and for any other type it's an error.</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-162"></button><textarea hidden id="copy-162">mod example
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+	}
+}
+
+archive: fun(file: File)
+{
+}
+
+store: fun(file: ptr[File])
+{
+	archive(*file)
+	val kept = *file
+}
+
+main: fun
+{
+}</textarea><pre><code><span class="line"><span class="c-function">archive</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">File</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">store</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	<span class="c-function">archive</span>(*<span class="c-parameter">file</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:12ch">Cannot move &#x27;File&#x27; values implicitly</span></span><span class="line">	<span class="c-keyword">val</span> kept = *<span class="c-parameter">file</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:15ch">Cannot move &#x27;File&#x27; values implicitly</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
+<p>Looking at the value in place needs no move: <code>file.id</code> reads a field, and <code>@file.id</code> or <code>file</code> itself passes a pointer on.</p>
+<p>To move a value out from behind a pointer, write <code>own *p</code>. That leaves the target without a value, and the compiler doesn't keep track of it. The code must put a new value there with <code>own *p = value</code>, which stores without destroying anything first. <code>swap</code> is the usual example:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-163"></button><textarea hidden id="copy-163">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+swap: fun(a: ptr[File], b: ptr[File])
+{
+	val kept = own *a
+	own *a = own *b
+	own *b = kept
+}
+
+main: fun
+{
+	var first = File(1)
+	var second = File(2)
+	swap(@first, @second)
+	printf(&quot;%d %d\n&quot;, first.id, second.id)
+}</textarea><pre><code><span class="line"><span class="c-function">swap</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>], <span class="c-parameter">b</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> kept = <span class="c-keyword">own</span> *<span class="c-parameter">a</span></span><span class="line">	<span class="c-keyword">own</span> *<span class="c-parameter">a</span> = <span class="c-keyword">own</span> *<span class="c-parameter">b</span></span><span class="line">	<span class="c-keyword">own</span> *<span class="c-parameter">b</span> = kept</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> first = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">var</span> second = <span class="c-type">File</span>(<span class="c-literal">2</span>)</span><span class="line">	<span class="c-function">swap</span>(@first, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, first.<span class="c-field">id</span>, second.<span class="c-field">id</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>2 1
+close 1
+close 2</pre></div>
+<p>Forgetting to fill the place again isn't an error here. The owner still destroys the old value at the end of its scope, after it was already moved somewhere else. <a href="raw-memory.html#values-with-destructors">Raw memory</a> has the full set of these operations.</p>
+<p>Taking the address of a variable after its value was moved, or before it has one, is checked:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-164"></button><textarea hidden id="copy-164">mod example
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+	}
+}
+
+archive: fun(file: File)
+{
+}
+
+main: fun
+{
+	val file = File(1)
+	archive(file)
+	val p = @file
+	var later: File
+	val q = @later
+}</textarea><pre><code><span class="line"><span class="c-function">archive</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">File</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">archive</span>(file)</span><span class="line">	<span class="c-keyword">val</span> p = @file</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use moved values<span class="diagnostic-note">Moved on line 19</span></span></span><span class="line">	<span class="c-keyword">var</span> later: <span class="c-type">File</span></span><span class="line">	<span class="c-keyword">val</span> q = @later</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
+<h2 id="storing-and-returning-pointers"><a class="anchor" href="#storing-and-returning-pointers">Storing and returning pointers</a></h2>
+<p>A pointer can be kept in a record, an array or a module variable, and returned from a function. This function returns whichever of its arguments points to the larger value:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-165"></button><textarea hidden id="copy-165">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+larger: fun(a: ptr[i32], b: ptr[i32]) -&gt; ptr[i32]
+{
+	if *a &gt; *b
+		ret a
+
+	ret b
+}
+
+main: fun
+{
+	var red = 3
+	var blue = 7
+	*larger(@red, @blue) = 0
+	printf(&quot;%d %d\n&quot;, red, blue)
+}</textarea><pre><code><span class="line"><span class="c-function">larger</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">b</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>]) -&gt; <span class="c-type">ptr</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> *<span class="c-parameter">a</span> &gt; *<span class="c-parameter">b</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-parameter">a</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">b</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> red = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">var</span> blue = <span class="c-literal">7</span></span><span class="line">	*<span class="c-function">larger</span>(@red, @blue) = <span class="c-literal">0</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, red, blue)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>3 0</pre></div>
+<p>Returning the address of something that ends with the function is always a mistake, and the compiler rejects it when the returned expression shows it: the address of a local variable, of a parameter taken by value, of a field or element of one, or of a value without a name, and a pointer that a match binds with <code>@</code> into one of them. A constructor that keeps such an address in <code>self</code> is rejected too:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-166"></button><textarea hidden id="copy-166">mod example
+
+Holder: rec
+{
+	value: imm[i32]
+
+	new: op
+	{
+		val n = 1
+		self.value = @n
+	}
+}
+
+local: fun -&gt; imm[i32]
+{
+	val n = 1
+	ret @n
+}
+
+parameter: fun(n: i32) -&gt; ptr[i32] =&gt; @n
+
+temporary: fun -&gt; imm[i32] =&gt; @5
+
+Slot: enum
+{
+	none
+	held(value: i32)
+}
+
+bound: fun(slot: Slot) -&gt; imm[i32] =&gt; match slot { held(@value) =&gt; value, else =&gt; null }
+
+main: fun
+{
+}</textarea><pre><code><span class="line"><span class="c-type">Holder</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">imm</span>[<span class="c-type">i32</span>]</span><span class="line"> </span><span class="line">	<span class="c-keyword">new</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">		<span class="c-keyword">val</span> n = <span class="c-literal">1</span></span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">value</span> = @n</span><span class="diagnostic"><span class="squiggle" style="margin-left:21ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:21ch">Cannot keep addresses of locals</span></span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">local</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">imm</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> n = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">ret</span> @n</span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot return addresses of locals</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">parameter</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">ptr</span>[<span class="c-type">i32</span>] =&gt; @<span class="c-parameter">n</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:38ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:38ch">Cannot return addresses of locals</span></span><span class="line"> </span><span class="line"><span class="c-function">temporary</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">imm</span>[<span class="c-type">i32</span>] =&gt; @<span class="c-literal">5</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:30ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:30ch">Cannot return addresses of locals</span></span><span class="line"> </span><span class="line"><span class="c-type">Slot</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">none</span></span><span class="line">	<span class="c-case">held</span>(<span class="c-field">value</span>: <span class="c-type">i32</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">bound</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">slot</span>: <span class="c-type">Slot</span>) -&gt; <span class="c-type">imm</span>[<span class="c-type">i32</span>] =&gt; <span class="c-keyword">match</span> <span class="c-parameter">slot</span> { <span class="c-case">held</span>(@value) =&gt; value, <span class="c-keyword">else</span> =&gt; <span class="c-keyword">null</span> }</span><span class="diagnostic"><span class="squiggle" style="margin-left:67ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:67ch">Cannot return addresses of locals</span></span><span class="line"> </span></code></pre></div>
+<p>This check only looks at the returned expression itself. An address that takes a detour, through a variable or another function, isn't noticed (<a href="#what-isnt-checked">What isn't checked</a>).</p>
+<h2 id="pointers-in-loops-and-patterns"><a class="anchor" href="#pointers-in-loops-and-patterns">Pointers in loops and patterns</a></h2>
+<p>A loop and a pattern can bind a pointer to an element or a payload instead of its value. <code>for @x in values</code> points <code>x</code> at each element in turn, which is how a loop changes elements, or looks at elements that can't be copied:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-167"></button><textarea hidden id="copy-167">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+main: fun
+{
+	var scores = [1, 2, 3]
+	for @score in scores
+		*score *= 10
+
+	printf(&quot;%d %d %d\n&quot;, scores[0], scores[1], scores[2])
+	val files = [File(1), File(2)]
+	for @file in files
+		printf(&quot;file %d\n&quot;, file.id)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> scores = [<span class="c-literal">1</span>, <span class="c-literal">2</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">for</span> @score <span class="c-keyword">in</span> scores</span><span class="line">		*score *= <span class="c-literal">10</span></span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, scores[<span class="c-literal">0</span>], scores[<span class="c-literal">1</span>], scores[<span class="c-literal">2</span>])</span><span class="line">	<span class="c-keyword">val</span> files = [<span class="c-type">File</span>(<span class="c-literal">1</span>), <span class="c-type">File</span>(<span class="c-literal">2</span>)]</span><span class="line">	<span class="c-keyword">for</span> @file <span class="c-keyword">in</span> files</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"file %d\n"</span>, file.<span class="c-field">id</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>10 20 30
+file 1
+file 2
+close 2
+close 1</pre></div>
+<p><code>full(@file)</code> does the same for the payload of an enum case:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-168"></button><textarea hidden id="copy-168">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+Slot: own enum
+{
+	empty
+	full(file: File)
+}
+
+main: fun
+{
+	var slot = Slot.full(File(1))
+	if slot is full(@file)
+		file.id += 10
+
+	if slot is full(@file)
+		printf(&quot;holds %d\n&quot;, file.id)
+}</textarea><pre><code><span class="line"><span class="c-type">Slot</span>: <span class="c-keyword">own</span> <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">empty</span></span><span class="line">	<span class="c-case">full</span>(<span class="c-field">file</span>: <span class="c-type">File</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> slot = <span class="c-type">Slot</span>.<span class="c-case">full</span>(<span class="c-type">File</span>(<span class="c-literal">1</span>))</span><span class="line">	<span class="c-keyword">if</span> slot <span class="c-keyword">is</span> <span class="c-case">full</span>(@file)</span><span class="line">		file.<span class="c-field">id</span> += <span class="c-literal">10</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">if</span> slot <span class="c-keyword">is</span> <span class="c-case">full</span>(@file)</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"holds %d\n"</span>, file.<span class="c-field">id</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>holds 11
+close 11</pre></div>
+<p>As with <code>@</code> on a variable, the pointers are <code>ptr</code> when the array or enum can be written, and <code>imm</code> otherwise. <a href="arrays.html">Arrays</a> and <a href="pattern-matching.html">Pattern matching</a> cover these forms.</p>
+<h2 id="pointers-in-function-types"><a class="anchor" href="#pointers-in-function-types">Pointers in function types</a></h2>
+<p>A function type lists its parameters' types, and pointers are types like any other: <code>fun[ptr[i32], i32]</code> takes a pointer to an <code>i32</code> and an <code>i32</code>. A function value is called like the function:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-169"></button><textarea hidden id="copy-169">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+damage: fun(health: ptr[i32], amount: i32)
+{
+	*health -= amount
+}
+
+apply: fun(action: fun[ptr[i32], i32], target: ptr[i32])
+{
+	action(target, 4)
+}
+
+main: fun
+{
+	var health = 20
+	val hurt = damage
+	hurt(@health, 3)
+	apply(damage, @health)
+	printf(&quot;%d\n&quot;, health)
+}</textarea><pre><code><span class="line"><span class="c-function">damage</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">health</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">amount</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	*<span class="c-parameter">health</span> -= <span class="c-parameter">amount</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">apply</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">action</span>: <span class="c-keyword">fun</span>[<span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-type">i32</span>], <span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>])</span><span class="line">{</span><span class="line">	<span class="c-parameter">action</span>(<span class="c-parameter">target</span>, <span class="c-literal">4</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> health = <span class="c-literal">20</span></span><span class="line">	<span class="c-keyword">val</span> hurt = <span class="c-function">damage</span></span><span class="line">	hurt(@health, <span class="c-literal">3</span>)</span><span class="line">	<span class="c-function">apply</span>(<span class="c-function">damage</span>, @health)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, health)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>13</pre></div>
+<p>The parameter types must match exactly. A function that takes an <code>imm[i32]</code> isn't a <code>fun[ptr[i32]]</code>, even though a <code>ptr[i32]</code> converts to an <code>imm[i32]</code> in a call:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-170"></button><textarea hidden id="copy-170">mod example
+
+look: fun(n: imm[i32])
+{
+}
+
+main: fun
+{
+	val action: fun[ptr[i32]] = look
+}</textarea><pre><code><span class="line"><span class="c-function">look</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">imm</span>[<span class="c-type">i32</span>])</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> action: <span class="c-keyword">fun</span>[<span class="c-type">ptr</span>[<span class="c-type">i32</span>]] = <span class="c-function">look</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:32ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:32ch">Cannot convert type &#x27;fun[imm[i32]]&#x27; to &#x27;fun[ptr[i32]]&#x27;</span></span><span class="line">}</span></code></pre></div>
+<p><a href="closures.html">Function values and closures</a> covers function types in full.</p>
 <h2 id="comparing-pointers"><a class="anchor" href="#comparing-pointers">Comparing pointers</a></h2>
-<p>Pointers of the same type compare with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> by address. The untyped <code>ptr</code> compares with any pointer using <code>==</code> and <code>!=</code>. Pointers to different types don't compare or subtract:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-11"></button><textarea hidden id="copy-11">mod example
-
-main: fun
-{
-	var wide: array[i64, 3]
-	var small: array[i32, 3]
-	val q = @wide[0]
-	val p = @small[0]
-	val gap = q - p
-	val same = q == p
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> wide: <span class="c-type">array</span>[<span class="c-type">i64</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">var</span> small: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">val</span> q = @wide[<span class="c-literal">0</span>]</span><span class="line">	<span class="c-keyword">val</span> p = @small[<span class="c-literal">0</span>]</span><span class="line">	<span class="c-keyword">val</span> gap = q - p</span><span class="diagnostic"><span class="squiggle" style="margin-left:14ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:14ch">No operation defined for &#x27;-&#x27; between &#x27;ptr[i64]&#x27; and &#x27;ptr[i32]&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> same = q == p</span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:15ch">No operation defined for &#x27;==&#x27; between &#x27;ptr[i64]&#x27; and &#x27;ptr[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
-<h2 id="converting-pointers"><a class="anchor" href="#converting-pointers">Converting pointers</a></h2>
-<p>Conversions between pointer types are written out, except to <code>ptr</code>:</p>
-<div class="table-wrap"><table><thead><tr><th>From</th><th>To</th><th>Written</th></tr></thead><tbody><tr><td><code>ptr[T]</code></td><td><code>ptr</code></td><td>implicit, or <code>ptr(p)</code></td></tr><tr><td><code>ptr</code></td><td><code>ptr[T]</code></td><td><code>ptr[T](raw)</code></td></tr><tr><td><code>ptr[T]</code></td><td><code>ptr[U]</code></td><td><code>ptr[U](p)</code></td></tr><tr><td><code>ptr[T]</code></td><td><code>usize</code> or <code>isize</code></td><td><code>usize(p)</code></td></tr><tr><td><code>usize</code> or <code>isize</code></td><td><code>ptr[T]</code></td><td><code>ptr[T](address)</code></td></tr><tr><td><code>cstr</code></td><td><code>ptr[u8]</code></td><td><code>ptr[u8](text)</code></td></tr><tr><td><code>ptr[u8]</code></td><td><code>cstr</code></td><td><code>cstr(bytes)</code></td></tr></tbody></table></div>
-<p>A converted pointer holds the same address, and reading through it reads the memory there as its new type.</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-12"></button><textarea hidden id="copy-12">mod example
+<p><code>==</code> and <code>!=</code> compare two addresses, not the values they point to. To compare the values, dereference both sides:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-171"></button><textarea hidden id="copy-171">mod example
 
 ext
 {
@@ -294,110 +858,73 @@ ext
 
 main: fun
 {
-	var value: u32 = 0x07070707
-	val p = @value
-	val bytes = ptr[u8](p)
-	val address = usize(p)
-	val again = ptr[u32](address)
-	printf(&quot;%d %d\n&quot;, i32(bytes[0]), i32(*again == value))
-	val text: cstr = &quot;hello&quot;
-	val letters = ptr[u8](text)
-	printf(&quot;%c\n&quot;, i32(letters[1]))
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> value: <span class="c-type">u32</span> = <span class="c-literal">0x07070707</span></span><span class="line">	<span class="c-keyword">val</span> p = @value</span><span class="line">	<span class="c-keyword">val</span> bytes = ptr[<span class="c-type">u8</span>](p)</span><span class="line">	<span class="c-keyword">val</span> address = <span class="c-type">usize</span>(p)</span><span class="line">	<span class="c-keyword">val</span> again = ptr[<span class="c-type">u32</span>](address)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-type">i32</span>(bytes[<span class="c-literal">0</span>]), <span class="c-type">i32</span>(*again == value))</span><span class="line">	<span class="c-keyword">val</span> text: <span class="c-type">cstr</span> = <span class="c-literal">"hello"</span></span><span class="line">	<span class="c-keyword">val</span> letters = ptr[<span class="c-type">u8</span>](text)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%c\n"</span>, <span class="c-type">i32</span>(letters[<span class="c-literal">1</span>]))</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>7 1
-e</pre></div>
-<p>A typed pointer never becomes a pointer to a different type on its own:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-13"></button><textarea hidden id="copy-13">mod example
+	val a = 5
+	val b = 5
+	val p = @a
+	val q = @b
+	printf(&quot;%d %d %d\n&quot;, i32(p == q), i32(*p == *q), i32(p == @a))
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> a = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">val</span> b = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">val</span> p = @a</span><span class="line">	<span class="c-keyword">val</span> q = @b</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-type">i32</span>(p == q), <span class="c-type">i32</span>(*p == *q), <span class="c-type">i32</span>(p == @a))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>0 1 1</pre></div>
+<p>A <code>ptr[T]</code> and an <code>imm[T]</code> compare with each other, and any pointer compares with <code>null</code> and with the <a href="raw-memory.html#the-untyped-pointer">untyped pointer</a>. Pointers of one type also have an order by address, with <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code>, which is useful within one array or allocation. Pointers to different types don't compare:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-172"></button><textarea hidden id="copy-172">mod example
 
 main: fun
 {
-	var value: u32 = 1
-	val bytes: ptr[u8] = @value
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> value: <span class="c-type">u32</span> = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> bytes: <span class="c-type">ptr</span>[<span class="c-type">u8</span>] = @value</span><span class="diagnostic"><span class="squiggle" style="margin-left:25ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:25ch">Cannot convert type &#x27;ptr[u32]&#x27; to &#x27;ptr[u8]&#x27;</span></span><span class="line">}</span></code></pre></div>
-<h2 id="allocating-memory"><a class="anchor" href="#allocating-memory">Allocating memory</a></h2>
-<p>Cella has no allocator of its own. Programs call C's <code>malloc</code> and <code>free</code>, declared in an <code>ext</code> block (see <a href="calling-c.html">Calling C</a>), and size the request with <code>sizeOf</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-14"></button><textarea hidden id="copy-14">mod example
+	val wide: i64 = 1
+	val small: i32 = 1
+	val same = @wide == @small
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> wide: <span class="c-type">i64</span> = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> small: <span class="c-type">i32</span> = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> same = @wide == @small</span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:15ch"></span><span class="diagnostic-text" style="margin-left:15ch">No operation defined for &#x27;==&#x27; between &#x27;imm[i64]&#x27; and &#x27;imm[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
+<h2 id="evaluation-order"><a class="anchor" href="#evaluation-order">Evaluation order</a></h2>
+<p>Arguments are evaluated from left to right, and an argument passed by value is read when its turn comes. An <code>@</code> argument runs its own expressions in that order, such as the index in <code>@values[pick()]</code>, but the place itself is reached only when the call starts, after all the other arguments:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-173"></button><textarea hidden id="copy-173">mod example
 
 ext
 {
 	printf: fun(format: cstr, ...) -&gt; i32
 }
 
-ext
+pick: fun -&gt; usize
 {
-	malloc: fun(size: usize) -&gt; ptr
-	free: fun(memory: ptr)
+	printf(&quot;pick\n&quot;)
+	ret 1
+}
+
+reset: fun(values: ptr[array[i32, 3]]) -&gt; i32
+{
+	printf(&quot;reset\n&quot;)
+	*values = [7, 8, 9]
+	ret 5
+}
+
+show: fun(value: i32, extra: i32)
+{
+	printf(&quot;value %d\n&quot;, value)
+}
+
+add: fun(slot: ptr[i32], amount: i32)
+{
+	*slot += amount
 }
 
 main: fun
 {
-	val count: usize = 5
-	val squares = ptr[i32](malloc(count * sizeOf(i32)))
-	for i in 0..count
-		squares[i] = i32(i * i)
+	var values = [1, 2, 3]
+	show(values[pick()], reset(@values))
+	values = [1, 2, 3]
+	add(@values[pick()], reset(@values))
+	printf(&quot;%d %d %d\n&quot;, values[0], values[1], values[2])
+}</textarea><pre><code><span class="line"><span class="c-function">pick</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">usize</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"pick\n"</span>)</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-literal">1</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">reset</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">values</span>: <span class="c-type">ptr</span>[<span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">3</span>]]) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"reset\n"</span>)</span><span class="line">	*<span class="c-parameter">values</span> = [<span class="c-literal">7</span>, <span class="c-literal">8</span>, <span class="c-literal">9</span>]</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-literal">5</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-type">i32</span>, <span class="c-parameter">extra</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"value %d\n"</span>, <span class="c-parameter">value</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">add</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">slot</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">amount</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	*<span class="c-parameter">slot</span> += <span class="c-parameter">amount</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> values = [<span class="c-literal">1</span>, <span class="c-literal">2</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-function">show</span>(values[<span class="c-function">pick</span>()], <span class="c-function">reset</span>(@values))</span><span class="line">	values = [<span class="c-literal">1</span>, <span class="c-literal">2</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-function">add</span>(@values[<span class="c-function">pick</span>()], <span class="c-function">reset</span>(@values))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, values[<span class="c-literal">0</span>], values[<span class="c-literal">1</span>], values[<span class="c-literal">2</span>])</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>pick
+reset
+value 2
+pick
+reset
+7 13 9</pre></div>
+<p><code>show</code> gets the <code>2</code> that was read before <code>reset</code> ran. <code>add</code> gets the address of the element, so it changes the new array.</p>
+<p>A value can't be moved and pointed to in the same call, since the pointer would be left pointing at nothing:</p>
+<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-174"></button><textarea hidden id="copy-174">mod example
 
-	var total = 0
-	for i in 0..count
-		total += squares[i]
-
-	printf(&quot;%d\n&quot;, total)
-	free(squares)
-}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">malloc</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">size</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">ptr</span></span><span class="line">	<span class="c-function">free</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">memory</span>: <span class="c-type">ptr</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> count: <span class="c-type">usize</span> = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">val</span> squares = ptr[<span class="c-type">i32</span>](<span class="c-function">malloc</span>(count * <span class="c-keyword">sizeOf</span>(<span class="c-type">i32</span>)))</span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..count</span><span class="line">		squares[i] = <span class="c-type">i32</span>(i * i)</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..count</span><span class="line">		total += squares[i]</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, total)</span><span class="line">	<span class="c-function">free</span>(squares)</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>30</pre></div>
-<p><code>squares</code> converts to <code>ptr</code> implicitly when it's passed to <code>free</code>.</p>
-<h2 id="values-with-destructors"><a class="anchor" href="#values-with-destructors">Values with destructors</a></h2>
-<p>Assigning through a pointer is an assignment like any other: <code>*p = v</code> drops the value that was there before storing the new one. Memory fresh from <code>malloc</code> holds no value yet, so dropping it would run a destructor on garbage. Four forms handle values with destructors in raw memory:</p>
-<ul><li><code>own *p = v</code> stores <code>v</code> without dropping anything first.</li><li><code>own *p</code> moves the value out, leaving the memory without one.</li><li><code>drop *p</code> runs the value's destructor in place.</li><li><code>*p = v</code> drops the old value, then stores <code>v</code>.</li></ul>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-15"></button><textarea hidden id="copy-15">mod example
-
-ext
-{
-	printf: fun(format: cstr, ...) -&gt; i32
-}
-
-ext
-{
-	malloc: fun(size: usize) -&gt; ptr
-	free: fun(memory: ptr)
-}
-
-Buffer: own rec
-{
-	id: i32
-
-	drop: op
-	{
-		printf(&quot;drop %d\n&quot;, self.id)
-	}
-}
-
-main: fun
-{
-	val p = ptr[Buffer](malloc(sizeOf(Buffer)))
-	own *p = Buffer(1)
-	*p = Buffer(2)
-	val taken = own *p
-	printf(&quot;took %d\n&quot;, taken.id)
-	own *p = Buffer(3)
-	drop *p
-	free(p)
-	printf(&quot;end\n&quot;)
-}</textarea><pre><code><span class="line"><span class="c-type">Buffer</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">id</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"drop %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>)</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> p = ptr[<span class="c-type">Buffer</span>](<span class="c-function">malloc</span>(<span class="c-keyword">sizeOf</span>(<span class="c-type">Buffer</span>)))</span><span class="line">	<span class="c-keyword">own</span> *p = <span class="c-type">Buffer</span>(<span class="c-literal">1</span>)</span><span class="line">	*p = <span class="c-type">Buffer</span>(<span class="c-literal">2</span>)</span><span class="line">	<span class="c-keyword">val</span> taken = <span class="c-keyword">own</span> *p</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"took %d\n"</span>, taken.<span class="c-field">id</span>)</span><span class="line">	<span class="c-keyword">own</span> *p = <span class="c-type">Buffer</span>(<span class="c-literal">3</span>)</span><span class="line">	<span class="c-keyword">drop</span> *p</span><span class="line">	<span class="c-function">free</span>(p)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"end\n"</span>)</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>drop 1
-took 2
-drop 3
-end
-drop 2</pre></div>
-<p>The compiler doesn't track what the memory holds. After <code>own *p</code> or <code>drop *p</code>, reading <code>*p</code> again, or forgetting to destroy what's there before <code>free</code>, isn't an error.</p>
-<p>The same forms work on fields and elements reached through a pointer, as in <code>own h.buffer = Buffer(4)</code> and <code>own items[0] = Buffer(5)</code>. <code>own</code> assignment only works through pointers, and never on compound assignments. Reading <code>*p</code> without <code>own</code> borrows the value, as a declaration does for any value the function doesn't own (see <a href="borrows.html">Borrows</a>), so moving it needs <code>own</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-16"></button><textarea hidden id="copy-16">mod example
-
-ext
-{
-	malloc: fun(size: usize) -&gt; ptr
-}
-
-Buffer: own rec
+File: own rec
 {
 	id: i32
 
@@ -406,194 +933,60 @@ Buffer: own rec
 	}
 }
 
-take: fun(b: Buffer)
+merge: fun(first: imm[File], second: File)
 {
 }
 
 main: fun
 {
-	val p = ptr[Buffer](malloc(sizeOf(Buffer)))
-	own *p = Buffer(1)
-	val seen = *p
-	take(*p)
-	var b = Buffer(2)
-	own b = Buffer(3)
-	val q = ptr[i32](malloc(4))
-	own *q += 1
-}</textarea><pre><code><span class="line"><span class="c-type">Buffer</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">id</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">take</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">b</span>: <span class="c-type">Buffer</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> p = ptr[<span class="c-type">Buffer</span>](<span class="c-function">malloc</span>(<span class="c-keyword">sizeOf</span>(<span class="c-type">Buffer</span>)))</span><span class="line">	<span class="c-keyword">own</span> *p = <span class="c-type">Buffer</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> seen = *p</span><span class="line">	<span class="c-function">take</span>(*p)</span><span class="diagnostic"><span class="squiggle" style="margin-left:9ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:9ch">Cannot move &#x27;Buffer&#x27; values implicitly</span></span><span class="line">	<span class="c-keyword">var</span> b = <span class="c-type">Buffer</span>(<span class="c-literal">2</span>)</span><span class="line">	<span class="c-keyword">own</span> b = <span class="c-type">Buffer</span>(<span class="c-literal">3</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot assign with &#x27;own&#x27; except through pointers</span></span><span class="line">	<span class="c-keyword">val</span> q = ptr[<span class="c-type">i32</span>](<span class="c-function">malloc</span>(<span class="c-literal">4</span>))</span><span class="line">	<span class="c-keyword">own</span> *q += <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:3ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot use &#x27;own&#x27; on compound assignments</span></span><span class="line">}</span></code></pre></div>
-<p>A generic function can do the same with a <code>ptr[T]</code> for any <code>T</code>, as in <code>drop *memory</code> on a <code>memory: ptr[T]</code> parameter. <code>drop *p</code> on a pointer to a trait object is covered in <a href="trait-objects.html">Trait objects</a>.</p>
-<h2 id="filling-undef-storage"><a class="anchor" href="#filling-undef-storage">Filling <code>undef</code> storage</a></h2>
-<p>A variable declared <code>= undef</code> has storage but no value (see <a href="variables.html">Variables and constants</a>). Taking its address with <code>@</code> doesn't count as reading it. Once its address has been taken, the compiler treats the storage as filled, so C functions with out-parameters, like <code>memset</code>, and loops through a pointer can fill it:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-17"></button><textarea hidden id="copy-17">mod example
-
-ext
-{
-	printf: fun(format: cstr, ...) -&gt; i32
-}
-
-ext
-{
-	memset: fun(target: ptr, value: i32, size: usize) -&gt; ptr
-}
-
-fill: fun(target: ptr[i32]) =&gt; *target = 42
-
-main: fun
-{
-	var cleared: array[i32, 4] = undef
-	memset(@cleared, 0, sizeOf(array[i32, 4]))
-	var counted: array[i32, 4] = undef
-	val first = @counted[0]
-	for i in 0..4
-		first[i] = i32(i) * 3
-	var answer: i32 = undef
-	fill(@answer)
-	printf(&quot;%d %d %d\n&quot;, cleared[3], counted[2], answer)
-}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">memset</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>, <span class="c-parameter">value</span>: <span class="c-type">i32</span>, <span class="c-parameter">size</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">ptr</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">fill</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>]) =&gt; *<span class="c-parameter">target</span> = <span class="c-literal">42</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> cleared: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">memset</span>(@cleared, <span class="c-literal">0</span>, <span class="c-keyword">sizeOf</span>(array[<span class="c-type">i32</span>, <span class="c-literal">4</span>]))</span><span class="line">	<span class="c-keyword">var</span> counted: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-keyword">val</span> first = @counted[<span class="c-literal">0</span>]</span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..<span class="c-literal">4</span></span><span class="line">		first[i] = <span class="c-type">i32</span>(i) * <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">var</span> answer: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">fill</span>(@answer)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, cleared[<span class="c-literal">3</span>], counted[<span class="c-literal">2</span>], answer)</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>0 6 42</pre></div>
-<p>The address of an element covers the whole array, and the address of a field covers only that field. Elements with destructors are stored with <code>own</code>, as in <code>own first[i] = Buffer(i32(i))</code>. Anything else that would read the storage before it's filled is still an error, including a <code>mut</code> borrow and a fill that happens on only some paths:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-18"></button><textarea hidden id="copy-18">mod example
-
-fill: fun(target: ptr[i32]) =&gt; *target = 42
-
-bump: fun(mut n: i32) =&gt; n += 1
-
-Pair: rec
-{
-	left: i32
-	right: i32
-}
-
-borrowed: fun -&gt; i32
-{
-	var n: i32 = undef
-	bump(mut n)
-	ret 0
-}
-
-sometimes: fun(flag: bool) -&gt; i32
-{
-	var x: i32 = undef
-	if flag
-		fill(@x)
-
-	ret x
-}
-
-field: fun -&gt; i32
-{
-	var pair: Pair = undef
-	fill(@pair.left)
-	ret pair.right
-}
-
-main: fun
-{
-}</textarea><pre><code><span class="line"><span class="c-function">fill</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>]) =&gt; *<span class="c-parameter">target</span> = <span class="c-literal">42</span></span><span class="line"> </span><span class="line"><span class="c-function">bump</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-parameter">n</span>: <span class="c-type">i32</span>) =&gt; <span class="c-parameter">n</span> += <span class="c-literal">1</span></span><span class="line"> </span><span class="line"><span class="c-type">Pair</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">left</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">right</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">borrowed</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> n: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">bump</span>(<span class="c-keyword">mut</span> n)</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use uninitialized values</span></span><span class="line">	<span class="c-keyword">ret</span> <span class="c-literal">0</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">sometimes</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">flag</span>: <span class="c-type">bool</span>) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> x: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">flag</span></span><span class="line">		<span class="c-function">fill</span>(@x)</span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> x</span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot use uninitialized values</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">field</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> pair: <span class="c-type">Pair</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">fill</span>(@pair.<span class="c-field">left</span>)</span><span class="line">	<span class="c-keyword">ret</span> pair.<span class="c-field">right</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:10ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
-<h2 id="sizeof-and-alignof"><a class="anchor" href="#sizeof-and-alignof"><code>sizeOf</code> and <code>alignOf</code></a></h2>
-<p><code>sizeOf(X)</code> is the size of a type or of an expression's type in bytes, and <code>alignOf(X)</code> its alignment. Both are compile-time constants of type <code>usize</code>, so they can size arrays and module constants, and they print with <code>%zu</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-19"></button><textarea hidden id="copy-19">mod example
-
-ext
-{
-	printf: fun(format: cstr, ...) -&gt; i32
-}
-
-Mixed: rec
-{
-	flag: bool
-	count: u16
-	total: f64
-}
-
-alignUp: fun(offset: usize, alignment: usize) -&gt; usize =&gt; (offset + alignment - 1) / alignment * alignment
-
-place[T]: fun(offset: usize) -&gt; usize =&gt; alignUp(offset, alignOf(T))
-
-main: fun
-{
-	val value: u16 = 7
-	printf(&quot;%zu %zu %zu %zu\n&quot;, sizeOf(Mixed), alignOf(Mixed), sizeOf(value), alignOf(array[u16, 5]))
-	printf(&quot;%zu %zu %zu\n&quot;, place[u8](3), place[i32](3), place[f64](3))
-}</textarea><pre><code><span class="line"><span class="c-type">Mixed</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">flag</span>: <span class="c-type">bool</span></span><span class="line">	<span class="c-field">count</span>: <span class="c-type">u16</span></span><span class="line">	<span class="c-field">total</span>: <span class="c-type">f64</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">alignUp</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">offset</span>: <span class="c-type">usize</span>, <span class="c-parameter">alignment</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">usize</span> =&gt; (<span class="c-parameter">offset</span> + <span class="c-parameter">alignment</span> - <span class="c-literal">1</span>) / <span class="c-parameter">alignment</span> * <span class="c-parameter">alignment</span></span><span class="line"> </span><span class="line"><span class="c-function">place</span>[<span class="c-typeparam">T</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">offset</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">usize</span> =&gt; <span class="c-function">alignUp</span>(<span class="c-parameter">offset</span>, <span class="c-keyword">alignOf</span>(<span class="c-typeparam">T</span>))</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> value: <span class="c-type">u16</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu %zu %zu %zu\n"</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">Mixed</span>), <span class="c-keyword">alignOf</span>(<span class="c-type">Mixed</span>), <span class="c-keyword">sizeOf</span>(value), <span class="c-keyword">alignOf</span>(array[<span class="c-type">u16</span>, <span class="c-literal">5</span>]))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu %zu %zu\n"</span>, <span class="c-function">place</span>[<span class="c-type">u8</span>](<span class="c-literal">3</span>), <span class="c-function">place</span>[<span class="c-type">i32</span>](<span class="c-literal">3</span>), <span class="c-function">place</span>[<span class="c-type">f64</span>](<span class="c-literal">3</span>))</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>16 8 2 2
-3 4 8</pre></div>
-<p><code>place</code> rounds an offset up to the alignment of <code>T</code>, which is what an allocator other than <code>malloc</code>, such as an arena, needs before handing out memory for a <code>T</code>. Since they're <code>usize</code>, storing them in a narrower type needs a conversion, as in <code>i32(sizeOf(Mixed))</code>. How records are laid out is covered in <a href="records.html">Records</a>.</p>
+	val file = File(1)
+	merge(@file, file)
+}</textarea><pre><code><span class="line"><span class="c-function">merge</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">first</span>: <span class="c-type">imm</span>[<span class="c-type">File</span>], <span class="c-parameter">second</span>: <span class="c-type">File</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">merge</span>(@file, file)</span><span class="diagnostic"><span class="squiggle" style="margin-left:11ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:11ch">Cannot use moved values<span class="diagnostic-note">Moved on line 19</span></span></span><span class="line">}</span></code></pre></div>
 <h2 id="what-isnt-checked"><a class="anchor" href="#what-isnt-checked">What isn't checked</a></h2>
-<p>The compiler doesn't follow pointers. This program compiles, and calling <code>dangle</code> returns the address of a variable that no longer exists:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-20"></button><textarea hidden id="copy-20">mod example
+<p>Apart from the checks in this chapter, the compiler doesn't follow pointers. This program compiles, and <code>p</code> points at a variable that no longer exists:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-175"></button><textarea hidden id="copy-175">mod example
 
-dangle: fun -&gt; ptr[i32]
+pass: fun(p: imm[i32]) -&gt; imm[i32] =&gt; p
+
+dangle: fun -&gt; imm[i32]
 {
-	var local = 5
-	ret @local
+	val local = 5
+	ret pass(@local)
 }
 
 main: fun
 {
-	dangle()
-}</textarea><pre><code><span class="line"><span class="c-function">dangle</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">ptr</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> local = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">ret</span> @local</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">dangle</span>()</span><span class="line">}</span></code></pre></div>
-<p>None of these are errors, and all of them are undefined at run time, as in C:</p>
-<ul><li>dereferencing a null or dangling pointer;</li><li>reading or writing past the end of an allocation, through <code>*</code> or <code>[]</code>;</li><li>freeing memory twice, or using it after <code>free</code>;</li><li>writing through a pointer to storage that is read-only elsewhere;</li><li>reinterpreting memory through a converted pointer.</li></ul>
-<p>Pointers also take no part in <a href="ownership.html">ownership</a>: a <code>ptr[T]</code> doesn't own its target, and nothing drops what it points to unless the code does it with <code>drop *p</code> or <code>own *p</code>. A borrow made through a pointer, like <code>imm *p</code>, counts as a borrow of a variable when <code>p</code> was taken from that variable with <code>@</code> in the same function, as in <code>val p = @b</code>. A borrow through a pointer that came back from a call, or from an allocator, is tied to nothing, so it stays usable after the memory is freed.</p>
-<p>Structures that point into themselves, like circular lists, are built with pointers for this reason. A borrow could never point at its own record (see <a href="borrows.html">Borrows</a>), but a pointer can:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-21"></button><textarea hidden id="copy-21">mod example
+	val p = dangle()
+	pass(p)
+}</textarea><pre><code><span class="line"><span class="c-function">pass</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">p</span>: <span class="c-type">imm</span>[<span class="c-type">i32</span>]) -&gt; <span class="c-type">imm</span>[<span class="c-type">i32</span>] =&gt; <span class="c-parameter">p</span></span><span class="line"> </span><span class="line"><span class="c-function">dangle</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">imm</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> local = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">ret</span> <span class="c-function">pass</span>(@local)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> p = <span class="c-function">dangle</span>()</span><span class="line">	<span class="c-function">pass</span>(p)</span><span class="line">}</span></code></pre></div>
+<p>None of these are errors, and using the pointer afterwards is undefined, as in C:</p>
+<ul><li>keeping a pointer to a variable after the variable's block ends, or after its value was moved or replaced;</li><li>keeping a pointer into something that moves its contents, such as an element of a list that grows;</li><li>dereferencing a null pointer;</li><li>turning an <code>imm[T]</code> into a <code>ptr[T]</code> with a conversion (<a href="raw-memory.html#converting-pointers">Raw memory</a>) and writing through it to something in read-only memory, such as a string literal.</li></ul>
+<p>The compiler doesn't check how pointers overlap either. The same variable can be passed to several parameters of one call, and a change made through one pointer is visible through the others at once, while a copy keeps the value from the time of the call:</p>
+<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-176"></button><textarea hidden id="copy-176">mod example
 
 ext
 {
 	printf: fun(format: cstr, ...) -&gt; i32
 }
 
-Link: rec
+watch: fun(target: ptr[i32], seen: imm[i32], copied: i32)
 {
-	next: ptr[Link]
-	prev: ptr[Link]
-}
-
-initialize: fun(mut head: Link)
-{
-	head.next = @head
-	head.prev = @head
-}
-
-append: fun(mut head: Link, mut node: Link)
-{
-	node.next = @head
-	node.prev = head.prev
-	head.prev.next = @node
-	head.prev = @node
-}
-
-length: fun(head: ptr[Link]) -&gt; i32
-{
-	var total = 0
-	var node = head.next
-	while node != head
-	{
-		total += 1
-		node = node.next
-	}
-
-	ret total
+	*target = 100
+	printf(&quot;%d %d %d\n&quot;, *target, *seen, copied)
 }
 
 main: fun
 {
-	var head = Link()
-	initialize(mut head)
-	var first = Link()
-	var second = Link()
-	append(mut head, mut first)
-	append(mut head, mut second)
-	printf(&quot;%d\n&quot;, length(@head))
-}</textarea><pre><code><span class="line"><span class="c-type">Link</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">next</span>: <span class="c-type">ptr</span>[<span class="c-type">Link</span>]</span><span class="line">	<span class="c-field">prev</span>: <span class="c-type">ptr</span>[<span class="c-type">Link</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">initialize</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-parameter">head</span>: <span class="c-type">Link</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">head</span>.<span class="c-field">next</span> = @<span class="c-parameter">head</span></span><span class="line">	<span class="c-parameter">head</span>.<span class="c-field">prev</span> = @<span class="c-parameter">head</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">append</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-parameter">head</span>: <span class="c-type">Link</span>, <span class="c-keyword">mut</span> <span class="c-parameter">node</span>: <span class="c-type">Link</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">node</span>.<span class="c-field">next</span> = @<span class="c-parameter">head</span></span><span class="line">	<span class="c-parameter">node</span>.<span class="c-field">prev</span> = <span class="c-parameter">head</span>.<span class="c-field">prev</span></span><span class="line">	<span class="c-parameter">head</span>.<span class="c-field">prev</span>.<span class="c-field">next</span> = @<span class="c-parameter">node</span></span><span class="line">	<span class="c-parameter">head</span>.<span class="c-field">prev</span> = @<span class="c-parameter">node</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">length</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">head</span>: <span class="c-type">ptr</span>[<span class="c-type">Link</span>]) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">var</span> node = <span class="c-parameter">head</span>.<span class="c-field">next</span></span><span class="line">	<span class="c-keyword">while</span> node != <span class="c-parameter">head</span></span><span class="line">	{</span><span class="line">		total += <span class="c-literal">1</span></span><span class="line">		node = node.<span class="c-field">next</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> total</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> head = <span class="c-type">Link</span>()</span><span class="line">	<span class="c-function">initialize</span>(<span class="c-keyword">mut</span> head)</span><span class="line">	<span class="c-keyword">var</span> first = <span class="c-type">Link</span>()</span><span class="line">	<span class="c-keyword">var</span> second = <span class="c-type">Link</span>()</span><span class="line">	<span class="c-function">append</span>(<span class="c-keyword">mut</span> head, <span class="c-keyword">mut</span> first)</span><span class="line">	<span class="c-function">append</span>(<span class="c-keyword">mut</span> head, <span class="c-keyword">mut</span> second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">length</span>(@head))</span><span class="line">}</span></code></pre></div>
-<div class="output"><div class="label">Output</div><pre>2</pre></div>
-<p>The list stays correct only while <code>head</code>, <code>first</code> and <code>second</code> stay where they are. Moving any of them would leave the others pointing at the old place, and the compiler wouldn't notice.</p>
+	var n = 1
+	watch(@n, @n, n)
+}</textarea><pre><code><span class="line"><span class="c-function">watch</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">seen</span>: <span class="c-type">imm</span>[<span class="c-type">i32</span>], <span class="c-parameter">copied</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	*<span class="c-parameter">target</span> = <span class="c-literal">100</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, *<span class="c-parameter">target</span>, *<span class="c-parameter">seen</span>, <span class="c-parameter">copied</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> n = <span class="c-literal">1</span></span><span class="line">	<span class="c-function">watch</span>(@n, @n, n)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>100 100 1</pre></div>
+<p>A function that takes two pointers can't assume they point to different values.</p>
 </article>
-<nav class="pager"><a class="previous" href="borrows.html"><span>Previous</span>Borrows</a><a class="next" href="generics.html"><span>Next</span>Generics</a></nav>
+<nav class="pager"><a class="previous" href="ownership.html"><span>Previous</span>Ownership and destructors</a><a class="next" href="raw-memory.html"><span>Next</span>Raw memory</a></nav>
 </main>
 <aside class="toc">
-<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#addresses-and-dereferencing">Addresses and dereferencing</a></li><li class="level-2"><a href="#members-through-pointers">Members through pointers</a></li><li class="level-2"><a href="#null">Null</a></li><li class="level-2"><a href="#the-untyped-pointer-ptr">The untyped pointer ptr</a></li><li class="level-2"><a href="#pointer-arithmetic">Pointer arithmetic</a></li><li class="level-2"><a href="#comparing-pointers">Comparing pointers</a></li><li class="level-2"><a href="#converting-pointers">Converting pointers</a></li><li class="level-2"><a href="#allocating-memory">Allocating memory</a></li><li class="level-2"><a href="#values-with-destructors">Values with destructors</a></li><li class="level-2"><a href="#filling-undef-storage">Filling undef storage</a></li><li class="level-2"><a href="#sizeof-and-alignof">sizeOf and alignOf</a></li><li class="level-2"><a href="#what-isnt-checked">What isn&#x27;t checked</a></li></ul>
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#addresses-and-dereferencing">Addresses and dereferencing</a></li><li class="level-2"><a href="#read-only-pointers">Read-only pointers</a></li><li class="level-2"><a href="#pointer-parameters">Pointer parameters</a></li><li class="level-3"><a href="#replacing-the-callers-value">Replacing the caller&#x27;s value</a></li><li class="level-2"><a href="#members-through-pointers">Members through pointers</a></li><li class="level-2"><a href="#receivers">Receivers</a></li><li class="level-2"><a href="#null">Null</a></li><li class="level-2"><a href="#pointers-to-temporaries-and-constants">Pointers to temporaries and constants</a></li><li class="level-2"><a href="#pointers-and-ownership">Pointers and ownership</a></li><li class="level-2"><a href="#storing-and-returning-pointers">Storing and returning pointers</a></li><li class="level-2"><a href="#pointers-in-loops-and-patterns">Pointers in loops and patterns</a></li><li class="level-2"><a href="#pointers-in-function-types">Pointers in function types</a></li><li class="level-2"><a href="#comparing-pointers">Comparing pointers</a></li><li class="level-2"><a href="#evaluation-order">Evaluation order</a></li><li class="level-2"><a href="#what-isnt-checked">What isn&#x27;t checked</a></li></ul>
 </aside>
 </div>
 <div id="message"></div>

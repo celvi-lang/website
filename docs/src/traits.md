@@ -16,27 +16,27 @@ A [generic](generics.md) function can't call methods on a `T`, since most types 
 ~
 Shape: trait
 {
-	area: fun(imm self) -> f64
-	name: fun(imm self) -> cstr
+	area: fun(self) -> f64
+	name: fun(self) -> cstr
 }
 
 Circle: rec impl Shape
 {
 	radius: f64
 
-	area: fun(imm self) -> f64 => 3.14159 * self.radius * self.radius
-	name: fun(imm self) -> cstr => "circle"
+	area: fun(self) -> f64 => 3.14159 * self.radius * self.radius
+	name: fun(self) -> cstr => "circle"
 }
 
 Square: rec impl Shape
 {
 	side: f64
 
-	area: fun(imm self) -> f64 => self.side * self.side
-	name: fun(imm self) -> cstr => "square"
+	area: fun(self) -> f64 => self.side * self.side
+	name: fun(self) -> cstr => "square"
 }
 
-report[T: Shape]: fun(imm shape: T)
+report[T: Shape]: fun(shape: T)
 {
 	printf("%s %.2f\n", shape.name(), shape.area())
 }
@@ -67,17 +67,17 @@ A type implements a trait only by saying so. Having methods with the right names
 ~
 Shape: trait
 {
-	area: fun(imm self) -> f64
+	area: fun(self) -> f64
 }
 
 Point: rec
 {
 	x: f64
 
-	area: fun(imm self) -> f64 => 0.0
+	area: fun(self) -> f64 => 0.0
 }
 
-report[T: Shape]: fun(imm shape: T) => printf("%.2f\n", shape.area())
+report[T: Shape]: fun(shape: T) => printf("%.2f\n", shape.area())
 
 main: fun
 {
@@ -109,10 +109,10 @@ A property requirement is a standalone `get` or a `prop` with both accessors. A 
 ~
 Counter: trait
 {
-	count: get(imm self) -> i32
+	count: get(self) -> i32
 	limit: prop i32
 	{
-		get(imm self)
+		get(self)
 		set(mut self, value)
 	}
 	start: fun -> Self
@@ -124,10 +124,10 @@ Clicks: rec impl Counter
 	clicks: i32
 	cap: i32
 
-	count: get(imm self) -> i32 => self.clicks
+	count: get(self) -> i32 => self.clicks
 	limit: prop i32
 	{
-		get(imm self) => self.cap
+		get(self) => self.cap
 		set(mut self, value)
 		{
 			self.cap = value
@@ -205,7 +205,7 @@ Operator requirements are written like [operator members](operators.md). Built-i
 ~
 Sum: trait
 {
-	+: op(imm a: Self, imm b: Self) -> Self
+	+: op(a: Self, b: Self) -> Self
 	empty: fun -> Self
 }
 
@@ -227,10 +227,10 @@ Money: rec impl Sum
 	empty: fun -> Money => Money(0)
 }
 
-total[T: Sum + noref, const length: usize]: fun(imm values: array[T, length]) -> T
+total[T: Sum + copy, const length: usize]: fun(values: array[T, length]) -> T
 {
 	var sum = T.empty()
-	for imm value in values
+	for value in values
 		sum = sum + value
 
 	ret sum
@@ -239,7 +239,7 @@ total[T: Sum + noref, const length: usize]: fun(imm values: array[T, length]) ->
 main: fun
 {
 	val prices = [Money(250), Money(199)]
-	printf("%d %.2f %lld\n", total([1, 2, 3]), total([0.5, 0.25]), total(imm prices).cents)
+	printf("%d %.2f %lld\n", total([1, 2, 3]), total([0.5, 0.25]), total(prices).cents)
 }
 ```
 
@@ -247,7 +247,7 @@ main: fun
 6 0.75 449
 ```
 
-The `noref` bound matters here: for a `T` that could hold borrows, `sum + value` could borrow from `sum`, and `sum` couldn't then be reassigned with it. See [Generics](generics.md#noref).
+The `copy` bound lets the loop take each element out of the array as a value. See [Generics](generics.md#copy).
 
 A built-in operator also takes the place of a default body the trait gives for it. An implementation can't declare an operator a type already has built in:
 
@@ -256,7 +256,7 @@ A built-in operator also takes the place of a default body the trait gives for i
 ~
 Sum: trait
 {
-	+: op(imm a: Self, imm b: Self) -> Self
+	+: op(a: Self, b: Self) -> Self
 }
 
 i32: impl Sum
@@ -335,8 +335,8 @@ A requirement can have a body. Types that implement the trait get it as it is, o
 ~
 Greeter: trait
 {
-	name: fun(imm self) -> cstr
-	greet: fun(imm self) => printf("hello, %s%s\n", self.name(), mark())
+	name: fun(self) -> cstr
+	greet: fun(self) => printf("hello, %s%s\n", self.name(), mark())
 	mark: pvt fun -> cstr => "!"
 }
 
@@ -344,15 +344,15 @@ Dog: rec impl Greeter
 {
 	age: i32
 
-	name: fun(imm self) -> cstr => "dog"
+	name: fun(self) -> cstr => "dog"
 }
 
 Robot: rec impl Greeter
 {
 	serial: i32
 
-	name: fun(imm self) -> cstr => "robot"
-	greet: fun(imm self) => printf("GREETINGS, %s %d\n", self.name(), self.serial)
+	name: fun(self) -> cstr => "robot"
+	greet: fun(self) => printf("GREETINGS, %s %d\n", self.name(), self.serial)
 }
 
 main: fun
@@ -372,16 +372,16 @@ GREETINGS, robot 42
 ~
 Greeter: trait
 {
-	name: fun(imm self) -> cstr
+	name: fun(self) -> cstr
 	mark: pvt fun -> cstr => "!"
-	loud: pvt fun(imm self) -> cstr => self.name()
+	loud: pvt fun(self) -> cstr => self.name()
 }
 
 Dog: rec impl Greeter
 {
 	age: i32
 
-	name: fun(imm self) -> cstr => "dog"
+	name: fun(self) -> cstr => "dog"
 }
 
 main: fun
@@ -413,7 +413,7 @@ A type implements a trait in one of two places: in its own declaration, as in `C
 ~
 Show: trait
 {
-	show: fun(imm self)
+	show: fun(self)
 }
 
 Color: enum impl Show
@@ -421,7 +421,7 @@ Color: enum impl Show
 	red
 	green
 
-	show: fun(imm self)
+	show: fun(self)
 	{
 		match self
 		{
@@ -439,15 +439,15 @@ Point: rec
 
 Point: impl Show
 {
-	show: fun(imm self) => printf("(%d, %d)\n", self.x, self.y)
+	show: fun(self) => printf("(%d, %d)\n", self.x, self.y)
 }
 
 i32: impl Show
 {
-	show: fun(imm self) => printf("%d\n", self)
+	show: fun(self) => printf("%d\n", self)
 }
 
-print[T: Show]: fun(imm value: T) => value.show()
+print[T: Show]: fun(value: T) => value.show()
 
 main: fun
 {
@@ -465,7 +465,7 @@ green
 
 The trait's members become members of the type, so `Point(1, 2).show()` works outside generic code too. An `impl` block holds only the trait's members and `pvt` helpers, which only that block can use. It can't add fields, static fields, constructors or destructors.
 
-Members the type already has count toward the requirements, and an `impl` block only supplies the rest. A member that takes `self` by copy meets a requirement that takes `imm self`, when the type can be copied:
+Members the type already has count toward the requirements, and an `impl` block only supplies the rest. The receivers must match too, with one exception: an `own self` member meets a requirement with a plain `self` when the type can be copied. A trait that declares a member twice, once with `self` and once with `mut self`, needs both. Here `Square` already has `area`:
 
 ```cella
 ~ mod example
@@ -477,8 +477,8 @@ Members the type already has count toward the requirements, and an `impl` block 
 ~
 Shape: trait
 {
-	area: fun(imm self) -> f64
-	sides: fun(imm self) -> i32
+	area: fun(self) -> f64
+	sides: fun(self) -> i32
 }
 
 Square: rec
@@ -490,10 +490,10 @@ Square: rec
 
 Square: impl Shape
 {
-	sides: fun(imm self) -> i32 => 4
+	sides: fun(self) -> i32 => 4
 }
 
-measure[T: Shape]: fun(imm shape: T) -> f64 => shape.area() * f64(shape.sides())
+measure[T: Shape]: fun(shape: T) -> f64 => shape.area() * f64(shape.sides())
 
 main: fun
 {
@@ -512,31 +512,31 @@ A missing member, a member whose signature differs from the requirement, a trait
 ~
 Shape: trait
 {
-	area: fun(imm self) -> f64
-	sides: fun(imm self) -> i32
+	area: fun(self) -> f64
+	sides: fun(self) -> i32
 }
 
 Missing: rec impl Shape
 {
 	x: f64
 
-	area: fun(imm self) -> f64 => self.x
+	area: fun(self) -> f64 => self.x
 }
 
 Wrong: rec impl Shape
 {
 	x: f64
 
-	area: fun(imm self) -> i32 => 0
-	sides: fun(imm self) -> i32 => 0
+	area: fun(self) -> i32 => 0
+	sides: fun(self) -> i32 => 0
 }
 
 Twice: rec impl Shape + Shape
 {
 	x: f64
 
-	area: fun(imm self) -> f64 => self.x
-	sides: fun(imm self) -> i32 => 0
+	area: fun(self) -> f64 => self.x
+	sides: fun(self) -> i32 => 0
 }
 
 Point: rec
@@ -546,9 +546,9 @@ Point: rec
 
 Point: impl Shape
 {
-	area: fun(imm self) -> f64 => 0.0
-	sides: fun(imm self) -> i32 => 0
-	extra: fun(imm self) -> i32 => 1
+	area: fun(self) -> f64 => 0.0
+	sides: fun(self) -> i32 => 0
+	extra: fun(self) -> i32 => 1
 	y: f64
 }
 ~
@@ -590,7 +590,7 @@ mod shapes
 
 Shape: pub trait
 {
-	area: fun(imm self) -> f64
+	area: fun(self) -> f64
 }
 ```
 
@@ -603,12 +603,12 @@ Square: rec impl Shape
 {
 	side: f64
 
-	area: fun(imm self) -> f64 => self.side * self.side
+	area: fun(self) -> f64 => self.side * self.side
 }
 
 f64: impl Shape
 {
-	area: fun(imm self) -> f64 => self
+	area: fun(self) -> f64 => self
 }
 
 main: fun
@@ -624,7 +624,7 @@ Library projects are covered in [Modules and visibility](modules.md).
 
 ## Using traits in generic code
 
-A bound gives generic code every member of the trait: methods and properties on values, static functions and constants on the type parameter, operators, and constructors as `T(...)`. Several bounds are joined with `+`, and they mix with the other [constraints](generics.md#constraints), as in `[T: Sum + noref]`. Records and enums take bounds on their type parameters too, as in `Set[T: Hash + noref]: rec`.
+A bound gives generic code every member of the trait: methods and properties on values, static functions and constants on the type parameter, operators, and constructors as `T(...)`. Several bounds are joined with `+`, and they mix with the other [constraints](generics.md#constraints), as in `[T: Sum + copy]`. Records and enums take bounds on their type parameters too, as in `Set[T: Hash + copy]: rec`.
 
 Inside generic code, a type parameter meets a bound only if its own bounds include that trait or a trait that requires it (see [Traits that require other traits](#traits-that-require-other-traits)), or a [blanket implementation](#blanket-implementations) covers it.
 
@@ -644,13 +644,13 @@ When a type implements two traits with members of the same name, a call by that 
 ~
 Area: trait
 {
-	size: fun(imm self) -> f64
+	size: fun(self) -> f64
 	unit: fun -> cstr
 }
 
 Perimeter: trait
 {
-	size: fun(imm self) -> f64
+	size: fun(self) -> f64
 	unit: fun -> cstr
 }
 
@@ -661,24 +661,24 @@ Square: rec
 
 Square: impl Area
 {
-	size: fun(imm self) -> f64 => self.side * self.side
+	size: fun(self) -> f64 => self.side * self.side
 	unit: fun -> cstr => "m2"
 }
 
 Square: impl Perimeter
 {
-	size: fun(imm self) -> f64 => self.side * 4.0
+	size: fun(self) -> f64 => self.side * 4.0
 	unit: fun -> cstr => "m"
 }
 
-both[T: Area + Perimeter]: fun(imm shape: T) -> f64 => Area(shape).size() + Perimeter(shape).size()
+both[T: Area + Perimeter]: fun(shape: T) -> f64 => Area(shape).size() + Perimeter(shape).size()
 
 main: fun
 {
 	val s = Square(3.0)
 	printf("%.1f %s\n", Area(s).size(), Area(Square).unit())
 	printf("%.1f %s\n", Perimeter(s).size(), Perimeter(Square).unit())
-	printf("%.1f\n", both(imm s))
+	printf("%.1f\n", both(s))
 }
 ```
 
@@ -695,12 +695,12 @@ The pick works for properties too: with a property `count` in both traits, `Area
 ~
 Area: trait
 {
-	size: fun(imm self) -> f64
+	size: fun(self) -> f64
 }
 
 Perimeter: trait
 {
-	size: fun(imm self) -> f64
+	size: fun(self) -> f64
 }
 
 Square: rec
@@ -710,12 +710,12 @@ Square: rec
 
 Square: impl Area
 {
-	size: fun(imm self) -> f64 => self.side * self.side
+	size: fun(self) -> f64 => self.side * self.side
 }
 
 Square: impl Perimeter
 {
-	size: fun(imm self) -> f64 => self.side * 4.0
+	size: fun(self) -> f64 => self.side * 4.0
 }
 
 main: fun
@@ -783,7 +783,7 @@ Repeat[T: copy]: rec impl Iterator[T]
 	}
 }
 
-total[I: Iterator[i32]]: fun(mut items: I) -> i32
+total[I: Iterator[i32]]: fun(items: ptr[I]) -> i32
 {
 	var sum = 0
 	while items.next() is some(val value)
@@ -792,7 +792,7 @@ total[I: Iterator[i32]]: fun(mut items: I) -> i32
 	ret sum
 }
 
-count[T, I: Iterator[T]]: fun(mut items: I) -> i32
+count[T, I: Iterator[T]]: fun(items: ptr[I]) -> i32
 {
 	var n = 0
 	while items.next() is some(_)
@@ -806,7 +806,7 @@ main: fun
 	var steps = Countdown(4)
 	var more = Countdown(3)
 	var words = Repeat[cstr]("hi", 5)
-	printf("%d %d %d\n", total(mut steps), count(mut more), count(mut words))
+	printf("%d %d %d\n", total(@steps), count(@more), count(@words))
 }
 ```
 
@@ -849,7 +849,7 @@ A parameter like `count`'s `T` can also be declared inside the bound. A name in 
 ~ 	}
 ~ }
 ~
-first[I: Iterator[T]]: fun(mut items: I) -> Option[T] => items.next()
+first[I: Iterator[T]]: fun(items: ptr[I]) -> Option[T] => items.next()
 
 Skipping[I: Iterator[T]]: rec impl Iterator[T]
 {
@@ -865,7 +865,7 @@ Skipping[I: Iterator[T]]: rec impl Iterator[T]
 main: fun
 {
 	var steps = Countdown(3)
-	if first(mut steps) is some(val value)
+	if first(@steps) is some(val value)
 		printf("%d\n", value)
 
 	var skipping: Skipping[Countdown] = Skipping(Countdown(6))
@@ -895,7 +895,7 @@ A type can implement several instantiations of one trait, each with its own memb
 ~
 Write[T]: trait
 {
-	write: fun(mut self, imm value: T)
+	write: fun(mut self, value: T)
 }
 
 Console: rec impl Write[cstr] + Write[i32]
@@ -915,17 +915,17 @@ Console: rec impl Write[cstr] + Write[i32]
 	}
 }
 
-report[W: Write[cstr] + Write[i32]]: fun(mut out: W, score: i32)
+report[W: Write[cstr] + Write[i32]]: fun(out: ptr[W], score: i32)
 {
 	out.write("score: ")
-	out.write(imm score)
+	out.write(score)
 	out.write("\n")
 }
 
 main: fun
 {
 	var console = Console(0)
-	report(mut console, 42)
+	report(@console, 42)
 	printf("%d writes\n", console.written)
 }
 ```
@@ -993,7 +993,7 @@ Combine[Rhs = Self]: trait
 	combine: fun(self, other: Rhs) -> Self
 }
 
-describe: fun(imm value: dyn[Combine]) -> i32 => 0
+describe: fun(value: dyn[Combine]) -> i32 => 0
 ~
 ~ main: fun
 ~ {
@@ -1018,13 +1018,13 @@ describe: fun(imm value: dyn[Combine]) -> i32 => 0
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 Ord: trait req Eq
 {
-	<: op(imm a: Self, imm b: Self) -> bool
-	<=: op(imm a: Self, imm b: Self) -> bool => a < b || a == b
+	<: op(a: Self, b: Self) -> bool
+	<=: op(a: Self, b: Self) -> bool => a < b || a == b
 }
 
 Version: rec impl Ord
@@ -1038,19 +1038,19 @@ Version: rec impl Ord
 
 i32: impl Ord
 
-same[T: Eq]: fun(imm a: T, imm b: T) -> bool => a == b
+same[T: Eq]: fun(a: imm[T], b: imm[T]) -> bool => *a == *b
 
-within[T: Ord]: fun(imm value: T, imm low: T, imm high: T) -> bool => low <= value && value <= high
+within[T: Ord]: fun(value: T, low: T, high: T) -> bool => low <= value && value <= high
 
-isEdge[T: Ord]: fun(imm value: T, imm low: T, imm high: T) -> bool => same(imm value, imm low) || value == high
+isEdge[T: Ord]: fun(value: imm[T], low: imm[T], high: imm[T]) -> bool => same(value, low) || *value == *high
 
 main: fun
 {
 	val low = Version(1, 0)
 	val high = Version(2, 0)
 	val current = Version(1, 5)
-	printf("%d %d\n", within(imm current, imm low, imm high), within(12, 1, 9))
-	printf("%d %d\n", isEdge(imm low, imm low, imm high), same(imm current, imm low))
+	printf("%d %d\n", within(current, low, high), within(12, 1, 9))
+	printf("%d %d\n", isEdge(@low, @low, @high), same(@current, @low))
 }
 ```
 
@@ -1059,6 +1059,8 @@ main: fun
 1 0
 ```
 
+`isEdge` uses `value` twice, and a `T` that can't be copied would move into `same` at the first use. So both functions take pointers and compare what they point to.
+
 Implementing `Ord` implements `Eq` too, when the type doesn't have it yet, so `Version: rec impl Ord` is enough, and the same declaration or block holds the members of both. Naming `Eq` as well, as in `rec impl Ord + Eq`, gets the hint "Redundant 'Eq'". Requirements chain: a trait that requires `Ord` requires `Eq` too. A trait can require several, as in `req Eq + Hash`, and a trait can't require itself, directly or through others:
 
 ```cella error
@@ -1066,12 +1068,12 @@ Implementing `Ord` implements `Eq` too, when the type doesn't have it yet, so `V
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 Ord: trait req Eq
 {
-	<: op(imm a: Self, imm b: Self) -> bool
+	<: op(a: Self, b: Self) -> bool
 }
 
 Plain: rec impl Ord
@@ -1111,21 +1113,21 @@ A trait can give a default body to a member of a trait it requires, by declaring
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 Ranked: trait req Eq
 {
-	rank: fun(imm self) -> i32
+	rank: fun(self) -> i32
 
-	==: op(imm a: Self, imm b: Self) -> bool => a.rank() == b.rank()
+	==: op(a: Self, b: Self) -> bool => a.rank() == b.rank()
 }
 
 Card: rec impl Ranked
 {
 	value: i32
 
-	rank: fun(imm self) -> i32 => self.value
+	rank: fun(self) -> i32 => self.value
 }
 
 Tile: rec impl Ranked
@@ -1133,11 +1135,11 @@ Tile: rec impl Ranked
 	value: i32
 	color: i32
 
-	rank: fun(imm self) -> i32 => self.value
+	rank: fun(self) -> i32 => self.value
 	==: op(a: Tile, b: Tile) -> bool => a.value == b.value && a.color == b.color
 }
 
-same[T: Eq]: fun(imm a: T, imm b: T) -> bool => a == b
+same[T: Eq]: fun(a: T, b: T) -> bool => a == b
 
 main: fun
 {
@@ -1158,29 +1160,29 @@ The redeclared member is still `Eq`'s `==`, not a second one, so `same` and ever
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 Ranked: trait req Eq
 {
-	rank: fun(imm self) -> i32
+	rank: fun(self) -> i32
 
-	==: op(imm a: Self, imm b: Self) -> bool => a.rank() == b.rank()
+	==: op(a: Self, b: Self) -> bool => a.rank() == b.rank()
 }
 
 Sized: trait req Eq
 {
-	size: fun(imm self) -> i32
+	size: fun(self) -> i32
 
-	==: op(imm a: Self, imm b: Self) -> bool => a.size() == b.size()
+	==: op(a: Self, b: Self) -> bool => a.size() == b.size()
 }
 
 Crate: rec impl Ranked + Sized
 {
 	value: i32
 
-	rank: fun(imm self) -> i32 => self.value
-	size: fun(imm self) -> i32 => self.value
+	rank: fun(self) -> i32 => self.value
+	size: fun(self) -> i32 => self.value
 }
 ~
 ~ main: fun
@@ -1203,13 +1205,13 @@ Declaring the member again without a body changes nothing, and it gets the hint 
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
-	!=: op(imm a: Self, imm b: Self) -> bool => !(a == b)
+	==: op(a: Self, b: Self) -> bool
+	!=: op(a: Self, b: Self) -> bool => !(a == b)
 }
 
 Fast: trait req Eq
 {
-	!=: req op(imm a: Self, imm b: Self) -> bool
+	!=: req op(a: Self, b: Self) -> bool
 }
 
 Point: rec impl Fast
@@ -1390,22 +1392,22 @@ A blanket implementation implements a trait for every type at once. It's written
 ~
 Describe: trait
 {
-	describe: fun(imm self) -> cstr
+	describe: fun(self) -> cstr
 }
 
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 [T]: impl Describe
 {
-	describe: fun(imm self) -> cstr => "something"
+	describe: fun(self) -> cstr => "something"
 }
 
 [T: Eq]: impl Describe
 {
-	describe: fun(imm self) -> cstr => "comparable"
+	describe: fun(self) -> cstr => "comparable"
 }
 
 i32: impl Eq
@@ -1419,16 +1421,16 @@ Named: rec impl Describe
 {
 	value: i32
 
-	describe: fun(imm self) -> cstr => "named"
+	describe: fun(self) -> cstr => "named"
 }
 
-show[T]: fun(imm value: T) => printf("%s\n", value.describe())
+show[T]: fun(value: T) => printf("%s\n", value.describe())
 
 main: fun
 {
 	val number: i32 = 1
 	val ratio = 2.5
-	show(imm number)
+	show(number)
 	show(Plain(2))
 	show(Named(3))
 	printf("%s\n", ratio.describe())
@@ -1451,32 +1453,32 @@ A blanket body is checked once, like any generic body, so it can only use what i
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 Show: trait
 {
-	show: fun(imm self) -> cstr
+	show: fun(self) -> cstr
 }
 
 Describe: trait
 {
-	describe: fun(imm self) -> cstr
+	describe: fun(self) -> cstr
 }
 
 [T: Eq]: impl Describe
 {
-	describe: fun(imm self) -> cstr => "comparable"
+	describe: fun(self) -> cstr => "comparable"
 }
 
 [T: Show]: impl Describe
 {
-	describe: fun(imm self) -> cstr => "shown"
+	describe: fun(self) -> cstr => "shown"
 }
 
 [T, U]: impl Show
 {
-	show: fun(imm self) -> cstr => "two"
+	show: fun(self) -> cstr => "two"
 }
 ~
 ~ main: fun
@@ -1506,7 +1508,7 @@ An `impl` block with no trait adds members to a type declared somewhere else: a 
 ~
 i32: impl
 {
-	clamp: fun(imm self, low: i32, high: i32) -> i32
+	clamp: fun(self, low: i32, high: i32) -> i32
 	{
 		if self < low
 			ret low
@@ -1516,13 +1518,13 @@ i32: impl
 		ret self
 	}
 
-	isEven: get(imm self) -> bool => self % 2 == 0
+	isEven: get(self) -> bool => self % 2 == 0
 	parse: fun(digit: u8) -> i32 => i32(digit) - 48
 }
 
 [T]: impl
 {
-	byteSize: fun(imm self) -> usize => sizeOf(T)
+	byteSize: fun(self) -> usize => sizeOf(T)
 }
 
 main: fun
@@ -1558,7 +1560,7 @@ use geometry.Point
 
 Point: impl
 {
-	lengthSquared: fun(imm self) -> i32 => self.x * self.x + self.y * self.y
+	lengthSquared: fun(self) -> i32 => self.x * self.x + self.y * self.y
 	+: op(a: Point, b: Point) -> Point => Point(a.x + b.x, a.y + b.y)
 }
 ```
@@ -1592,7 +1594,7 @@ mod mathx
 
 i32: impl
 {
-	doubled: fun(imm self) -> i32 => self * 2
+	doubled: fun(self) -> i32 => self * 2
 }
 ```
 
@@ -1612,13 +1614,13 @@ Type 'i32' has no member 'doubled'
 
 Each member follows the visibility rules for top-level declarations: `pvt` keeps it to its file, `mod` to its module, no keyword to the project, and `pub` exports it from a library (see [Modules and visibility](modules.md)). A word before `impl`, as in `i32: mod impl { ... }`, applies to every member of the block.
 
-When a type's own member and an extension have the same signature, the type's member is used; extensions with other signatures overload it. Two imported extensions with the same signature make a call ambiguous, so a file can avoid a clash by not importing one of them.
+When a type's own member and an extension have the same signature, the type's member is used; extensions with other signatures overload it. Two imported extensions with the same signature make a call ambiguous, so a file can avoid a clash by not importing one of them. An extension constant never hides a [trait's constant](#trait-constants), or the other way around: when a type has both under one name, using it is the error "Reference to 'limit' is ambiguous".
 
 In the type's own module, an `impl` block without a trait isn't an extension: it adds members under extra bounds, as [Generics](generics.md) describes, and a block that adds no bounds is an error.
 
 ## Trait constants
 
-A trait can require constants. `bits: const u32` is a requirement every implementation must give a value, and `bytes: const u32 = bits / 8` is a default that an implementation may replace. A constant is read through a type, as in `i32.bits` or `T.bits`, or by its bare name inside the trait and its implementations. It folds to a constant for each type, so `T.bytes` can size an array:
+A trait can require constants. `bits: const u32` is a requirement every implementation must give a value, and `bytes: const u32 = bits / 8` is a default that an implementation may replace. A constant is read through a type, as in `Wide.bits` or `T.bits`, or by its bare name inside the trait and its implementations. It folds to a constant for each type, so `T.bytes` can size an array:
 
 ```cella
 ~ mod example
@@ -1671,7 +1673,7 @@ main: fun
 	describe[u8]()
 	describe[Wide]()
 	val four = toBytes[i32](10)
-	printf("%u %zu %zu\n", i32.bytes, four.length, toBytes[Wide](0).length)
+	printf("%u %zu %zu\n", Wide.bytes, four.length, toBytes[Wide](0).length)
 }
 ```
 
@@ -1679,7 +1681,7 @@ main: fun
 32 bits, 4 bytes, signed 1
 8 bits, 1 bytes, signed 0
 128 bits, 16 bytes, signed 0
-4 4 16
+16 4 16
 ```
 
 Trait constants are always `const`, and an implementation's constant must have the requirement's type. In a generic argument, `T.bytes` must stand alone, like a [value parameter](generics.md#value-parameters):

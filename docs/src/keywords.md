@@ -26,8 +26,8 @@ main: fun
 | `true`, `false` | The two `bool` values. | [Bool, char and strings](text.md) |
 | `null` | The null pointer, for `ptr`, `ptr[T]` and `cstr`; `T: null` constrains a type parameter. | [Pointers](pointers.md#null), [Generics](generics.md#null) |
 | `undef` | A value left uninitialized on purpose: `var buffer: array[u8, 64] = undef`. | [Variables](variables.md#undef) |
-| `sizeOf` | The size of a type or value in bytes, as a `usize`. | [Pointers](pointers.md#sizeof-and-alignof) |
-| `alignOf` | The alignment of a type or value in bytes, as a `usize`. | [Pointers](pointers.md#sizeof-and-alignof) |
+| `sizeOf` | The size of a type or value in bytes, as a `usize`. | [Pointers](raw-memory.md#sizeof-and-alignof) |
+| `alignOf` | The alignment of a type or value in bytes, as a `usize`. | [Pointers](raw-memory.md#sizeof-and-alignof) |
 | `nameOf` | The name of a declaration as a string: `nameOf(Point)`. | [Bool, char and strings](text.md#nameof) |
 | `self` | The value a method was called on. | [Methods](methods.md) |
 
@@ -42,7 +42,6 @@ main: fun
 | `new` | Names constructors (`new: op(...)`) and explicit conversions (`new: op(self) -> T`); `T: new(...)` constrains a type parameter. | [Records](records.md), [Conversions](conversions.md) |
 | `drop` | Names destructors (`drop: op`), destroys a value early (`drop x`, `drop *p`); `T: drop` constrains a type parameter. | [Ownership](ownership.md) |
 | `default` | Restores zeroed construction (`new: op() = default`); `T: default` constrains a type parameter. | [Records](records.md), [Generics](generics.md) |
-| `ref` | Declares a record that holds borrows (`ref rec`) and names function types that may borrow (`ref fun[...]`). | [Borrows](borrows.md), [Closures](closures.md) |
 
 ### Control flow
 
@@ -53,22 +52,23 @@ main: fun
 | `do` | Runs a body once before checking its `while` condition. | [Control flow](control-flow.md) |
 | `loop` | Loops until a `break`. | [Control flow](control-flow.md) |
 | `for` | Loops over a range, an array or a type with loop operators; `for: op` declares a loop operator. | [Control flow](control-flow.md), [Operators](operators.md) |
-| `in` | Separates a `for` loop's variable from what it walks; `in: op` declares a loop operator. | [Control flow](control-flow.md), [Operators](operators.md) |
+| `in` | Separates a `for` loop's variable from what it walks, as in `for x in xs` and `for @x in xs`; `in: op` declares a loop operator. | [Control flow](control-flow.md), [Operators](operators.md) |
 | `break` | Leaves a loop, optionally a labeled one. | [Control flow](control-flow.md) |
 | `cont` | Starts a loop's next iteration, optionally a labeled one. | [Control flow](control-flow.md) |
+| `defer` | Runs a statement when the enclosing block ends, however it ends. | [Control flow](control-flow.md#defer) |
 | `ret` | Returns from a function, with or without a value. | [Functions](functions.md) |
 | `match` | Picks an arm by matching a value against patterns. | [Pattern matching](pattern-matching.md) |
 | `is` | Tests a value against a pattern: `shape is circle(_)`. | [Pattern matching](pattern-matching.md#the-is-operator) |
 | `when` | Compiles code only when a flag condition holds. | [Conditional compilation](conditional-compilation.md) |
 | `panic` | Stops the program with a message: `panic "bad index"`; `panic: op` declares a module's panic operator. | [Checks and panics](panics.md#panicking-on-purpose) |
 
-### Modes and memory
+### Memory
 
 | Keyword | Meaning | Chapter |
 | --- | --- | --- |
-| `imm` | Borrows without writing: `imm` parameters and arguments, `imm[T]` borrow types, `for imm x in xs`. | [Parameter modes](parameter-modes.md), [Borrows](borrows.md) |
-| `mut` | Borrows for writing: `mut` parameters and arguments, `mut[T]` borrow types, `for mut x in xs`, `match mut`. | [Parameter modes](parameter-modes.md), [Borrows](borrows.md) |
-| `own` | Moves a value where a plain use wouldn't (`own *p`, `own slot` out of a `mut` parameter, `own self.field`), and declares types whose values only move (`own rec`, `own enum`) and closures that own their captures (`own fun`). | [Ownership](ownership.md), [Pointers](pointers.md) |
+| `imm` | Names read-only pointer types: `imm[T]`, and plain `imm` for memory of no particular type. | [Pointers](pointers.md#read-only-pointers) |
+| `mut` | Marks a receiver that can be changed, as in `heal: fun(mut self)`, and the left side of a compound assignment operator. | [Methods](methods.md#receivers), [Operators](operators.md#compound-assignment) |
+| `own` | Declares types whose values only move (`own rec`, `own enum`), marks a receiver that takes the value (`own self`), and moves a value where a plain use wouldn't (`own *p`, `own self.field`). | [Ownership](ownership.md), [Methods](methods.md#consuming-the-value) |
 | `dyn` | Names trait object types: `dyn[Shape]`. | [Trait objects](trait-objects.md) |
 | `atomic` | Starts an atomic load, store, update or fence; `T: atomic` constrains a type parameter. | [Atomics](atomics.md) |
 
@@ -114,7 +114,6 @@ main: fun
 | `prop` | Declares a property with `get` and `set` accessors. | [Methods](methods.md#properties) |
 | `get`, `set` | Declare property accessors; `pvt set` and `mod set` limit who can write a field. | [Methods](methods.md) |
 | `copy` | Constrains a type parameter to types that can be copied: `T: copy`. | [Generics](generics.md) |
-| `noref` | Constrains a type parameter to types that hold no borrows: `T: noref`. | [Generics](generics.md) |
 
 ## Memory orderings
 

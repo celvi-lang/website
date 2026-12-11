@@ -102,7 +102,6 @@ Point: rec
 
 	+: op(a: i32, b: i32) -> i32 => a + b
 	/: op(self, other: Point) -> Point => other
-	*: op(mut a: Point, b: Point) -> Point => b
 	!=: op(a: Point) -> bool => true
 }
 
@@ -114,7 +113,6 @@ main: fun
 ```errors
 '+' operators need a 'Point' parameter
 Cannot take 'self' in '/' operators
-Cannot take 'mut' parameters in '*' operators
 '!=' operators need two parameters
 ```
 
@@ -181,7 +179,7 @@ main: fun
 245 0 8
 ```
 
-`-` and `+` can be declared both ways: with `self` as unary operators and with two parameters as binary ones. `~` is only unary. The receiver can be `self` or `imm self`, but not `mut self`: a unary operator gives a new value and leaves its operand as it was.
+`-` and `+` can be declared both ways: with `self` as unary operators and with two parameters as binary ones. `~` is only unary. The receiver is `self`, or `own self` to take the operand over, but not `mut self`: a unary operator gives a new value and leaves its operand as it was.
 
 Some operators can't be declared at all: `!`, `&&`, `||`, `=` and `.`.
 
@@ -246,7 +244,7 @@ main: fun
 17 1
 ```
 
-Every compound form of the binary operators can be declared: `+=`, `-=`, `*=`, `/=`, `%=`, `+%=`, `-%=`, `*%=`, `&=`, `|=`, `^=`, `<<=`, `>>=`, `<<<=` and `>>>=`. Since the operator borrows its left side mutably, that side must be something that can change, such as a `var`:
+Every compound form of the binary operators can be declared: `+=`, `-=`, `*=`, `/=`, `%=`, `+%=`, `-%=`, `*%=`, `&=`, `|=`, `^=`, `<<=`, `>>=`, `<<<=` and `>>>=`. The operator changes its left side, so that side must be something that can change, such as a `var`:
 
 ```cella error
 ~ mod example
@@ -272,7 +270,7 @@ main: fun
 Cannot take 'self' in '-=' operators
 '*=' operators need one parameter
 Cannot return values from '/=' operators
-Cannot mutably borrow values
+Cannot modify values
 ```
 
 ## Nothing is derived
@@ -344,9 +342,9 @@ main: fun
 1 1
 ```
 
-## Operands and parameter modes
+## Operands aren't moved
 
-An operand without a mode is taken by value, as for any parameter (see [Parameter modes](parameter-modes.md)): a copy, or the value itself for a type that can't be copied. Such a type usually takes its operands with `imm` to borrow them. Operands carry no marks, so `a + b` borrows or moves each operand as the operator's declaration says:
+An operator's parameters look like any others, but they work like a method's `self`: each one stands for the operand itself, which the operator can read and can't change or move. So `a + b` never uses up `a` or `b`, even for a type that can't be copied, and no `@` is written:
 
 ```cella
 ~ mod example
@@ -360,8 +358,8 @@ Text: own rec
 {
 	id: i32
 
-	+: op(imm a: Text, imm b: Text) -> Text => Text(a.id * 10 + b.id)
-	-: op(a: Text, imm b: Text) -> Text => Text(a.id - b.id)
+	+: op(a: Text, b: Text) -> Text => Text(a.id * 10 + b.id)
+	-: op(a: Text, b: Text) -> Text => Text(a.id - b.id)
 
 	drop: op
 	{
@@ -380,18 +378,20 @@ main: fun
 ```
 
 ```output
-drop 12
 result 10
 drop 10
+drop 12
 drop 2
 drop 1
 ```
 
-`c - b` hands `c` to the operator, which drops it when it returns, and `c` can't be used afterwards. A compound assignment's parameter takes modes the same way, except `mut`.
+All four values are destroyed at the end of `main`. Inside the operator, assigning to an operand is the error "Cannot reassign read-only parameters", and moving one is "Cannot move read-only parameters".
+
+An operator is chosen by the types of its operands. A pointer is a type of its own, so with `p` and `q` pointing to `Text` values, `p == q` compares the two addresses, and `*p == *q` calls `Text`'s `==`.
 
 ## Calling an operator through its type
 
-`Type.op(...)` calls an operator like a static function. The operands are the arguments, receiver first, and a compound assignment's left side is passed with `mut`:
+`Type.op(...)` calls an operator like a static function. The operands are the arguments, receiver first, written without `@`, as they are around the operator:
 
 ```cella
 ~ mod example
@@ -419,7 +419,7 @@ main: fun
 	var p = Point(3)
 	val negated = Point.-(p)
 	val difference = Point.-(p, Point(1))
-	Point.+=(mut p, Point(10))
+	Point.+=(p, Point(10))
 	printf("%d %d %d\n", negated.x, difference.x, p.x)
 }
 ```
@@ -442,7 +442,7 @@ main: fun
 {
 	val small: i8 = 100
 	var total = 7
-	i32.+=(mut total, 3)
+	i32.+=(total, 3)
 	printf("%d %d %d %.1f\n", i32.+(1, 2), i32.+(small, small), total, f64.*(1.5, 2.0))
 }
 ```
@@ -652,7 +652,7 @@ Generics are covered in [Generics](generics.md).
 
 ## Indexers
 
-An indexer makes `value[i]` work on a type. It's an operator named `[]`, and it usually comes as a pair: one with `imm self` that lends the element for reading, and one with `mut self` that lends it for writing.
+An indexer makes `value[i]` work on a type. It's an operator named `[]` that returns a pointer to the element, and it usually comes as a pair: one with `self` for reading, and one with `mut self` for writing.
 
 ```cella
 ~ mod example
@@ -666,13 +666,13 @@ Scores: rec
 {
 	values: array[i32, 3]
 
-	[]: op(imm self, i: usize) -> imm[i32] => imm self.values[i]
-	[]: op(mut self, i: usize) -> mut[i32] => mut self.values[i]
+	[]: op(self, i: usize) -> imm[i32] => @self.values[i]
+	[]: op(mut self, i: usize) -> ptr[i32] => @self.values[i]
 }
 
-addTen: fun(mut value: i32)
+addTen: fun(value: ptr[i32])
 {
-	value += 10
+	*value += 10
 }
 
 main: fun
@@ -681,7 +681,7 @@ main: fun
 	scores[0] = 5
 	scores[1] = scores[0] * 2
 	scores[2] += 7
-	addTen(mut scores[2])
+	addTen(@scores[2])
 	printf("%d %d %d\n", scores[0], scores[1], scores[2])
 }
 ```
@@ -690,11 +690,11 @@ main: fun
 5 10 17
 ```
 
-The read-only indexer returns `imm[T]` and the writable one `mut[T]`, borrows of the element (see [Borrows](borrows.md)). `scores[i]` then works like an array element: it can be read, assigned, changed with `+=`, passed as `mut scores[i]`, and used with `.` to reach the element's fields and methods.
+The read-only indexer returns an `imm[T]` and the writable one a `ptr[T]` ([Pointers](pointers.md)). `scores[i]` stands for the place the pointer points to, so no `*` is written, and it works like an array element: it can be read, assigned, changed with `+=`, passed on as `@scores[i]`, and used with `.` to reach the element's fields and methods.
 
 ### Which indexer a use picks
 
-The compiler picks the indexer from how the element is used. Reading the element, borrowing it with `imm` or calling a method on it that doesn't change it uses the `imm self` indexer. Assigning to it, changing it with a compound assignment, passing it as `mut`, assigning to one of its fields or calling a `mut self` method on it uses the `mut self` indexer:
+The compiler picks the indexer from how the element is used. Reading the element or calling a method on it that doesn't change it uses the `self` indexer. Assigning to it, changing it with a compound assignment, assigning to one of its fields or calling a `mut self` method on it uses the `mut self` indexer. So does taking its address with `@`, when the value being indexed can change:
 
 ```cella
 ~ mod example
@@ -708,16 +708,16 @@ Logged: rec
 {
 	values: array[i32, 2]
 
-	[]: op(imm self, i: usize) -> imm[i32]
+	[]: op(self, i: usize) -> imm[i32]
 	{
 		printf("read ")
-		ret imm self.values[i]
+		ret @self.values[i]
 	}
 
-	[]: op(mut self, i: usize) -> mut[i32]
+	[]: op(mut self, i: usize) -> ptr[i32]
 	{
 		printf("write ")
-		ret mut self.values[i]
+		ret @self.values[i]
 	}
 }
 
@@ -727,8 +727,8 @@ main: fun
 	val a = logged[0]
 	logged[0] = 3
 	logged[1] += 4
-	val b = imm logged[1]
-	printf("\n%d %d\n", a, i32(b))
+	val b = logged[1]
+	printf("\n%d %d\n", a, b)
 }
 ```
 
@@ -746,14 +746,14 @@ Readings: rec
 {
 	values: array[i32, 2]
 
-	[]: op(imm self, i: usize) -> imm[i32] => imm self.values[i]
+	[]: op(self, i: usize) -> imm[i32] => @self.values[i]
 }
 
 Slots: rec
 {
 	values: array[i32, 2]
 
-	[]: op(mut self, i: usize) -> mut[i32] => mut self.values[i]
+	[]: op(mut self, i: usize) -> ptr[i32] => @self.values[i]
 }
 
 main: fun
@@ -766,7 +766,7 @@ main: fun
 ```
 
 ```errors
-'Readings' has no writable '[]'
+Cannot write through read-only pointers
 'Slots' has no read-only '[]'
 ```
 
@@ -779,8 +779,8 @@ Scores: rec
 {
 	values: array[i32, 3]
 
-	[]: op(imm self, i: usize) -> imm[i32] => imm self.values[i]
-	[]: pvt op(mut self, i: usize) -> mut[i32] => mut self.values[i]
+	[]: op(self, i: usize) -> imm[i32] => @self.values[i]
+	[]: pvt op(mut self, i: usize) -> ptr[i32] => @self.values[i]
 
 	reset: fun(mut self, i: usize)
 	{
@@ -802,7 +802,7 @@ main: fun
 
 ### Indexers that return values
 
-The read-only indexer can return the element by value instead of lending it. This is how a type gives out elements that aren't stored anywhere, such as single bits:
+The read-only indexer can return a value instead of a pointer. This is how a type gives out elements that aren't stored anywhere, such as single bits:
 
 ```cella
 ~ mod example
@@ -830,7 +830,7 @@ main: fun
 0 1 0 1
 ```
 
-A value that an indexer returns isn't stored in the type, so it can't be assigned, borrowed or changed:
+A value that an indexer returns isn't stored in the type, so it can't be assigned or changed, and it has no address:
 
 ```cella error
 ~ mod example
@@ -842,22 +842,22 @@ Bits: rec
 	[]: op(self, i: usize) -> bool => ((self.word >> u64(i)) & 1) != 0
 }
 
-flip: fun(mut value: bool)
+flip: fun(value: ptr[bool])
 {
-	value = !value
+	*value = !*value
 }
 
 main: fun
 {
 	var bits = Bits(5)
 	bits[0] = true
-	flip(mut bits[1])
+	flip(@bits[1])
 }
 ```
 
 ```errors
 Cannot assign to unstored values
-Cannot mutably borrow unstored values
+Cannot take the address of unstored values
 ```
 
 A by-value indexer can be paired with a writable one, which handles every write while the by-value one handles reads.
@@ -878,8 +878,8 @@ Matrix: rec
 {
 	cells: array[f64, 4]
 
-	[]: op(imm self, row: usize, column: usize) -> imm[f64] => imm self.cells[row * 2 + column]
-	[]: op(mut self, row: usize, column: usize) -> mut[f64] => mut self.cells[row * 2 + column]
+	[]: op(self, row: usize, column: usize) -> imm[f64] => @self.cells[row * 2 + column]
+	[]: op(mut self, row: usize, column: usize) -> ptr[f64] => @self.cells[row * 2 + column]
 }
 
 Color: enum
@@ -894,7 +894,7 @@ Table: rec
 	values: array[i32, 3]
 
 	[]: op(self, color: Color) -> i32 => self.values[usize(color)]
-	[]: op(mut self, color: Color) -> mut[i32] => mut self.values[usize(color)]
+	[]: op(mut self, color: Color) -> ptr[i32] => @self.values[usize(color)]
 }
 
 main: fun
@@ -920,7 +920,7 @@ A bare case name like `green` works as an index because the parameter expects a 
 
 ### Indexer rules
 
-An indexer needs a receiver and at least one parameter, and none of its parameters can be `mut`. A type has at most one read-only and one writable indexer, and the two must take the same parameters and give the same element type. The read-only one takes `self` or `imm self` and returns `imm[T]` or `T`; the writable one takes `mut self` and returns `mut[T]`:
+An indexer needs a receiver and at least one parameter. A type has at most one indexer with `self` and one with `mut self`, and the two must take the same parameters and give the same element type. The one with `mut self` returns a `ptr[T]`. The one with `self` returns an `imm[T]` or a `T`, or a `ptr[T]` when the elements aren't part of the value itself, as in a window onto an array that lives elsewhere:
 
 ```cella error
 ~ mod example
@@ -929,16 +929,16 @@ Grid: rec
 {
 	cells: array[i32, 4]
 
-	[]: op(self, i: usize) -> imm[i32] => imm self.cells[i]
-	[]: op(self, row: usize, column: usize) -> imm[i32] => imm self.cells[row * 2 + column]
+	[]: op(self, i: usize) -> imm[i32] => @self.cells[i]
+	[]: op(self, row: usize, column: usize) -> imm[i32] => @self.cells[row * 2 + column]
 }
 
 Mixed: rec
 {
 	cells: array[i32, 4]
 
-	[]: op(imm self, i: usize) -> imm[i32] => imm self.cells[i]
-	[]: op(mut self, i: isize) -> mut[i32] => mut self.cells[0]
+	[]: op(self, i: usize) -> imm[i32] => @self.cells[i]
+	[]: op(mut self, i: isize) -> ptr[i32] => @self.cells[0]
 }
 
 Wrong: rec
@@ -972,7 +972,7 @@ Grid: rec
 {
 	cells: array[i32, 4]
 
-	[]: op(imm self, row: usize, column: usize) -> imm[i32] => imm self.cells[row * 2 + column]
+	[]: op(self, row: usize, column: usize) -> imm[i32] => @self.cells[row * 2 + column]
 }
 
 main: fun
@@ -988,7 +988,7 @@ Indexing 'Grid' takes 2 arguments
 
 ## The dereference operator
 
-A type that holds a pointer to a value can make `*` reach that value. The operator is `*` with a receiver and no parameters. Like indexers, it comes as a read-only form with `imm self` returning `imm[T]` and a writable form with `mut self` returning `mut[T]`:
+A type that holds a pointer to a value can make `*` reach that value. The operator is `*` with a receiver and no parameters. Like indexers, it comes as a read-only form with `self` returning `imm[T]` and a writable form with `mut self` returning `ptr[T]`:
 
 ```cella
 ~ mod example
@@ -1017,8 +1017,8 @@ EnemyBox: own rec
 		*self.pointer = enemy
 	}
 
-	*: op(imm self) -> imm[Enemy] => imm *self.pointer
-	*: op(mut self) -> mut[Enemy] => mut *self.pointer
+	*: op(self) -> imm[Enemy] => self.pointer
+	*: op(mut self) -> ptr[Enemy] => self.pointer
 
 	drop: op
 	{
@@ -1041,7 +1041,7 @@ main: fun
 45
 ```
 
-The use picks the form the same way as for indexers: reads take the `imm self` one, and writes, `mut` borrows and `mut self` calls take the `mut self` one. A read-only `*` can also return its target by value, as in `*: op(imm self) -> i32`.
+The use picks the form the same way as for indexers: reads take the `self` one, and writes and `mut self` calls take the `mut self` one. A read-only `*` can also return its target by value, as in `*: op(self) -> i32`, or a `ptr[T]` when the target isn't part of the value.
 
 ### `.` looks through `*`
 
@@ -1076,10 +1076,10 @@ EnemyBox: own rec
 		*self.pointer = enemy
 	}
 
-	*: op(imm self) -> imm[Enemy] => imm *self.pointer
-	*: op(mut self) -> mut[Enemy] => mut *self.pointer
+	*: op(self) -> imm[Enemy] => self.pointer
+	*: op(mut self) -> ptr[Enemy] => self.pointer
 
-	describe: fun(imm self) => printf("box\n")
+	describe: fun(self) => printf("box\n")
 
 	drop: op
 	{
@@ -1108,7 +1108,7 @@ The type's own members come first: `boxed.describe()` calls `EnemyBox.describe`,
 
 ### Dereference rules
 
-`*` takes a receiver and no other parameters, and a `self` receiver needs a type that copies. A type has at most one form of each kind, and both must give the same target type:
+`*` takes a receiver and no other parameters. A type has at most one form of each kind, and both must give the same target type:
 
 ```cella error
 ~ mod example
@@ -1118,7 +1118,7 @@ Holder: rec
 	pointer: req ptr[i32]
 	count: i64
 
-	*: op(self, index: i32) -> imm[i32] => imm *self.pointer
+	*: op(self, index: i32) -> imm[i32] => self.pointer
 }
 
 Mixed: rec
@@ -1126,15 +1126,8 @@ Mixed: rec
 	pointer: req ptr[i32]
 	count: i64
 
-	*: op(imm self) -> imm[i32] => imm *self.pointer
-	*: op(mut self) -> mut[i64] => mut self.count
-}
-
-Swapped: rec
-{
-	pointer: req ptr[i32]
-
-	*: op(self) -> mut[i32] => mut *self.pointer
+	*: op(self) -> imm[i32] => self.pointer
+	*: op(mut self) -> ptr[i64] => @self.count
 }
 
 main: fun
@@ -1146,7 +1139,6 @@ main: fun
 Cannot take parameters in '*' operators with 'self'
 Cannot declare '*' operators with different target types
 Cannot declare '*' operators with different target types
-Cannot return 'mut[i32]' from '*' with 'self'
 ```
 
 ## Custom `for` loops
@@ -1171,7 +1163,7 @@ Countdown: rec
 		ret self.left >= 0
 	}
 
-	*: op(imm self) -> imm[i32] => imm self.left
+	*: op(self) -> i32 => self.left
 }
 
 main: fun
@@ -1191,7 +1183,7 @@ main: fun
 
 ### Stepping a cursor in place
 
-A cursor in a variable is copied into the loop, like an argument, so the variable doesn't change. `for x in mut c` steps the variable itself, so a loop that stops early leaves it where it stopped, and a second loop carries on from there:
+A cursor in a variable is copied into the loop, like an argument, so the variable doesn't change. Looping over a pointer to it, as in `for x in @c`, steps the variable itself, so a loop that stops early leaves it where it stopped, and a second loop carries on from there:
 
 ```cella
 ~ mod example
@@ -1211,7 +1203,7 @@ A cursor in a variable is copied into the loop, like an argument, so the variabl
 ~ 		ret self.left >= 0
 ~ 	}
 ~
-~ 	*: op(imm self) -> imm[i32] => imm self.left
+~ 	*: op(self) -> i32 => self.left
 ~ }
 ~
 main: fun
@@ -1222,7 +1214,7 @@ main: fun
 
 	printf("| left %d\n", c.left)
 
-	for x in mut c
+	for x in @c
 	{
 		if x == 3
 			break
@@ -1230,7 +1222,7 @@ main: fun
 
 	printf("left %d\n", c.left)
 
-	for x in mut c
+	for x in @c
 		printf("%d ", x)
 
 	printf("| left %d\n", c.left)
@@ -1243,11 +1235,11 @@ left 3
 2 1 0 | left -1
 ```
 
-Without `mut`, `for x in c` takes the cursor by value instead: it copies a cursor that copies and moves one that doesn't.
+A cursor that can't be copied moves into `for x in c`, and can't be used after the loop.
 
 ### Collections
 
-A collection hands out a cursor through `in`. `in: op(imm self) -> Cursor` makes the cursor for loops that read; a second `in: op(mut self) -> Cursor` makes one for loops that change the elements. A cursor that refers back to its collection holds a borrow of it, so it's a `ref rec` (see [Borrows](borrows.md)):
+A collection hands out a cursor through `in`. `in: op(self) -> Cursor` makes the cursor for loops that read, and a second one with `mut self` makes a cursor for loops that can change the elements. The difference is in what the cursor's `*` returns. Here one gives `imm[i32]` and the other `ptr[i32]`:
 
 ```cella
 ~ mod example
@@ -1262,48 +1254,45 @@ Bag: rec
 	items: array[i32, 4]
 	count: usize
 
-	in: op(imm self) -> BagCursor => BagCursor(imm self, 0, 0)
-	in: op(mut self) -> BagEditor => BagEditor(mut self, 0, 0)
+	in: op(self) -> BagCursor => BagCursor(@self.items[0], self.count, 0)
+	in: op(mut self) -> BagEditor => BagEditor(@self.items[0], self.count, 0)
 }
 
-BagCursor: ref rec
+BagCursor: rec
 {
-	bag: imm[Bag]
-	current: usize
+	items: imm[i32]
+	count: usize
 	next: usize
 
 	for: op(mut self) -> bool
 	{
-		self.current = self.next
 		self.next += 1
-		ret self.current < self.bag.count
+		ret self.next <= self.count
 	}
 
-	*: op(self) -> imm[i32] => imm self.bag.items[self.current]
+	*: op(self) -> imm[i32] => self.items + self.next - 1
 }
 
-BagEditor: ref rec
+BagEditor: rec
 {
-	bag: mut[Bag]
-	current: usize
+	items: ptr[i32]
+	count: usize
 	next: usize
 
 	for: op(mut self) -> bool
 	{
-		self.current = self.next
 		self.next += 1
-		ret self.current < self.bag.count
+		ret self.next <= self.count
 	}
 
-	*: op(self) -> imm[i32] => imm self.bag.items[self.current]
-	*: op(mut self) -> mut[i32] => mut self.bag.items[self.current]
+	*: op(self) -> ptr[i32] => self.items + self.next - 1
 }
 
 main: fun
 {
 	var bag = Bag([1, 2, 3, 4], 3)
-	for mut x in bag
-		x += 10
+	for @x in bag
+		*x += 10
 
 	for x in bag
 		printf("%d ", x)
@@ -1316,7 +1305,9 @@ main: fun
 11 12 13 
 ```
 
-The binding picks the `in`: `for x in bag` and `for imm x in bag` use the `imm self` one, and `for mut x in bag` uses the `mut self` one. `for x in bag` copies each element, which needs a copyable element type, while `for imm x in bag` borrows it. Writing to a `mut` binding goes through the cursor's writable `*`.
+A collection that can change uses the `mut self` form, and any other the `self` form. As in a loop over an array, `for x in bag` gives each element as a value, which needs a type that copies, and `for @x in bag` gives a pointer to it. A cursor that points into its collection is an ordinary record with a pointer in it, so nothing stops the loop's body from changing the collection underneath it.
+
+A collection of elements that can't be copied can give them away, with a third form, `in: op(own self)`. `for x in bag` then moves the whole collection into the loop, and each `x` is owned by its pass. `for @x in bag` still uses the other two.
 
 ### When a loop ends
 
@@ -1340,7 +1331,7 @@ Countdown: own rec
 		ret self.left >= 0
 	}
 
-	*: op(imm self) -> imm[i32] => imm self.left
+	*: op(self) -> i32 => self.left
 
 	drop: op
 	{
@@ -1385,7 +1376,7 @@ main: fun
 
 ### Loop operator rules
 
-`in` takes a receiver, `imm self`, `mut self` or, for a type that copies, `self`, and no other parameters, and returns a cursor rather than a borrow. `for` takes `mut self` only and returns `bool`. A type declares each form once:
+`in` takes a receiver, which can be `self`, `mut self` or `own self`, and no other parameters, and returns a cursor. `for` takes `mut self` only and returns `bool`. A type declares each form once:
 
 ```cella error
 ~ mod example
@@ -1403,9 +1394,7 @@ Sources: rec
 {
 	x: i32
 
-	in: op(self) -> Steps => Steps(0)
 	in: op(self, extra: i32) -> Steps => Steps(extra)
-	in: op(imm self) -> imm[i32] => imm self.x
 }
 
 main: fun
@@ -1418,12 +1407,11 @@ Cannot take 'self' in 'for' operators
 Cannot take parameters in 'for' operators
 Cannot return 'i32' from 'for' operators
 Cannot take parameters in 'in' operators
-Cannot return 'imm[i32]' from 'in' operators
 ```
 
 ## The `?` operator
 
-Postfix `?` unwraps a value or leaves the function early. A type declares it as `?: op(self) -> T` with an expression body, or as `?: op(self)` with no result. When a function writes `x?`, the body runs in that function: its value becomes the value of `x?`, and a `ret` in the body returns from the function that wrote `x?`.
+Postfix `?` unwraps a value or leaves the function early. A type declares it as `?: op(own self) -> T` with an expression body, or as `?: op(own self)` with no result. When a function writes `x?`, the body runs in that function: its value becomes the value of `x?`, and a `ret` in the body returns from the function that wrote `x?`.
 
 The usual use is a result type that holds either a value or an error. `?` gives the value, or returns the error to the caller:
 
@@ -1440,7 +1428,7 @@ Result[T, E]: enum
 	ok(value: T)
 	err(error: E)
 
-	?: op(self) -> T => match self
+	?: op(own self) -> T => match self
 	{
 		ok(val value) => value
 		err(val error) => ret Result.err(error)
@@ -1496,7 +1484,7 @@ The function that uses `?` must be able to return what the body returns. Using i
 ~ 	ok(value: T)
 ~ 	err(error: E)
 ~
-~ 	?: op(self) -> T => match self
+~ 	?: op(own self) -> T => match self
 ~ 	{
 ~ 		ok(val value) => value
 ~ 		err(val error) => ret Result.err(error)
@@ -1544,7 +1532,7 @@ Status[E]: enum
 	done
 	failed(error: E)
 
-	?: op(self)
+	?: op(own self)
 	{
 		if self is failed(val error)
 			ret failed(error)
@@ -1597,7 +1585,7 @@ Since there's no result, using such a `?` as a value is an error:
 ~ 	done
 ~ 	failed(error: E)
 ~
-~ 	?: op(self)
+~ 	?: op(own self)
 ~ 	{
 ~ 		if self is failed(val error)
 ~ 			ret failed(error)
@@ -1621,7 +1609,7 @@ main: fun
 'flush()?' doesn't return a value
 ```
 
-A `?` operator takes `self` and nothing else and can't be generic or required by a trait. One with a return type needs a `=>` body:
+A `?` operator takes `own self`, since it unwraps the value, and nothing else, and can't be generic or required by a trait. One with a return type needs a `=>` body:
 
 ```cella error
 ~ mod example
@@ -1630,14 +1618,14 @@ Copied: enum
 {
 	one
 
-	?: op(imm self) -> i32 => 1
+	?: op(self) -> i32 => 1
 }
 
 Block: enum
 {
 	one
 
-	?: op(self) -> i32
+	?: op(own self) -> i32
 	{
 		ret 1
 	}
@@ -1645,7 +1633,7 @@ Block: enum
 
 Fallible: trait
 {
-	?: op(self) -> i32
+	?: op(own self) -> i32
 }
 
 main: fun
@@ -1654,7 +1642,7 @@ main: fun
 ```
 
 ```errors
-Cannot take 'imm self' in '?' operators
+Cannot take 'self' in '?' operators
 '?' operators must have an expression body
 Cannot declare '?' operators in traits
 ```

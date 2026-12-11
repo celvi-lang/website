@@ -573,6 +573,7 @@ td code, th code {
 .c-case { color: var(--code-purple); }
 .c-parameter { color: var(--code-orange); }
 .c-module { color: var(--code-green); }
+.c-label { color: var(--code-green); }
 .c-literal { color: var(--code-yellow); }
 .c-constant { color: var(--code-purple); }
 .c-field { }

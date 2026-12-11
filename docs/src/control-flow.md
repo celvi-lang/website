@@ -420,7 +420,7 @@ main: fun
 Cannot reassign read-only loop variables
 ```
 
-Floats can't be range bounds, and the variable of a range loop can't take a mode such as `mut`:
+Floats can't be range bounds, and a range has no stored elements to point to, so `@` doesn't work on its variable:
 
 ```cella error
 ~ mod example
@@ -431,7 +431,7 @@ main: fun
 	{
 	}
 
-	for mut i in 0..3
+	for @i in 0..3
 	{
 	}
 }
@@ -439,7 +439,7 @@ main: fun
 
 ```errors
 Cannot use 'f64' as a range bound
-Cannot iterate over ranges with 'mut'
+Cannot iterate over ranges with '@'
 ```
 
 ## `for` over arrays
@@ -469,7 +469,7 @@ main: fun
 17
 ```
 
-[Arrays](arrays.md) covers the rest: borrowing elements with `for imm x` and `for mut x`, and how `for x` takes elements that can't be copied. Types can also define their own `for` loops; [Operators](operators.md) shows how.
+[Arrays](arrays.md) covers the rest: changing elements in place with `for @x`, and how `for x` takes elements that can't be copied. Types can also define their own `for` loops; [Operators](operators.md) shows how.
 
 ## Counting passes
 
@@ -647,7 +647,7 @@ Symbol 'outr' not found in this scope
 Expected a loop
 ```
 
-Labels have their own names, apart from variables, so a label can share a name with a variable without hiding it.
+Labels have their own names, apart from variables, so a label can share a name with a variable without hiding it. A loop inside another can reuse its label, and a jump to that name then means the inner loop.
 
 ## Jumps as expressions
 
@@ -689,6 +689,130 @@ In `check`, `ok || ret 7` returns 7 from the function when `ok` is false. In the
 ## Blocks and scopes
 
 A block is a list of statements in braces. Function bodies and loop bodies are blocks, and a block can also stand on its own as a statement. Each block is a scope: names declared in it exist from their declaration to the closing brace, and a loop variable belongs to its loop's body in the same way. [Variables and constants](variables.md#scopes) covers scopes and shadowing, and [Ownership and destructors](ownership.md) covers when values with destructors are destroyed.
+
+## `defer`
+
+`defer` puts a statement off until the block around it ends. It runs however the block ends: at the closing brace, or through a `ret`, `break`, `cont` or `?` that leaves it. That keeps the code that cleans up next to the code that needs it:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+step: fun(n: i32) -> i32
+{
+	printf("start %d\n", n)
+	defer printf("finish %d\n", n)
+	if n == 1
+		ret 10
+
+	printf("working\n")
+	ret 20
+}
+
+main: fun
+{
+	step(1)
+	step(2)
+}
+```
+
+```output
+start 1
+finish 1
+start 2
+working
+finish 2
+```
+
+Several `defer`s in one block run in reverse order, the last one first, and take turns with the destructors of the block's variables in the same order. So a `defer` can use everything declared before it:
+
+```cella
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+~ File: own rec
+~ {
+~ 	id: i32
+~
+~ 	drop: op
+~ 	{
+~ 		printf("close %d\n", self.id)
+~ 	}
+~ }
+~
+main: fun
+{
+	val first = File(1)
+	defer printf("after second\n")
+	val second = File(2)
+	defer
+	{
+		printf("last file: %d\n", second.id)
+	}
+
+	for i in 0..2
+	{
+		defer printf("pass %d done\n", i)
+		printf("pass %d\n", i)
+	}
+}
+```
+
+```output
+pass 0
+pass 0 done
+pass 1
+pass 1 done
+last file: 2
+close 2
+after second
+close 1
+```
+
+The statement runs with the values its variables have when the block ends, not when `defer` was reached. A `defer` the program never reaches, because the block was left before it, doesn't run.
+
+A `defer` belongs to the block it's in, so it can't be the whole body of an `if` or a loop, where it would run at once. It can't leave the block on its own either:
+
+```cella error
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+run: fun(flag: bool)
+{
+	if flag
+		defer printf("flag\n")
+
+	for i in 0..3
+	{
+		defer break
+	}
+
+	defer ret
+}
+
+main: fun
+{
+	run(true)
+}
+```
+
+```errors
+Cannot use 'defer' as whole bodies
+Cannot use 'break' to leave 'defer'
+Cannot use 'ret' in 'defer'
+```
 
 ## `match` and `when`
 

@@ -382,7 +382,7 @@ main: fun
 Cannot use 'undef' outside variable initializers
 ```
 
-[Pointers and raw memory](pointers.md) shows how to fill `undef` storage through a pointer.
+[Raw memory](raw-memory.md#filling-undef-storage) shows how to fill `undef` storage through a pointer.
 
 ## Assignment
 
@@ -486,11 +486,7 @@ Cannot declare constants without values
 Cannot store values with destructors in constants
 ```
 
-A constant has no address, so `@` can't be applied to it (see [Pointers and raw memory](pointers.md)):
-
-```text
-Cannot take the address of constants
-```
+A constant is a value, not a place in memory. `@` on one gives the address of a read-only copy, which lasts until the end of the block ([Pointers](pointers.md#pointers-to-temporaries-and-constants) covers this). For a large table whose address is needed, a module-level `val` is stored once and never copied.
 
 ## Scopes
 

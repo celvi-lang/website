@@ -341,7 +341,7 @@ Invalid escape sequence in string literal
 
 ## `str`
 
-A `str` is a read-only view of UTF-8 text: a pointer to its first byte and the number of bytes, 16 bytes in all on a 64-bit target. The two parts are its read-only properties `data`, a `ptr[u8]`, and `byteLength`, a `usize`. A `str` doesn't own its bytes, and nothing guarantees a zero byte after them.
+A `str` is a read-only view of UTF-8 text: a pointer to its first byte and the number of bytes, 16 bytes in all on a 64-bit target. The two parts are its read-only properties `data`, an `imm[u8]`, and `byteLength`, a `usize`. A `str` doesn't own its bytes, and nothing guarantees a zero byte after them.
 
 The length counts bytes, not characters: a character outside ASCII takes two to four bytes.
 
@@ -441,7 +441,7 @@ Cannot reassign read-only properties
 
 ### Building a `str`
 
-`str(data, byteLength)` makes a `str` from a `ptr[u8]` and a length, the reverse of its two properties. This is how code takes part of a string, or views bytes from elsewhere as text, such as a buffer or a C string. `str()` is the empty string. Below, `text.data + start` points `start` bytes further on; [Pointers and raw memory](pointers.md#pointer-arithmetic) covers pointer arithmetic.
+`str(data, byteLength)` makes a `str` from an `imm[u8]` and a length, the reverse of its two properties. This is how code takes part of a string, or views bytes from elsewhere as text, such as a buffer or a C string. `str()` is the empty string. Below, `text.data + start` points `start` bytes further on; [Raw memory](raw-memory.md#pointer-arithmetic) covers pointer arithmetic.
 
 ```cella
 ~ mod example
@@ -477,7 +477,7 @@ main: fun
 0
 ```
 
-The compiler doesn't check that the pointer and length describe valid UTF-8. A `str` built from a pointer borrows whatever the pointer came from, so one built from a local buffer can't be returned; [Borrows](borrows.md) covers the rules.
+The compiler doesn't check that the pointer and length describe valid UTF-8. A `str` points to bytes that live somewhere else, so it's only good as long as they are. One built from a local buffer can't be returned:
 
 ```cella error
 ~ mod example
@@ -491,18 +491,21 @@ local: fun -> str
 ~
 ~ main: fun
 ~ {
+~ 	val text = local()
 ~ }
 ```
 
 ```errors
-Cannot return borrows of local variables
+Cannot return addresses of locals
 ```
+
+Like the check for [returned pointers](pointers.md#storing-and-returning-pointers), this only sees mistakes in the returned expression itself.
 
 `==` and `+` don't work on `str` values. `+` works only on constant strings, described [below](#constant-strings).
 
 ## `cstr`
 
-A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `ptr`, the untyped pointer described in [Pointers and raw memory](pointers.md#the-untyped-pointer-ptr).
+A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `ptr`, the untyped pointer described in [Raw memory](raw-memory.md#the-untyped-pointer).
 
 ```cella
 ~ mod example

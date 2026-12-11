@@ -1,6 +1,6 @@
 # Cella Documentation
 
-Cella is a systems programming language. It works at the level of C: raw pointers, no garbage collector and no runtime. On top of that it adds ownership and destructors, borrowed parameters, enums with payloads, generics, traits and modules. The compiler generates code with LLVM and builds executables and libraries for 64-bit Windows and Linux.
+Cella is a systems programming language. It works at the level of C: raw pointers, no garbage collector and no runtime. On top of that it adds ownership and destructors, read-only pointers, enums with payloads, generics, traits and modules. The compiler generates code with LLVM and builds executables and libraries for 64-bit Windows and Linux.
 
 This documentation covers the language itself: its syntax, its types and the rules the compiler checks. The standard library is documented separately.
 
@@ -48,7 +48,7 @@ The chapters build on each other, so reading them in order works best.
 - **Getting started** installs Cella and builds a first program.
 - **Basics** covers the pieces every program uses: literals, numbers, strings, variables, functions and control flow.
 - **Data** covers arrays, records, enums, unions and pattern matching.
-- **Memory** explains ownership, destructors, parameter modes, borrows and raw pointers.
+- **Memory** explains ownership, destructors, pointers and raw memory.
 - **Abstraction** covers generics, traits, operators, conversions and closures.
 - **Programs** covers modules, conditional compilation, calling C, checks and atomics.
 - **Reference** lists keywords, operators, built-in types and project settings.

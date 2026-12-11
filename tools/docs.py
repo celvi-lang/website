@@ -21,19 +21,14 @@ DEFAULT_PROJECT = 'OutputType = "Executable"\nSystemLinkPreference = "Dynamic"\n
 
 RESERVED = {
     "true", "false", "null", "undef", "sizeOf", "alignOf", "nameOf", "ret", "var", "val", "const", "if", "else",
-    "for", "in", "loop", "while", "do", "break", "cont", "match", "is", "mut", "own", "imm", "self", "fun", "dyn",
-    "atomic", "when", "new", "default", "drop", "panic", "ref",
-}
-
-CONTEXTUAL = {
-    "mod", "use", "pub", "ext", "rec", "enum", "union", "op", "req", "pvt", "set", "get", "prop", "noref", "copy",
-    "trait", "impl", "as",
+    "for", "in", "loop", "while", "do", "break", "cont", "match", "is", "mut", "own", "self", "fun", "dyn",
+    "atomic", "when", "new", "default", "drop", "defer", "panic",
 }
 
 TOKEN_KINDS = ["type", "struct", "enum", "interface", "typeParameter", "function", "method", "parameter", "variable",
-               "property", "enumMember", "keyword", "namespace"]
+               "property", "enumMember", "keyword", "namespace", "label"]
 
-MODIFIERS = ["declaration", "readonly", "static", "drop", "ref", "defaultLibrary"]
+MODIFIERS = ["declaration", "readonly", "static", "own", "defaultLibrary", "accessor"]
 
 INTEGER_SUFFIX = r"(?:[iu](?:8|16|32|64|128|size)|f32|f64|u)?"
 NUMBER = re.compile(
@@ -390,6 +385,8 @@ def lex(text, classes, start=0, end=None, stop_at_brace=False):
             word = match.group(0)
             if word in RESERVED:
                 mark(classes, i, match.end(), "keyword")
+            elif word == "imm":
+                mark(classes, i, match.end(), "type")
             i = match.end()
         elif stop_at_brace and c == "{":
             depth += 1
@@ -458,6 +455,8 @@ def semantic_class(kind, modifiers):
         return "parameter"
     if kind == "namespace":
         return "module"
+    if kind == "label":
+        return "label"
     if kind == "property":
         return "field"
     if kind == "variable":

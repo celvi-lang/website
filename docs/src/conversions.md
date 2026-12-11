@@ -46,7 +46,7 @@ The built-in conversions cover:
 - `bool` to any integer type, giving 0 or 1;
 - `char` to and from integer types;
 - enums without payloads to and from integer types (see [Enums](enums.md));
-- pointers to other pointer types, `cstr` to and from `ptr` (see [Pointers and raw memory](pointers.md));
+- pointers to other pointer types, `cstr` to and from `ptr` (see [Raw memory](raw-memory.md#converting-pointers));
 - values to trait objects, as in `dyn[Shape](circle)` (see [Trait objects](trait-objects.md)).
 
 A conversion that can lose information, like `u8(x)` for an `i32` `x`, is checked. A constant that doesn't fit is a compile error, and other values are checked when the program runs; [Numbers and arithmetic](numbers.md) and [Checks and panics](panics.md) cover both.
@@ -335,13 +335,13 @@ Cannot convert type 'Fixed' to 'i32'
 
 ## Receivers
 
-The receiver of an outward conversion says how the value is taken, as for any method:
+The receiver of an outward conversion says how the value is used, as for any [method](methods.md#receivers):
 
-- `self` takes the value, a copy or the value itself, and returns a new one.
-- `imm self` borrows the value. It can return a borrow of part of it, `imm[T]`, or a type that borrows, such as `str`.
-- `mut self` borrows the value writably and returns `mut[T]`.
+- `self` reads the value and leaves it where it is. The result can be a new value, a read-only pointer into the old one, or a type that holds such a pointer, such as `str`.
+- `mut self` can also change the value, so it can give out a writable pointer into it. It's used only for a value that can be changed, and the result must be a writable pointer, a record, an enum or a union, since nothing else would ever call it ("Cannot return 'i32' from 'as' with 'mut self'").
+- `own self` takes the value, by copying it or by moving it in.
 
-A type can give out a borrow of something it holds this way. `Slot` below converts to a `Sprite` by lending its own: a read-only borrow where a `Sprite` is read, a writable one where it's passed as `mut`.
+With the first two, a type can give access to something it holds. `Slot` below converts to a pointer to its own `Sprite`: an `imm[Sprite]` where one is only read, and a `ptr[Sprite]` where it's changed.
 
 ```cella
 ~ mod example
@@ -360,19 +360,19 @@ Slot: rec
 {
 	sprite: Sprite
 
-	as: op(imm self) -> imm[Sprite] => imm self.sprite
-	as: op(mut self) -> mut[Sprite] => mut self.sprite
+	as: op(self) -> imm[Sprite] => @self.sprite
+	as: op(mut self) -> ptr[Sprite] => @self.sprite
 }
 
-draw: fun(sprite: Sprite) => printf("draw %d\n", sprite.hp)
+draw: fun(sprite: imm[Sprite]) => printf("draw %d\n", sprite.hp)
 
-heal: fun(mut sprite: Sprite) => sprite.hp += 10
+heal: fun(sprite: ptr[Sprite]) => sprite.hp += 10
 
 main: fun
 {
 	var hero = Slot(Sprite(5))
 	draw(hero)
-	heal(mut hero)
+	heal(hero)
 	draw(hero)
 }
 ```
@@ -382,7 +382,7 @@ draw 5
 draw 15
 ```
 
-A string type is a common case. It owns its bytes and lends them as a `str`, so it can go wherever a `str` is expected:
+A string type is a common case. It owns its bytes and gives them out as a `str`, so it can go wherever a `str` is expected:
 
 ```cella
 ~ mod example
@@ -392,7 +392,7 @@ A string type is a common case. It owns its bytes and lends them as a `str`, so 
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ 	malloc: fun(size: usize) -> ptr[u8]
 ~ 	free: fun(memory: ptr[u8])
-~ 	memcpy: fun(target: ptr[u8], source: ptr[u8], size: usize) -> ptr[u8]
+~ 	memcpy: fun(target: ptr[u8], source: imm[u8], size: usize) -> ptr[u8]
 ~ }
 ~
 String: own rec
@@ -407,7 +407,7 @@ String: own rec
 		memcpy(self.data, text.data, text.byteLength)
 	}
 
-	as: op(imm self) -> str => str(self.data, self.length)
+	as: op(self) -> str => str(self.data, self.length)
 
 	drop: op
 	{
@@ -433,55 +433,9 @@ main: fun
 [temporary]
 ```
 
-The `str` borrows from `name`, so it follows the rules for borrows (see [Borrows](borrows.md)): it can't outlive `name`, and it can't be kept from a temporary that's dropped at the end of its statement:
+The `str` points to bytes that belong to `name`, so it must not be used once `name` is gone, and the compiler doesn't check that (see [Pointers](pointers.md#what-isnt-checked)). A conversion with a `self` receiver works on the value where it is, as a [method](pointers.md#pointers-to-temporaries-and-constants) does, so a temporary it converts, as in `show(String("temporary"))`, is kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants). That makes `val view: str = String("temporary")` safe to use for the rest of the block.
 
-```cella error
-~ mod example
-~
-~ ext
-~ {
-~ 	malloc: fun(size: usize) -> ptr[u8]
-~ 	free: fun(memory: ptr[u8])
-~ }
-~
-~ String: own rec
-~ {
-~ 	data: pvt ptr[u8]
-~ 	length: pvt usize
-~
-~ 	new: op(text: str)
-~ 	{
-~ 		self.data = malloc(text.byteLength)
-~ 		self.length = text.byteLength
-~ 	}
-~
-~ 	as: op(imm self) -> str => str(self.data, self.length)
-~
-~ 	drop: op
-~ 	{
-~ 		free(self.data)
-~ 	}
-~ }
-~
-local: fun -> str
-{
-	val name = String("local")
-	ret name
-}
-
-main: fun
-{
-	val view: str = String("temporary")
-	val length = view.byteLength
-}
-```
-
-```errors
-Cannot return borrows of local variables
-Cannot borrow unstored values
-```
-
-A `self` conversion on a type that can't be copied consumes the value, so converting a named variable moves it, as any move does (see [Ownership and destructors](ownership.md)):
+An `own self` conversion on a type that can't be copied consumes the value, so converting a named variable moves it, as any move does (see [Ownership and destructors](ownership.md)):
 
 ```cella
 ~ mod example
@@ -505,7 +459,7 @@ Text: own rec
 {
 	size: i32
 
-	as: op(self) -> Buffer => Buffer(self.size)
+	as: op(own self) -> Buffer => Buffer(self.size)
 
 	drop: op
 	{
@@ -530,29 +484,6 @@ drop buffer 1
 drop text 2
 send 2
 drop buffer 2
-```
-
-The receiver and the result have to agree:
-
-```cella error
-~ mod example
-~
-Text: rec
-{
-	value: i32
-
-	as: op(mut self) -> i32 => 1
-	as: op(self) -> mut[i32] => mut self.value
-}
-
-main: fun
-{
-}
-```
-
-```errors
-Cannot return 'i32' from 'as' with 'mut self'
-Cannot return 'mut[i32]' from 'as' with 'self'
 ```
 
 ## How conversions are used
@@ -615,7 +546,7 @@ Slot: rec
 {
 	sprite: Sprite
 
-	as: op(imm self) -> imm[Sprite] => imm self.sprite
+	as: op(self) -> imm[Sprite] => @self.sprite
 }
 
 Id: rec

@@ -717,11 +717,11 @@ Expected a case of 'Hit'
 
 ## Bindings
 
-A binding gives a name to a part of the value. It starts with a keyword:
+A binding gives a name to a part of the value:
 
-- `val name` reads the part. A part that can be copied is copied. Any other part is moved out when the match takes its input, and borrowed read-only when it only looks at it; see [Moving parts out](#moving-parts-out).
-- `var name` makes a copy that the arm can change. The change doesn't reach the matched value. When the match takes its input, it takes the part instead of copying it.
-- `mut name` borrows the part mutably, so changing it changes the matched value.
+- `val name` takes the part by value. A part that can be copied is copied, and any other part is moved out; see [Moving parts out](#moving-parts-out).
+- `var name` does the same, and the arm can change it. The change doesn't reach the matched value.
+- `@name` is a pointer to the part, so writing through it changes the matched value. It's a `ptr[T]` if the matched value can be changed, and an `imm[T]` if it can't.
 
 ```cella
 ~ mod example
@@ -750,8 +750,8 @@ main: fun
 		none => {}
 	}
 
-	if effect is pair(mut a, val b)
-		a = b * 100
+	if effect is pair(@a, val b)
+		*a = b * 100
 
 	match effect
 	{
@@ -766,7 +766,7 @@ main: fun
 200 2
 ```
 
-`mut` needs a value that can be changed, and a `val` binding can't be assigned:
+The pointer to a part of a `val` is read-only, and a `val` binding can't be assigned:
 
 ```cella error
 ~ mod example
@@ -780,8 +780,8 @@ Effect: enum
 main: fun
 {
 	val fixed = Effect.hit(1)
-	if fixed is hit(mut n)
-		n = 2
+	if fixed is hit(@n)
+		*n = 2
 
 	var e = Effect.hit(1)
 	if e is hit(val n)
@@ -790,7 +790,7 @@ main: fun
 ```
 
 ```errors
-Cannot mutably borrow values
+Cannot write through read-only pointers
 Cannot reassign read-only pattern bindings
 ```
 
@@ -938,7 +938,7 @@ main: fun
 0 1
 ```
 
-Bindings made by `is` can be used wherever the test is known to have passed: on the right of `&&`, and in the body of the `if` or `while` it controls. They can't be used in an `else` or after `||`. The loop here follows a chain of pointers; `@` takes an address and `*` reads through it, as [Pointers and raw memory](pointers.md) explains:
+Bindings made by `is` can be used wherever the test is known to have passed: on the right of `&&`, and in the body of the `if` or `while` it controls. They can't be used in an `else` or after `||`. The loop here follows a chain of pointers; `@` takes an address and `*` reads through it, as [Pointers](pointers.md) explains:
 
 ```cella
 ~ mod example
@@ -1045,7 +1045,7 @@ main: fun
 2 1 0
 ```
 
-An arm with a guard doesn't count toward covering every value, since its condition can be false. It can't move values out of the input either:
+An arm with a guard doesn't count toward covering every value, since its condition can be false. For the same reason it can't move values out of the input; `@b` works there instead:
 
 ```cella error
 ~ mod example
@@ -1297,9 +1297,9 @@ main: fun
 Cannot use types as values
 ```
 
-## match mut
+## Changing the matched value
 
-By default, a match takes its input or looks at it, as [Moving parts out](#moving-parts-out) explains. `match mut` borrows the input mutably instead, so every binding, `val` ones included, refers to the part inside the input, and assigning to a binding changes the input. `is` takes the same `mut`:
+A match reads its input where it is, so an `@` binding points into the input itself, and writing through it changes the input. `is` works the same way. To change a value that belongs to the caller, a function takes a pointer and matches what it points to:
 
 ```cella
 ~ mod example
@@ -1321,11 +1321,11 @@ describe: fun(e: Effect) -> i32 => match e
 	none => -1
 }
 
-boost: fun(mut e: Effect)
+boost: fun(e: ptr[Effect])
 {
-	match mut e
+	match *e
 	{
-		hit(val n) => n *= 2
+		hit(@n) => *n *= 2
 		none => {}
 	}
 }
@@ -1333,18 +1333,18 @@ boost: fun(mut e: Effect)
 main: fun
 {
 	var effect = Effect.hit(5)
-	match mut effect
+	match effect
 	{
-		hit(val n) => n += 1
+		hit(@n) => *n += 1
 		none => {}
 	}
 
 	printf("%d\n", describe(effect))
 
-	if mut effect is hit(val n)
-		n += 10
+	if effect is hit(@n)
+		*n += 10
 
-	boost(mut effect)
+	boost(@effect)
 	printf("%d\n", describe(effect))
 }
 ```
@@ -1354,7 +1354,7 @@ main: fun
 32
 ```
 
-A `var` binding under `match mut` is a copy, as it is elsewhere. The input of `match mut` must be something that can be borrowed mutably: a `var`, a `mut` parameter, a field or element of one, or a place reached through a pointer:
+The input of a match with `@` bindings is usually stored somewhere: in a variable, a field or element of one, or a place reached through a pointer. The result of a call works too. It's then kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants). Through a `val`, an `imm` or such a result, the bindings are read-only:
 
 ```cella error
 ~ mod example
@@ -1367,38 +1367,32 @@ Effect: enum
 
 make: fun -> Effect => Effect.hit(1)
 
-readOnly: fun(imm e: Effect)
+readOnly: fun(e: imm[Effect])
 {
-	if mut e is hit(val n)
-		n = 1
+	if *e is hit(@n)
+		*n = 1
 }
 
 main: fun
 {
-	val fixed = Effect.hit(1)
-	match mut fixed
+	match make()
 	{
-		hit(val n) => n += 1
-		else => {}
-	}
-
-	match mut make()
-	{
-		hit(val n) => n += 1
+		hit(@n) => *n += 1
 		else => {}
 	}
 }
 ```
 
 ```errors
-Cannot mutably borrow read-only parameters
-Cannot mutably borrow values
-Cannot mutably borrow unstored values
+Cannot write through read-only pointers
+Cannot write through read-only pointers
 ```
+
+Don't assign a different case to the input while a pointer to its payload is still in use: the pointer then refers to bytes that belong to the new case. The compiler doesn't check that.
 
 ## Moving parts out
 
-A match takes its input the way a declaration does. When the input is a value the function owns, such as a local variable, a parameter taken by value or a temporary, `val` and `var` bindings take the parts they bind: a part that can be copied is copied, and one that can't is moved out, which moves the whole input into the match. Parts that aren't bound are dropped at the end of the arm. [Ownership and destructors](ownership.md) explains moves and destructors.
+Bindings that copy, and `@` bindings, leave the input alone. When an arm has a `val` or `var` binding for a part that can't be copied, the part moves out, and the match takes the whole input. The input must then be a value the function owns, such as a local variable, a parameter or a temporary. The parts that aren't bound are destroyed at the end of the arm. [Ownership and destructors](ownership.md) explains moves and destructors.
 
 ```cella
 ~ mod example
@@ -1449,7 +1443,7 @@ kept 14
 end
 ```
 
-After such a match, the input has been moved and can't be used. To look at a value without taking it, match `imm` of it, as in `match imm slot`; its bindings then borrow the parts. A value the function doesn't own, such as an `imm` or `mut` parameter, is only looked at the same way, so its bindings can't be moved on:
+After such a match, the input has been moved and can't be used. A value reached through a pointer isn't the function's to take, so its parts can't be moved out at all:
 
 ```cella error
 ~ mod example
@@ -1483,7 +1477,7 @@ used: fun -> i32
 	ret match slot { held(val buffer) => buffer.id, else => 0 }
 }
 
-parameter: fun(imm slot: Slot) -> i32 => match slot
+parameter: fun(slot: imm[Slot]) -> i32 => match *slot
 {
 	held(val buffer) => take(buffer)
 	else => 0
@@ -1496,10 +1490,10 @@ main: fun
 
 ```errors
 Cannot use moved values
-Cannot move pattern bindings
+Cannot copy 'Buffer'
 ```
 
-`match imm` keeps the input for later:
+To look at a value without taking it, bind pointers. The input stays where it is and can be used again:
 
 ```cella
 ~ mod example
@@ -1528,13 +1522,13 @@ Slot: own enum
 main: fun
 {
 	val slot = Slot.held(Buffer(3))
-	match imm slot
+	match slot
 	{
-		held(val buffer) => printf("looked at %d\n", buffer.id)
+		held(@buffer) => printf("looked at %d\n", buffer.id)
 		empty => {}
 	}
 
-	if imm slot is held(val buffer)
+	if slot is held(@buffer)
 		printf("still %d\n", buffer.id)
 
 	printf("end\n")
@@ -1595,7 +1589,7 @@ drop 7
 7
 ```
 
-Record patterns work the same way: a `val` binding moves its field out of a record the match takes, and the fields that aren't bound are dropped at the end of the arm. A record with its own destructor can't have fields moved out of it, so bindings of its fields borrow them:
+Record patterns work the same way: a `val` binding moves its field out of a record the match takes, and the fields that aren't bound are dropped at the end of the arm. A record with its own destructor can't have fields moved out of it, so only `@` bindings work on fields that can't be copied:
 
 ```cella
 ~ mod example

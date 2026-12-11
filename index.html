@@ -188,7 +188,7 @@
           </header>
           <br/><br/>
           <main>
-            <p class="description">Cella is a minimalistic systems programming language one level above C. It has raw pointers, no garbage collector, and no runtime. It adds ownership and destructors, borrowed parameters, enums with payloads, generics, traits and modules. The compiler generates code with LLVM for 64-bit Windows and Linux.</p>
+            <p class="description">Cella is a minimalistic systems programming language one level above C. It has raw pointers, no garbage collector, and no runtime. It adds ownership and destructors, read-only pointers, enums with payloads, generics, traits and modules. The compiler generates code with LLVM for 64-bit Windows and Linux.</p>
             <p class="description">The language is still in development and does not yet have a release. The standard library has only just started, so programs call C functions through <code>ext</code> declarations.</p>
             <br/>
             <div class="subtitle">Hello World:</div>
@@ -223,7 +223,7 @@
             </div>
             <br/><br/>
             <div class="subtitle">Ownership:</div>
-            <p class="description"><code>Areas</code> owns memory from <code>malloc</code> and frees it in its <code>drop</code> operator when <code>main</code> ends. Calls name how each argument is passed: <code>mut</code> and <code>imm</code> borrow it, no mode takes it by value.</p>
+            <p class="description"><code>Areas</code> owns memory from <code>malloc</code> and frees it in its <code>drop</code> operator when <code>main</code> ends. Functions use it through a pointer: <code>ptr</code> can change what it points to, and <code>imm</code> can only read it.</p>
             <div class="code-block">
               <img class="copy-button icon-button tooltip" onclick="copyText('shapes')" src="img/copy.svg">
               <span class="tooltiptext">Copy Code</span>
@@ -332,7 +332,7 @@
 	}
 }
 
-<span class="cella-function">fill</span>: <span class="cella-keyword">fun</span>(<span class="cella-keyword">mut</span> <span class="cella-parameter">areas</span>: <span class="cella-type">Areas</span>, <span class="cella-parameter">shapes</span>: <span class="cella-type">array</span>[<span class="cella-type">Shape</span>, <span class="cella-literal">3</span>])
+<span class="cella-function">fill</span>: <span class="cella-keyword">fun</span>(<span class="cella-parameter">areas</span>: <span class="cella-type">ptr</span>[<span class="cella-type">Areas</span>], <span class="cella-parameter">shapes</span>: <span class="cella-type">array</span>[<span class="cella-type">Shape</span>, <span class="cella-literal">3</span>])
 {
 	<span class="cella-keyword">for</span> i <span class="cella-keyword">in</span> <span class="cella-literal">0</span>..areas.count
 	{
@@ -340,7 +340,7 @@
 	}
 }
 
-<span class="cella-function">total</span>: <span class="cella-keyword">fun</span>(<span class="cella-keyword">imm</span> <span class="cella-parameter">areas</span>: <span class="cella-type">Areas</span>) -&gt; <span class="cella-type">f64</span>
+<span class="cella-function">total</span>: <span class="cella-keyword">fun</span>(<span class="cella-parameter">areas</span>: <span class="cella-type">imm</span>[<span class="cella-type">Areas</span>]) -&gt; <span class="cella-type">f64</span>
 {
 	<span class="cella-keyword">var</span> sum = <span class="cella-literal">0.0</span>
 	<span class="cella-keyword">for</span> i <span class="cella-keyword">in</span> <span class="cella-literal">0</span>..areas.count
@@ -355,8 +355,8 @@
 {
 	<span class="cella-keyword">val</span> shapes = [<span class="cella-type">Shape</span>.<span class="cella-function">circle</span>(<span class="cella-literal">1.0</span>), <span class="cella-type">Shape</span>.<span class="cella-function">rect</span>(<span class="cella-literal">2.0</span>, <span class="cella-literal">3.0</span>), <span class="cella-type">Shape</span>.<span class="cella-function">rect</span>(<span class="cella-literal">0.5</span>, <span class="cella-literal">4.0</span>)]
 	<span class="cella-keyword">var</span> areas = <span class="cella-type">Areas</span>(<span class="cella-literal">3</span>)
-	<span class="cella-function">fill</span>(<span class="cella-keyword">mut</span> areas, shapes)
-	<span class="cella-function">printf</span>(<span class="cella-literal">"total %.2f\n"</span>, <span class="cella-function">total</span>(<span class="cella-keyword">imm</span> areas))
+	<span class="cella-function">fill</span>(@areas, shapes)
+	<span class="cella-function">printf</span>(<span class="cella-literal">"total %.2f\n"</span>, <span class="cella-function">total</span>(@areas))
 	<span class="cella-keyword">ret</span> <span class="cella-literal">0</span>
 }</pre>
               </div>

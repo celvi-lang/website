@@ -35,7 +35,7 @@ main: fun
 1 2.5 yes
 ```
 
-`pick` takes its values without a mode, so it gets them by value: a copy for a `T` that copies, and the value itself for one that has to move. Generic code that keeps using a `T` after passing it on needs every `T` to be copyable, which the type parameter says with `T: copy` (see [Constraints](#constraints)). See [Parameter modes](parameter-modes.md) for what `imm` and `mut` mean.
+`pick` takes its values like any parameter: it gets a copy for a `T` that copies, and the value itself for one that has to move. Generic code that keeps using a `T` after passing it on needs every `T` to be copyable, which the type parameter says with `T: copy` (see [Constraints](#constraints)). Generic code that only looks at a value, or changes it in place, takes an `imm[T]` or a `ptr[T]`, as any function does ([Pointers](pointers.md#pointer-parameters)).
 
 ## Type arguments
 
@@ -121,12 +121,12 @@ Cannot convert type 'integer literal' to 'bool'
 
 ## How generic bodies are checked
 
-A generic body is checked once, where it's declared, against what every possible `T` allows, so its errors show up there and not at the calls. Without constraints, that means generic code can move a `T`, borrow it, store it in fields and arrays, point to it and ask for `sizeOf(T)`, but it can't call methods or operators on it:
+A generic body is checked once, where it's declared, against what every possible `T` allows, so its errors show up there and not at the calls. Without constraints, that means generic code can move a `T`, store it in fields and arrays, take its address and ask for `sizeOf(T)`, but it can't call methods or operators on it:
 
 ```cella error
 ~ mod example
 ~
-add[T]: fun(imm value: T) -> T => value + 1
+add[T]: fun(value: T) -> T => value + 1
 
 main: fun
 {
@@ -182,12 +182,12 @@ A generic function can share its name with plain functions and other generic one
 ~
 describe: fun(value: i32) -> cstr => "plain"
 
-describe[T]: fun(imm value: T) -> cstr => "generic"
+describe[T]: fun(value: T) -> cstr => "generic"
 
 main: fun
 {
 	val small: u8 = 4
-	printf("%s %s %s\n", describe(5), describe(imm small), describe(true))
+	printf("%s %s %s\n", describe(5), describe(small), describe(true))
 }
 ```
 
@@ -195,13 +195,13 @@ main: fun
 plain generic generic
 ```
 
-`describe(imm small)` passes the `u8` to the generic overload rather than converting it to an `i32`. Overloads follow the usual rules from [Functions](functions.md). Two generic overloads that differ only in the names of their type parameters have the same signature:
+`describe(small)` passes the `u8` to the generic overload rather than converting it to an `i32`. Overloads follow the usual rules from [Functions](functions.md). Two generic overloads that differ only in the names of their type parameters have the same signature:
 
 ```cella error
 ~ mod example
 ~
-same[T]: fun(imm x: T) -> i32 => 1
-same[U]: fun(imm x: U) -> i32 => 2
+same[T]: fun(x: imm[T]) -> i32 => 1
+same[U]: fun(x: imm[U]) -> i32 => 2
 ~
 ~ main: fun
 ~ {
@@ -230,7 +230,7 @@ Pair[A, B]: rec
 	first: A
 	second: B
 
-	swapped: fun(self) -> Pair[B, A] => Pair(self.second, self.first)
+	swapped: fun(own self) -> Pair[B, A] => Pair(self.second, self.first)
 }
 
 main: fun
@@ -247,6 +247,8 @@ main: fun
 1 2.5 | 7 1 | 2.5 1
 2 16
 ```
+
+`swapped` takes `own self`, because an `A` or `B` that can't be copied has to move into the new pair.
 
 Each instantiation is its own type with its own layout, as the sizes show: a `Pair[u8, bool]` takes 2 bytes and a `Pair[i64, u8]` takes 16.
 
@@ -301,7 +303,7 @@ Cell[T]: rec
 {
 	value: T
 
-	map[U]: fun(self, imm change: fun[T -> U]) -> Cell[U] => Cell(change(self.value))
+	map[U]: fun(own self, change: fun[T -> U]) -> Cell[U] => Cell(change(self.value))
 }
 
 half: fun(value: i32) -> f64 => f64(value) / 2.0
@@ -338,7 +340,7 @@ Option[T]: enum
 	none
 	some(value: T)
 
-	isSome: fun(imm self) -> bool => self is some(_)
+	isSome: fun(self) -> bool => self is some(_)
 }
 
 find: fun(values: array[i32, 4], target: i32) -> Option[usize]
@@ -429,7 +431,7 @@ Token: own rec
 
 twin[T: copy]: fun(value: T) -> i32 => 1
 
-forward[T]: fun(imm value: T) -> i32 => twin(value)
+forward[T]: fun(value: T) -> i32 => twin(value)
 
 main: fun
 {
@@ -442,7 +444,7 @@ main: fun
 'twin' requires 'T: copy'
 ```
 
-Several constraints are joined with `+`, as in `[T: copy + noref]`. Each one can appear only once in a list, and some can't be combined:
+Several constraints are joined with `+`, as in `[T: copy + default]`. Each one can appear only once in a list, and some can't be combined:
 
 ```cella error
 ~ mod example
@@ -468,7 +470,6 @@ The constraints are:
 | Constraint | Accepts |
 | --- | --- |
 | `copy` | types that can be copied |
-| `noref` | types that hold no borrows |
 | `drop` | types with a destructor |
 | `default` | types whose all-zero value is valid |
 | `new`, `new(...)` | types with a matching constructor |
@@ -484,39 +485,7 @@ The constraints are:
 
 ### copy
 
-A type can be copied when it isn't declared `own` and everything it holds can be copied (see [Ownership and destructors](ownership.md)). `T: copy` lets a `val` copy a `T` and lets the code use a `T` after passing it on.
-
-### noref
-
-A type holds borrows when it is a borrow type like `imm[i32]`, a `str`, a `ref rec` or `ref enum`, or anything that contains one (see [Borrows](borrows.md#records-that-hold-borrows)). `T: noref` accepts only types that hold none, which a container that keeps its values needs. Without it, a type parameter may hold borrows, so it can't be passed on to something that requires `noref`:
-
-```cella error
-~ mod example
-~
-Holder[T: noref]: rec
-{
-	value: T
-}
-
-Wrapper[T]: rec
-{
-	inner: Holder[T]
-}
-
-main: fun
-{
-	val count = 5
-	val a = Holder(count)
-	val b = Holder(imm count)
-}
-```
-
-```errors
-'Holder' requires 'T: noref'
-'Holder' requires 'T: noref'
-```
-
-`Holder(imm count)` would make a `Holder[imm[i32]]`, which holds a borrow.
+A type can be copied when it isn't declared `own` and everything it holds can be copied (see [Ownership and destructors](ownership.md)). `T: copy` lets a `val` copy a `T`, lets the code use a `T` after passing it on, and lets it read a `T` out from behind a pointer with `*p`.
 
 ### drop
 
@@ -705,7 +674,7 @@ main: fun
 16 64 0 64.0
 ```
 
-The parameter list can name several types and give each one a mode, as in `new(i32, i32)`, `new(imm T)` or `new(Text, mut i32)`. Calls pass arguments the way the modes say. A type that has no such constructor doesn't meet the constraint:
+The parameter list can name several types, pointers included, as in `new(i32, i32)` or `new(imm[T], usize)`. A type that has no such constructor doesn't meet the constraint:
 
 ```cella error
 ~ mod example
@@ -752,14 +721,14 @@ main: fun
 ~
 empty[T: null]: fun -> T => null
 
-isEmpty[T: null]: fun(imm value: T) -> bool => value == null
+isEmpty[T: null]: fun(value: T) -> bool => value == null
 
 main: fun
 {
 	var x = 5
 	val p: ptr[i32] = empty()
 	val text = empty[cstr]()
-	printf("%d %d %d\n", isEmpty(imm p), isEmpty(imm text), isEmpty(@x))
+	printf("%d %d %d\n", isEmpty(p), isEmpty(text), isEmpty(@x))
 }
 ```
 
@@ -830,7 +799,7 @@ main: fun
 2 101 1
 ```
 
-`enum` implies `copy`, `noref` and `default`, since an enum without payloads is only its tag and every such enum has a valid zero value. As outside generic code, converting an integer that matches no case to a plain enum panics. `ext + enum` accepts only `ext` enums, which take every value of their tag type.
+`enum` implies `copy` and `default`, since an enum without payloads is only its tag and every such enum has a valid zero value. As outside generic code, converting an integer that matches no case to a plain enum panics. `ext + enum` accepts only `ext` enums, which take every value of their tag type.
 
 Enums with payloads, [tagless enums](enums.md#tagless-enums) and other types don't meet `enum`. The hints say why: "'Shape' has payloads", "'Socket' has no tag type", "'Point' isn't an enum" or, for a tag type, "'Wide' has the tag type 'u16'":
 
@@ -918,7 +887,7 @@ Each value gets its own compiled copy, as each type does. Records and enums take
 ~
 capacity: const usize = 4
 
-Stack[T: noref, const size: usize]: rec
+Stack[T, const size: usize]: rec
 {
 	items: array[T, size]
 	count: usize
@@ -929,7 +898,7 @@ Stack[T: noref, const size: usize]: rec
 		self.count += 1
 	}
 
-	isFull: get(imm self) -> bool => self.count == size
+	isFull: get(self) -> bool => self.count == size
 }
 
 main: fun
@@ -1096,7 +1065,7 @@ A default must meet its parameter's constraints, which is checked where it's dec
 ~
 Eq: trait
 {
-	==: op(imm a: Self, imm b: Self) -> bool
+	==: op(a: Self, b: Self) -> bool
 }
 
 Plain: rec
@@ -1282,7 +1251,7 @@ main: fun
 4 3 7 2.5
 ```
 
-Inside `Pair[T: copy]: impl`, the body knows `T: copy`, so `self` can be copied. Using a member on an instantiation that doesn't meet the block's constraints is an error at the use. In the type's own module, a block that adds no constraints to the declaration's is an error, since those members belong in the type's own body:
+Inside `Pair[T: copy]: impl`, the body knows `T: copy`, so it can copy `self.a` out of `self`. Using a member on an instantiation that doesn't meet the block's constraints is an error at the use. In the type's own module, a block that adds no constraints to the declaration's is an error, since those members belong in the type's own body:
 
 ```cella error
 ~ mod example
@@ -1314,7 +1283,7 @@ Pair[i32]: impl
 
 Pair[T]: impl
 {
-	first: fun(imm self) -> imm[T] => imm self.a
+	first: fun(self) -> imm[T] => @self.a
 }
 
 main: fun
