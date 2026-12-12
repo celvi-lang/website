@@ -754,7 +754,7 @@ Cella v1.0!
 Hello, world! Point ab [Cella]
 ```
 
-A hole with a value that isn't a constant string is an error. Holes that hold numbers or other run-time values, and holes with format specs like `{price:.2}`, belong to [string templates](templates.md), where a function receives the pieces and the values and decides how to write them.
+A hole with a value that isn't a constant string is an error. Holes that hold numbers or other run-time values, and holes with format specs like `{price:f2}`, belong to [string templates](templates.md), where a function receives the pieces and the values and decides how to write them.
 
 ```cella error
 ~ mod example

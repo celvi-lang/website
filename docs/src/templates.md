@@ -262,7 +262,7 @@ A hole can't be empty, and its braces must close in the same string. A literal `
 
 ## Format specs
 
-A hole may end in a format spec: a `:` followed by any text up to the closing brace, as in `{price:.2}`. The spec is passed along as text through `spec(i)`, and what it means is up to the receiving code. Spaces are kept, and escape sequences work as in the rest of the string, so `\}` puts a brace in a spec. A hole without a `:`, or with nothing after it, has an empty spec.
+A hole may end in a format spec: a `:` followed by any text up to the closing brace, as in `{price:f2}`. The spec is passed along as text through `spec(i)`, and what it means is up to the receiving code. Spaces are kept, and escape sequences work as in the rest of the string, so `\}` puts a brace in a spec. A hole without a `:`, or with nothing after it, has an empty spec.
 
 This `Display` takes the spec as a parameter, and `i32` prints in hex when the spec is `x`:
 
