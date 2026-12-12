@@ -1,6 +1,6 @@
 # Built-in types
 
-These are the types the language provides. Everything else, such as records, enums, unions and traits, is declared in code. Sizes and alignments are in bytes, as `sizeOf` and `alignOf` report them on the 64-bit targets Cella builds for. The default is the value a variable of the type starts with when it's declared without one.
+These are the types the language provides. Everything else, such as records, enums, unions and traits, is declared in code. Sizes and alignments are in bytes, as `sizeOf` and `alignOf` report them on the 64-bit targets Celvi builds for. The default is the value a variable of the type starts with when it's declared without one.
 
 ## Summary
 
@@ -29,7 +29,7 @@ These are the types the language provides. Everything else, such as records, enu
 
 `sizeOf` and `alignOf` take a type or a value and give a `usize`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -112,7 +112,7 @@ A `str` is a run of UTF-8 bytes it doesn't own, with two read-only properties: `
 
 Writing a built-in type's name with empty parentheses gives its default, and a variable declared with `var` and no value starts at its default. For every type that has one, the default is all zero bytes:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -138,7 +138,7 @@ main: fun
 
 Function values, templates and trait objects have no default, since all zero bytes isn't a valid value of them. A variable of one of these types must be given a value before it's used:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext

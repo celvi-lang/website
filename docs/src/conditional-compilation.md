@@ -1,12 +1,12 @@
 # Conditional compilation
 
-Some code belongs only in some builds: a Windows call that doesn't exist on Linux, logging that a release build should leave out, a check that only debug builds pay for. Cella decides this at compile time with build flags. A `when` block keeps its contents only in builds whose flags match, a `use when` line keeps or drops a whole file, and a function marked `when` disappears, calls and all, from builds where its flag is off.
+Some code belongs only in some builds: a Windows call that doesn't exist on Linux, logging that a release build should leave out, a check that only debug builds pay for. Celvi decides this at compile time with build flags. A `when` block keeps its contents only in builds whose flags match, a `use when` line keeps or drops a whole file, and a function marked `when` disappears, calls and all, from builds where its flag is off.
 
 ## `when` blocks
 
 `when` is followed by a flag condition and a block. In a build where the condition holds, the block's contents are compiled as if the `when` weren't there. Otherwise they're left out:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -34,7 +34,7 @@ debug build
 
 Built with `--release`, the same program prints the other line:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -70,7 +70,7 @@ The braces are required, even around a single statement. A `when` block doesn't 
 
 `else when` and `else` chain further branches. The first branch whose condition holds is kept, and `else` is kept when none does:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -107,7 +107,7 @@ Each branch declares `mode`, and only one of them is ever compiled, so the `prin
 
 A condition is made of flag names, `!`, `&&`, `||` and parentheses, with the same meaning and precedence as in ordinary expressions. Nothing else can appear in it: no values, no comparisons, no calls. A name that isn't a flag is an error, with a suggestion when a flag has a close spelling:
 
-```cella error
+```celvi error
 mod example
 
 main: fun
@@ -131,7 +131,7 @@ Flag 'profiling' not found
 
 `when` blocks can surround top-level declarations, members of records, enums, traits and other types, enum cases, the members of an `ext` block, statements, and the contents of visibility blocks:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -191,7 +191,7 @@ debug counter at 4
 
 Inside a `match`, `when` groups arms, with `else` for the other builds. The match's `else` arm stays the last arm:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -227,7 +227,7 @@ main: fun
 
 A branch that isn't kept is parsed but not checked. It can call functions that don't exist in this build, use types that don't exist and name symbols from other platforms, so platform-specific code compiles on every platform:
 
-```cella norun
+```celvi norun
 ~ mod example
 ~
 when windows
@@ -256,7 +256,7 @@ On Windows, only the first branch is checked and built; on Linux, only the secon
 
 Syntax errors are reported in every branch, since every branch is parsed:
 
-```cella error
+```celvi error
 mod example
 
 main: fun
@@ -287,7 +287,7 @@ These flags are always defined:
 
 `boundsChecks` and `overflowChecks` follow the settings of the project that declares the code, so code that checks its own bounds or overflow can do it exactly when the built-in checks are on. `OverflowChecks` is on by default in debug builds only:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -330,7 +330,7 @@ logging = true
 profiling = false
 ```
 
-```cella group=projectFlags
+```celvi group=projectFlags
 ~ mod example
 ~
 ~ ext
@@ -361,13 +361,13 @@ The table can also be written on one line, as `Flags = { logging = true, profili
 `--flag` sets a flag for one build, overriding its default. `--flag profiling` turns it on, and `--flag profiling=false` turns it off:
 
 ```sh
-cella build --flag profiling
-cella run --flag logging=false
+celvi build --flag profiling
+celvi run --flag logging=false
 ```
 
 Built with `--flag profiling`, the program above prints both lines:
 
-```cella group=projectFlagsSet
+```celvi group=projectFlagsSet
 ~ mod example
 ~
 ~ ext
@@ -412,7 +412,7 @@ profiling
 
 `use when` with a condition, written right after the `mod` line, keeps or leaves out the whole file. A file left out is only parsed, like a `when` branch that isn't kept:
 
-```cella group=useWhen file=main.ce
+```celvi group=useWhen file=main.ce
 ~ mod example
 ~
 ~ ext
@@ -426,14 +426,14 @@ main: fun
 }
 ```
 
-```cella group=useWhen file=debug.ce
+```celvi group=useWhen file=debug.ce
 mod example
 use when debug
 
 mode: fun -> cstr => "debug"
 ```
 
-```cella group=useWhen file=release.ce
+```celvi group=useWhen file=release.ce
 mod example
 use when !debug
 
@@ -446,7 +446,7 @@ debug
 
 Each build sees exactly one `mode`. The `use when` line must directly follow the `mod` line, before any other import ("'use when' must directly follow the module name"), and a file has at most one:
 
-```cella error group=useWhenTwice
+```celvi error group=useWhenTwice
 mod example
 use when debug
 use when windows
@@ -465,7 +465,7 @@ Cannot declare more than one 'use when'
 
 A function can carry a condition of its own, written after its signature: `trace: fun(value: i32) when logging`. Unlike a `when` block, a `when` function is checked in every build. In builds where its condition holds, it's an ordinary function. In other builds it doesn't exist, and every call to it is removed along with its arguments, so they aren't evaluated:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -508,7 +508,7 @@ The call to `measure` and its argument `count(2)` are gone from this debug build
 
 Because the arguments are still checked as if the call ran, a program means the same in every build. Here `log` would use `text` after it was moved, which is an error even in a release build where `log` is never called:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Text: own rec
@@ -550,7 +550,7 @@ Methods and static functions can be `when` functions too, and generic functions 
 - They can't be used as values.
 - `main`, constructors, destructors, getters, setters, operators and `ext` functions can't be `when` functions, a trait can't require one, and one can't implement a trait's member.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 total: fun(value: i32) -> i32 when debug => value
@@ -587,7 +587,7 @@ fast = false
 OverflowChecks = false
 ```
 
-```cella group=conditionalSettings
+```celvi group=conditionalSettings
 ~ mod example
 ~
 ~ ext

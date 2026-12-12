@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Function values and closures - Cella Documentation</title>
+<title>Function values and closures - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -17,14 +17,14 @@ try {
 <body>
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
-	<a class="brand" href="index.html"><img src="../img/cella.png" alt="">Cella Documentation</a>
+	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
 	<span class="version">0.1.0-dev</span>
 	<div class="search">
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
 	<a class="home" href="../index.html">Home</a>
-	<a class="source" href="https://github.com/Anixias/Cella" target="_blank" rel="noopener">Source</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
 </header>
 <div class="layout">
@@ -34,14 +34,14 @@ try {
 <main>
 <article class="content">
 <h1>Function values and closures</h1>
-<p>Functions are values in Cella: they can be stored in variables and fields, passed to other functions and returned from them. A <em>lambda</em> writes a function in the middle of an expression, and a lambda that uses the variables around it is a <em>closure</em>.</p>
+<p>Functions are values in Celvi: they can be stored in variables and fields, passed to other functions and returned from them. A <em>lambda</em> writes a function in the middle of an expression, and a lambda that uses the variables around it is a <em>closure</em>.</p>
 <h2 id="function-types"><a class="anchor" href="#function-types">Function types</a></h2>
 <p>A function type lists the parameter types and the result type between brackets, with <code>-&gt;</code> before the result:</p>
 <div class="table-wrap"><table><thead><tr><th>Type</th><th>A function that</th></tr></thead><tbody><tr><td><code>fun[i32, i32 -&gt; i32]</code></td><td>takes two <code>i32</code>s and returns an <code>i32</code></td></tr><tr><td><code>fun[str]</code></td><td>takes a <code>str</code> and returns nothing</td></tr><tr><td><code>fun[-&gt; bool]</code></td><td>takes nothing and returns a <code>bool</code></td></tr><tr><td><code>fun[]</code></td><td>takes nothing and returns nothing</td></tr></tbody></table></div>
 <p>The parameters can be pointers, as in any function: <code>fun[ptr[i32], i32]</code> takes a pointer it can write through and an <code>i32</code>, and <code>fun[imm[Text] -&gt; i32]</code> reads a <code>Text</code> through a pointer (see <a href="pointers.html">Pointers</a>).</p>
 <h2 id="functions-as-values"><a class="anchor" href="#functions-as-values">Functions as values</a></h2>
 <p>A function's name, without a call, is a value of its function type:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-679"></button><textarea hidden id="copy-679">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-679"></button><textarea hidden id="copy-679">mod example
 
 ext
 {
@@ -78,7 +78,7 @@ main: fun
 15 14
 20 30 </pre></div>
 <p><code>var f = double</code> gives <code>f</code> the type <code>fun[i32 -&gt; i32]</code>. Calling a function value looks like calling a function. Function values go anywhere other values do, such as arrays, record fields and module variables:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-680"></button><textarea hidden id="copy-680">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-680"></button><textarea hidden id="copy-680">mod example
 
 ext
 {
@@ -105,7 +105,7 @@ main: fun
 16</pre></div>
 <p><code>handler.run(4)</code> calls the function stored in the field. A value of type <code>fun[...]</code> stands for code only, and it's 16 bytes. A closure, which also carries data, has a type of its own, as <a href="#captures">Captures</a> explains.</p>
 <p>A function value always holds a function, so it can't be <code>null</code>. Function values also can't be compared, can't be passed to C's variadic functions, and a declared function can't be assigned to:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-681"></button><textarea hidden id="copy-681">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-681"></button><textarea hidden id="copy-681">mod example
 
 ext
 {
@@ -123,7 +123,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">double</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> * <span class="c-literal">2</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> f: <span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>] = <span class="c-keyword">null</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:29ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:29ch">Cannot convert type &#x27;null&#x27; to &#x27;fun[i32 -&gt; i32]&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> same = <span class="c-function">double</span> == <span class="c-function">double</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:16ch"></span><span class="diagnostic-text" style="margin-left:15ch">No operation defined for &#x27;==&#x27; between &#x27;fun[i32 -&gt; i32]&#x27; and &#x27;fun[i32 -&gt; i32]&#x27;</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">double</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:19ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:19ch">Cannot pass &#x27;fun[i32 -&gt; i32]&#x27; values to variadic functions</span></span><span class="line">	<span class="c-function">double</span> = <span class="c-function">double</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot reassign functions</span></span><span class="line">}</span></code></pre></div>
 <h3 id="overloaded-functions"><a class="anchor" href="#overloaded-functions">Overloaded functions</a></h3>
 <p>The name of an overloaded function stands for the overload whose type is expected. A local without a type waits for its uses to decide (see <a href="variables.html">Variables and constants</a>):</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-682"></button><textarea hidden id="copy-682">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-682"></button><textarea hidden id="copy-682">mod example
 
 ext
 {
@@ -143,7 +143,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">half</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> / <span class="c-literal">2</span></span><span class="line"><span class="c-function">half</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">f64</span>) -&gt; <span class="c-type">f64</span> =&gt; <span class="c-parameter">x</span> / <span class="c-literal">2.0</span></span><span class="line"> </span><span class="line"><span class="c-function">apply</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">f</span>: <span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>], <span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">f</span>(<span class="c-parameter">x</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> exact: <span class="c-keyword">fun</span>[<span class="c-type">f64</span> -&gt; <span class="c-type">f64</span>] = <span class="c-function">half</span></span><span class="line">	<span class="c-keyword">val</span> g = <span class="c-function">half</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%.1f %d %d\n"</span>, exact(<span class="c-literal">5.0</span>), <span class="c-function">apply</span>(<span class="c-function">half</span>, <span class="c-literal">9</span>), <span class="c-function">apply</span>(g, <span class="c-literal">7</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>2.5 4 3</pre></div>
 <p>When nothing settles it, or no overload has the expected type, the name is an error:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-683"></button><textarea hidden id="copy-683">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-683"></button><textarea hidden id="copy-683">mod example
 
 half: fun(x: i32) -&gt; i32 =&gt; x / 2
 half: fun(x: f64) -&gt; f64 =&gt; x / 2.0
@@ -155,7 +155,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">half</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> / <span class="c-literal">2</span></span><span class="line"><span class="c-function">half</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">f64</span>) -&gt; <span class="c-type">f64</span> =&gt; <span class="c-parameter">x</span> / <span class="c-literal">2.0</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> g = <span class="c-function">half</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:12ch">Reference to &#x27;half&#x27; is ambiguous</span></span><span class="line">	<span class="c-keyword">val</span> wide: <span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i64</span>] = <span class="c-function">half</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:32ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:32ch">No overload of &#x27;half&#x27; matches &#x27;fun[i32 -&gt; i64]&#x27;</span></span><span class="line">}</span></code></pre></div>
 <h3 id="pointers-in-function-types"><a class="anchor" href="#pointers-in-function-types">Pointers in function types</a></h3>
 <p>A function that takes pointers is called through a function value with <code>@</code>, as it is directly:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-684"></button><textarea hidden id="copy-684">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-684"></button><textarea hidden id="copy-684">mod example
 
 ext
 {
@@ -183,8 +183,8 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>13</pre></div>
 <p>The parameter types are part of the type and must match exactly: <code>damage</code> is a <code>fun[ptr[i32], i32]</code>, and it doesn't fit a <code>fun[i32, i32]</code> or a <code>fun[imm[i32], i32]</code>.</p>
 <h2 id="ext-fun-types"><a class="anchor" href="#ext-fun-types"><code>ext fun</code> types</a></h2>
-<p><code>ext fun[A -&gt; R]</code> is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like <code>qsort</code>'s comparison. A function declared with <code>ext fun</code>, a function from an <code>ext</code> block and any Cella function named directly all give <code>ext fun</code> values:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-685"></button><textarea hidden id="copy-685">mod example
+<p><code>ext fun[A -&gt; R]</code> is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like <code>qsort</code>'s comparison. A function declared with <code>ext fun</code>, a function from an <code>ext</code> block and any Celvi function named directly all give <code>ext fun</code> values:</p>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-685"></button><textarea hidden id="copy-685">mod example
 
 ext
 {
@@ -209,7 +209,7 @@ main: fun
 12 7
 8</pre></div>
 <p>An <code>ext fun</code> value converts to the matching <code>fun</code> type, as <code>applyFun(abs, -7)</code> shows. The other way, a <code>fun</code> value can't become an <code>ext fun</code>, since C would call it the wrong way:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-686"></button><textarea hidden id="copy-686">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-686"></button><textarea hidden id="copy-686">mod example
 
 double: fun(x: i32) -&gt; i32 =&gt; x * 2
 
@@ -221,7 +221,7 @@ main: fun
 <p><a href="calling-c.html">Calling C</a> covers callbacks in C APIs.</p>
 <h2 id="lambdas"><a class="anchor" href="#lambdas">Lambdas</a></h2>
 <p>A lambda is a function without a name, written where it's used: <code>fun</code>, the parameters, and then <code>=&gt;</code> and an expression or a block:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-687"></button><textarea hidden id="copy-687">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-687"></button><textarea hidden id="copy-687">mod example
 
 ext
 {
@@ -248,7 +248,7 @@ ran again</pre></div>
 <p>A lambda with no parameters leaves out the parentheses: <code>fun =&gt; 42</code>, <code>fun { ... }</code>. A block body returns with <code>ret</code>, like a function's.</p>
 <h3 id="types-come-from-the-expected-function-type"><a class="anchor" href="#types-come-from-the-expected-function-type">Types come from the expected function type</a></h3>
 <p>A lambda passed where a function type is expected, or stored in a variable of a function type, takes its parameter types and its result type from that type. They can also be written out, as long as they match:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-688"></button><textarea hidden id="copy-688">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-688"></button><textarea hidden id="copy-688">mod example
 
 ext
 {
@@ -276,7 +276,7 @@ main: fun
 12 5</pre></div>
 <p>In the first call, <code>value</code> is a <code>ptr[i32]</code> because <code>bump</code> is a <code>fun[ptr[i32]]</code>, so <code>*value += 10</code> changes the array's element.</p>
 <p>A lambda that doesn't fit the expected type is an error:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-689"></button><textarea hidden id="copy-689">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-689"></button><textarea hidden id="copy-689">mod example
 
 apply: fun(f: fun[i32 -&gt; i32], x: i32) -&gt; i32 =&gt; f(x)
 
@@ -289,7 +289,7 @@ main: fun
 <p>A lambda whose written parameter types don't match keeps its own type, and without <code>-&gt; R</code> that type returns nothing, so the second error calls it a <code>fun[i64]</code>.</p>
 <h3 id="lambdas-without-an-expected-type"><a class="anchor" href="#lambdas-without-an-expected-type">Lambdas without an expected type</a></h3>
 <p>A lambda stored in a local without a type has nothing to learn its types from, other than the local's later uses. Its parameters take their types from those uses or from the lambda itself, and without <code>-&gt; R</code> it returns nothing:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-690"></button><textarea hidden id="copy-690">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-690"></button><textarea hidden id="copy-690">mod example
 
 ext
 {
@@ -309,7 +309,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>hi there
 25 6</pre></div>
 <p><code>triple</code> gets its type from <code>apply</code>, the one place it's used. When nothing gives a parameter its type, or a lambda without <code>-&gt; R</code> has a value as its body, that's an error:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-691"></button><textarea hidden id="copy-691">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-691"></button><textarea hidden id="copy-691">mod example
 
 loose: fun
 {
@@ -326,7 +326,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">loose</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> identity = <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>) =&gt; <span class="c-parameter">x</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:23ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:23ch">Cannot infer the type of &#x27;x&#x27;</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">valued</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> add = <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) =&gt; <span class="c-parameter">x</span> + <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:29ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:29ch">Cannot use values as statements</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
 <h3 id="lambdas-and-generic-functions"><a class="anchor" href="#lambdas-and-generic-functions">Lambdas and generic functions</a></h3>
 <p>In a call to a generic function, the other arguments settle the type parameters first, and a lambda with an expression body supplies the rest from what it returns:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-692"></button><textarea hidden id="copy-692">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-692"></button><textarea hidden id="copy-692">mod example
 
 ext
 {
@@ -344,7 +344,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">transform</span>[<span class="c-typeparam">T</span>: <span class="c-keyword">copy</span>, <span class="c-typeparam">U</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-typeparam">T</span>, <span class="c-parameter">f</span>: <span class="c-keyword">fun</span>[<span class="c-typeparam">T</span> -&gt; <span class="c-typeparam">U</span>]) -&gt; <span class="c-typeparam">U</span> =&gt; <span class="c-parameter">f</span>(<span class="c-parameter">value</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> next = <span class="c-function">transform</span>(<span class="c-literal">20</span>, <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>) =&gt; <span class="c-parameter">x</span> + <span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> half = <span class="c-function">transform</span>(<span class="c-literal">3</span>, <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>) =&gt; <span class="c-type">f64</span>(<span class="c-parameter">x</span>) / <span class="c-literal">2.0</span>)</span><span class="line">	<span class="c-keyword">val</span> wide = <span class="c-function">transform</span>(<span class="c-literal">3</span>, <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>) -&gt; <span class="c-type">i64</span> =&gt; <span class="c-parameter">x</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %.1f %lld\n"</span>, next, half, wide)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>21 1.5 3</pre></div>
 <p>A block body's result isn't used for inference, so it needs <code>-&gt; R</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-693"></button><textarea hidden id="copy-693">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-693"></button><textarea hidden id="copy-693">mod example
 
 transform[T: copy, U]: fun(value: T, f: fun[T -&gt; U]) -&gt; U =&gt; f(value)
 
@@ -354,7 +354,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">transform</span>[<span class="c-typeparam">T</span>: <span class="c-keyword">copy</span>, <span class="c-typeparam">U</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-typeparam">T</span>, <span class="c-parameter">f</span>: <span class="c-keyword">fun</span>[<span class="c-typeparam">T</span> -&gt; <span class="c-typeparam">U</span>]) -&gt; <span class="c-typeparam">U</span> =&gt; <span class="c-parameter">f</span>(<span class="c-parameter">value</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> r = <span class="c-function">transform</span>(<span class="c-literal">2</span>, <span class="c-keyword">fun</span>(x) { <span class="c-keyword">ret</span> x * <span class="c-literal">2</span> })</span><span class="diagnostic"><span class="squiggle" style="margin-left:25ch;width:20ch"></span><span class="diagnostic-text" style="margin-left:25ch">Cannot infer the return type</span></span><span class="line">}</span></code></pre></div>
 <h2 id="captures"><a class="anchor" href="#captures">Captures</a></h2>
 <p>A lambda can use the local variables and parameters of the function around it. It <em>captures</em> them, which makes it a closure:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-694"></button><textarea hidden id="copy-694">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-694"></button><textarea hidden id="copy-694">mod example
 
 ext
 {
@@ -373,7 +373,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>10 101</pre></div>
 <p>A closure captures by value: it holds its own copy of each variable, taken when the closure is made. <code>scaled</code> got its <code>scale</code> while it was 2, so the later assignment doesn't change what it does. <code>apply</code> takes its callback as a type parameter, <code>F: fun[i32 -&gt; i32]</code>; <a href="#taking-a-callback">Taking a callback</a> explains why.</p>
 <p>The captured copies belong to the closure, and they last from one call to the next. A captured <code>var</code> or parameter can be changed inside, so a closure can keep count:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-695"></button><textarea hidden id="copy-695">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-695"></button><textarea hidden id="copy-695">mod example
 
 ext
 {
@@ -395,7 +395,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> count = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">val</span> next = <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">	{</span><span class="line">		count += <span class="c-literal">1</span></span><span class="line">		<span class="c-keyword">ret</span> count</span><span class="line">	}</span><span class="line"> </span><span class="line">	next()</span><span class="line">	next()</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, next())</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>3</pre></div>
 <p>Inside the lambda, <code>count</code> is the closure's own copy, and <code>main</code>'s <code>count</code> is still 0. Since that's easy to get wrong, the compiler rejects it when the function goes on to use its own variable afterwards. A captured <code>val</code> can't be changed at all:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-696"></button><textarea hidden id="copy-696">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-696"></button><textarea hidden id="copy-696">mod example
 
 run[F: fun[]]: fun(f: F) =&gt; f()
 
@@ -409,7 +409,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">0</span></span><span class="line">	<span class="c-function">run</span>(<span class="c-keyword">fun</span> { total += <span class="c-literal">1</span> })</span><span class="diagnostic"><span class="squiggle" style="margin-left:14ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:14ch">Cannot write captured copies of locals used later<span class="diagnostic-note">&#x27;total&#x27; is used on line 9</span></span></span><span class="line">	<span class="c-keyword">val</span> kept = total</span><span class="line">	<span class="c-keyword">val</span> base = <span class="c-literal">10</span></span><span class="line">	<span class="c-function">run</span>(<span class="c-keyword">fun</span> { base = <span class="c-literal">5</span> })</span><span class="diagnostic"><span class="squiggle" style="margin-left:14ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:14ch">Cannot reassign values</span></span><span class="line">}</span></code></pre></div>
 <h3 id="changing-a-variable-outside"><a class="anchor" href="#changing-a-variable-outside">Changing a variable outside</a></h3>
 <p>To let a closure change a variable of the function around it, capture a pointer to the variable. The copy of the pointer still points to the same place:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-697"></button><textarea hidden id="copy-697">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-697"></button><textarea hidden id="copy-697">mod example
 
 ext
 {
@@ -433,7 +433,7 @@ main: fun
 <p>The closure is then only good as long as <code>total</code> is, like any <a href="pointers.html#what-isnt-checked">pointer</a>, and the compiler doesn't check that. A closure that captures only values has nothing to outlive.</p>
 <h3 id="captures-that-cant-be-copied"><a class="anchor" href="#captures-that-cant-be-copied">Captures that can't be copied</a></h3>
 <p>A variable whose type can't be copied moves into the closure. The function can't use it afterwards, and it's destroyed with the closure:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-698"></button><textarea hidden id="copy-698">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-698"></button><textarea hidden id="copy-698">mod example
 
 ext
 {
@@ -464,7 +464,7 @@ texture 7
 end
 free texture 7</pre></div>
 <p>A closure can be copied when everything it captured can, and the copy has captured values of its own. Otherwise it moves, as <code>show</code> moves into <code>moved</code> here. The closure may be called again, so a lambda can't move a captured value out:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-699"></button><textarea hidden id="copy-699">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-699"></button><textarea hidden id="copy-699">mod example
 
 run[F: fun[]]: fun(f: F) =&gt; f()
 
@@ -492,7 +492,7 @@ main: fun
 <p>To read such a value without giving it up, capture a pointer to it, as with <code>total</code> above.</p>
 <h3 id="closures-in-loops"><a class="anchor" href="#closures-in-loops">Closures in loops</a></h3>
 <p>Each pass of a loop has its own variables, and a closure made in one copies them, so closures from different passes don't affect each other:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-700"></button><textarea hidden id="copy-700">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-700"></button><textarea hidden id="copy-700">mod example
 
 ext
 {
@@ -515,7 +515,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>120</pre></div>
 <h2 id="taking-a-callback"><a class="anchor" href="#taking-a-callback">Taking a callback</a></h2>
 <p>A lambda that captures nothing is plain code, and fits any <code>fun[...]</code> with its signature. A closure also holds data, and every closure has a type of its own, with the size its captures need. So a closure doesn't fit a <code>fun[...]</code>, and two closures never have the same type:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-701"></button><textarea hidden id="copy-701">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-701"></button><textarea hidden id="copy-701">mod example
 
 call: fun(f: fun[-&gt; i32]) -&gt; i32 =&gt; f()
 
@@ -530,7 +530,7 @@ main: fun
 <div class="table-wrap"><table><thead><tr><th>The parameter</th><th>Accepts</th><th>The call costs</th></tr></thead><tbody><tr><td><code>f: F</code>, with <code>F: fun[i32 -&gt; i32]</code></td><td>anything that can be called that way</td><td>nothing extra</td></tr><tr><td><code>f: fun[i32 -&gt; i32]</code></td><td>functions, and lambdas without captures</td><td>a call through an address</td></tr><tr><td><code>f: imm[dyn[fun[i32 -&gt; i32]]]</code></td><td>a pointer to anything that can be called that way</td><td>a call through a table</td></tr></tbody></table></div>
 <h3 id="a-function-type-as-a-constraint"><a class="anchor" href="#a-function-type-as-a-constraint">A function type as a constraint</a></h3>
 <p><code>[F: fun[i32 -&gt; i32]]</code> accepts any value that can be called that way: a function, an <code>ext fun</code>, or a closure. The generic function is compiled for each one, so the call goes straight to the code. This is the usual way to take a callback. Generic code can also keep the value in a field:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-702"></button><textarea hidden id="copy-702">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-702"></button><textarea hidden id="copy-702">mod example
 
 ext
 {
@@ -573,7 +573,7 @@ main: fun
 <p><code>Counter</code> holds a closure without naming its type, which is how a record keeps one. Calling a closure never needs a value that can change, even when it changes what it captured, so <code>take</code> can use a plain <code>self</code>.</p>
 <p>A function that passes its callback on to more than one other function needs it to be copyable, as in <code>[F: copy + fun[i32 -&gt; i32]]</code>, or takes a pointer to it, as in <code>f: imm[F]</code>, and calls it as <code>(*f)(x)</code>. <a href="generics.html">Generics</a> covers constraints in general.</p>
 <p>A value that doesn't fit the function type is an error at the call:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-703"></button><textarea hidden id="copy-703">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-703"></button><textarea hidden id="copy-703">mod example
 
 twice[F: fun[i32 -&gt; i32]]: fun(f: F, x: i32) -&gt; i32 =&gt; f(f(x))
 
@@ -584,7 +584,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">twice</span>[<span class="c-typeparam">F</span>: <span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>]]: <span class="c-keyword">fun</span>(<span class="c-parameter">f</span>: <span class="c-typeparam">F</span>, <span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">f</span>(<span class="c-parameter">f</span>(<span class="c-parameter">x</span>))</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">twice</span>(<span class="c-literal">5</span>, <span class="c-literal">1</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:4ch">&#x27;twice&#x27; requires &#x27;F: fun[i32 -&gt; i32]&#x27;<span class="diagnostic-note">&#x27;i32&#x27; doesn&#x27;t implement &#x27;fun[i32 -&gt; i32]&#x27;</span></span></span><span class="line">	<span class="c-function">twice</span>(<span class="c-keyword">fun</span>(a, b) =&gt; a, <span class="c-literal">1</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:10ch;width:14ch"></span><span class="diagnostic-text" style="margin-left:10ch">&#x27;fun[i32 -&gt; i32]&#x27; takes one parameter</span></span><span class="line">}</span></code></pre></div>
 <h3 id="closures-of-different-types-together"><a class="anchor" href="#closures-of-different-types-together">Closures of different types together</a></h3>
 <p>A function type also works as a trait, so <code>dyn[fun[i32]]</code> is a <a href="trait-objects.html">trait object</a> for any function or closure with that signature. Pointers to it all have one type, whatever they point to, so closures of different types fit in one array, or in a variable that changes:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-704"></button><textarea hidden id="copy-704">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-704"></button><textarea hidden id="copy-704">mod example
 
 ext
 {
@@ -608,7 +608,7 @@ main: fun
 <p>A call through a pointer needs the <code>*</code>, as in <code>(*handler)(5)</code>. The pointers don't own the closures, so <code>add</code> and <code>show</code> must live as long as <code>handlers</code> is used.</p>
 <h2 id="calling-through"><a class="anchor" href="#calling-through">Calling through <code>*</code></a></h2>
 <p>A call looks through a type's dereference operator (see <a href="operators.html">Operators</a>). When <code>*v</code> gives a function, <code>v(...)</code> calls it, the same as <code>(*v)(...)</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-705"></button><textarea hidden id="copy-705">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-705"></button><textarea hidden id="copy-705">mod example
 
 ext
 {
@@ -637,7 +637,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>call 10
 call 12</pre></div>
 <p>This is how a box type that owns a closure on the heap is called like the closure itself. Since a closure's type has no name, a function can't return a closure on its own. It can return a box that owns one, and the box keeps the closure and everything it captured alive:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-706"></button><textarea hidden id="copy-706">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-706"></button><textarea hidden id="copy-706">mod example
 
 ext
 {

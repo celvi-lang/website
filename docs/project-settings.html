@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project settings - Cella Documentation</title>
+<title>Project settings - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -17,14 +17,14 @@ try {
 <body>
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
-	<a class="brand" href="index.html"><img src="../img/cella.png" alt="">Cella Documentation</a>
+	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
 	<span class="version">0.1.0-dev</span>
 	<div class="search">
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
 	<a class="home" href="../index.html">Home</a>
-	<a class="source" href="https://github.com/Anixias/Cella" target="_blank" rel="noopener">Source</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
 </header>
 <div class="layout">
@@ -36,15 +36,15 @@ try {
 <h1>Project settings</h1>
 <p>A project file, the <code>.celp</code> file in a project's folder, is written in TOML. This page lists every setting it can hold, the values each takes and what it does when it's left out. <a href="projects.html">Projects and building</a> introduces project files and the commands that read them.</p>
 <h2 id="summary"><a class="anchor" href="#summary">Summary</a></h2>
-<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Values</th><th>Default</th><th>In <code>[When]</code> tables</th></tr></thead><tbody><tr><td><code>OutputType</code></td><td><code>"Executable"</code>, <code>"WindowedExecutable"</code>, <code>"SharedLibrary"</code>, <code>"StaticLibrary"</code></td><td>required</td><td>no</td></tr><tr><td><code>CellaVersion</code></td><td>a version such as <code>"0.1.0"</code></td><td>none</td><td>no</td></tr><tr><td><code>StandardLibrary</code></td><td><code>"Full"</code>, <code>"Core"</code>, <code>"None"</code></td><td><code>"Full"</code></td><td>no</td></tr><tr><td><code>SystemLinkPreference</code></td><td><code>"Dynamic"</code>, <code>"Static"</code></td><td><code>"Dynamic"</code></td><td>yes</td></tr><tr><td><code>AssemblyName</code></td><td>a file name</td><td>the project file's name</td><td>yes</td></tr><tr><td><code>BoundsChecks</code></td><td><code>true</code>, <code>false</code></td><td><code>true</code></td><td>yes</td></tr><tr><td><code>OverflowChecks</code></td><td><code>true</code>, <code>false</code></td><td><code>true</code> in debug builds, <code>false</code> in release builds</td><td>yes</td></tr><tr><td><code>DebugInfo</code></td><td><code>true</code>, <code>false</code></td><td><code>true</code></td><td>yes</td></tr><tr><td><code>Referenceable</code></td><td><code>true</code>, <code>false</code></td><td><code>false</code></td><td>yes</td></tr><tr><td><code>Imports</code></td><td>a list of import paths</td><td>none</td><td>no</td></tr><tr><td><code>Prelude</code></td><td>a list of import paths</td><td>none</td><td>no</td></tr><tr><td><code>[Flags]</code></td><td>flag names set to <code>true</code> or <code>false</code></td><td>none</td><td>no</td></tr><tr><td><code>[Lints]</code></td><td>lint names set to <code>"Off"</code>, <code>"Hint"</code>, <code>"Warning"</code> or <code>"Error"</code></td><td>each lint's own level</td><td>yes</td></tr><tr><td><code>[Naming]</code></td><td>kinds of names set to patterns</td><td>the usual style</td><td>no</td></tr><tr><td><code>[[ProjectReferences]]</code></td><td><code>Path</code> and <code>Alias</code></td><td>none</td><td>yes</td></tr><tr><td><code>[When."..."]</code></td><td>a condition and the settings it changes</td><td>none</td><td></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Values</th><th>Default</th><th>In <code>[When]</code> tables</th></tr></thead><tbody><tr><td><code>OutputType</code></td><td><code>"Executable"</code>, <code>"WindowedExecutable"</code>, <code>"SharedLibrary"</code>, <code>"StaticLibrary"</code></td><td>required</td><td>no</td></tr><tr><td><code>CelviVersion</code></td><td>a version such as <code>"0.1.0"</code></td><td>none</td><td>no</td></tr><tr><td><code>StandardLibrary</code></td><td><code>"Full"</code>, <code>"Core"</code>, <code>"None"</code></td><td><code>"Full"</code></td><td>no</td></tr><tr><td><code>SystemLinkPreference</code></td><td><code>"Dynamic"</code>, <code>"Static"</code></td><td><code>"Dynamic"</code></td><td>yes</td></tr><tr><td><code>AssemblyName</code></td><td>a file name</td><td>the project file's name</td><td>yes</td></tr><tr><td><code>BoundsChecks</code></td><td><code>true</code>, <code>false</code></td><td><code>true</code></td><td>yes</td></tr><tr><td><code>OverflowChecks</code></td><td><code>true</code>, <code>false</code></td><td><code>true</code> in debug builds, <code>false</code> in release builds</td><td>yes</td></tr><tr><td><code>DebugInfo</code></td><td><code>true</code>, <code>false</code></td><td><code>true</code></td><td>yes</td></tr><tr><td><code>Referenceable</code></td><td><code>true</code>, <code>false</code></td><td><code>false</code></td><td>yes</td></tr><tr><td><code>Imports</code></td><td>a list of import paths</td><td>none</td><td>no</td></tr><tr><td><code>Prelude</code></td><td>a list of import paths</td><td>none</td><td>no</td></tr><tr><td><code>[Flags]</code></td><td>flag names set to <code>true</code> or <code>false</code></td><td>none</td><td>no</td></tr><tr><td><code>[Lints]</code></td><td>lint names set to <code>"Off"</code>, <code>"Hint"</code>, <code>"Warning"</code> or <code>"Error"</code></td><td>each lint's own level</td><td>yes</td></tr><tr><td><code>[Naming]</code></td><td>kinds of names set to patterns</td><td>the usual style</td><td>no</td></tr><tr><td><code>[[ProjectReferences]]</code></td><td><code>Path</code> and <code>Alias</code></td><td>none</td><td>yes</td></tr><tr><td><code>[When."..."]</code></td><td>a condition and the settings it changes</td><td>none</td><td></td></tr></tbody></table></div>
 <p>Setting names are case-sensitive, and any other name is an error such as "Unknown setting 'Optimize'". A setting given twice is an error too.</p>
 <h2 id="outputtype"><a class="anchor" href="#outputtype">OutputType</a></h2>
 <p>What the project builds. It's the one setting every project file needs; without it the build stops with "Missing 'OutputType'".</p>
 <div class="table-wrap"><table><thead><tr><th>Value</th><th>Builds</th><th>Windows file</th><th>Linux file</th></tr></thead><tbody><tr><td><code>"Executable"</code></td><td>a program</td><td><code>name.exe</code></td><td><code>name</code></td></tr><tr><td><code>"WindowedExecutable"</code></td><td>a program that opens no console window on Windows</td><td><code>name.exe</code></td><td><code>name</code></td></tr><tr><td><code>"SharedLibrary"</code></td><td>a library loaded when a program starts</td><td><code>name.dll</code></td><td><code>libname.so</code></td></tr><tr><td><code>"StaticLibrary"</code></td><td>a library linked into each program that uses it</td><td><code>name.lib</code></td><td><code>libname.a</code></td></tr></tbody></table></div>
 <p><code>name</code> is the <a href="#assemblyname">AssemblyName</a>. Executables need a <code>main</code> function, as <a href="functions.html#the-main-function">Functions</a> explains.</p>
-<h2 id="cellaversion"><a class="anchor" href="#cellaversion">CellaVersion</a></h2>
-<p>The version of Cella the project is written for. <code>cella new</code> writes the version that created the project. When you run <code>cella</code>, the launcher reads this setting and runs that version of the compiler, which must be installed; without it, the launcher runs the newest version installed. <a href="projects.html#the-launcher">Projects and building</a> covers the launcher.</p>
-<p>The compiler compares the setting with its own version. A project pinned to a newer version is an error ("Pinned to Cella 99.0.0, newer than this compiler"), and one pinned to an older version gets a warning. The value must be a full version with three numbers, such as <code>"0.1.0"</code> or <code>"0.2.0-dev"</code>.</p>
+<h2 id="celviversion"><a class="anchor" href="#celviversion">CelviVersion</a></h2>
+<p>The version of Celvi the project is written for. <code>celvi new</code> writes the version that created the project. When you run <code>celvi</code>, the launcher reads this setting and runs that version of the compiler, which must be installed; without it, the launcher runs the newest version installed. <a href="projects.html#the-launcher">Projects and building</a> covers the launcher.</p>
+<p>The compiler compares the setting with its own version. A project pinned to a newer version is an error ("Pinned to Celvi 99.0.0, newer than this compiler"), and one pinned to an older version gets a warning. The value must be a full version with three numbers, such as <code>"0.1.0"</code> or <code>"0.2.0-dev"</code>.</p>
 <h2 id="standardlibrary"><a class="anchor" href="#standardlibrary">StandardLibrary</a></h2>
 <p>How much of the standard library the project references.</p>
 <div class="table-wrap"><table><thead><tr><th>Value</th><th>References</th></tr></thead><tbody><tr><td><code>"Full"</code></td><td>all of the standard library</td></tr><tr><td><code>"Core"</code></td><td>only the parts that don't depend on the operating system</td></tr><tr><td><code>"None"</code></td><td>nothing</td></tr></tbody></table></div>
@@ -70,7 +70,7 @@ try {
 
 [Flags]
 verbose = true</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Flags]</span></span><span class="line"><span class="c-field">verbose </span>= <span class="c-literal">true</span></span></code></pre></div>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-942"></button><textarea hidden id="copy-942">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-942"></button><textarea hidden id="copy-942">mod example
 
 ext
 {
@@ -88,7 +88,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">when</span> <span class="c-keyword">verbose</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"starting\n"</span>)</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"done\n"</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>starting
 done</pre></div>
-<p>A flag's name must be an identifier, and it can't be the name of a built-in flag. <code>cella build --flag verbose=false</code> changes a flag's value for one build, as <a href="projects.html#flags">Projects and building</a> shows. <a href="conditional-compilation.html#project-flags">Conditional compilation</a> covers <code>when</code>.</p>
+<p>A flag's name must be an identifier, and it can't be the name of a built-in flag. <code>celvi build --flag verbose=false</code> changes a flag's value for one build, as <a href="projects.html#flags">Projects and building</a> shows. <a href="conditional-compilation.html#project-flags">Conditional compilation</a> covers <code>when</code>.</p>
 <p>The built-in flags are always defined:</p>
 <div class="table-wrap"><table><thead><tr><th>Flag</th><th>True when</th></tr></thead><tbody><tr><td><code>windows</code>, <code>linux</code>, <code>macos</code></td><td>building for that operating system</td></tr><tr><td><code>x64</code>, <code>x86</code>, <code>arm64</code>, <code>wasm64</code></td><td>building for that processor</td></tr><tr><td><code>debug</code></td><td>building without <code>--release</code></td></tr><tr><td><code>release</code></td><td>building with <code>--release</code></td></tr><tr><td><code>boundsChecks</code></td><td>bounds checks are on</td></tr><tr><td><code>overflowChecks</code></td><td>overflow checks are on</td></tr></tbody></table></div>
 <h2 id="lints"><a class="anchor" href="#lints">Lints</a></h2>
@@ -98,7 +98,7 @@ done</pre></div>
 [Lints]
 UnusedLocal = &quot;Error&quot;
 NeverChanged = &quot;Off&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Lints]</span></span><span class="line"><span class="c-field">UnusedLocal </span>= <span class="c-literal">"Error"</span></span><span class="line"><span class="c-field">NeverChanged </span>= <span class="c-literal">"Off"</span></span></code></pre></div>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-944"></button><textarea hidden id="copy-944">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-944"></button><textarea hidden id="copy-944">mod example
 
 main: fun -&gt; i32
 {
@@ -116,7 +116,7 @@ main: fun -&gt; i32
 [Naming]
 Constants = &quot;{SCREAMING_CASE}&quot;
 Types = &quot;{PascalCase}|C{PascalCase}&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Naming]</span></span><span class="line"><span class="c-field">Constants </span>= <span class="c-literal">"{SCREAMING_CASE}"</span></span><span class="line"><span class="c-field">Types </span>= <span class="c-literal">"{PascalCase}|C{PascalCase}"</span></span></code></pre></div>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-946"></button><textarea hidden id="copy-946">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-946"></button><textarea hidden id="copy-946">mod example
 
 ext
 {
@@ -149,10 +149,10 @@ main: fun
 Path = &#x27;geometry/geometry.celp&#x27;
 Alias = &#x27;geo&#x27;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[[ProjectReferences]]</span></span><span class="line"><span class="c-field">Path </span>= <span class="c-literal">'geometry/geometry.celp'</span></span><span class="line"><span class="c-field">Alias </span>= <span class="c-literal">'geo'</span></span></code></pre></div>
 <div class="code toml"><div class="code-title">geometry/geometry.celp</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-948"></button><textarea hidden id="copy-948">OutputType = &quot;StaticLibrary&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"StaticLibrary"</span></span></code></pre></div>
-<div class="code cella"><div class="code-title">geometry/shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-949"></button><textarea hidden id="copy-949">mod shapes
+<div class="code celvi"><div class="code-title">geometry/shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-949"></button><textarea hidden id="copy-949">mod shapes
 
 area: pub fun(width: f64, height: f64) -&gt; f64 =&gt; width * height</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">shapes</span></span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">pub</span> <span class="c-keyword">fun</span>(<span class="c-parameter">width</span>: <span class="c-type">f64</span>, <span class="c-parameter">height</span>: <span class="c-type">f64</span>) -&gt; <span class="c-type">f64</span> =&gt; <span class="c-parameter">width</span> * <span class="c-parameter">height</span></span></code></pre></div>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-950"></button><textarea hidden id="copy-950">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-950"></button><textarea hidden id="copy-950">mod example
 
 ext
 {
@@ -177,7 +177,7 @@ OverflowChecks = false
 
 [When.&quot;release || fast&quot;]
 BoundsChecks = false</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Flags]</span></span><span class="line"><span class="c-field">fast </span>= <span class="c-literal">false</span></span><span class="line"> </span><span class="line"><span class="c-type">[When.debug]</span></span><span class="line"><span class="c-field">OverflowChecks </span>= <span class="c-literal">false</span></span><span class="line"> </span><span class="line"><span class="c-type">[When."release || fast"]</span></span><span class="line"><span class="c-field">BoundsChecks </span>= <span class="c-literal">false</span></span></code></pre></div>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-952"></button><textarea hidden id="copy-952">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-952"></button><textarea hidden id="copy-952">mod example
 
 ext
 {
@@ -215,7 +215,7 @@ Path = &#x27;win32/win32.celp&#x27;</textarea><pre><code><span class="line"><spa
 <nav class="pager"><a class="previous" href="builtin-types.html"><span>Previous</span>Built-in types</a><span></span></nav>
 </main>
 <aside class="toc">
-<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#summary">Summary</a></li><li class="level-2"><a href="#outputtype">OutputType</a></li><li class="level-2"><a href="#cellaversion">CellaVersion</a></li><li class="level-2"><a href="#standardlibrary">StandardLibrary</a></li><li class="level-2"><a href="#systemlinkpreference">SystemLinkPreference</a></li><li class="level-2"><a href="#assemblyname">AssemblyName</a></li><li class="level-2"><a href="#boundschecks">BoundsChecks</a></li><li class="level-2"><a href="#overflowchecks">OverflowChecks</a></li><li class="level-2"><a href="#debuginfo">DebugInfo</a></li><li class="level-2"><a href="#referenceable">Referenceable</a></li><li class="level-2"><a href="#imports-and-prelude">Imports and Prelude</a></li><li class="level-2"><a href="#flags">Flags</a></li><li class="level-2"><a href="#lints">Lints</a></li><li class="level-2"><a href="#naming">Naming</a></li><li class="level-2"><a href="#projectreferences">ProjectReferences</a></li><li class="level-2"><a href="#when-tables">When tables</a></li><li class="level-2"><a href="#problems-in-project-files">Problems in project files</a></li></ul>
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#summary">Summary</a></li><li class="level-2"><a href="#outputtype">OutputType</a></li><li class="level-2"><a href="#celviversion">CelviVersion</a></li><li class="level-2"><a href="#standardlibrary">StandardLibrary</a></li><li class="level-2"><a href="#systemlinkpreference">SystemLinkPreference</a></li><li class="level-2"><a href="#assemblyname">AssemblyName</a></li><li class="level-2"><a href="#boundschecks">BoundsChecks</a></li><li class="level-2"><a href="#overflowchecks">OverflowChecks</a></li><li class="level-2"><a href="#debuginfo">DebugInfo</a></li><li class="level-2"><a href="#referenceable">Referenceable</a></li><li class="level-2"><a href="#imports-and-prelude">Imports and Prelude</a></li><li class="level-2"><a href="#flags">Flags</a></li><li class="level-2"><a href="#lints">Lints</a></li><li class="level-2"><a href="#naming">Naming</a></li><li class="level-2"><a href="#projectreferences">ProjectReferences</a></li><li class="level-2"><a href="#when-tables">When tables</a></li><li class="level-2"><a href="#problems-in-project-files">Problems in project files</a></li></ul>
 </aside>
 </div>
 <div id="message"></div>

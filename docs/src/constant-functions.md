@@ -6,7 +6,7 @@ A constant function is a function the compiler can also run while compiling. Cal
 
 `const` before `fun` makes a function constant:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -35,7 +35,7 @@ main: fun
 
 A constant function's arguments must be constants where a constant is needed:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 square: const fun(x: i32) -> i32 => x * x
@@ -56,7 +56,7 @@ The initial value of 'total' must be a constant
 
 A constant function's body is an ordinary function body. It can declare `val`, `var` and `const` locals, assign to them, branch, loop, match, change its locals through pointers and call other constant functions:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -116,7 +116,7 @@ main: fun
 
 The body may only call constant functions and operators. Built-in operators and conversions are always constant. It can't call other functions, including `ext` functions, read or write module and static values that aren't constants, use pointers, take addresses, call function values or use values with destructors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -160,7 +160,7 @@ These rules are checked once, where the function is declared, whether or not any
 
 Operators, constructors, conversions and methods are constant the same way, with `const` before `op` or `fun`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -216,7 +216,7 @@ A constructor declared `new: op() = default` is always constant, and so is build
 
 A [property](methods.md#properties)'s getter and setter are constant the same way, with `const` before `get` or `set`. Reading a constant getter or writing through a constant setter then works in constants and constant functions, compound assignments such as `+=` included. A static getter with no receiver works like a [function without parameters](#functions-without-parameters):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -274,7 +274,7 @@ In a `prop`, `const` can go on each accessor, as `level` does to make only its g
 
 Reading or writing a property that isn't constant inside a constant function is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Bits: rec
@@ -299,7 +299,7 @@ Cannot read 'Bits.low' in constant functions
 
 A constant function that takes no parameters and isn't generic works like a constant. The compiler runs it once, where it's declared, and every call to it is that value. Its errors are reported where it's declared, even if nothing calls it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 largest: const fun -> i32
@@ -323,7 +323,7 @@ It's still compiled as a function when something needs one: when it's `pub`, whe
 
 A constant function that fails while compiling stops the build. The error points at the call, and its note shows where in the function it happened:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 square: const fun(x: i32) -> i32 => x * x
@@ -347,7 +347,7 @@ Panic in 'pick': index out of bounds
 
 A `panic` is allowed in a constant function, whichever panic it resolves to. Reached while compiling, it stops the build, and its message, when it can be worked out while compiling, becomes part of the error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 fit: const fun(x: i32, low: i32, high: i32) -> i32
@@ -381,7 +381,7 @@ A function that runs for too long or recurses too deeply also stops with an erro
 
 A constant function can be generic. Since it can't use values with destructors, a type parameter it stores or copies needs `copy`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -403,7 +403,7 @@ main: fun
 7 7
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 same[T]: const fun(x: T) -> T => x
@@ -425,7 +425,7 @@ Generic code can call a trait's members at compile time only when every type tha
 
 A trait member declared `const` is constant for every type that implements the trait. Each implementation must give a constant member, and built-in operators count:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -454,7 +454,7 @@ main: fun
 17
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Bits: trait req copy
@@ -484,7 +484,7 @@ Property requirements work the same way: `width: const get(self) -> u32` in a tr
 
 A trait whose members aren't `const` can still be implemented as constant. `impl const` promises that every member of that implementation is constant, and `T: const Trait` accepts only types with such an implementation. Inside the generic function, the trait's members, and those of the traits it requires, can then be called at compile time:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -534,7 +534,7 @@ main: fun
 
 `Gem`'s implementation is constant, so `total` accepts it while compiling. `Rock`'s isn't, so it doesn't meet `const Ranked`. An `impl const` checks its members, and the traits it requires must be implemented as constant too. A default body the implementation uses is checked as a constant function in which `Self`'s own members count as constant; one that can't be, such as a default that calls a non-constant function, is an error at the `impl const`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Score: trait
@@ -584,7 +584,7 @@ A constant implementation is only ever the written `impl const`: a conformance w
 
 A plain bound works in a constant function too. `abs` below takes any `Number`. A call to it runs at compile time when the type argument has an `impl const Number`, and at run time for any type. Use `T: const Number` instead when every type the function takes must have a constant implementation:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -629,7 +629,7 @@ A type can implement one trait as constant and another as not. `f32` below imple
 
 A trait can also require another trait as constant with `req const`. Every type that implements it, constant or not, needs an `impl const` of the required trait, and a bound on it lets constant functions use the required trait's members:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

@@ -273,31 +273,31 @@ code {
   background-color: var(--text-color-faded);
 }
 
-.cella-keyword {
+.celvi-keyword {
   color: var(--code-teal);
 }
 
-.cella-type {
+.celvi-type {
   font-weight: bold;
 }
 
-.cella-function {
+.celvi-function {
   color: var(--code-pink);
 }
 
-.cella-literal {
+.celvi-literal {
   color: var(--code-yellow);
 }
 
-.cella-comment {
+.celvi-comment {
   font-style: italic;
   color: var(--text-color-faded);
 }
 
-.cella-parameter {
+.celvi-parameter {
   color: var(--code-orange);
 }
 
-.cella-module {
+.celvi-module {
   color: var(--code-green);
 }

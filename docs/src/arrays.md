@@ -6,7 +6,7 @@ An array is a fixed number of values of one type, stored one after another. Its 
 
 An array literal lists its elements between brackets. Its type comes from the elements:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -30,7 +30,7 @@ main: fun
 
 Elements that can't share one type are an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -47,7 +47,7 @@ The elements of this array have incompatible types: 'i32', 'str'
 
 A type on the declaration gives the elements their type, and the literal must have exactly that many elements:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -65,7 +65,7 @@ Cannot convert type 'array[u8, 2]' to 'array[u8, 4]'
 
 An empty literal `[]` has no elements to take a type from, so it needs one from the declaration:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -83,7 +83,7 @@ Cannot infer the type of '[]'
 
 `a[i]` is the element at index `i`, counting from 0. The index is a `usize`. Unsigned integers narrower than `usize` convert to it, but signed ones don't, so an `i32` index needs `usize(i)`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -109,7 +109,7 @@ main: fun
 
 Writing to an element changes the array, so the array must be a `var`. A `val` array can't be changed through any of its elements:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -127,7 +127,7 @@ Cannot reassign values
 
 An index that is a constant is checked when the program compiles:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -148,7 +148,7 @@ Index 4 is out of range for 'array[i32, 4]'
 
 Any other index is checked when the program runs. An index past the end stops the program with a panic instead of reading memory outside the array:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -180,7 +180,7 @@ The check runs in every build, release builds included. A project can turn it of
 
 `a.length` is the number of elements, as a `usize`. Since the length is part of the type, it's the same for every value of that type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -207,7 +207,7 @@ main: fun
 
 The length in `array[T, N]` is a constant `usize`. It can be a literal, a named constant or any constant expression, including `sizeOf`. Here the arrays are fields of records, which group named values like a C `struct` ([Records](records.md) covers them):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -243,7 +243,7 @@ main: fun
 
 A variable can't be a length, even one that never changes. Constants of other integer types need a conversion:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 count: const i32 = 3
@@ -264,7 +264,7 @@ Cannot convert type 'i32' to 'usize'
 
 An array's size in memory is its length times its element's size, with no header or padding between elements:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -286,7 +286,7 @@ main: fun
 
 An array declared without a value starts with every element zeroed, when its element type allows it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -308,7 +308,7 @@ main: fun
 
 Numbers, `bool`, `char` and pointers start zeroed, and so do records whose fields all can, as long as they declare no constructor and no destructor. A record that declares a constructor, a `new: op` member, can't (see [Records](records.md)). An array of those starts uninitialized, and each element must be set before it's read:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -342,7 +342,7 @@ Cannot use uninitialized values
 
 A loop that sets every element counts, as long as its bounds are constants:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -380,7 +380,7 @@ main: fun
 
 `array[T, N](make)` builds an array by calling `make` once for each index, in order from 0, and storing what it returns. `make` takes the index as a `usize` and returns a `T`. It's often a lambda (see [Function values and closures](closures.md)), and it can use the variables around it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -402,7 +402,7 @@ main: fun
 
 Any function that takes a `usize` and returns the element type works, named functions included. The builder works for every element type, including records that can't start zeroed:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -439,7 +439,7 @@ last 3
 
 The function must have the right shape:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -458,7 +458,7 @@ No constructor for 'array[i32, 3]' accepts argument of type 'integer literal'
 
 An array's elements can be arrays. `array[array[i32, 3], 2]` is two rows of three, and `grid[r][c]` indexes the row, then the element in it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -481,7 +481,7 @@ main: fun
 
 The rows of a nested literal share one element type, so they must all have the same length. Their elements are typed together, so a float in one row makes every row `f64`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -498,7 +498,7 @@ The elements of this array have incompatible types: 'array[i32, 2]', 'array[i32,
 
 An array copies when its element type copies. Assigning it, passing it to a parameter, or returning it makes a new array with the same elements, and changing one leaves the other alone:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -529,7 +529,7 @@ main: fun
 
 A destructor is a `drop: op` member that runs when a value is dropped ([Ownership and destructors](ownership.md) covers them). An array of values with a destructor can't be copied, since each element has one owner. It moves instead, and its elements are dropped when the array is, last element first:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -572,7 +572,7 @@ back in main
 
 A single element can be moved out, as in `keepOne(names[1])`, when the index is a constant. The moved element is dropped by its new owner, and the rest of the array is still dropped when it goes out of scope:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -613,7 +613,7 @@ drop 1
 
 The other elements can still be used, but the array as a whole can't, since part of it is gone. An index computed when the program runs can't be used to move an element out:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Name: own rec
@@ -665,7 +665,7 @@ Cannot use partly moved values
 
 A copy is enough for plain data. A pointer changes the elements in place:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -705,7 +705,7 @@ Fields are reached through the pointer with `.`, as in `p.y`, and the whole elem
 
 Elements with a destructor can't be copied, so `for n in names` would move them out of the array. To look at them where they are, the loop takes pointers:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -748,7 +748,7 @@ drop 4
 
 `for x in a` over elements that can't be copied moves each element out of the array into the loop variable. An element that the body doesn't move on is dropped at the end of its pass. If the loop ends early with `break`, the elements it didn't reach are dropped when the loop ends:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -802,7 +802,7 @@ After the loop the array has been moved and can't be used. An array reached thro
 
 The array can be any expression, such as a call. The loop owns a temporary array, so it takes the elements by value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -841,7 +841,7 @@ done
 
 `for @n in names()` points into the temporary array instead. The array is then kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants), and the pointers are read-only:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -882,7 +882,7 @@ drop 7
 
 The pointers into a `val` array are read-only, and a variable that holds the element by value can't be assigned:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun

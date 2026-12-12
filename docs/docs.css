@@ -134,6 +134,10 @@ button {
 	height: 34px;
 }
 
+:root:not(.light-mode) .brand img {
+	content: url("../img/celvi-dark.png");
+}
+
 .version {
 	font-family: var(--font-mono);
 	font-size: 13px;

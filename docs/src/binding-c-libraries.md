@@ -1,10 +1,10 @@
 # Binding C libraries
 
-`cella bind` reads a C library's headers and writes the Cella declarations for them: [`ext` blocks](calling-c.md), records, enums and constants. It suits libraries too large to declare by hand. The result is an ordinary source file that belongs in your repository, so only the person who generates it needs the headers, and building a project never runs the tool.
+`celvi bind` reads a C library's headers and writes the Celvi declarations for them: [`ext` blocks](calling-c.md), records, enums and constants. It suits libraries too large to declare by hand. The result is an ordinary source file that belongs in your repository, so only the person who generates it needs the headers, and building a project never runs the tool.
 
 ## Installing LLVM
 
-Each Cella version includes `cella bind`, but the tool reads headers with `libclang` and compiles C code with `clang`, which come from LLVM. On Windows, install LLVM from its website or with `winget`:
+Each Celvi version includes `celvi bind`, but the tool reads headers with `libclang` and compiles C code with `clang`, which come from LLVM. On Windows, install LLVM from its website or with `winget`:
 
 ```sh
 winget install LLVM.LLVM
@@ -16,7 +16,7 @@ On Ubuntu and Debian:
 sudo apt install clang llvm
 ```
 
-The tool looks in the usual install folders. For an LLVM somewhere else, pass the library's path with `--libclang`, or set the `CELLA_LIBCLANG` environment variable to it.
+The tool looks in the usual install folders. For an LLVM somewhere else, pass the library's path with `--libclang`, or set the `CELVI_LIBCLANG` environment variable to it.
 
 ## A first binding
 
@@ -74,7 +74,7 @@ GAUGE_CHANNEL_BIT = "unsigned int (int index)"
 `--include` names the folder the headers are in, and can be repeated:
 
 ```sh
-cella bind gauge.toml --include include
+celvi bind gauge.toml --include include
 ```
 
 ```text
@@ -83,7 +83,7 @@ gauge -> gauge.ce (6 functions, 3 types, 2 constants)
 
 The bindings go next to the settings file, under the same name:
 
-```cella group=gauge file=gauge.ce
+```celvi group=gauge file=gauge.ce
 mod gauge
 
 Device: pub rec
@@ -117,8 +117,8 @@ pub ext("gauge")
 
 pub ext("gauge-wrappers")
 {
-	toFahrenheit: ext("cella_gauge_to_fahrenheit") fun(celsius: f32) -> f32
-	channelBit: ext("cella_GAUGE_CHANNEL_BIT") fun(index: i32) -> u32
+	toFahrenheit: ext("celvi_gauge_to_fahrenheit") fun(celsius: f32) -> f32
+	channelBit: ext("celvi_GAUGE_CHANNEL_BIT") fun(index: i32) -> u32
 }
 
 maxChannels: pub const i32 = 16
@@ -127,7 +127,7 @@ version: pub const cstr = "2.1"
 
 The declarations are used like any module's:
 
-```cella group=gauge file=monitor.ce
+```celvi group=gauge file=monitor.ce
 mod monitor
 
 use std.io.printLine
@@ -157,7 +157,7 @@ The build still has to find the C library itself, as [Linking](calling-c.md#link
 
 ## What becomes what
 
-| C | Cella |
+| C | Celvi |
 | --- | --- |
 | function | member of an `ext` block |
 | `struct`, `union` | `rec`, `union` |
@@ -174,7 +174,7 @@ Any pointer in C can be null, so check for it where the library's documentation 
 
 ### Names
 
-Names lose the prefix listed in `Prefixes` and take Cella's style: `gauge_open` becomes `open`, and `GAUGE_MAX_CHANNELS` becomes `maxChannels`. Enum cases also lose the words they all share. A name that is a Cella keyword or built-in type gets `Value` added, so a function named `gauge_match` becomes `matchValue`.
+Names lose the prefix listed in `Prefixes` and take Celvi's style: `gauge_open` becomes `open`, and `GAUGE_MAX_CHANNELS` becomes `maxChannels`. Enum cases also lose the words they all share. A name that is a Celvi keyword or built-in type gets `Value` added, so a function named `gauge_match` becomes `matchValue`.
 
 Two C names that end up the same are an error, and `[Rename]` settles it:
 
@@ -185,12 +185,12 @@ gauge_Log = "writeLog"
 
 ## Header functions and macros
 
-A library file only holds compiled functions. Functions defined in a header (`static inline`) and macros that take arguments aren't in it, so Cella can't call them directly. With the `Wrappers` setting, the tool writes a small C file with a real function for each one and compiles it into a library that the bindings link: `gauge-wrappers.lib` for Windows and `libgauge-wrappers.a` for Linux. Keep both next to the bindings and check them in too.
+A library file only holds compiled functions. Functions defined in a header (`static inline`) and macros that take arguments aren't in it, so Celvi can't call them directly. With the `Wrappers` setting, the tool writes a small C file with a real function for each one and compiles it into a library that the bindings link: `gauge-wrappers.lib` for Windows and `libgauge-wrappers.a` for Linux. Keep both next to the bindings and check them in too.
 
 Functions need nothing more. A macro's parameters have no types in C, so each macro you want needs a signature under `[Macros]`, written as a C function type without a name. The tool says how many macros it left out for lack of one, and `--list-macros` names them. Without the `[Macros]` table above, it prints:
 
 ```sh
-cella bind gauge.toml --include include --list-macros
+celvi bind gauge.toml --include include --list-macros
 ```
 
 ```text
@@ -210,8 +210,8 @@ For the system it isn't running on, the tool uses small built-in versions of the
 `--layout-test` also writes a project that compares the size and field offsets of every record with C's:
 
 ```sh
-cella bind gauge.toml --include include --layout-test layout
-cella run layout
+celvi bind gauge.toml --include include --layout-test layout
+celvi run layout
 ```
 
 ```text
@@ -230,7 +230,7 @@ cella run layout
 | `Defines` | Macros to define before reading the headers, such as `"GAUGE_STATIC"` or `"GAUGE_LEVEL=2"`. |
 | `Prefixes` | Prefixes to remove from names. |
 | `Skip` | C names to leave out. |
-| `[Rename]` | Cella names for functions, types, enum cases and constants, by their C names. |
+| `[Rename]` | Celvi names for functions, types, enum cases and constants, by their C names. |
 | `[Macros]` | C signatures for macros that take arguments. Needs `Wrappers`. |
 
 ## What can't be bound

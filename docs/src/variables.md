@@ -6,7 +6,7 @@ Variables hold values a program works with. This chapter covers the three kinds 
 
 `val` declares a variable that can't be changed after it gets its value. `var` declares one that can:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -30,7 +30,7 @@ main: fun
 
 Assigning to a `val`, or to any part of one such as a field of a record or an element of an array, is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -69,7 +69,7 @@ Hint at main.ce:5:6
 
 A type annotation after the name, separated by a colon, says what type the variable has. The value must convert to it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -90,7 +90,7 @@ main: fun
 200 7 0.25
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -111,7 +111,7 @@ Without an annotation, the variable takes the type of its initial value. A value
 
 A literal on its own, like `10` or `0.5`, doesn't have a fixed type yet. A variable that starts from one takes its type from how the variable is used later in the function. When nothing decides it, an integer literal makes an `i32` and a float literal an `f64`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -149,7 +149,7 @@ The rules are:
 
 When no type works, the declaration is an error that lists the types that disagree:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -174,7 +174,7 @@ Cannot infer the type of 'count' from 'u16' and 'i16'
 
 A declaration needs a type or a value. With neither, there is nothing to take a type from:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -191,7 +191,7 @@ Cannot infer the type of 'total'
 
 A `var` declared with a type and no value starts as all zeros, when zeros are a valid value of its type. That holds for numbers, `bool`, pointers, arrays of such values, and records made of them that don't declare their own constructors:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -223,7 +223,7 @@ main: fun
 
 A type whose values are made by its own constructors has no zero value of its own (see [Records](records.md)). A variable of that type starts uninitialized, and it must be assigned before it's used:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Celsius: rec
@@ -251,7 +251,7 @@ Cannot use uninitialized values
 
 A `val` declared without a value gets it from a later assignment. Every path through the function must assign it exactly once before it's read. Here the paths are the two branches of an `if` ([Control flow](control-flow.md) covers `if`):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -282,7 +282,7 @@ main: fun
 
 Reading it before it's assigned, reading it when only some paths assign it, and assigning it twice are errors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 early: fun -> i32
@@ -325,7 +325,7 @@ The last error also points at the first assignment, with a note "Assigned on lin
 
 `undef` as the initial value leaves a variable uninitialized on purpose, even when its type has a zero value. It saves the cost of zeroing storage that is about to be filled anyway:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -349,7 +349,7 @@ main: fun
 
 The compiler checks that `undef` storage is written before it's read:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -365,7 +365,7 @@ Cannot use uninitialized values
 
 `var x = undef` without a type takes its type from later uses, like a variable that starts from a literal. `undef` is only allowed as the initial value of a variable:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 take: fun(value: i32)
@@ -390,7 +390,7 @@ Cannot use 'undef' outside variable initializers
 
 An assignment is also an expression. Its value is the variable after the assignment, so assignments can be chained and used as arguments:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -420,7 +420,7 @@ Assignment groups from the right, so `x = y = 10` assigns `10` to `y` and then `
 
 `const` declares a constant: a value computed while compiling. Its initial value must be built from literals, other constants, operators on them and calls to [constant functions](constant-functions.md):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -443,7 +443,7 @@ main: fun
 
 Constants can be used where a value must be known while compiling, such as the length of an array type. A `val` can't, even when its value is a literal: a `val` is storage that holds a value at run time, and a constant isn't.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -459,7 +459,7 @@ main: fun
 
 A constant needs a value, the value must be a constant, and its type can't have a destructor:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Buffer: own rec
@@ -492,7 +492,7 @@ A constant is a value, not a place in memory. `@` on one gives the address of a 
 
 A variable can be used from its declaration to the end of the block it's declared in. A block is a list of statements in `{ }`, such as a function body, the body of an `if` or a loop, or a block written on its own:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -521,7 +521,7 @@ When a block ends, its variables are dropped, in the reverse order of their decl
 
 A variable in an inner block may have the same name as one outside it. Inside the block, the name means the inner variable. After the block, it means the outer one again. The inner variable doesn't have to have the same type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -556,7 +556,7 @@ A function's body is a block inside its parameters, so a variable in the body ca
 
 Two variables with the same name in the same block are an error, reported at both:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -575,7 +575,7 @@ main: fun
 
 Variables and constants can also be declared at the top of a file, outside any function. They are written like other declarations, with the name first: `name: var Type = value`, `name: val Type = value` or `name: const Type = value`. The type and the value are both required. Every function in the module can use them:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -611,7 +611,7 @@ main: fun
 
 Their initial values are set before the program starts, so each one must be a constant, for a `var` and a `val` too:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -635,7 +635,7 @@ The initial value of 'doubled' must be a constant
 
 Declaration order doesn't matter at module level. A constant can use one declared further down, as long as no constant depends on its own value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -656,7 +656,7 @@ main: fun
 6
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 first: const i32 = second + 1

@@ -1,12 +1,12 @@
 # Control flow
 
-Cella's control flow is close to C's: `if` and `else`, `while`, `do ... while`, an endless `loop`, and `for` over ranges and arrays, with `break` and `cont` to leave or restart a loop. Conditions need no parentheses, and a body is a single statement or a block. This chapter covers each form, labels, jumps used as expressions, and blocks.
+Celvi's control flow is close to C's: `if` and `else`, `while`, `do ... while`, an endless `loop`, and `for` over ranges and arrays, with `break` and `cont` to leave or restart a loop. Conditions need no parentheses, and a body is a single statement or a block. This chapter covers each form, labels, jumps used as expressions, and blocks.
 
 ## `if` and `else`
 
 `if` takes a condition and a body. The condition is any `bool` expression, written without parentheses. The body is the next statement: one statement, usually on the next line and indented, or a block in braces. `else` adds a statement that runs when the condition is false:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -43,7 +43,7 @@ When one branch needs braces, the usual style gives every branch braces, as abov
 
 There is no separate `elif` keyword. `else if` is an `else` whose statement is another `if`, so chains read as they do in C:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -83,7 +83,7 @@ main: fun
 
 A condition must be a `bool`. Numbers and pointers don't count as true or false on their own, so compare them explicitly:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -111,9 +111,9 @@ Cannot convert type 'integer literal' to 'bool'
 
 ### `if` is a statement
 
-`if` doesn't produce a value, and Cella has no `?:` operator. For a value that depends on a condition, use a `match` on the condition:
+`if` doesn't produce a value, and Celvi has no `?:` operator. For a value that depends on a condition, use a `match` on the condition:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -136,7 +136,7 @@ main: fun
 
 A body that is a single statement can't be a declaration, since the name would end with the body. Use a block instead:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -155,7 +155,7 @@ Cannot use declarations as whole bodies
 
 `while` runs its body as long as its condition is true. The condition is checked before each pass, so the body may not run at all:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -189,7 +189,7 @@ main: fun
 
 `do` runs its body first and checks the condition after each pass, so the body always runs at least once. `while` and the condition follow the body:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -226,7 +226,7 @@ After a block, the usual style puts `while` on the closing brace's line. After a
 
 `loop` repeats its body forever. A `break` leaves it, and a `ret` leaves the whole function:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -270,7 +270,7 @@ A `loop` with no `break` never finishes, so the compiler knows the end of `first
 
 `for` with a range runs its body once for each integer in the range. `a..b` counts from `a` up to but not including `b`, and `a..=b` includes `b`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -303,7 +303,7 @@ A range whose start is past its end, like `5..2`, is empty, and the body doesn't
 
 Both bounds run once, before the first pass. Changing a variable used as a bound doesn't change how many times the loop runs:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -332,7 +332,7 @@ main: fun
 
 The loop variable is new on each pass and only exists inside the body. Its type comes from the bounds, as the type of `a + b` would: `0..count` with a `usize` count counts in `usize`. `..=` can count up to the largest value of its type without overflowing:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -360,7 +360,7 @@ main: fun
 
 Name the variable `_` when the body doesn't use it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -383,7 +383,7 @@ hello
 
 Bounds can also be `char` values, which step through the characters in order:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -406,7 +406,7 @@ abcde
 
 The loop variable is read-only:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -422,7 +422,7 @@ Cannot reassign read-only loop variables
 
 Floats can't be range bounds, and a range has no stored elements to point to, so `@` doesn't work on its variable:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -446,7 +446,7 @@ Cannot iterate over ranges with '@'
 
 `for` over an array walks its elements in order:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -475,7 +475,7 @@ main: fun
 
 A second name after a comma counts the passes, starting at 0. `for x, i in xs` gives each element along with its position. It works with every kind of `for`, and it counts every pass, including ones that `cont` cuts short:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -515,7 +515,7 @@ The count's type comes from how it's used, as with `var count = 0`. Indexing `te
 
 `break` leaves a loop at once. `cont` skips the rest of the body and goes on with the next pass: in a `for` loop, to the next value; in `while` and `do ... while`, to the condition. Both act on the innermost loop around them:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -546,7 +546,7 @@ main: fun
 
 `break` and `cont` outside a loop are errors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -563,7 +563,7 @@ Cannot use 'break' outside loops
 
 A label names a loop, so that `break` and `cont` can act on a loop further out than the innermost one. It's written before the loop keyword, with a colon, and the jump names it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -613,7 +613,7 @@ row sum 24
 
 Every loop form takes a label: `for`, `while`, `do` and `loop`. Labels can't go on other statements, and a jump must name a label:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -653,7 +653,7 @@ Labels have their own names, apart from variables, so a label can share a name w
 
 `ret`, `break` and `cont` are expressions as well as statements. They never produce a value, since control leaves before one is needed, so they fit anywhere a value of any type is expected. This makes them useful in `match` arms and on the right of `&&` and `||`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -694,7 +694,7 @@ A block is a list of statements in braces. Function bodies and loop bodies are b
 
 `defer` puts a statement off until the block around it ends. It runs however the block ends: at the closing brace, or through a `ret`, `break`, `cont` or `?` that leaves it. That keeps the code that cleans up next to the code that needs it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -730,7 +730,7 @@ finish 2
 
 Several `defer`s in one block run in reverse order, the last one first, and take turns with the destructors of the block's variables in the same order. So a `defer` can use everything declared before it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -781,7 +781,7 @@ The statement runs with the values its variables have when the block ends, not w
 
 A `defer` belongs to the block it's in, so it can't be the whole body of an `if` or a loop, where it would run at once. It can't leave the block on its own either:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext

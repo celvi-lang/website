@@ -1,12 +1,12 @@
 # Calling C
 
-Cella calls C functions directly: you declare a C function's signature in Cella types, and calls to it follow the platform's C calling convention. For a large library, [`cella bind`](binding-c-libraries.md) writes the declarations from its headers. The same works the other way, so C code can call Cella functions and read Cella globals. Everything that crosses between the two languages is marked with the `ext` keyword.
+Celvi calls C functions directly: you declare a C function's signature in Celvi types, and calls to it follow the platform's C calling convention. For a large library, [`celvi bind`](binding-c-libraries.md) writes the declarations from its headers. The same works the other way, so C code can call Celvi functions and read Celvi globals. Everything that crosses between the two languages is marked with the `ext` keyword.
 
 ## `ext` blocks
 
 An `ext` block declares functions that are defined in C. Each member is a name and a signature, with no body:
 
-```cella
+```celvi
 ~ mod example
 ~
 ext
@@ -35,7 +35,7 @@ The declarations are ordinary module names: a module can have any number of `ext
 
 The signature must be complete. Every parameter needs a name and a type, and the result follows `->` as for any function; a C function that returns `void` has no `->`. A body is an error, since the function is defined elsewhere:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext
@@ -56,7 +56,7 @@ Expected ':' and a type
 
 `ext` functions can't be overloaded. Two declarations with one name are an error on each of them:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext
@@ -77,7 +77,7 @@ main: fun
 
 A C function that never returns, such as `exit` or `abort`, is declared `-> never`, and calls to it end their path like `ret`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ext
@@ -111,7 +111,7 @@ not ready
 
 Like other top-level declarations, the names in an `ext` block are visible to the whole project. A visibility word in front of the block applies to every member: `pvt ext { ... }` keeps them in one file, `mod ext { ... }` in the module, and `pub ext { ... }` lets projects that reference this one call them, as in `lib.abs(-3)`. Visibility words can't appear inside the block:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext
@@ -133,11 +133,11 @@ Cannot use 'pvt' in 'ext' blocks
 
 [Modules and visibility](modules.md) covers the visibility levels.
 
-## C types in Cella
+## C types in Celvi
 
-Each C type has a Cella type with the same size and layout:
+Each C type has a Celvi type with the same size and layout:
 
-| C | Cella |
+| C | Celvi |
 | --- | --- |
 | `signed char`, `unsigned char` | `i8`, `u8` |
 | `short`, `unsigned short` | `i16`, `u16` |
@@ -160,9 +160,9 @@ Each C type has a Cella type with the same size and layout:
 
 ## Renaming with `ext("name")`
 
-A declaration takes the C name from its own name. `ext("name")` before `fun` gives the C name separately, so the Cella name can follow Cella's style or avoid a clash:
+A declaration takes the C name from its own name. `ext("name")` before `fun` gives the C name separately, so the Celvi name can follow Celvi's style or avoid a clash:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -190,7 +190,7 @@ renamed
 
 The C name must be a plain identifier:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext
@@ -211,9 +211,9 @@ Cannot use empty 'ext' names
 
 ### Several signatures for one C function
 
-Since the C name and the Cella name are separate, one C function can be declared several times with different Cella signatures, in one module or in several. Each call uses the signature of the declaration it calls. This is how a C function that takes a `void*` can be given typed parameters for each use:
+Since the C name and the Celvi name are separate, one C function can be declared several times with different Celvi signatures, in one module or in several. Each call uses the signature of the declaration it calls. This is how a C function that takes a `void*` can be given typed parameters for each use:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -249,9 +249,9 @@ main: fun
 
 ## Strings
 
-C strings are pointers to zero-terminated bytes, and Cella's type for them is `cstr`. A string literal converts to a `cstr` where one is expected, with the terminating zero added. A `cstr` can also be `null`, which C functions often return to mean "not found":
+C strings are pointers to zero-terminated bytes, and Celvi's type for them is `cstr`. A string literal converts to a `cstr` where one is expected, with the terminating zero added. A `cstr` can also be `null`, which C functions often return to mean "not found":
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -281,13 +281,13 @@ world
 1
 ```
 
-A `cstr` has no length, so indexing one reads a byte without a bounds check, and it has no arithmetic. Cella's own string type, `str`, holds a pointer and a length and can't be passed to C; its `data` property gives the pointer to its bytes. [Bool, char and strings](text.md#cstr) covers both types.
+A `cstr` has no length, so indexing one reads a byte without a bounds check, and it has no arithmetic. Celvi's own string type, `str`, holds a pointer and a length and can't be passed to C; its `data` property gives the pointer to its bytes. [Bool, char and strings](text.md#cstr) covers both types.
 
 ## Records and unions
 
 A record crosses into C by value with the same layout as a C `struct` with the same fields in the same order, and a [union](unions.md) crosses like a C `union`. C's `div` returns a struct of two `int`s:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -319,7 +319,7 @@ main: fun
 
 A C function that takes a pointer to fill in is declared with a `ptr[T]` parameter and called with `@x`. A `const` pointer in C, to a value the function only reads, is an `imm[T]`; plain `imm` is C's `const void*`, as plain `ptr` is its `void*`. C's `modf` splits a number and stores the whole part through its second parameter:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -353,9 +353,9 @@ An array can't be passed by value, as in C. Pass its address instead: `@text` po
 
 ## `ext enum`
 
-A C enum isn't limited to its named values: C code can store any integer in one, and new versions of a library add values. A plain Cella `enum` can only hold its own cases, so it can't cross into C. An `ext enum` is the open version: any value of its tag type is valid, named or not.
+A C enum isn't limited to its named values: C code can store any integer in one, and new versions of a library add values. A plain Celvi `enum` can only hold its own cases, so it can't cross into C. An `ext enum` is the open version: any value of its tag type is valid, named or not.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -394,7 +394,7 @@ timeout other other
 
 Converting an integer to an `ext enum` never fails, and a `match` on one must have an `else` arm even when it names every case:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Status: ext enum
@@ -416,7 +416,7 @@ This match doesn't handle every value of 'Status'
 
 The tag is an `i32`, like a C `enum`, unless written `ext enum(T)` with another integer type. The default value is the one whose bits are all zero, whether or not a case has it. Constant values must fit in the tag type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Format: ext enum(u8)
@@ -437,7 +437,7 @@ main: fun
 
 Cases can carry payloads, as in a plain enum. An `ext enum` with payloads is laid out like the C struct `{ T tag; union { ... } payloads; }`, which matches C APIs that pass events as a tag and a union:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -469,15 +469,15 @@ main: fun
 65 5 12
 ```
 
-`ext` goes before `enum`, and an `ext enum` keeps its Cella name; `ext("name")` is an error on it. There are no `ext rec` declarations: every record already has C's layout.
+`ext` goes before `enum`, and an `ext enum` keeps its Celvi name; `ext("name")` is an error on it. There are no `ext rec` declarations: every record already has C's layout.
 
 [Enums](enums.md) covers what `ext enum` shares with plain enums: case values, payloads and matching.
 
 ## Callbacks with `ext fun`
 
-`ext fun[A, B -> R]` is the type of a C function pointer: a function that takes an `A` and a `B`, returns an `R`, and uses the C calling convention. A function declared in an `ext` block is one, and so is a Cella function declared with `ext fun` and a body; any other Cella function named directly converts to one. C's `qsort` takes one to compare elements:
+`ext fun[A, B -> R]` is the type of a C function pointer: a function that takes an `A` and a `B`, returns an `R`, and uses the C calling convention. A function declared in an `ext` block is one, and so is a Celvi function declared with `ext fun` and a body; any other Celvi function named directly converts to one. C's `qsort` takes one to compare elements:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -515,7 +515,7 @@ main: fun
 
 A lambda works too, as long as it captures nothing, since a C function pointer has nowhere to keep captured values:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -540,7 +540,7 @@ main: fun
 1 3 5 9
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext
@@ -560,9 +560,9 @@ main: fun
 Cannot convert a lambda with captures to 'ext fun[ptr, ptr -> i32]'
 ```
 
-`ext fun` values can be stored in variables, fields and arrays and called like functions. An `ext fun` converts to the matching Cella function type `fun[...]`, but a `fun` value doesn't convert to an `ext fun`, since C would call it the wrong way:
+`ext fun` values can be stored in variables, fields and arrays and called like functions. An `ext fun` converts to the matching Celvi function type `fun[...]`, but a `fun` value doesn't convert to an `ext fun`, since C would call it the wrong way:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -602,7 +602,7 @@ main: fun
 
 `ext fun` declarations with bodies can't be members of a type, and an `ext fun` value can't be `null`. A C API whose callback is optional can be declared with a tagless enum over the function type, whose `none` case is the null pointer. C's `signal` takes and returns such a callback:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -647,7 +647,7 @@ main: fun
 
 A type parameter can appear in an `ext` signature, by value, behind a pointer or in an `ext fun` type, only when it has the `ext` constraint. `T: ext` means `T` can cross into C, and every type argument is checked for it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -678,7 +678,7 @@ main: fun
 
 Without the constraint, the signature is rejected:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 call[T]: fun(f: ext fun[T -> i32], value: T) -> i32 => f(value)
@@ -694,7 +694,7 @@ Cannot use 'T' in 'ext' signatures
 
 A type that can't cross into C can't be the type argument:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Token: own rec
@@ -722,15 +722,15 @@ The error's note says why: "'Token' can't be used in 'ext' signatures". Types th
 
 ## What can't cross into C
 
-C knows nothing about Cella's ownership, traits or closures, so types that depend on them can't appear in `ext` signatures. That covers `ext` block members, `ext fun` definitions and `ext fun` types, and every field, element and payload of the types they use:
+C knows nothing about Celvi's ownership, traits or closures, so types that depend on them can't appear in `ext` signatures. That covers `ext` block members, `ext fun` definitions and `ext fun` types, and every field, element and payload of the types they use:
 
 - types with destructors, since C would copy them bit by bit and never drop them
 - plain `enum`s, since C can hand back a value that isn't a case
 - `str`, which is a pointer and a length rather than a C string
-- Cella function types (`fun[...]`) and closures, trait objects (`dyn[...]`), also behind a pointer, and templates (`fstr[...]`)
+- Celvi function types (`fun[...]`) and closures, trait objects (`dyn[...]`), also behind a pointer, and templates (`fstr[...]`)
 - arrays by value
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Buffer: own rec
@@ -780,11 +780,11 @@ Cannot use 'array[i32, 4]' in 'ext' signatures
 
 When the problem is inside a field, the error's note names it, as in "'Holder' contains 'Buffer'". A pointer to a type with a destructor can cross, since C only passes the address along: `keep: fun(holder: ptr[Holder])` is fine.
 
-## Exporting Cella to C
+## Exporting Celvi to C
 
-A Cella function declared `ext fun` with a body uses the C calling convention, so C can call it through a pointer, as `qsort` called `descending` above. To give it a symbol that C code can link against by name, make it `pub`: a `pub ext fun` gets a plain C symbol with its own name, or with the name in `ext("name")`. Globals work the same way with `ext val` and `ext var`:
+A Celvi function declared `ext fun` with a body uses the C calling convention, so C can call it through a pointer, as `qsort` called `descending` above. To give it a symbol that C code can link against by name, make it `pub`: a `pub ext fun` gets a plain C symbol with its own name, or with the name in `ext("name")`. Globals work the same way with `ext val` and `ext var`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -816,11 +816,11 @@ main: fun
 
 The `ext` block here imports the program's own exports by their C names, the way C code would see them. An `ext var` or `ext val` in an `ext` block declares a C global and has no initializer; one defined at the top level has one. An `ext val` always lives in memory, so C can read it, and its value is never folded into the code that uses it.
 
-`pub` items of executables and shared libraries are exported, so a program can export functions for plugins it loads, and a shared library's `pub ext fun`s can be called from C. Other `pub` items keep Cella's own symbol names, which include the module, so overloads and equal names in different modules stay apart. Two `ext` definitions with the same C name in one program, `pub` or not, are an error on each of them. An `ext fun` that isn't `pub` still uses the C calling convention, and with `ext("name")` it still defines that symbol for C code linked into the same program, but nothing outside the program sees it.
+`pub` items of executables and shared libraries are exported, so a program can export functions for plugins it loads, and a shared library's `pub ext fun`s can be called from C. Other `pub` items keep Celvi's own symbol names, which include the module, so overloads and equal names in different modules stay apart. Two `ext` definitions with the same C name in one program, `pub` or not, are an error on each of them. An `ext fun` that isn't `pub` still uses the C calling convention, and with `ext("name")` it still defines that symbol for C code linked into the same program, but nothing outside the program sees it.
 
 The rules for `ext` signatures apply to exported functions and globals too:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Team: enum
@@ -849,7 +849,7 @@ An `ext` block with a library name, `ext("name") { ... }`, takes its functions f
 
 A name can be a path relative to the project's folder, such as `ext("lib/bin/plugin")`. Without a name, functions come from the C runtime and the system libraries that every program links. Since library names differ between systems, a [`when` block](conditional-compilation.md#when-blocks) picks the right one:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -884,7 +884,7 @@ main: fun
 
 A missing library and a missing function are both reported at their declarations:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext("no_such_library")
@@ -902,7 +902,7 @@ main: fun
 Cannot find the library 'no_such_library'
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext

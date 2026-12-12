@@ -6,7 +6,7 @@ A pattern describes a shape a value can have: a particular number, a range, an e
 
 `match` takes a value and a block of arms. Each arm is a pattern, `=>`, and a statement. The arms are tried from top to bottom, and the first one whose pattern fits runs:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -44,7 +44,7 @@ stop
 
 An arm's statement can be a block. Arms go on separate lines, or on one line separated by commas, but not both:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -65,7 +65,7 @@ two
 
 An `else` arm runs when no other arm fits. It must be the last arm, and a match has at most one. A match statement doesn't have to handle every value: when no arm fits and there is no `else`, it does nothing.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -93,7 +93,7 @@ three
 
 The compiler rejects arms that can never run: an arm after `else`, a second `else`, or a value that an earlier arm already matched:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -140,7 +140,7 @@ A match can have only one 'else' arm
 
 A `match` can also give a value. Each arm is then a pattern, `=>`, and an expression, and the match's value is the value of the arm that fits. A match expression works anywhere an expression does, including as a function's expression body:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -175,7 +175,7 @@ healer
 
 The arms must agree on a type. When the match is used where a type is expected, as in a typed declaration or an argument, the arms are checked against that type; otherwise each arm's value has to convert to a common type, and a literal takes the type of the others:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -198,7 +198,7 @@ main: fun
 200 5000000000
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Role: enum { fighter, healer, tank }
@@ -221,7 +221,7 @@ The arms of this match have incompatible types: 'i32', 'str'
 
 An arm can leave the function or loop instead of giving a value, since `ret`, `break` and `cont` are expressions:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -254,7 +254,7 @@ read 4
 
 A match expression can be followed by an index, a member access or a call, which apply to its value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -280,7 +280,7 @@ main: fun
 
 A match expression must handle every value its input can have, since it has to give a value either way. The compiler counts enum cases, the values of `bool`, integer types and `char`, and record fields. For other types, such as floats, only an `else` arm covers the rest, and an `else` arm always does:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Role: enum { fighter, healer, tank }
@@ -314,7 +314,7 @@ This match doesn't handle every value of 'u8'
 
 The last match misses 100. Ranges and relational patterns that together cover an integer type's whole range need no `else`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -347,7 +347,7 @@ main: fun
 
 A match statement in which every arm returns counts as returning when it covers every value, so the function needs no `ret` after it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -380,7 +380,7 @@ main: fun
 
 Any expression can be a pattern. A value pattern fits when the input is `==` to it, so it works for any type that has `==`: literals, constants, variables and parameters are all values:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -413,7 +413,7 @@ A name in a pattern is always a value, never a new variable: `low` compares with
 
 A record with its own `==` operator can be matched by value too. [Operators](operators.md) shows how to declare one. A type without `==` can't:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -448,7 +448,7 @@ main: fun
 0 1 2
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Size: rec
@@ -472,7 +472,7 @@ No operation defined for '==' between 'Size' and 'Size'
 
 Two constant patterns with the same value in one match are an error, whichever way they're written:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 five: const i32 = 5
@@ -498,7 +498,7 @@ main: fun
 
 `a..b` fits values from `a` up to but not including `b`, and `a..=b` includes `b`. Ranges work for any type with `<` and `<=`, such as integers and `char`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -538,7 +538,7 @@ main: fun
 
 A comparison operator followed by a value fits the values that compare that way: `< x`, `<= x`, `> x`, `>= x` and `!= x`. Since the first fitting arm wins, the order of arms matters:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -568,7 +568,7 @@ main: fun
 
 An arm can list several patterns separated by commas. It fits when any of them does:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -602,7 +602,7 @@ main: fun
 
 A case name is a pattern that fits values of that case. It can be bare or qualified with its type. For a case with a payload, each payload value gets a pattern of its own in parentheses, in order:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -644,7 +644,7 @@ main: fun
 
 Any pattern can go inside a payload, including another case pattern, so nested enums are matched in one step:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -685,7 +685,7 @@ main: fun
 
 A case pattern must give one pattern per payload value, and it has to be a case of the input's enum:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Hit: enum
@@ -723,7 +723,7 @@ A binding gives a name to a part of the value:
 - `var name` does the same, and the arm can change it. The change doesn't reach the matched value.
 - `@name` is a pointer to the part, so writing through it changes the matched value. It's a `ptr[T]` if the matched value can be changed, and an `imm[T]` if it can't.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -768,7 +768,7 @@ main: fun
 
 The pointer to a part of a `val` is read-only, and a `val` binding can't be assigned:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -796,7 +796,7 @@ Cannot reassign read-only pattern bindings
 
 A pattern followed by a binding tests and binds at once: `1..10 val n` fits values from 1 to 9 and names the value `n`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -829,7 +829,7 @@ main: fun
 
 Bindings go inside parentheses, in a payload or a record pattern. Apart from a [type test](#type-tests), a pattern can't bind at the top of an arm. A name can be bound only once per pattern, and an arm with several patterns can't bind names:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Hit: enum
@@ -874,7 +874,7 @@ Expected '=>'
 
 `_` fits any value and binds nothing. It stands in for payload values and fields an arm doesn't care about:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -908,7 +908,7 @@ main: fun
 
 `value is pattern` is a `bool` expression that is `true` when the pattern fits. It accepts every pattern a match arm does:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -940,7 +940,7 @@ main: fun
 
 Bindings made by `is` can be used wherever the test is known to have passed: on the right of `&&`, and in the body of the `if` or `while` it controls. They can't be used in an `else` or after `||`. The loop here follows a chain of pointers; `@` takes an address and `*` reads through it, as [Pointers](pointers.md) explains:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -977,7 +977,7 @@ main: fun
 first 1, total 3
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -1014,7 +1014,7 @@ Symbol 'm' not found in this scope
 
 An arm can add a condition with `if` after its pattern. The arm runs only when the pattern fits and the condition is true; otherwise the next arms are tried. The condition can use the pattern's bindings:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1047,7 +1047,7 @@ main: fun
 
 An arm with a guard doesn't count toward covering every value, since its condition can be false. For the same reason it can't move values out of the input; `@b` works there instead:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Buffer: own rec
@@ -1097,7 +1097,7 @@ Cannot move values in arms with 'if'
 
 A record pattern is the record's type name with fields in parentheses. Each field is named, followed by a pattern for its value; fields that aren't mentioned aren't checked. `val x` alone binds field `x` under its own name, and `field: val name` binds it under another:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1131,7 +1131,7 @@ main: fun
 
 Record patterns nest inside each other and inside payloads, and a binding can follow a whole record pattern to name the record as well as its parts:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1185,7 +1185,7 @@ main: fun
 
 Parentheses with no field names and no bindings, such as `Point(1, 1)`, are a value pattern compared with `==`, as shown in [Value patterns](#value-patterns). Enum payloads are always positional, so payload values can't be named. The compiler checks the fields and the type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -1251,7 +1251,7 @@ Cannot name payload values
 
 A record pattern that leaves fields unchecked doesn't cover every value, so a match expression over records usually needs a final arm that binds or ignores every field, or an `else`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -1278,7 +1278,7 @@ This match doesn't handle every value of 'Point'
 
 When the input is a trait object, a `dyn` value, a pattern can test which type it holds and bind it: `Circle c` fits when the value is a `Circle`. These patterns are covered in [Trait objects](trait-objects.md). On any other value, a type name alone isn't a pattern:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -1301,7 +1301,7 @@ Cannot use types as values
 
 A match reads its input where it is, so an `@` binding points into the input itself, and writing through it changes the input. `is` works the same way. To change a value that belongs to the caller, a function takes a pointer and matches what it points to:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1356,7 +1356,7 @@ main: fun
 
 The input of a match with `@` bindings is usually stored somewhere: in a variable, a field or element of one, or a place reached through a pointer. The result of a call works too. It's then kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants). Through a `val`, an `imm` or such a result, the bindings are read-only:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -1394,7 +1394,7 @@ Don't assign a different case to the input while a pointer to its payload is sti
 
 Bindings that copy, and `@` bindings, leave the input alone. When an arm has a `val` or `var` binding for a part that can't be copied, the part moves out, and the match takes the whole input. The input must then be a value the function owns, such as a local variable, a parameter or a temporary. The parts that aren't bound are destroyed at the end of the arm. [Ownership and destructors](ownership.md) explains moves and destructors.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1445,7 +1445,7 @@ end
 
 After such a match, the input has been moved and can't be used. A value reached through a pointer isn't the function's to take, so its parts can't be moved out at all:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Buffer: own rec
@@ -1495,7 +1495,7 @@ Cannot copy 'Buffer'
 
 To look at a value without taking it, bind pointers. The input stays where it is and can be used again:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1544,7 +1544,7 @@ drop 3
 
 A temporary, such as the result of a call, belongs to the match the same way:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1591,7 +1591,7 @@ drop 7
 
 Record patterns work the same way: a `val` binding moves its field out of a record the match takes, and the fields that aren't bound are dropped at the end of the arm. A record with its own destructor can't have fields moved out of it, so only `@` bindings work on fields that can't be copied:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1642,7 +1642,7 @@ A `when` block inside a match holds arms that exist only in builds where a flag 
 
 Floats can be matched like integers. Ranges and relational patterns are the usual way:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1669,7 +1669,7 @@ main: fun
 
 A float value pattern, such as `0.0` or `!= 2.0`, compares exactly, which rounding makes unreliable. The compiler accepts it with the warning "Float patterns compare exactly". Patterns never cover every float, so a match expression over floats needs an `else`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 sign: fun(f: f64) -> i32 => match f
@@ -1691,7 +1691,7 @@ This match doesn't handle every value of 'f64'
 
 The input of a match is evaluated once, before any arm. Arms are then tried from top to bottom, and a pattern's values and guard are evaluated only when that arm is tried:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

@@ -6,7 +6,7 @@ A generic declaration takes types as parameters. One generic function or record 
 
 Type parameters go in brackets after the function's name. Inside the function, a type parameter is a type like any other:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -41,7 +41,7 @@ main: fun
 
 A call can write its type arguments in brackets, as `pick[cstr]` does above. Usually it doesn't need to: the compiler infers them from the arguments, and when the arguments don't settle them, from the type the call's result is expected to have:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -66,7 +66,7 @@ main: fun
 
 When several arguments share a type parameter, the type they all convert to wins. A literal fits whatever type the other arguments give it, and two integer types widen to the larger one:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -98,7 +98,7 @@ main: fun
 
 Here `wide` is an `i64` and `mixed` is an `f64`. When nothing settles a type parameter, or the arguments disagree, or the call writes the wrong number of type arguments, the call is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 make[T]: fun -> usize => sizeOf(T)
@@ -123,7 +123,7 @@ Cannot convert type 'integer literal' to 'bool'
 
 A generic body is checked once, where it's declared, against what every possible `T` allows, so its errors show up there and not at the calls. Without constraints, that means generic code can move a `T`, store it in fields and arrays, take its address and ask for `sizeOf(T)`, but it can't call methods or operators on it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 add[T]: fun(value: T) -> T => value + 1
@@ -142,7 +142,7 @@ Calling `add(2)` with an `i32` doesn't help, since the body has to work for ever
 
 Each type a generic is used with gets its own compiled copy, with its own layout and code. A generic function that calls itself with a bigger type each time would need endless copies, which is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Box[T]: rec
@@ -172,7 +172,7 @@ Instantiating 'nest' never ends
 
 A generic function can share its name with plain functions and other generic ones. A call goes to the plain overload when the argument already has the type its parameter takes. Otherwise the generic overload, which takes any type as it is, wins over a plain one that would need a conversion:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -197,7 +197,7 @@ plain generic generic
 
 `describe(small)` passes the `u8` to the generic overload rather than converting it to an `i32`. Overloads follow the usual rules from [Functions](functions.md). Two generic overloads that differ only in the names of their type parameters have the same signature:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 same[T]: fun(x: imm[T]) -> i32 => 1
@@ -217,7 +217,7 @@ same[U]: fun(x: imm[U]) -> i32 => 2
 
 Records take type parameters the same way. Fields, constructors, methods and destructors can all use them. A type argument can be written, as in `Pair[u8, bool]`, or inferred from the constructor's arguments:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -254,7 +254,7 @@ Each instantiation is its own type with its own layout, as the sizes show: a `Pa
 
 Static functions and static fields are reached through an instantiation, as in `Counted[i32].made`. Every instantiation has its own copy of each static field:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -291,7 +291,7 @@ main: fun
 
 A method or static function can take type parameters of its own, beside its type's. Here `map` turns a `Cell[T]` into a `Cell[U]`, with `U` inferred from the function it's given or written out:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -327,7 +327,7 @@ Function types and lambdas are covered in [Function values and closures](closure
 
 Enums take type parameters too, which is how an optional value or a result can be written once for every type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -381,7 +381,7 @@ Where the enum type is known, as in `ret some(i)`, a bare case name is enough. A
 
 A constraint after a type parameter's name limits the types it accepts, and in return lets the generic code do more with it. `[T: copy]` accepts only types that can be copied, so the body can copy a `T`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -417,7 +417,7 @@ main: fun
 
 A type argument that doesn't meet a constraint is an error where it's used. Inside other generic code, a type parameter meets a constraint only if its own constraints say so:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Token: own rec
@@ -446,7 +446,7 @@ main: fun
 
 Several constraints are joined with `+`, as in `[T: copy + default]`. Each one can appear only once in a list, and some can't be combined:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 both[T: copy + drop]: fun -> i32 => 0
@@ -491,7 +491,7 @@ A type can be copied when it isn't declared `own` and everything it holds can be
 
 `T: drop` accepts only types with a destructor, written or inherited from a field:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -534,7 +534,7 @@ holding
 drop 2
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 hold[T: drop]: fun(value: T)
@@ -555,7 +555,7 @@ main: fun
 
 `T: default` accepts types that have a legal default: types whose all-zero memory is a valid value, as [Records](records.md) describes. The body can then declare a `T` without a value, which starts as zeros, and call `T()`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -587,7 +587,7 @@ main: fun
 
 Without the constraint, a `T` declared without a value has to be assigned before it's read, and a type without a legal default doesn't meet it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Fixed: rec
@@ -627,7 +627,7 @@ Cannot use uninitialized values
 
 `T: new` asks for a constructor without parameters, and `T: new(usize)` for one that takes a `usize`; the generic code then calls it as `T()` or `T(64)`. A type meets it with a declared constructor that takes exactly those parameter types, or, when it declares no constructor, with its field-by-field constructor or, for `new`, with `T()`. Built-in conversions count too, so `f64` meets `new(usize)`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -676,7 +676,7 @@ main: fun
 
 The parameter list can name several types, pointers included, as in `new(i32, i32)` or `new(imm[T], usize)`. A type that has no such constructor doesn't meet the constraint:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Fixed: rec
@@ -711,7 +711,7 @@ main: fun
 
 `T: null` accepts types that have a `null` value, such as pointers and `cstr`. The generic code can then use `null` as a `T` and compare a `T` with it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -736,7 +736,7 @@ main: fun
 1 1 0
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Nullable[T: null]: rec
@@ -758,7 +758,7 @@ main: fun
 
 `T: enum` accepts enums without payloads, plain or `ext`. Generic code can do with a `T` what it can do with such an enum: convert it to and from integers, and compare two values with `==` and `!=`. `T: enum(u8)` also requires the tag type to be `u8`, whether it was written or picked by the compiler. The tag can be a type parameter, as in `[E: enum(T), T]`. The call infers `T` from the enum, and `T(value)` and `E(bits)` convert between the two:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -803,7 +803,7 @@ main: fun
 
 Enums with payloads, [tagless enums](enums.md#tagless-enums) and other types don't meet `enum`. The hints say why: "'Shape' has payloads", "'Socket' has no tag type", "'Point' isn't an enum" or, for a tag type, "'Wide' has the tag type 'u16'":
 
-```cella error
+```celvi error
 ~ mod example
 ~
 pack[E: enum(u8)]: fun(value: E) -> u8 => u8(value)
@@ -838,7 +838,7 @@ main: fun
 
 A value parameter takes a compile-time integer instead of a type. It's declared with `const` before its name and an integer type after it, as in `const length: usize`, and inside the declaration it's a constant: it can size an array, appear in expressions, or be passed on as another generic's argument. Like a type parameter, it's inferred from the arguments or written out:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -877,7 +877,7 @@ main: fun
 
 Each value gets its own compiled copy, as each type does. Records and enums take value parameters too, mixed with type parameters in any order. A value argument can be any constant expression, such as a named constant times 2:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -918,7 +918,7 @@ main: fun
 
 A value parameter must have an integer type, and the value given must fit it. Inside a generic argument, a value parameter must stand alone: `array[i32, length]` works, but `array[i32, length + 1]` doesn't, while expressions of plain constants, like `capacity * 2`, still do. A value parameter isn't a type, and a type isn't a value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 grow[const length: usize]: fun(values: array[i32, length]) -> array[i32, length + 1] => undef
@@ -958,7 +958,7 @@ Value parameters need an integer type
 
 A type or value parameter can name a default after `=`. Arguments left off the end of the list take their defaults, so a parameter that most uses don't change doesn't have to be written each time:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -992,7 +992,7 @@ main: fun
 
 `Pair[i32]` is `Pair[i32, i32]`: a default can use the parameters before it, but not itself or the ones after it. Parameters with defaults come last. A type whose parameters all have defaults is written by its name alone, so `Name` here is `Name[Utf8]`. `Name[]` means the same and gets a "Redundant '[]'" hint:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1025,7 +1025,7 @@ main: fun
 
 Defaults work the same way for functions and methods. A method's default can use its type's parameters too. Inference comes first: a default only fills a parameter that neither the arguments nor the expected type settles. Here `Cell(5)` is a `Cell[i32]`, since the literal settles `T`, while the declared type of `written` makes it a `Cell[i64]`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1060,7 +1060,7 @@ main: fun
 
 A default must meet its parameter's constraints, which is checked where it's declared. Messages leave out trailing arguments that are the same as their defaults, as the last error shows:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Eq: trait
@@ -1112,7 +1112,7 @@ Cannot convert type 'Pair[i32, bool]' to 'Pair[i32]'
 
 Two overloads that a call can reach the same way, with or without the defaulted argument, are an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 first[T]: fun(value: T) -> i32 => 1
@@ -1132,7 +1132,7 @@ first[T, U = i32]: fun(value: T) -> i32 => 2
 
 Types can share a name when their parameter lists differ, either in how many arguments they take or in whether an argument is a type or a value. The same goes for traits. A type and a trait can't share a name.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1178,7 +1178,7 @@ The arguments pick the declaration: `Grid[bool]` is the one that takes a type an
 
 Two declarations that could take the same arguments are an error, whether they have the same parameters or only overlap through defaults:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Pair[A]: rec
@@ -1214,7 +1214,7 @@ No 'Pair' takes 3 generic arguments
 
 An `impl` block on a generic type with stronger constraints adds members that exist only for the instantiations that meet them. A block can also name a concrete instantiation, so its members exist only for that one type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1253,7 +1253,7 @@ main: fun
 
 Inside `Pair[T: copy]: impl`, the body knows `T: copy`, so it can copy `self.a` out of `self`. Using a member on an instantiation that doesn't meet the block's constraints is an error at the use. In the type's own module, a block that adds no constraints to the declaration's is an error, since those members belong in the type's own body:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Token: own rec
@@ -1302,7 +1302,7 @@ Type 'Pair[f64]' has no member 'sum'
 
 A block in the type's own module can also declare constructors. Like its other members, they exist only for the instantiations that meet the block. This lets a type offer a shorter constructor where a parameter's value can start as zeros:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1346,7 +1346,7 @@ main: fun
 
 A constructor in a block counts as declaring a constructor, so the type loses its built-in constructors for every instantiation, as [Records](records.md#constructors) describes. Calling a block's constructor on an instantiation that doesn't meet the block is an error at the call. A block names every parameter of its type, including the ones with defaults:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Token: own rec
@@ -1404,7 +1404,7 @@ main: fun
 
 A block can also name a generic type inside its target and declare that type's parameters there. Its members then exist for every instantiation of that shape, and the body can use the inner parameters like any other:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

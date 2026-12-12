@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello, World - Cella Documentation</title>
+<title>Hello, World - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -17,14 +17,14 @@ try {
 <body>
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
-	<a class="brand" href="index.html"><img src="../img/cella.png" alt="">Cella Documentation</a>
+	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
 	<span class="version">0.1.0-dev</span>
 	<div class="search">
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
 	<a class="home" href="../index.html">Home</a>
-	<a class="source" href="https://github.com/Anixias/Cella" target="_blank" rel="noopener">Source</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
 </header>
 <div class="layout">
@@ -34,18 +34,18 @@ try {
 <main>
 <article class="content">
 <h1>Hello, World</h1>
-<h2 id="installing-cella"><a class="anchor" href="#installing-cella">Installing Cella</a></h2>
-<p>Cella installs a small launcher named <code>cella</code>, which manages compiler versions and runs the right one for each project. On Windows, run this in PowerShell:</p>
-<div class="code powershell"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-2"></button><textarea hidden id="copy-2">irm https://anixias.github.io/Cella/install.ps1 | iex</textarea><pre><code><span class="line">irm https://anixias.github.io/Cella/install.ps1 | iex</span></code></pre></div>
+<h2 id="installing-celvi"><a class="anchor" href="#installing-celvi">Installing Celvi</a></h2>
+<p>Celvi installs a small launcher named <code>celvi</code>, which manages compiler versions and runs the right one for each project. On Windows, run this in PowerShell:</p>
+<div class="code powershell"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-2"></button><textarea hidden id="copy-2">irm https://get.celvi-lang.org/install.ps1 | iex</textarea><pre><code><span class="line">irm https://get.celvi-lang.org/install.ps1 | iex</span></code></pre></div>
 <p>On Linux:</p>
-<div class="code sh"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-3"></button><textarea hidden id="copy-3">curl -fsSL https://anixias.github.io/Cella/install.sh | sh</textarea><pre><code><span class="line">curl -fsSL https://anixias.github.io/Cella/install.sh | sh</span></code></pre></div>
-<p>The installer puts everything in <code>C:\cella</code> or <code>~/.cella</code>, or in <code>CELLA_HOME</code> if it's set, and adds <code>cella</code> to your path.</p>
+<div class="code sh"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-3"></button><textarea hidden id="copy-3">curl -fsSL https://get.celvi-lang.org/install.sh | sh</textarea><pre><code><span class="line">curl -fsSL https://get.celvi-lang.org/install.sh | sh</span></code></pre></div>
+<p>The installer puts everything in <code>C:\celvi</code> or <code>~/.celvi</code>, or in <code>CELVI_HOME</code> if it's set, and adds <code>celvi</code> to your path.</p>
 <p>Windows programs link with Visual Studio's C++ build tools and the Windows SDK when they're installed, and with MinGW-w64 otherwise. Linux programs need glibc 2.34 or later.</p>
 <h2 id="a-first-program"><a class="anchor" href="#a-first-program">A first program</a></h2>
-<p><code>cella new</code> creates a project:</p>
-<div class="code sh"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-4"></button><textarea hidden id="copy-4">cella new hello</textarea><pre><code><span class="line">cella new hello</span></code></pre></div>
+<p><code>celvi new</code> creates a project:</p>
+<div class="code sh"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-4"></button><textarea hidden id="copy-4">celvi new hello</textarea><pre><code><span class="line">celvi new hello</span></code></pre></div>
 <p>This makes a <code>hello</code> folder with two files. <code>hello.celp</code> describes the project, and <code>main.ce</code> holds the program:</p>
-<div class="code cella"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-5"></button><textarea hidden id="copy-5">mod hello
+<div class="code celvi"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-5"></button><textarea hidden id="copy-5">mod hello
 
 ext
 {
@@ -58,16 +58,16 @@ main: fun -&gt; i32
 	ret 0
 }</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">hello</span></span><span class="line"> </span><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">puts</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">text</span>: <span class="c-type">cstr</span>) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-function">puts</span>(<span class="c-literal">"Hello, World!"</span>)</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-literal">0</span></span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>Hello, World!</pre></div>
-<p><code>cella run</code> builds the program and runs it:</p>
+<p><code>celvi run</code> builds the program and runs it:</p>
 <div class="code sh"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-6"></button><textarea hidden id="copy-6">cd hello
-cella run</textarea><pre><code><span class="line">cd hello</span><span class="line">cella run</span></code></pre></div>
+celvi run</textarea><pre><code><span class="line">cd hello</span><span class="line">celvi run</span></code></pre></div>
 <h2 id="what-the-program-says"><a class="anchor" href="#what-the-program-says">What the program says</a></h2>
 <p><code>mod hello</code> names the module this file belongs to. Every source file starts with a <code>mod</code> line, and any number of files can belong to one module.</p>
-<p>The <code>ext</code> block declares <code>puts</code>, a function from the C library. Cella has no built-in way to print; programs call C functions, or a library that wraps them. <code>cstr</code> is a pointer to a zero-terminated string, which is what C expects, and a string literal converts to one.</p>
+<p>The <code>ext</code> block declares <code>puts</code>, a function from the C library. Celvi has no built-in way to print; programs call C functions, or a library that wraps them. <code>cstr</code> is a pointer to a zero-terminated string, which is what C expects, and a string literal converts to one.</p>
 <p><code>main: fun -&gt; i32</code> declares the function the program starts in. Every declaration has this shape: a name, a colon, then what the name is. <code>fun</code> makes it a function, and <code>-&gt; i32</code> says it returns a 32-bit integer, which becomes the program's exit code.</p>
 <p>The body is a block of statements, one per line. Calls look as they do in C, and <code>ret</code> returns a value. No semicolons are needed: a new line ends a statement.</p>
 <p><code>main</code> doesn't have to return anything. Without a return type, the program exits with code 0:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-7"></button><textarea hidden id="copy-7">mod hello
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-7"></button><textarea hidden id="copy-7">mod hello
 
 ext
 {
@@ -81,7 +81,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>Hello again!</pre></div>
 <h2 id="printing-values"><a class="anchor" href="#printing-values">Printing values</a></h2>
 <p><code>printf</code> comes from C too. Its declaration ends in <code>...</code>, so it takes any number of extra arguments after the format string, and they follow C's rules for variadic calls (<a href="variadics.html">Variadic functions</a> covers them). <code>val</code> declares a named value, covered in <a href="variables.html">Variables and constants</a>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-8"></button><textarea hidden id="copy-8">mod hello
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-8"></button><textarea hidden id="copy-8">mod hello
 
 ext
 {
@@ -100,7 +100,7 @@ main: fun
 <nav class="pager"><a class="previous" href="index.html"><span>Previous</span>Introduction</a><a class="next" href="projects.html"><span>Next</span>Projects and building</a></nav>
 </main>
 <aside class="toc">
-<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#installing-cella">Installing Cella</a></li><li class="level-2"><a href="#a-first-program">A first program</a></li><li class="level-2"><a href="#what-the-program-says">What the program says</a></li><li class="level-2"><a href="#printing-values">Printing values</a></li></ul>
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#installing-celvi">Installing Celvi</a></li><li class="level-2"><a href="#a-first-program">A first program</a></li><li class="level-2"><a href="#what-the-program-says">What the program says</a></li><li class="level-2"><a href="#printing-values">Printing values</a></li></ul>
 </aside>
 </div>
 <div id="message"></div>

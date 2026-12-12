@@ -8,7 +8,7 @@ The examples use records. Methods, static members, properties and member visibil
 
 A method is a function declared inside a type whose first parameter is `self`. It's called on a value with a dot, and `self` is that value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -46,7 +46,7 @@ main: fun
 
 `self` has no type written; it's always the type the method is declared in. Fields and other methods are reached through it, as `self.width` and `self.area()`. A bare name inside a method never means a field or a method:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: rec
@@ -87,7 +87,7 @@ The call is written the same way for every receiver: `r.area()`, `r.grow(1)`. Th
 
 A `mut self` method changes the value it's called on, so the value must be something that can change, such as a `var`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Rect: rec
@@ -113,7 +113,7 @@ It can't be called on a temporary either, such as `Rect(2, 3).grow(1)`, since th
 
 With a plain `self`, the method can't change the value. Assigning to one of its fields is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Rect: rec
@@ -142,7 +142,7 @@ Inside the method, `self` stands for the value itself, not for a pointer to it. 
 
 For a type that copies, an `own self` method gets a copy. It can change the copy freely, and the value it was called on stays as it was. That suits a method that returns a changed version:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -178,7 +178,7 @@ main: fun
 
 An `own self` method on a type that can't be copied takes the value over. The value is destroyed at the end of the method unless the method moves it on, and the caller can't use it afterwards:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -216,7 +216,7 @@ drop 7
 sent 7
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -249,7 +249,7 @@ Cannot use moved values
 
 Only a value the caller owns can be consumed. Through a pointer, such a method can't be called, since the value belongs to someone else:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Letter: own rec
@@ -276,7 +276,7 @@ Cannot move 'Letter' values implicitly
 
 A method that consumes a value with a destructor can take a field out of `self` with `own self.field`. The value then counts as taken apart: its destructor doesn't run at the end of the method, and only the fields left in it are destroyed. This is how a value hands over what it holds:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -331,7 +331,7 @@ Without `own`, `val letter = self.letter` is an error, since a field of a value 
 
 A type can declare the same method twice, once with `self` and once with `mut self`. A value that can change uses the `mut self` version, and any other uses the `self` version. This is how a container hands out pointers that match the way it's held, writable from a `var` and read-only from a `val`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -377,7 +377,7 @@ Only these two can share a signature. An `own self` method next to a `self` or `
 
 A method call through a pointer reaches the value it points to, like `->` in C:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -421,7 +421,7 @@ Through an `imm[Rect]`, only `self` methods can be called. [Pointers](pointers.m
 
 A function in a type's body without a `self` parameter is a static function. It belongs to the type rather than to a value, and it's called through the type's name. Static functions are the usual way to give a constructor a name:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -466,7 +466,7 @@ Inside the type, a static function can be called without the type's name, and it
 
 Static functions are called through the type and methods through a value, never the other way around. A static function has no `self` to use:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: rec
@@ -494,7 +494,7 @@ Cannot use methods through types
 
 Since the two are called differently, a method and a static function can share a name:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -527,7 +527,7 @@ main: fun
 
 A `var` or `val` member is a static field: one variable shared by the whole program, stored once rather than in each value. It's written like a module-level variable, with a type and an initial value, and it's reached through the type's name, or without it inside the type. A `const` member is a named constant in the same way:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -568,7 +568,7 @@ main: fun
 
 A static field belongs to the type, not to a value, so it can't be reached through one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Enemy: rec
@@ -590,7 +590,7 @@ Cannot use static fields through values
 
 The other rules for static fields:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ now: fun -> i32 => 1
@@ -618,7 +618,7 @@ Cannot reassign values
 
 A property is a member that is used like a field but runs a getter when it's read and a setter when it's written. `prop` declares one with both accessors:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -672,7 +672,7 @@ Inside `prop`, the accessors' types can be left out, since they come from the pr
 
 A `prop` needs both accessors, and each at most once:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Unit: rec
@@ -698,7 +698,7 @@ main: fun
 
 A property with only one accessor is written as a standalone `get` or `set` member, with its types written out. A getter takes only the receiver and returns a value; a setter takes the receiver and one value and returns nothing:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -734,7 +734,7 @@ alive, volume 30
 
 A getter-only property can't be written and a setter-only property can't be read. That includes compound assignments, which do both:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Unit: rec
@@ -771,7 +771,7 @@ One name has one form: two standalone accessors with the same name conflict, and
 
 Either accessor's receiver can be `self` or `mut self`, or `own self` for a type that copies. A setter usually takes `mut self`, since it changes the value. A getter with `mut self` can change the value while it's read, so reading it needs a value that can change, as with a `mut self` method. Getters take no parameters, and setters take exactly one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Unit: rec
@@ -804,7 +804,7 @@ An assignment to a property has no value, so `val x = (hero.health = 5)` is an e
 
 Without a receiver, an accessor is static: it belongs to the type, like a static function, and it's used through the type's name:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -860,7 +860,7 @@ Every member is visible wherever its type is, unless it says otherwise. Two word
 
 The word goes after the colon, before the rest of the member: `hp: pvt i32`, `helper: pvt fun(self) -> i32`, `new: pvt op(value: i32)`.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Wallet: rec
@@ -905,7 +905,7 @@ There is no `pub` for members: a member of a `pub` type is exported along with i
 
 `pvt set` makes a field readable everywhere but writable only inside its type. `mod set` makes it writable only inside its module. This is the usual way to expose a value that the type keeps consistent:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -940,7 +940,7 @@ main: fun
 
 Writing the field outside the type is an error, and its address there is an `imm`, so nothing else can write it either:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ addOne: fun(value: ptr[usize]) => *value += 1
@@ -972,7 +972,7 @@ Cannot convert type 'imm[usize]' to 'ptr[usize]'
 
 In a `prop`, one accessor can be restricted, which makes the property read-only or write-only outside the type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Unit: rec
@@ -1007,7 +1007,7 @@ Only one of the two can be restricted; restricting both is the error "Cannot res
 
 A `mod` member is visible to every file of its module, and hidden from other modules. Here `game.ce` declares a module `game`, and `main.ce` uses it:
 
-```cella error group=modVisibility file=game.ce
+```celvi error group=modVisibility file=game.ce
 mod game
 
 Score: rec
@@ -1021,7 +1021,7 @@ Score: rec
 reward: fun(score: ptr[Score]) => score.bonus = 5
 ```
 
-```cella error group=modVisibility file=main.ce
+```celvi error group=modVisibility file=main.ce
 ~ mod example
 ~
 use game.*
@@ -1045,7 +1045,7 @@ main: fun
 
 When several neighboring members share a visibility, a `pvt { }` or `mod { }` block inside the type applies it to all of them:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

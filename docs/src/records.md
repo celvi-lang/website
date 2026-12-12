@@ -6,7 +6,7 @@ A record groups named values, its fields, into one type, like a `struct` in C. T
 
 A record is declared with `rec`, and its fields go between braces, one per line, each with a name and a type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -38,7 +38,7 @@ Fields can also share one line, separated by commas, as in `Point: rec { x: i32,
 
 A field can't have an initial value of its own. Values come from constructors, described below:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Settings: rec
@@ -57,7 +57,7 @@ Cannot give fields initial values
 
 Records can be declared in any order in a file, and a record can use a type declared after it. A record can't contain itself, directly or through an array, because its size would have no end. A pointer to itself is fine:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Node: rec
@@ -85,7 +85,7 @@ Field 'next' of type 'Node' causes a cycle in the memory layout
 
 A record can have no fields. It is written either with empty braces or with no body at all, and its values take no space:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -116,7 +116,7 @@ Without a body, the declaration must end its line.
 
 A record with no declared constructors gets two ways to make a value. `Point(3, 4)` passes one argument for each field, in the order the fields are declared. `Point()` makes a value with every field zeroed:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -148,7 +148,7 @@ main: fun
 
 The arguments convert to the field types as they would for a function's parameters, so `255` becomes a `u8` and `0.5` an `f32`. Any other number of arguments is an error, and the compiler lists the fields:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -175,7 +175,7 @@ Arguments are matched to fields by position only.
 
 A variable of a record type declared without a value is the same as one set to `T()`: every field starts zeroed. Fields can then be set one at a time:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -209,7 +209,7 @@ A type has a *legal default* when all-zero memory is a valid value of it. Number
 
 Some types have no legal default, such as function types. A record with a field like that has none either, so `T()` isn't available and only the field-by-field constructor is left:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Handler: rec
@@ -230,7 +230,7 @@ No constructor for 'Handler' accepts these arguments
 
 A variable of such a type starts uninitialized instead of zeroed. Its fields that do have defaults are zeroed, and the others must be set before the whole value is used:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -260,7 +260,7 @@ main: fun
 
 Using the value before then is an error. A field that isn't set yet makes the record *partly initialized*:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Handler: rec
@@ -287,7 +287,7 @@ Cannot use partly initialized values
 
 `req` before a field's type removes that field's default, even when its type has one. Every value of the record must then set it explicitly, which suits fields where zero is a mistake, such as a handle or an ID:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -316,7 +316,7 @@ main: fun
 
 Since the record no longer has a legal default, `File()` isn't available, and reading `b.handle` before it's set is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: rec
@@ -335,7 +335,7 @@ main: fun
 No constructor for 'File' accepts these arguments
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: rec
@@ -362,7 +362,7 @@ When a required field is itself a record, writing any of its fields counts as se
 
 A record can declare its own constructors. A constructor is a member named `new`, declared as `op` with parameters and a block body. It's called with the record's name, like the built-in ones:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -411,7 +411,7 @@ A constructor with no parameters is written `new: op`, with no parentheses, as a
 
 Declaring any constructor replaces both built-in ones. The record no longer has a field-by-field constructor, `T()` exists only if a constructor without parameters is declared, and the record loses its legal default. This holds for every instantiation of a generic record, including constructors declared in an [`impl` block](generics.md#adding-members-under-bounds):
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Celsius: rec
@@ -436,7 +436,7 @@ No constructor for 'Celsius' accepts these arguments
 
 A variable declared without a value starts uninitialized:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Celsius: rec
@@ -464,7 +464,7 @@ Cannot use uninitialized values
 
 Inside a constructor, `self` is the value being built. Its fields that have a default start zeroed, so the constructor only has to set the others:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -498,7 +498,7 @@ count starts at 0
 
 A constructor must set every field without a default before it ends, on every path through it. An `if` that sets a field on only one branch isn't enough:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Account: rec
@@ -526,7 +526,7 @@ The error's note names the field: "'id' is uninitialized".
 
 `self` can't be used as a whole, for example passed to a function or used to call a method, while some field is still unset. Once every field is set, it can:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Account: rec
@@ -554,7 +554,7 @@ Cannot use partly initialized values
 
 A constructor can end early with a bare `ret`, as long as every field is set by then. It can't return a value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Score: rec
@@ -582,7 +582,7 @@ A constructor's body is always a block; the `=>` form of functions isn't availab
 
 A constructor can set `self` as a whole, for example to reuse another constructor or a function that builds the value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -620,7 +620,7 @@ main: fun
 
 Assigning to `self` replaces the value it held. If the record has a destructor and every field has a default, `self` starts as a whole all-zero value, so that value is dropped when it's replaced:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -669,7 +669,7 @@ drop 40
 
 A record can have any number of constructors, as long as no two can be called with the same arguments. The rules are the same as for overloaded functions (see [Functions](functions.md)): constructors conflict when default parameter values let one call reach both:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Meters: rec
@@ -703,7 +703,7 @@ A call picks the constructor whose parameters fit its arguments, as for function
 
 `new: op = default` declares a constructor without parameters that zeroes every field, and gives the record its legal default back. With it, `T()` works and declarations without a value start zeroed, alongside the record's other constructors:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -743,7 +743,7 @@ A call to it is a constant, so `origin: const Vec2 = Vec2()` works.
 
 `= default` is allowed only on the constructor without parameters, and only when every field has a default:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Callback: rec
@@ -779,7 +779,7 @@ A record with a destructor has no legal default either. `new: op = default` is a
 
 A field can hold another record. A field chain such as `line.start.x` reaches inside, and nested values are made by passing records to the outer constructor:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -819,7 +819,7 @@ main: fun
 
 A record whose fields can all be copied is copied whenever it's assigned, passed to a function or returned. The copy is independent of the original:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -858,7 +858,7 @@ A record copies however large it is. A record with a destructor, or with a field
 
 `own rec` declares a record whose values move instead of copying. A record with a destructor, or with a field that owns a value, must be declared `own rec` ([Ownership and destructors](ownership.md#owning-types)). It also works without a destructor, for values that stand for something that must have exactly one owner, such as a ticket or a handle owned by other code:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -886,7 +886,7 @@ main: fun
 
 `redeem` takes the ticket over, and `main` can't use it afterwards:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Ticket: own rec
@@ -914,7 +914,7 @@ A record with an `own rec` field must be declared `own rec` too.
 
 A record's fields are laid out in memory in the order they're declared, the way a C compiler lays out a `struct`. Each field starts at a multiple of its alignment, with padding before it when needed, and the record's size is rounded up to a multiple of its largest alignment, so that records in an array stay aligned. `sizeOf(T)` gives a type's size in bytes and `alignOf(T)` its alignment; both are `usize`, and both also accept a value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

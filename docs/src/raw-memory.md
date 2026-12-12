@@ -6,7 +6,7 @@
 
 `ptr` without a type argument is an untyped pointer, like C's `void *`, and `imm` without one is its read-only version, like `const void *`. Every `ptr[T]` converts to `ptr` or `imm` implicitly, and every `imm[T]` to `imm`. `ptr[T](raw)` converts back. An untyped pointer has no target type, so it can't be dereferenced, indexed or used with `.`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -34,7 +34,7 @@ Cannot index into type 'ptr'
 
 Adding an integer to a pointer moves it by that many elements, as in C, and subtracting one moves it back. `p[i]` is `*(p + i)`, and the index can be negative:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -66,7 +66,7 @@ The offset can be any integer type that converts to `isize` or `usize` without l
 
 Subtracting two pointers of the same type gives the number of elements between them, as an `isize`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -90,7 +90,7 @@ main: fun
 
 Arithmetic on an untyped pointer counts bytes. A difference between pointers to a type of size zero has no answer, so it's an error where the size is known and a panic in generic code where it turns out to be zero:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Empty: rec
@@ -126,7 +126,7 @@ A pointer becomes less specific on its own: writable to read-only, typed to unty
 
 A converted pointer holds the same address, and reading through it reads the memory there as its new type.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -155,7 +155,7 @@ e
 
 A typed pointer never becomes a pointer to a different type on its own:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -175,7 +175,7 @@ Turning an `imm[T]` into a `ptr[T]` drops the promise not to write. The storage 
 
 The language has no allocator of its own. Programs call C's `malloc` and `free`, declared in an `ext` block (see [Calling C](calling-c.md)), and size the request with `sizeOf`. `defer` runs a statement when the block ends, however it ends, which keeps the `free` next to its `malloc`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -220,7 +220,7 @@ Assigning through a pointer is an assignment like any other: `*p = v` destroys t
 - `drop *p` runs the value's destructor in place.
 - `*p = v` destroys the old value, then stores `v`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -270,7 +270,7 @@ The compiler doesn't track what the memory holds. After `own *p` or `drop *p`, r
 
 The same forms work on fields and elements reached through a pointer, as in `own h.file = File(4)` and `own items[0] = File(5)`. They need a pointer that can write, and `own` assignment works only through pointers and never on compound assignments. Moving a value out always needs the `own`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -319,7 +319,7 @@ A generic function can do the same with a `ptr[T]` for any `T`, as in `drop *mem
 
 A variable declared `= undef` has storage but no value (see [Variables and constants](variables.md)). Taking the address of a `var` like that with `@` doesn't count as reading it. Once its address has been taken, the compiler treats the storage as filled, so C functions that write their result through a pointer, like `memset`, and loops through a pointer can fill it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -358,7 +358,7 @@ main: fun
 
 The address of an element covers the whole array, and the address of a field covers only that field. Elements with destructors are stored with `own`, as in `own first[i] = File(i32(i))`. Anything that reads the storage before it's filled is still an error, and so is filling it on only some paths:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 fill: fun(target: ptr[i32])
@@ -410,7 +410,7 @@ Cannot use uninitialized values
 
 `sizeOf(X)` is the size of a type or of an expression's type in bytes, and `alignOf(X)` its alignment. Both are compile-time constants of type `usize`, so they can size arrays and module constants, and they print with `%zu`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -448,7 +448,7 @@ main: fun
 
 A value can hold a pointer to its own storage, or to another value that points back. Circular lists are built this way. In this one, an empty list is a single link whose pointers both lead back to itself:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

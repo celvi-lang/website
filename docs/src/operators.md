@@ -6,7 +6,7 @@ Records and enums can declare their own operators. An operator member is a funct
 
 A binary operator is a static member that takes both operands as parameters:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -55,7 +55,7 @@ These binary operators can be declared:
 
 A binary operator takes exactly two parameters, and at least one of them must have the declaring type. The other can be any type, and either one can come first, so a type can declare both `v * 2.0` and `2.0 * v`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -93,7 +93,7 @@ The literal `3` in `v * 3` becomes an `f64`, the type the parameter asks for, as
 
 The rules on the parameters:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -118,7 +118,7 @@ Cannot take 'self' in '/' operators
 
 Declared comparisons chain like the built-in ones, so `a < b < c` means `a < b && b < c`, with `b` evaluated once:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -151,7 +151,7 @@ main: fun
 
 `-`, `+` and `~` take one operand, which the operator receives as `self`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -183,7 +183,7 @@ main: fun
 
 Some operators can't be declared at all: `!`, `&&`, `||`, `=` and `.`.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -210,7 +210,7 @@ Cannot declare '!' operators
 
 A compound assignment such as `+=` changes its left side in place. It takes `mut self` and one parameter, and returns nothing:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -246,7 +246,7 @@ main: fun
 
 Every compound form of the binary operators can be declared: `+=`, `-=`, `*=`, `/=`, `%=`, `+%=`, `-%=`, `*%=`, `&=`, `|=`, `^=`, `<<=`, `>>=`, `<<<=` and `>>>=`. The operator changes its left side, so that side must be something that can change, such as a `var`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Score: rec
@@ -277,7 +277,7 @@ Cannot modify values
 
 Each operator stands alone. Declaring `+` doesn't give `+=`, `==` doesn't give `!=`, and `<` doesn't give `>`, `<=` or `>=`. Each one a type supports has to be declared:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -306,7 +306,7 @@ No operation defined for '>' between 'Point' and 'Point'
 
 A record has no operators of its own, not even `==`. An enum whose cases have no payloads compares with `==` and `!=` already, and declaring either is an error ("Operator '==' between 'Color' and 'Color' is built in"), as is declaring any operator that a built-in type already has for the same operands. An enum with payloads has neither until it declares them. Enums declare operators the same way records do:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -346,7 +346,7 @@ main: fun
 
 An operator's parameters look like any others, but they work like a method's `self`: each one stands for the operand itself, which the operator can read and can't change or move. So `a + b` never uses up `a` or `b`, even for a type that can't be copied, and no `@` is written:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -393,7 +393,7 @@ An operator is chosen by the types of its operands. A pointer is a type of its o
 
 `Type.op(...)` calls an operator like a static function. The operands are the arguments, receiver first, written without `@`, as they are around the operator:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -430,7 +430,7 @@ main: fun
 
 Built-in types work the same way, so `i32.+(1, 2)` adds two `i32`s and `f64.*(1.5, 2.0)` multiplies two `f64`s:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -453,7 +453,7 @@ main: fun
 
 `i32.+(small, small)` converts both `i8`s to `i32` first, so the sum doesn't overflow. An operator can't be called through a value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -478,7 +478,7 @@ Cannot call '-' through a value
 
 Both operand types can declare an operator for the same pair. Using it is then an error, because neither declaration wins:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Matrix: rec
@@ -507,7 +507,7 @@ Operation '*' between 'Matrix' and 'Vector' is ambiguous
 
 Calling the operator through one of the types picks its declaration:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -543,7 +543,7 @@ main: fun
 
 Two declarations in the same type with the same parameter types conflict, and both are reported:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -568,7 +568,7 @@ main: fun
 
 An operator is visible wherever its type is. `pvt` limits it to the type's own members, like any other member (see [Methods and properties](methods.md)):
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -596,7 +596,7 @@ main: fun
 
 An operator can have type parameters, written after its symbol. They must be inferable from the operands:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -629,7 +629,7 @@ main: fun
 
 A type parameter that only appears in the result can't be inferred, since an operator use has no place to write type arguments:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: rec
@@ -654,7 +654,7 @@ Generics are covered in [Generics](generics.md).
 
 An indexer makes `value[i]` work on a type. It's an operator named `[]` that returns a pointer to the element, and it usually comes as a pair: one with `self` for reading, and one with `mut self` for writing.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -696,7 +696,7 @@ The read-only indexer returns an `imm[T]` and the writable one a `ptr[T]` ([Poin
 
 The compiler picks the indexer from how the element is used. Reading the element or calling a method on it that doesn't change it uses the `self` indexer. Assigning to it, changing it with a compound assignment, assigning to one of its fields or calling a `mut self` method on it uses the `mut self` indexer. So does taking its address with `@`, when the value being indexed can change:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -739,7 +739,7 @@ read write write read
 
 A type with only a writable indexer uses it for reads too, as long as the value is writable. A type with only a read-only one can't have its elements changed:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Readings: rec
@@ -772,7 +772,7 @@ Cannot write through read-only pointers
 
 When the writable indexer is `pvt`, the elements are read-only outside the type, while the type's own members can still write them:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Scores: rec
@@ -804,7 +804,7 @@ main: fun
 
 The read-only indexer can return a value instead of a pointer. This is how a type gives out elements that aren't stored anywhere, such as single bits:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -832,7 +832,7 @@ main: fun
 
 A value that an indexer returns isn't stored in the type, so it can't be assigned or changed, and it has no address:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Bits: rec
@@ -866,7 +866,7 @@ A by-value indexer can be paired with a writable one, which handles every write 
 
 An indexer takes any number of parameters of any type, so `m[row, column]` and `table[color]` work:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -922,7 +922,7 @@ A bare case name like `green` works as an index because the parameter expects a 
 
 An indexer needs a receiver and at least one parameter. A type has at most one indexer with `self` and one with `mut self`, and the two must take the same parameters and give the same element type. The one with `mut self` returns a `ptr[T]`. The one with `self` returns an `imm[T]` or a `T`, or a `ptr[T]` when the elements aren't part of the value itself, as in a window onto an array that lives elsewhere:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Grid: rec
@@ -965,7 +965,7 @@ Cannot declare '[]' operators without 'self'
 
 Indexing with the wrong number of arguments says how many the type takes:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Grid: rec
@@ -990,7 +990,7 @@ Indexing 'Grid' takes 2 arguments
 
 A type that holds a pointer to a value can make `*` reach that value. The operator is `*` with a receiver and no parameters. Like indexers, it comes as a read-only form with `self` returning `imm[T]` and a writable form with `mut self` returning `ptr[T]`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1047,7 +1047,7 @@ The use picks the form the same way as for indexers: reads take the `self` one, 
 
 `.` on a value whose type declares `*` reaches the target's members, so `boxed.health` means `(*boxed).health`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1110,7 +1110,7 @@ The type's own members come first: `boxed.describe()` calls `EnemyBox.describe`,
 
 `*` takes a receiver and no other parameters. A type has at most one form of each kind, and both must give the same target type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Holder: rec
@@ -1145,7 +1145,7 @@ Cannot declare '*' operators with different target types
 
 `for` walks integer ranges and arrays on its own (see [Control flow](control-flow.md) and [Arrays](arrays.md)). Any other type takes part through two operators: `for: op(mut self) -> bool` and `*`. A type with both is a *cursor*. Before each pass, the loop calls `for`; when it returns `true`, the loop reads the element with `*` and runs the body, and when it returns `false`, the loop ends.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1185,7 +1185,7 @@ main: fun
 
 A cursor in a variable is copied into the loop, like an argument, so the variable doesn't change. Looping over a pointer to it, as in `for x in @c`, steps the variable itself, so a loop that stops early leaves it where it stopped, and a second loop carries on from there:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1241,7 +1241,7 @@ A cursor that can't be copied moves into `for x in c`, and can't be used after t
 
 A collection hands out a cursor through `in`. `in: op(self) -> Cursor` makes the cursor for loops that read, and a second one with `mut self` makes a cursor for loops that can change the elements. The difference is in what the cursor's `*` returns. Here one gives `imm[i32]` and the other `ptr[i32]`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1313,7 +1313,7 @@ A collection of elements that can't be copied can give them away, with a third f
 
 The cursor lives until the loop ends, however it ends, and is dropped then. A cursor with a destructor finds out that the loop is over, which a collection can use to check, for example, that it wasn't changed during the loop:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1378,7 +1378,7 @@ main: fun
 
 `in` takes a receiver, which can be `self`, `mut self` or `own self`, and no other parameters, and returns a cursor. `for` takes `mut self` only and returns `bool`. A type declares each form once:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Steps: rec
@@ -1415,7 +1415,7 @@ Postfix `?` unwraps a value or leaves the function early. A type declares it as 
 
 The usual use is a result type that holds either a value or an error. `?` gives the value, or returns the error to the caller:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1476,7 +1476,7 @@ In `sumTwo(-1, 2)`, `parse(-1)?` runs the `err` arm, which returns `Result.err(-
 
 The function that uses `?` must be able to return what the body returns. Using it in a function with another result type, with no result, or that never returns is an error, and so is `?` on a type that doesn't declare it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Result[T, E]: enum
@@ -1519,7 +1519,7 @@ Cannot use '?' on 'i32'
 
 A `?` operator with no result suits operations that either succeed with nothing to give back or fail. It can have a block body, and `x?` is then a statement:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1577,7 +1577,7 @@ failed 5
 
 Since there's no result, using such a `?` as a value is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Status[E]: enum
@@ -1611,7 +1611,7 @@ main: fun
 
 A `?` operator takes `own self`, since it unwraps the value, and nothing else, and can't be generic or required by a trait. One with a return type needs a `=>` body:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Copied: enum

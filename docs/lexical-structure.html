@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lexical structure - Cella Documentation</title>
+<title>Lexical structure - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -17,14 +17,14 @@ try {
 <body>
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
-	<a class="brand" href="index.html"><img src="../img/cella.png" alt="">Cella Documentation</a>
+	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
 	<span class="version">0.1.0-dev</span>
 	<div class="search">
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
 	<a class="home" href="../index.html">Home</a>
-	<a class="source" href="https://github.com/Anixias/Cella" target="_blank" rel="noopener">Source</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
 </header>
 <div class="layout">
@@ -34,11 +34,11 @@ try {
 <main>
 <article class="content">
 <h1>Lexical structure</h1>
-<p>This chapter covers how Cella source text is put together: source files, comments, names, keywords, where lines may break, and how lists of members are separated.</p>
+<p>This chapter covers how Celvi source text is put together: source files, comments, names, keywords, where lines may break, and how lists of members are separated.</p>
 <h2 id="source-files"><a class="anchor" href="#source-files">Source files</a></h2>
-<p>Cella source files have the <code>.ce</code> extension and hold UTF-8 text. Lines may end in <code>\n</code>, <code>\r\n</code> or <code>\r</code>. Spaces and tabs separate tokens and mean nothing else: indentation is never significant.</p>
+<p>Celvi source files have the <code>.ce</code> extension and hold UTF-8 text. Lines may end in <code>\n</code>, <code>\r\n</code> or <code>\r</code>. Spaces and tabs separate tokens and mean nothing else: indentation is never significant.</p>
 <p>Every source file starts with a <code>mod</code> line naming the module the file belongs to:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-47"></button><textarea hidden id="copy-47">mod game
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-47"></button><textarea hidden id="copy-47">mod game
 
 ext
 {
@@ -51,7 +51,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">game</span></span><span class="line"> </span><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">puts</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">text</span>: <span class="c-type">cstr</span>) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">puts</span>(<span class="c-literal">"ready"</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>ready</pre></div>
 <p>Only comments and blank lines may come before it. A file without a <code>mod</code> line, a file with two of them, and a file with anything else before it are errors:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-48"></button><textarea hidden id="copy-48">mod first
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-48"></button><textarea hidden id="copy-48">mod first
 
 main: fun
 {
@@ -66,7 +66,7 @@ Module name must precede all other declarations or imports</textarea><pre><code>
 <div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-50"></button><textarea hidden id="copy-50">Cannot use U+202E in source</textarea><pre><code><span class="line">Cannot use U+202E in source</span></code></pre></div>
 <h2 id="comments"><a class="anchor" href="#comments">Comments</a></h2>
 <p><code>//</code> starts a comment that runs to the end of the line. <code>/*</code> starts a block comment that runs to the next <code>*/</code>, across lines if needed. Block comments nest, so a block comment can comment out code that has block comments of its own:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-51"></button><textarea hidden id="copy-51">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-51"></button><textarea hidden id="copy-51">mod example
 
 ext
 {
@@ -87,7 +87,7 @@ main: fun
 <div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-52"></button><textarea hidden id="copy-52">Unterminated block comment</textarea><pre><code><span class="line">Unterminated block comment</span></code></pre></div>
 <h2 id="names"><a class="anchor" href="#names">Names</a></h2>
 <p>A name, also called an identifier, starts with a letter or <code>_</code> and continues with letters, digits and <code>_</code>. Letters include those of every script, not only ASCII, and digits are only allowed after the first character. Names are case-sensitive: <code>count</code> and <code>Count</code> are different names.</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-53"></button><textarea hidden id="copy-53">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-53"></button><textarea hidden id="copy-53">mod example
 
 ext
 {
@@ -109,7 +109,7 @@ main: fun
 <p>The compiler accepts any of these names, but by default it gives a hint for names that don't follow the usual style, such as a variable named <code>Count</code> or <code>_offset</code>. <a href="project-settings.html#naming">Project settings</a> covers the rules and how to change them.</p>
 <p>Names are compared after Unicode normalization (NFC), so a letter written as one character and the same letter written as a base letter and a combining mark are the same name.</p>
 <p><code>_</code> on its own isn't a name. It marks a value or parameter that is never used, such as <code>val _ = make()</code> or a parameter written <code>_: i32</code>, and it can't be read:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-54"></button><textarea hidden id="copy-54">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-54"></button><textarea hidden id="copy-54">mod example
 
 main: fun
 {
@@ -124,7 +124,7 @@ drop     dyn      else     false    for      fun      if       imm
 in       is       loop     match    mut      nameOf   new      null
 own      panic    ret      self     sizeOf   true     undef    val
 var      when     while</textarea><pre><code><span class="line">alignOf  atomic   break    const    cont     default  defer    do</span><span class="line">drop     dyn      else     false    for      fun      if       imm</span><span class="line">in       is       loop     match    mut      nameOf   new      null</span><span class="line">own      panic    ret      self     sizeOf   true     undef    val</span><span class="line">var      when     while</span></code></pre></div>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-56"></button><textarea hidden id="copy-56">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-56"></button><textarea hidden id="copy-56">mod example
 
 main: fun
 {
@@ -135,7 +135,7 @@ main: fun
 <div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-57"></button><textarea hidden id="copy-57">as       copy     enum     ext      get      impl     mod      op
 prop     pub      pvt      rec      req      set      trait    union
 use</textarea><pre><code><span class="line">as       copy     enum     ext      get      impl     mod      op</span><span class="line">prop     pub      pvt      rec      req      set      trait    union</span><span class="line">use</span></code></pre></div>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-58"></button><textarea hidden id="copy-58">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-58"></button><textarea hidden id="copy-58">mod example
 
 ext
 {
@@ -157,7 +157,7 @@ main: fun
 <p><a href="keywords.html">Keywords</a> lists every keyword with what it does.</p>
 <h2 id="lines-and-statements"><a class="anchor" href="#lines-and-statements">Lines and statements</a></h2>
 <p>A new line ends a statement. There are no semicolons. Most statements fit on one line:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-59"></button><textarea hidden id="copy-59">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-59"></button><textarea hidden id="copy-59">mod example
 
 ext
 {
@@ -174,7 +174,7 @@ main: fun
 <p>Whitespace matters only where the language needs it. Two statements can share a line as long as it's clear where the second one starts, as in <code>val width = 3 val height = 4</code>. Declarations and the members of a type do need separating, as <a href="#separating-members">Separating members</a> shows.</p>
 <h3 id="wrapping-long-lines"><a class="anchor" href="#wrapping-long-lines">Wrapping long lines</a></h3>
 <p>A statement continues on the next line when its line ends in a way that needs more: after a binary operator, an assignment operator, <code>is</code> or <code>=&gt;</code>. Wrap a long expression after an operator. <code>volume</code> below has an expression body, <code>=&gt;</code> followed by its result, which <a href="functions.html#expression-bodies">Functions</a> covers:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-60"></button><textarea hidden id="copy-60">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-60"></button><textarea hidden id="copy-60">mod example
 
 ext
 {
@@ -195,7 +195,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">volume</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">width</span>: <span class="c-type">i64</span>, <span class="c-parameter">height</span>: <span class="c-type">i64</span>, <span class="c-parameter">depth</span>: <span class="c-type">i64</span>) -&gt; <span class="c-type">i64</span> =&gt;</span><span class="line">	<span class="c-parameter">width</span> * <span class="c-parameter">height</span> * <span class="c-parameter">depth</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> total = <span class="c-literal">1</span> +</span><span class="line">		<span class="c-literal">2</span> *</span><span class="line">		<span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> inRange = total &gt; <span class="c-literal">2</span> &amp;&amp;</span><span class="line">		total &lt; <span class="c-literal">10</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %lld\n"</span>, total, inRange, <span class="c-function">volume</span>(<span class="c-literal">2</span>, <span class="c-literal">3</span>, <span class="c-literal">4</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>7 1 24</pre></div>
 <p>A line can't start with a binary operator, an assignment operator, <code>is</code> or <code>=&gt;</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-61"></button><textarea hidden id="copy-61">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-61"></button><textarea hidden id="copy-61">mod example
 
 main: fun
 {
@@ -206,7 +206,7 @@ main: fun
 		is 3
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> total = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> inRange = total &gt; <span class="c-literal">2</span></span><span class="line">		&amp;&amp; total &lt; <span class="c-literal">10</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot start a line with &#x27;&amp;&amp;&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> small = total</span><span class="line">		<span class="c-keyword">is</span> <span class="c-literal">3</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot start a line with &#x27;is&#x27;</span></span><span class="line">}</span></code></pre></div>
 <p><code>+</code>, <code>-</code> and <code>*</code> are different, because they can also start an expression: <code>+ 2</code>, <code>- 2</code> and <code>* p</code> are complete expressions on their own. A line that starts with one of them starts a new statement, and a value on its own isn't a statement:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-62"></button><textarea hidden id="copy-62">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-62"></button><textarea hidden id="copy-62">mod example
 
 main: fun
 {
@@ -214,7 +214,7 @@ main: fun
 		+ 2
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> total = <span class="c-literal">1</span></span><span class="line">		+ <span class="c-literal">2</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:3ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot use values as statements</span></span><span class="line">}</span></code></pre></div>
 <p>The same goes for declarations. The <code>=</code> before a value and the <code>=&gt;</code> before an expression body must stay on the line before:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-63"></button><textarea hidden id="copy-63">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-63"></button><textarea hidden id="copy-63">mod example
 
 limit: const i32
 	= 5
@@ -227,7 +227,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-constant">limit</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span></span><span class="line">	= <span class="c-literal">5</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot start a line with &#x27;=&#x27;</span></span><span class="line"> </span><span class="line"><span class="c-function">twice</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">	=&gt; <span class="c-parameter">x</span> * <span class="c-literal">2</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot start a line with &#x27;=&gt;&#x27;</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
 <h3 id="inside-parentheses-and-brackets"><a class="anchor" href="#inside-parentheses-and-brackets">Inside parentheses and brackets</a></h3>
 <p>Inside <code>( )</code> and <code>[ ]</code>, new lines don't end anything, so arguments, array elements and parenthesized expressions can be split anywhere:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-64"></button><textarea hidden id="copy-64">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-64"></button><textarea hidden id="copy-64">mod example
 
 ext
 {
@@ -253,7 +253,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">add</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">i32</span>, <span class="c-parameter">b</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">a</span> + <span class="c-parameter">b</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> sum = <span class="c-function">add</span>(</span><span class="line">		<span class="c-literal">10</span>,</span><span class="line">		<span class="c-literal">20</span></span><span class="line">	)</span><span class="line">	<span class="c-keyword">val</span> values = [</span><span class="line">		<span class="c-literal">1</span>,</span><span class="line">		<span class="c-literal">2</span>,</span><span class="line">		<span class="c-literal">3</span></span><span class="line">	]</span><span class="line">	<span class="c-keyword">val</span> scaled = (sum</span><span class="line">		* <span class="c-literal">2</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, sum, values[<span class="c-literal">2</span>], scaled)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>30 3 60</pre></div>
 <p>The <code>(</code> of a call and the <code>[</code> of an index must still be on the same line as what they apply to. On the next line, they start a new statement:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-65"></button><textarea hidden id="copy-65">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-65"></button><textarea hidden id="copy-65">mod example
 
 twice: fun(x: i32) -&gt; i32 =&gt; x * 2
 
@@ -264,7 +264,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">twice</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> * <span class="c-literal">2</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> result = <span class="c-function">twice</span></span><span class="line">		(<span class="c-literal">4</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:9ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:9ch">Cannot use values as statements</span></span><span class="line">}</span></code></pre></div>
 <h3 id="member-access"><a class="anchor" href="#member-access">Member access</a></h3>
 <p><code>.</code> may start a line, so a chain of member accesses can be written one per line:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-66"></button><textarea hidden id="copy-66">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-66"></button><textarea hidden id="copy-66">mod example
 
 ext
 {
@@ -293,7 +293,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>640</pre></div>
 <h3 id="prefix-operators"><a class="anchor" href="#prefix-operators">Prefix operators</a></h3>
 <p>A prefix operator, such as <code>-</code>, <code>!</code>, <code>~</code>, <code>@</code> or <code>*</code>, must have its operand on the same line:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-67"></button><textarea hidden id="copy-67">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-67"></button><textarea hidden id="copy-67">mod example
 
 main: fun
 {
@@ -302,7 +302,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> negative = -</span><span class="diagnostic"><span class="squiggle" style="margin-left:19ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:19ch">Expected an expression</span></span><span class="line">		<span class="c-literal">5</span></span><span class="line">}</span></code></pre></div>
 <h2 id="separating-members"><a class="anchor" href="#separating-members">Separating members</a></h2>
 <p>Lists of members in braces, such as the fields of a record, the cases of an enum and the arms of a <code>match</code>, follow one rule: neighbouring items are separated either by a <code>,</code> on the same line or by a new line. One item per line needs no commas, and several items on one line need them. <a href="records.html">Records</a>, <a href="enums.html">Enums</a> and <a href="pattern-matching.html">Pattern matching</a> cover the forms in this example:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-68"></button><textarea hidden id="copy-68">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-68"></button><textarea hidden id="copy-68">mod example
 
 ext
 {
@@ -325,7 +325,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-type">Color</span>: <span class="c-keyword">enum</span> { <span class="c-case">red</span>, <span class="c-case">green</span>, <span class="c-case">blue</span> }</span><span class="line"> </span><span class="line"><span class="c-type">Size</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">width</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">height</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> size = <span class="c-type">Size</span>(<span class="c-literal">3</span>, <span class="c-literal">4</span>)</span><span class="line">	<span class="c-keyword">val</span> code = <span class="c-keyword">match</span> <span class="c-type">Color</span>.<span class="c-case">green</span> { <span class="c-case">red</span> =&gt; <span class="c-literal">1</span>, <span class="c-case">green</span> =&gt; <span class="c-literal">2</span>, <span class="c-case">blue</span> =&gt; <span class="c-literal">3</span> }</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, size.<span class="c-field">width</span> * size.<span class="c-field">height</span>, code)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>12 2</pre></div>
 <p>A <code>,</code> at the end of a line, a <code>,</code> after the last item, and two items on one line without a <code>,</code> are errors:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-69"></button><textarea hidden id="copy-69">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-69"></button><textarea hidden id="copy-69">mod example
 
 Size: rec
 {
@@ -342,7 +342,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-type">Size</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">width</span>: <span class="c-type">i32</span>,</span><span class="diagnostic"><span class="squiggle" style="margin-left:14ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:14ch">Cannot separate members on separate lines with &#x27;,&#x27;</span></span><span class="line">	<span class="c-field">height</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Pair</span>: <span class="c-keyword">rec</span> { <span class="c-field">first</span>: <span class="c-type">i32</span>, <span class="c-field">second</span>: <span class="c-type">i32</span>, }</span><span class="diagnostic"><span class="squiggle" style="margin-left:35ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:35ch">Cannot end lists with &#x27;,&#x27;</span></span><span class="line"> </span><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span> { <span class="c-field">x</span>: <span class="c-type">i32</span> <span class="c-field">y</span>: <span class="c-type">i32</span> }</span><span class="diagnostic"><span class="squiggle" style="margin-left:20ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:20ch">Expected &#x27;,&#x27; or a new line before the next member</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
 <p>Lists in parentheses and brackets, such as arguments, parameters and array elements, always use commas, and they can't end with one either.</p>
 <p>Top-level declarations are separated by new lines only:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-70"></button><textarea hidden id="copy-70">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-70"></button><textarea hidden id="copy-70">mod example
 
 one: fun -&gt; i32 =&gt; 1 two: fun -&gt; i32 =&gt; 2
 
@@ -353,7 +353,7 @@ main: fun
 <p>Literals write values directly in the source. Each kind has its own chapter:</p>
 <div class="table-wrap"><table><thead><tr><th>Literal</th><th>Examples</th><th>Chapter</th></tr></thead><tbody><tr><td>Integers</td><td><code>42</code>, <code>1_000_000</code>, <code>0xFF</code>, <code>0b1010</code>, <code>0o17</code>, <code>7u8</code></td><td><a href="numbers.html">Numbers and arithmetic</a></td></tr><tr><td>Floats</td><td><code>3.14</code>, <code>1.5e3</code>, <code>2.0f32</code></td><td><a href="numbers.html">Numbers and arithmetic</a></td></tr><tr><td>Booleans</td><td><code>true</code>, <code>false</code></td><td><a href="text.html">Bool, char and strings</a></td></tr><tr><td>Characters</td><td><code>'a'</code>, <code>'\n'</code></td><td><a href="text.html">Bool, char and strings</a></td></tr><tr><td>Strings</td><td><code>"hello"</code>, <code>"tab\there"</code></td><td><a href="text.html">Bool, char and strings</a></td></tr><tr><td>Interpolated strings</td><td><code>"{count} items"</code></td><td><a href="text.html#interpolated-strings">Bool, char and strings</a>, <a href="templates.html">String templates</a></td></tr><tr><td>Arrays</td><td><code>[1, 2, 3]</code></td><td><a href="arrays.html">Arrays</a></td></tr><tr><td>Null pointers</td><td><code>null</code></td><td><a href="pointers.html#null">Pointers</a></td></tr><tr><td>Uninitialized storage</td><td><code>undef</code></td><td><a href="variables.html">Variables and constants</a></td></tr></tbody></table></div>
 <p>A character that can't start any token is an error:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-71"></button><textarea hidden id="copy-71">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-71"></button><textarea hidden id="copy-71">mod example
 
 main: fun
 {

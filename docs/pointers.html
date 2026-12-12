@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pointers - Cella Documentation</title>
+<title>Pointers - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -17,14 +17,14 @@ try {
 <body>
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
-	<a class="brand" href="index.html"><img src="../img/cella.png" alt="">Cella Documentation</a>
+	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
 	<span class="version">0.1.0-dev</span>
 	<div class="search">
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
 	<a class="home" href="../index.html">Home</a>
-	<a class="source" href="https://github.com/Anixias/Cella" target="_blank" rel="noopener">Source</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
 </header>
 <div class="layout">
@@ -39,7 +39,7 @@ try {
 <p>Examples that need a value that can't be copied use the <code>File</code> record from <a href="ownership.html">Ownership</a>, with its declaration hidden: one <code>id</code> field and a destructor that prints <code>close</code> and the id.</p>
 <h2 id="addresses-and-dereferencing"><a class="anchor" href="#addresses-and-dereferencing">Addresses and dereferencing</a></h2>
 <p><code>@place</code> is the address of a place: a variable, a field, an array element, or a value behind another pointer. <code>*p</code> is the place <code>p</code> points to, which can be read and assigned:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-450"></button><textarea hidden id="copy-450">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-450"></button><textarea hidden id="copy-450">mod example
 
 ext
 {
@@ -58,7 +58,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>1 15</pre></div>
 <p><code>*p</code> and <code>score</code> are the same place, so a change through one is visible through the other. <code>val copy = *p</code> reads the value at that moment, and the later change doesn't affect it.</p>
 <p>A pointer is plain data. It copies, it can be stored in any variable, field or array, and it has no destructor. Assigning to a pointer variable points it somewhere else, while assigning to <code>*p</code> changes the target:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-451"></button><textarea hidden id="copy-451">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-451"></button><textarea hidden id="copy-451">mod example
 
 ext
 {
@@ -80,7 +80,7 @@ main: fun
 <p>The type of <code>@place</code> depends on the place. The address of something writable, like a <code>var</code>, is a <code>ptr[T]</code>. The address of something that can't be assigned, like a <code>val</code>, is an <code>imm[T]</code>:</p>
 <div class="table-wrap"><table><thead><tr><th>Type</th><th>Points to</th><th>In C</th></tr></thead><tbody><tr><td><code>ptr[T]</code></td><td>a <code>T</code> that can be read and written</td><td><code>T *</code></td></tr><tr><td><code>imm[T]</code></td><td>a <code>T</code> that can only be read</td><td><code>const T *</code></td></tr></tbody></table></div>
 <p>Writing through an <code>imm[T]</code> is an error. A <code>ptr[T]</code> converts to an <code>imm[T]</code> by itself, but not the other way around:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-452"></button><textarea hidden id="copy-452">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-452"></button><textarea hidden id="copy-452">mod example
 
 main: fun
 {
@@ -91,7 +91,7 @@ main: fun
 	val writer: ptr[i32] = @limit
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> score = <span class="c-literal">10</span></span><span class="line">	<span class="c-keyword">val</span> limit = <span class="c-literal">50</span></span><span class="line">	<span class="c-keyword">val</span> reader: <span class="c-type">imm</span>[<span class="c-type">i32</span>] = @score</span><span class="line">	*reader = <span class="c-literal">5</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:7ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot write through read-only pointers</span></span><span class="line">	<span class="c-keyword">val</span> writer: <span class="c-type">ptr</span>[<span class="c-type">i32</span>] = @limit</span><span class="diagnostic"><span class="squiggle" style="margin-left:27ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:27ch">Cannot convert type &#x27;imm[i32]&#x27; to &#x27;ptr[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
 <p><code>imm</code> only says that this pointer doesn't write. The target can still change through its own name or through another pointer, and a read-only pointer to it sees the change:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-453"></button><textarea hidden id="copy-453">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-453"></button><textarea hidden id="copy-453">mod example
 
 ext
 {
@@ -107,7 +107,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> score = <span class="c-literal">10</span></span><span class="line">	<span class="c-keyword">val</span> reader: <span class="c-type">imm</span>[<span class="c-type">i32</span>] = @score</span><span class="line">	score = <span class="c-literal">11</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, *reader)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>11</pre></div>
 <p><code>imm</code> also covers only the value it points to, not what that value points to in turn. This is how <code>const</code> works in C. Here <code>team</code> can't be changed, but the number its field points to can:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-454"></button><textarea hidden id="copy-454">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-454"></button><textarea hidden id="copy-454">mod example
 
 ext
 {
@@ -134,7 +134,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>3</pre></div>
 <h2 id="pointer-parameters"><a class="anchor" href="#pointer-parameters">Pointer parameters</a></h2>
 <p>A parameter takes its argument by value (<a href="functions.html#parameters">Functions</a>). For a type that copies, the function gets its own copy. A type that can't be copied moves into the function, and the caller can't use it afterwards. Often neither is what's needed: the function should look at the caller's value, or change it, and leave it where it is. Then it takes a pointer, and the call passes an address:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-455"></button><textarea hidden id="copy-455">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-455"></button><textarea hidden id="copy-455">mod example
 
 ext
 {
@@ -177,7 +177,7 @@ close 5</pre></div>
 <div class="table-wrap"><table><thead><tr><th>The function</th><th>Parameter</th><th>Call</th></tr></thead><tbody><tr><td>needs its own value, or takes the value over</td><td><code>file: File</code></td><td><code>f(file)</code></td></tr><tr><td>reads the caller's value</td><td><code>file: imm[File]</code></td><td><code>f(@file)</code></td></tr><tr><td>changes the caller's value</td><td><code>file: ptr[File]</code></td><td><code>f(@file)</code></td></tr></tbody></table></div>
 <p>Small values that copy, like numbers, are usually passed by value even when the function only reads them, as in <code>fun(n: i32)</code>.</p>
 <p>The <code>@</code> is never added by the compiler, so a call always shows which arguments the function can reach. Leaving it out is an error, and so is passing the address of something that can't be written to a function that writes:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-456"></button><textarea hidden id="copy-456">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-456"></button><textarea hidden id="copy-456">mod example
 
 File: own rec
 {
@@ -204,7 +204,7 @@ main: fun
 	renumber(@file, 5)
 }</textarea><pre><code><span class="line"><span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">imm</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">renumber</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>], <span class="c-parameter">id</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	<span class="c-parameter">file</span>.<span class="c-field">id</span> = <span class="c-parameter">id</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">describe</span>(file)</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot convert type &#x27;File&#x27; to &#x27;imm[File]&#x27;</span></span><span class="line">	<span class="c-function">renumber</span>(@file, <span class="c-literal">5</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot convert type &#x27;imm[File]&#x27; to &#x27;ptr[File]&#x27;</span></span><span class="line">}</span></code></pre></div>
 <p>The pointer must point to exactly the parameter's type, because the function reads and writes the memory as that type. An <code>i64</code> can't stand in for an <code>i32</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-457"></button><textarea hidden id="copy-457">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-457"></button><textarea hidden id="copy-457">mod example
 
 damage: fun(health: ptr[i32], amount: i32)
 {
@@ -218,7 +218,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">damage</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">health</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">amount</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	*<span class="c-parameter">health</span> -= <span class="c-parameter">amount</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> health: <span class="c-type">i64</span> = <span class="c-literal">10</span></span><span class="line">	<span class="c-function">damage</span>(@health, <span class="c-literal">3</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:11ch;width:7ch"></span><span class="diagnostic-text" style="margin-left:11ch">Cannot convert type &#x27;ptr[i64]&#x27; to &#x27;ptr[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
 <h3 id="replacing-the-callers-value"><a class="anchor" href="#replacing-the-callers-value">Replacing the caller's value</a></h3>
 <p>Assigning to <code>*p</code> replaces the whole value it points to. As with any assignment, the old value is destroyed first:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-458"></button><textarea hidden id="copy-458">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-458"></button><textarea hidden id="copy-458">mod example
 
 ext
 {
@@ -251,7 +251,7 @@ now 2
 close 2</pre></div>
 <h2 id="members-through-pointers"><a class="anchor" href="#members-through-pointers">Members through pointers</a></h2>
 <p><code>.</code> looks through one pointer, like C's <code>-&gt;</code>. Fields, methods and properties of the target are reached directly, and fields can be assigned and have their own address taken:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-459"></button><textarea hidden id="copy-459">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-459"></button><textarea hidden id="copy-459">mod example
 
 ext
 {
@@ -287,7 +287,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>4 4 8</pre></div>
 <p><code>p</code> is already a pointer, so <code>shift(p, 3)</code> passes it as it is. <code>@p.y</code> is the address of the field <code>y</code> of the point, not of anything in <code>p</code>.</p>
 <p>Chains of pointers work the same way, one level per <code>.</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-460"></button><textarea hidden id="copy-460">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-460"></button><textarea hidden id="copy-460">mod example
 
 ext
 {
@@ -309,7 +309,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-type">Node</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">next</span>: <span class="c-type">imm</span>[<span class="c-type">Node</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> third = <span class="c-type">Node</span>(<span class="c-literal">4</span>, <span class="c-keyword">null</span>)</span><span class="line">	<span class="c-keyword">val</span> second = <span class="c-type">Node</span>(<span class="c-literal">2</span>, @third)</span><span class="line">	<span class="c-keyword">val</span> head = <span class="c-type">Node</span>(<span class="c-literal">1</span>, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, head.<span class="c-field">value</span> + head.<span class="c-field">next</span>.<span class="c-field">value</span> + head.<span class="c-field">next</span>.<span class="c-field">next</span>.<span class="c-field">value</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>7</pre></div>
 <p><code>.</code> looks through exactly one pointer. A <code>ptr[ptr[Point]]</code> needs a <code>*</code> first, as in <code>(*pp).x</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-461"></button><textarea hidden id="copy-461">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-461"></button><textarea hidden id="copy-461">mod example
 
 Point: rec
 {
@@ -327,7 +327,7 @@ main: fun
 <p>A method reaches its value without a pointer in its signature. The way <code>self</code> is written says what the method does with it:</p>
 <div class="table-wrap"><table><thead><tr><th>Receiver</th><th><code>self</code> is</th><th>The method can</th></tr></thead><tbody><tr><td><code>self</code></td><td>the caller's value</td><td>read it</td></tr><tr><td><code>mut self</code></td><td>the caller's value</td><td>read and change it</td></tr><tr><td><code>own self</code></td><td>the method's own value</td><td>take it over: copied if it copies, moved if it doesn't</td></tr></tbody></table></div>
 <p>A call doesn't write <code>@</code>. <code>x.m()</code> reaches <code>x</code> in the way the method declares:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-462"></button><textarea hidden id="copy-462">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-462"></button><textarea hidden id="copy-462">mod example
 
 ext
 {
@@ -372,7 +372,7 @@ close 1
 left 15</pre></div>
 <p><code>account.finish()</code> moves <code>account</code> into the method, and <code>account</code> can't be used after it.</p>
 <p><code>self</code> is the value itself, not a pointer to it. A method that needs a pointer to its receiver writes <code>@self</code>, which is an <code>imm[Account]</code> in a <code>self</code> method and a <code>ptr[Account]</code> in a <code>mut self</code> method. The method can't change a plain <code>self</code>, and can't move it or its fields away, because the value belongs to the caller. A <code>mut self</code> method needs a receiver that can be changed:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-463"></button><textarea hidden id="copy-463">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-463"></button><textarea hidden id="copy-463">mod example
 
 Counter: rec
 {
@@ -400,7 +400,7 @@ main: fun
 <p><a href="methods.html">Methods</a> covers methods in full.</p>
 <h2 id="null"><a class="anchor" href="#null">Null</a></h2>
 <p><code>null</code> is the pointer that points nowhere. It converts to every pointer type, and a pointer compares with it using <code>==</code> and <code>!=</code>. A pointer starts as null when its storage is zeroed, as in a <code>var</code> declared without a value or a record built with <code>T()</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-464"></button><textarea hidden id="copy-464">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-464"></button><textarea hidden id="copy-464">mod example
 
 ext
 {
@@ -438,7 +438,7 @@ main: fun
 <p>Nothing stops a null pointer from being dereferenced. Reading or writing through one is undefined and usually crashes the program, as in C.</p>
 <h2 id="pointers-to-temporaries-and-constants"><a class="anchor" href="#pointers-to-temporaries-and-constants">Pointers to temporaries and constants</a></h2>
 <p><code>@</code> also works on a value that isn't stored in a variable, such as a literal, a record built inline or the result of a call. The value is stored in a variable without a name, exactly as if a <code>val</code> on the line before held it:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-465"></button><textarea hidden id="copy-465">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-465"></button><textarea hidden id="copy-465">mod example
 
 ext
 {
@@ -463,7 +463,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>12
 7</pre></div>
 <p>Because it stands for a <code>val</code>, the pointer is an <code>imm</code>, and the value lives until the end of the block, not the end of the statement. For a type with a destructor, that's when the destructor runs:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-466"></button><textarea hidden id="copy-466">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-466"></button><textarea hidden id="copy-466">mod example
 
 ext
 {
@@ -503,7 +503,7 @@ end of main
 close 1</pre></div>
 <p>A value that must be released early, like a file or a lock, goes in a block of its own, as <code>File(2)</code> does here. Naming it wouldn't release it any sooner, since a <code>val</code> lives just as long.</p>
 <p>The block is the one the expression is in. The body of an <code>if</code>, an <code>else</code> or a loop counts as a block even without braces, so each pass of a loop destroys its own values. A value in the condition of a <code>while</code> lives until that pass ends. A value in an arm of a <code>match</code> that gives a value belongs to the block around the <code>match</code>, so the pointer stays good after it:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-467"></button><textarea hidden id="copy-467">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-467"></button><textarea hidden id="copy-467">mod example
 
 ext
 {
@@ -541,7 +541,7 @@ close 2
 chose 20
 close 20</pre></div>
 <p>A constant works the same way. <code>@limit</code> copies the constant into a variable without a name, just as writing the constant's value there would:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-468"></button><textarea hidden id="copy-468">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-468"></button><textarea hidden id="copy-468">mod example
 
 ext
 {
@@ -566,7 +566,7 @@ main: fun
 <p>Copying a large constant on every call is rarely wanted, so a copy of more than 256 bytes is a warning, "Copies 1024 bytes". In generic code, where the size depends on a type parameter, it reads "May copy 1024 bytes or more". A module variable declared with <code>val</code> is stored once, and its address copies nothing, so it suits large tables better. It can't be used where a constant is needed, such as an array's length.</p>
 <p>The same holds wherever a pointer to a value without a name is made without writing <code>@</code>. A method, property, indexer or <a href="conversions.html#receivers">conversion</a> with a <code>self</code> receiver gets the address of its value, so <code>open(1).describe()</code> keeps the file until the end of the block. So do a loop such as <code>for @x in names()</code> and a match with <code>@</code> bindings on the result of a call. A receiver taken with <code>own self</code> is moved instead, and destroyed by the method.</p>
 <p>Some things look like stored values but aren't, and <code>@</code> rejects them: a property, and the result of a <code>[]</code> operator that returns a value instead of a pointer (<a href="operators.html">Operators</a>).</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-469"></button><textarea hidden id="copy-469">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-469"></button><textarea hidden id="copy-469">mod example
 
 Gauge: rec
 {
@@ -590,7 +590,7 @@ main: fun
 <h2 id="pointers-and-ownership"><a class="anchor" href="#pointers-and-ownership">Pointers and ownership</a></h2>
 <p>A pointer doesn't own its target. Nothing happens to the target when the pointer goes away, and a function that gets a pointer isn't responsible for destroying what it points to.</p>
 <p>It also can't take the value by accident. A plain use of <code>*p</code> moves nothing: copying is fine for a type that copies, and for any other type it's an error.</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-470"></button><textarea hidden id="copy-470">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-470"></button><textarea hidden id="copy-470">mod example
 
 File: own rec
 {
@@ -616,7 +616,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">archive</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">File</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">store</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	<span class="c-function">archive</span>(*<span class="c-parameter">file</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:12ch">Cannot move &#x27;File&#x27; values implicitly</span></span><span class="line">	<span class="c-keyword">val</span> kept = *<span class="c-parameter">file</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:15ch">Cannot move &#x27;File&#x27; values implicitly</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
 <p>Looking at the value in place needs no move: <code>file.id</code> reads a field, and <code>@file.id</code> or <code>file</code> itself passes a pointer on.</p>
 <p>To move a value out from behind a pointer, write <code>own *p</code>. That leaves the target without a value, and the compiler doesn't keep track of it. The code must put a new value there with <code>own *p = value</code>, which stores without destroying anything first. <code>swap</code> is the usual example:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-471"></button><textarea hidden id="copy-471">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-471"></button><textarea hidden id="copy-471">mod example
 
 ext
 {
@@ -652,7 +652,7 @@ close 1
 close 2</pre></div>
 <p>Forgetting to fill the place again isn't an error here. The owner still destroys the old value at the end of its scope, after it was already moved somewhere else. <a href="raw-memory.html#values-with-destructors">Raw memory</a> has the full set of these operations.</p>
 <p>Taking the address of a variable after its value was moved, or before it has one, is checked:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-472"></button><textarea hidden id="copy-472">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-472"></button><textarea hidden id="copy-472">mod example
 
 File: own rec
 {
@@ -677,7 +677,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">archive</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">file</span>: <span class="c-type">File</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">archive</span>(file)</span><span class="line">	<span class="c-keyword">val</span> p = @file</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use moved values<span class="diagnostic-note">Moved on line 19</span></span></span><span class="line">	<span class="c-keyword">var</span> later: <span class="c-type">File</span></span><span class="line">	<span class="c-keyword">val</span> q = @later</span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
 <h2 id="storing-and-returning-pointers"><a class="anchor" href="#storing-and-returning-pointers">Storing and returning pointers</a></h2>
 <p>A pointer can be kept in a record, an array or a module variable, and returned from a function. This function returns whichever of its arguments points to the larger value:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-473"></button><textarea hidden id="copy-473">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-473"></button><textarea hidden id="copy-473">mod example
 
 ext
 {
@@ -701,7 +701,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">larger</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">b</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>]) -&gt; <span class="c-type">ptr</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> *<span class="c-parameter">a</span> &gt; *<span class="c-parameter">b</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-parameter">a</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">b</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> red = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">var</span> blue = <span class="c-literal">7</span></span><span class="line">	*<span class="c-function">larger</span>(@red, @blue) = <span class="c-literal">0</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, red, blue)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>3 0</pre></div>
 <p>Returning the address of something that ends with the function is always a mistake, and the compiler rejects it when the returned expression shows it: the address of a local variable, of a parameter taken by value, of a field or element of one, or of a value without a name, and a pointer that a match binds with <code>@</code> into one of them. A constructor that keeps such an address in <code>self</code> is rejected too:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-474"></button><textarea hidden id="copy-474">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-474"></button><textarea hidden id="copy-474">mod example
 
 Holder: rec
 {
@@ -738,7 +738,7 @@ main: fun
 <p>This check only looks at the returned expression itself. An address that takes a detour, through a variable or another function, isn't noticed (<a href="#what-isnt-checked">What isn't checked</a>).</p>
 <h2 id="pointers-in-loops-and-patterns"><a class="anchor" href="#pointers-in-loops-and-patterns">Pointers in loops and patterns</a></h2>
 <p>A loop and a pattern can bind a pointer to an element or a payload instead of its value. <code>for @x in values</code> points <code>x</code> at each element in turn, which is how a loop changes elements, or looks at elements that can't be copied:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-475"></button><textarea hidden id="copy-475">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-475"></button><textarea hidden id="copy-475">mod example
 
 ext
 {
@@ -772,7 +772,7 @@ file 2
 close 2
 close 1</pre></div>
 <p><code>full(@file)</code> does the same for the payload of an enum case:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-476"></button><textarea hidden id="copy-476">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-476"></button><textarea hidden id="copy-476">mod example
 
 ext
 {
@@ -809,7 +809,7 @@ close 11</pre></div>
 <p>As with <code>@</code> on a variable, the pointers are <code>ptr</code> when the array or enum can be written, and <code>imm</code> otherwise. <a href="arrays.html">Arrays</a> and <a href="pattern-matching.html">Pattern matching</a> cover these forms.</p>
 <h2 id="pointers-in-function-types"><a class="anchor" href="#pointers-in-function-types">Pointers in function types</a></h2>
 <p>A function type lists its parameters' types, and pointers are types like any other: <code>fun[ptr[i32], i32]</code> takes a pointer to an <code>i32</code> and an <code>i32</code>. A function value is called like the function:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-477"></button><textarea hidden id="copy-477">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-477"></button><textarea hidden id="copy-477">mod example
 
 ext
 {
@@ -836,7 +836,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">damage</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">health</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-parameter">amount</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	*<span class="c-parameter">health</span> -= <span class="c-parameter">amount</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">apply</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">action</span>: <span class="c-keyword">fun</span>[<span class="c-type">ptr</span>[<span class="c-type">i32</span>], <span class="c-type">i32</span>], <span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>])</span><span class="line">{</span><span class="line">	<span class="c-parameter">action</span>(<span class="c-parameter">target</span>, <span class="c-literal">4</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> health = <span class="c-literal">20</span></span><span class="line">	<span class="c-keyword">val</span> hurt = <span class="c-function">damage</span></span><span class="line">	hurt(@health, <span class="c-literal">3</span>)</span><span class="line">	<span class="c-function">apply</span>(<span class="c-function">damage</span>, @health)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, health)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>13</pre></div>
 <p>The parameter types must match exactly. A function that takes an <code>imm[i32]</code> isn't a <code>fun[ptr[i32]]</code>, even though a <code>ptr[i32]</code> converts to an <code>imm[i32]</code> in a call:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-478"></button><textarea hidden id="copy-478">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-478"></button><textarea hidden id="copy-478">mod example
 
 look: fun(n: imm[i32])
 {
@@ -849,7 +849,7 @@ main: fun
 <p><a href="closures.html">Function values and closures</a> covers function types in full.</p>
 <h2 id="comparing-pointers"><a class="anchor" href="#comparing-pointers">Comparing pointers</a></h2>
 <p><code>==</code> and <code>!=</code> compare two addresses, not the values they point to. To compare the values, dereference both sides:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-479"></button><textarea hidden id="copy-479">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-479"></button><textarea hidden id="copy-479">mod example
 
 ext
 {
@@ -866,7 +866,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> a = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">val</span> b = <span class="c-literal">5</span></span><span class="line">	<span class="c-keyword">val</span> p = @a</span><span class="line">	<span class="c-keyword">val</span> q = @b</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-type">i32</span>(p == q), <span class="c-type">i32</span>(*p == *q), <span class="c-type">i32</span>(p == @a))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>0 1 1</pre></div>
 <p>A <code>ptr[T]</code> and an <code>imm[T]</code> compare with each other, and any pointer compares with <code>null</code> and with the <a href="raw-memory.html#the-untyped-pointer">untyped pointer</a>. Pointers of one type also have an order by address, with <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code>, which is useful within one array or allocation. Pointers to different types don't compare:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-480"></button><textarea hidden id="copy-480">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-480"></button><textarea hidden id="copy-480">mod example
 
 main: fun
 {
@@ -876,7 +876,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> wide: <span class="c-type">i64</span> = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> small: <span class="c-type">i32</span> = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> same = @wide == @small</span><span class="diagnostic"><span class="squiggle" style="margin-left:15ch;width:15ch"></span><span class="diagnostic-text" style="margin-left:15ch">No operation defined for &#x27;==&#x27; between &#x27;imm[i64]&#x27; and &#x27;imm[i32]&#x27;</span></span><span class="line">}</span></code></pre></div>
 <h2 id="evaluation-order"><a class="anchor" href="#evaluation-order">Evaluation order</a></h2>
 <p>Arguments are evaluated from left to right, and an argument passed by value is read when its turn comes. An <code>@</code> argument runs its own expressions in that order, such as the index in <code>@values[pick()]</code>, but the place itself is reached only when the call starts, after all the other arguments:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-481"></button><textarea hidden id="copy-481">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-481"></button><textarea hidden id="copy-481">mod example
 
 ext
 {
@@ -922,7 +922,7 @@ reset
 7 13 9</pre></div>
 <p><code>show</code> gets the <code>2</code> that was read before <code>reset</code> ran. <code>add</code> gets the address of the element, so it changes the new array.</p>
 <p>A value can't be moved and pointed to in the same call, since the pointer would be left pointing at nothing:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-482"></button><textarea hidden id="copy-482">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-482"></button><textarea hidden id="copy-482">mod example
 
 File: own rec
 {
@@ -944,7 +944,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">merge</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">first</span>: <span class="c-type">imm</span>[<span class="c-type">File</span>], <span class="c-parameter">second</span>: <span class="c-type">File</span>)</span><span class="line">{</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> file = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">merge</span>(@file, file)</span><span class="diagnostic"><span class="squiggle" style="margin-left:11ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:11ch">Cannot use moved values<span class="diagnostic-note">Moved on line 19</span></span></span><span class="line">}</span></code></pre></div>
 <h2 id="what-isnt-checked"><a class="anchor" href="#what-isnt-checked">What isn't checked</a></h2>
 <p>Apart from the checks in this chapter, the compiler doesn't follow pointers. This program compiles, and <code>p</code> points at a variable that no longer exists:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-483"></button><textarea hidden id="copy-483">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-483"></button><textarea hidden id="copy-483">mod example
 
 pass: fun(p: imm[i32]) -&gt; imm[i32] =&gt; p
 
@@ -962,7 +962,7 @@ main: fun
 <p>None of these are errors, and using the pointer afterwards is undefined, as in C:</p>
 <ul><li>keeping a pointer to a variable after the variable's block ends, or after its value was moved or replaced;</li><li>keeping a pointer into something that moves its contents, such as an element of a list that grows;</li><li>dereferencing a null pointer;</li><li>turning an <code>imm[T]</code> into a <code>ptr[T]</code> with a conversion (<a href="raw-memory.html#converting-pointers">Raw memory</a>) and writing through it to something in read-only memory, such as a string literal.</li></ul>
 <p>The compiler doesn't check how pointers overlap either. The same variable can be passed to several parameters of one call, and a change made through one pointer is visible through the others at once, while a copy keeps the value from the time of the call:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-484"></button><textarea hidden id="copy-484">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-484"></button><textarea hidden id="copy-484">mod example
 
 ext
 {

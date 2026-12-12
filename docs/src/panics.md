@@ -1,12 +1,12 @@
 # Checks and panics
 
-Some mistakes can't be found until a program runs: an index past the end of an array, a sum too large for its type, a division by zero. Cella checks for these as the program runs, and when a check fails, the program panics: it stops with a message that says what went wrong and where. A program can also panic on purpose with a `panic` expression. What a panic does is decided by a `panic` operator that a library or the program itself declares.
+Some mistakes can't be found until a program runs: an index past the end of an array, a sum too large for its type, a division by zero. Celvi checks for these as the program runs, and when a check fails, the program panics: it stops with a message that says what went wrong and where. A program can also panic on purpose with a `panic` expression. What a panic does is decided by a `panic` operator that a library or the program itself declares.
 
 ## What a panic looks like
 
 This program reads past the end of an array:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -41,7 +41,7 @@ The panic in this program comes from the standard library, which every project u
 
 When the compiler can see that a check would fail, it reports an error instead of building a program that panics. This happens when the values involved are constants:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Code: enum
@@ -92,7 +92,7 @@ Bounds checks are on in every build. Overflow checks are on in debug builds and 
 
 Every index into an array or a `str` is checked against its length. Indexing a `str` reads a byte:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -122,7 +122,7 @@ With overflow checks on, integer arithmetic whose result doesn't fit in its type
 
 Negating the smallest value of a signed type has no result that fits, so it panics too:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -146,7 +146,7 @@ Panic at main.ce:8:32: negation overflow
 
 `char` holds a Unicode code point, so arithmetic that leaves the range of code points is `char overflow`, and converting an integer that isn't a code point to `char` is `conversion overflow`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -178,7 +178,7 @@ Integer division and remainder by zero panic with `division by zero`, and dividi
 
 Converting an integer to an enum checks that some case has that value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -209,7 +209,7 @@ Panic at main.ce:15:38: 'Level' has no case with this value
 
 A tagless enum (`enum match`) case lists the values it covers, and creating the case with any other value panics:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -252,9 +252,9 @@ Two project settings control the checks:
 
 Division and enum checks don't depend on either setting.
 
-With overflow checks off, integer arithmetic wraps around, integer conversions keep the low bits, float conversions saturate to the smallest or largest value of the type, and `char` values aren't checked. Built with `cella build --release`, this program wraps where a debug build would panic, but still stops at the division by zero:
+With overflow checks off, integer arithmetic wraps around, integer conversions keep the low bits, float conversions saturate to the smallest or largest value of the type, and `char` values aren't checked. Built with `celvi build --release`, this program wraps where a debug build would panic, but still stops at the division by zero:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -290,7 +290,7 @@ OutputType = "Executable"
 OverflowChecks = false
 ```
 
-```cella group=wrapping
+```celvi group=wrapping
 ~ mod example
 ~
 ~ ext
@@ -320,7 +320,7 @@ Each setting applies to the code of the project that sets it, so a library keeps
 
 `panic` followed by a message stops the program the same way a failed check does:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -350,7 +350,7 @@ Panic at main.ce:11:3: not a digit
 
 `panic` is a keyword, not a function, so the message follows it without parentheses. The location in the message is where the `panic` is written. With the standard library's `panic`, the message is a `str`, and any `str` value works, not only a literal:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -376,7 +376,7 @@ The location here is inside `fail`, since that is where the `panic` is.
 
 The message is optional. A `panic` on its own stops the program with only the location:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -408,7 +408,7 @@ Panic at main.ce:11:3
 
 A `panic` expression never produces a value, and its type is `never`. A path that reaches it ends there, like `ret`, so it can end a function that returns a value, or fill a `match` arm of any type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -444,7 +444,7 @@ Panic at main.ce:19:12: a circle has no corners
 
 A function that always panics, like `fail` above, is declared `-> never`. Calls to it end their path the same way. Its body must not return or reach its end:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 stop: fun(code: i32) -> never
@@ -480,7 +480,7 @@ OutputType = "Executable"
 StandardLibrary = "None"
 ```
 
-```cella group=own
+```celvi group=own
 ~ mod example
 ~
 ext
@@ -515,7 +515,7 @@ A panic operator can use `when debug` and `when release` to behave differently i
 
 Each form must end with a `str` location and return `never`. The message's type is the operator's choice, but it must accept a `str`, since the built-in checks pass their messages as `str`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 panic: op(message: i32, location: str) -> never
@@ -534,7 +534,7 @@ main: fun
 'panic' operators need a message that accepts 'str'
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 panic: op -> never
@@ -553,7 +553,7 @@ main: fun
 'panic' operators need one or two parameters
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 panic: op(message: str, location: i32) -> never
@@ -572,7 +572,7 @@ main: fun
 'panic' operators need a 'str' location
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 panic: op(message: str, location: str) -> i32 => 0
@@ -588,7 +588,7 @@ main: fun
 
 A `panic` operator belongs to a module, not to a type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Buffer: rec
@@ -614,7 +614,7 @@ Cannot declare 'panic' operators in types
 
 A message type other than `str` lets `panic` take other values. Here the operator is generic over any type with a `print` method, so `panic 42` works:
 
-```cella group=generic
+```celvi group=generic
 ~ mod example
 ~
 ~ ext
@@ -672,7 +672,7 @@ OutputType = "Executable"
 StandardLibrary = "None"
 ```
 
-```cella error group=location
+```celvi error group=location
 ~ mod example
 ~
 panic: op(location: str) -> never
@@ -712,7 +712,7 @@ OutputType = "StaticLibrary"
 StandardLibrary = "None"
 ```
 
-```cella group=imports file=fault/fault.ce
+```celvi group=imports file=fault/fault.ce
 mod fault
 
 ext
@@ -729,7 +729,7 @@ panic: pub op(message: str, location: str) -> never
 }
 ```
 
-```cella group=imports
+```celvi group=imports
 ~ mod example
 ~
 ~ ext
@@ -771,7 +771,7 @@ OutputType = "StaticLibrary"
 StandardLibrary = "None"
 ```
 
-```cella group=ambiguous file=alpha/alpha.ce
+```celvi group=ambiguous file=alpha/alpha.ce
 mod alpha
 
 panic: pub op(message: str, location: str) -> never
@@ -787,7 +787,7 @@ OutputType = "StaticLibrary"
 StandardLibrary = "None"
 ```
 
-```cella group=ambiguous file=beta/beta.ce
+```celvi group=ambiguous file=beta/beta.ce
 mod beta
 
 panic: pub op(message: str, location: str) -> never
@@ -798,7 +798,7 @@ panic: pub op(message: str, location: str) -> never
 }
 ```
 
-```cella error group=ambiguous
+```celvi error group=ambiguous
 ~ mod example
 ~
 use alpha.*

@@ -6,7 +6,7 @@ A trait names a set of members that several types can provide: methods, properti
 
 A [generic](generics.md) function can't call methods on a `T`, since most types don't have them. A trait solves this. It lists what a type must have, here an `area` method and a `name` method:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -57,7 +57,7 @@ square 4.00
 
 A type implements a trait only by saying so. Having methods with the right names isn't enough:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -99,7 +99,7 @@ A trait's body lists its requirements, written like the members of a record with
 
 A property requirement is a standalone `get` or a `prop` with both accessors. A function without a receiver is a static function; generic code calls it through the type parameter, as in `T.start()`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -166,7 +166,7 @@ main: fun
 
 `Self` exists only inside traits. An implementation writes its own type's name, as `start: fun -> Clicks` does:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: trait
@@ -195,7 +195,7 @@ Type 'Self' not found in this scope
 
 Operator requirements are written like [operator members](operators.md). Built-in types meet them with their built-in operators, so `i32: impl Sum` only has to add `empty`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -251,7 +251,7 @@ The `copy` bound lets the loop take each element out of the array as a value. Se
 
 A built-in operator also takes the place of a default body the trait gives for it. An implementation can't declare an operator a type already has built in:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Sum: trait
@@ -277,7 +277,7 @@ Operator '+' between 'i32' and 'i32' is built in
 
 A constructor requirement lets generic code build a `T` with `T(...)`. A type meets it the way it meets a [`new(...)` constraint](generics.md#new): with a declared constructor that takes the same parameters, or, when it declares none, with its field-by-field constructor. Built-in conversions count, so `u64` meets `new: op(capacity: usize)` with its conversion from `usize`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -325,7 +325,7 @@ Constants are covered in [Trait constants](#trait-constants) below.
 
 A requirement can have a body. Types that implement the trait get it as it is, or replace it with their own. A trait can also have `pvt` members, helpers with bodies that only the trait's own bodies can use:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -367,7 +367,7 @@ hello, dog!
 GREETINGS, robot 42
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Greeter: trait
@@ -403,7 +403,7 @@ A `pvt` member needs a body, and a trait can't hold fields, static fields or des
 
 A type implements a trait in one of two places: in its own declaration, as in `Circle: rec impl Shape` or `Color: enum impl Show`, or in a separate `impl` block, as in `Point: impl Show`. Several traits are joined with `+`, as in `rec impl Hash + Show`. An `impl` block can name any type, built-in types included:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -467,7 +467,7 @@ The trait's members become members of the type, so `Point(1, 2).show()` works ou
 
 Members the type already has count toward the requirements, and an `impl` block only supplies the rest. The receivers must match too, with one exception: an `own self` member meets a requirement with a plain `self` when the type can be copied. A trait that declares a member twice, once with `self` and once with `mut self`, needs both. Here `Square` already has `area`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -507,7 +507,7 @@ main: fun
 
 A missing member, a member whose signature differs from the requirement, a trait implemented twice, and a member the trait doesn't have are all errors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait
@@ -585,7 +585,7 @@ OutputType = "SharedLibrary"
 SystemLinkPreference = "Dynamic"
 ```
 
-```cella group=orphans file=shapes/shapes.ce
+```celvi group=orphans file=shapes/shapes.ce
 mod shapes
 
 Shape: pub trait
@@ -594,7 +594,7 @@ Shape: pub trait
 }
 ```
 
-```cella error group=orphans
+```celvi error group=orphans
 mod example
 
 use shapes.Shape
@@ -634,7 +634,7 @@ A member declared `const`, an `impl const` implementation and a `T: const Trait`
 
 When a type implements two traits with members of the same name, a call by that name is ambiguous. Naming the trait picks its member: `Area(s).size()` calls `Area`'s method on `s`, and `Area(Square).unit()` calls `Area`'s static function for `Square`. Generic code picks the same way:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -690,7 +690,7 @@ main: fun
 
 The pick works for properties too: with a property `count` in both traits, `Area(s).count = 5` calls `Area`'s setter. A trait on its own isn't a value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Area: trait
@@ -735,7 +735,7 @@ Cannot use traits as values
 
 A trait can take type parameters, declared on its name like other generics. An implementation names its arguments, as in `impl Iterator[i32]`, and a bound does too, as in `[I: Iterator[i32]]`. A bound can leave an argument to a type parameter, as `count` does with `T`; the compiler infers `T` from the type's implementation:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -816,7 +816,7 @@ main: fun
 
 A parameter like `count`'s `T` can also be declared inside the bound. A name in a bound's brackets that doesn't name anything else declares a new parameter, so `[I: Iterator[T]]` declares `T`, and `[I: Iterator[T: copy]]` declares it with constraints. Records, enums and traits declare parameters the same way. The new parameter also gets the constraints the trait puts on that position: for `Ranked[T: copy]`, `[R: Ranked[T]]` can copy a `T`. The parameter is inferred from the type it's attached to: first from the arguments, then from that type's implementation. So `Skipping[Countdown]` needs no second argument:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -885,7 +885,7 @@ When a type implements the trait more than once, as `Console` does below, the pa
 
 A type can implement several instantiations of one trait, each with its own members:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -937,7 +937,7 @@ score: 42
 
 A trait's type parameters can have [defaults](generics.md#default-arguments). A default can use `Self`, which stands for the type the trait is applied to: the implementing type in an implementation, and the type parameter in a bound. Here `Combine` with no argument means "combine with another value of the same type", while `Offset` names a different right-hand type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -985,7 +985,7 @@ main: fun
 
 `T: Combine` is `T: Combine[T]`, and `i32: impl Combine` implements `Combine[i32]`. Where there's no type for `Self` to stand for, as in a `dyn` type, the argument has to be written:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Combine[Rhs = Self]: trait
@@ -1008,7 +1008,7 @@ describe: fun(value: dyn[Combine]) -> i32 => 0
 
 `Ord: trait req Eq` says that every type that implements `Ord` implements `Eq` as well. `Ord`'s default bodies can then use `Eq`'s members, and a bound `[T: Ord]` gives generic code both traits' members and meets `[T: Eq]` bounds:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1063,7 +1063,7 @@ main: fun
 
 Implementing `Ord` implements `Eq` too, when the type doesn't have it yet, so `Version: rec impl Ord` is enough, and the same declaration or block holds the members of both. Naming `Eq` as well, as in `rec impl Ord + Eq`, gets the hint "Redundant 'Eq'". Requirements chain: a trait that requires `Ord` requires `Eq` too. A trait can require several, as in `req Eq + Hash`, and a trait can't require itself, directly or through others:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Eq: trait
@@ -1103,7 +1103,7 @@ A trait with nothing of its own to require, like `Even` here, needs no body.
 
 A trait can give a default body to a member of a trait it requires, by declaring the member again, with the same signature, and a body. Types that implement it get that body unless they write their own:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1155,7 +1155,7 @@ main: fun
 
 The redeclared member is still `Eq`'s `==`, not a second one, so `same` and every other use of `Eq` get `Card`'s `==` from `Ranked`. When several traits on the way give a default, the one from the trait that requires the others wins. Two unrelated traits that both give one are an error for a type that implements both:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Eq: trait
@@ -1200,7 +1200,7 @@ Declaring the member again without a body changes nothing, and it gets the hint 
 
 `req` before `fun` or `op` in such a redeclaration removes the default the required trait gives, so types that implement the trait must write the member themselves:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Eq: trait
@@ -1236,7 +1236,7 @@ The error's note says "Default removed by 'Fast'". A `req` on a member that has 
 
 `req` takes the other [constraints](generics.md#constraints) as well, and applies them to every type that implements the trait. `Bounded: trait req copy` accepts only types that can be copied, so its constants can hold a `Self` and code with a `[T: Bounded]` bound can copy a `T`. `Built: trait req new(i32)` requires a constructor, which generic code calls as `T(7)`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1296,7 +1296,7 @@ main: fun
 
 A type that doesn't meet the trait's constraints can't implement it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Bounded: trait req copy
@@ -1338,7 +1338,7 @@ Constraints and traits mix in one list, as in `req copy + Ord`. Writing `[T: Bou
 
 A trait can require an [enum](generics.md#enum) whose tag is one of the trait's parameters, as in `req enum(T)`. An implementation can then leave that argument out, since the enum's tag decides it. Here `Access: ext enum(u32) impl Flags` implements `Flags[u32]`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1382,7 +1382,7 @@ The argument can still be written, and one that doesn't match the tag type is an
 
 A blanket implementation implements a trait for every type at once. It's written with a type parameter and no type name, as `[T]: impl Describe`, and can be narrowed by constraints, as `[T: Eq]: impl Describe`. A type's own implementation always wins over a blanket one. Between blankets, the more constrained one wins for the types it covers:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1448,7 +1448,7 @@ something
 
 A blanket body is checked once, like any generic body, so it can only use what its constraints allow: the body of a plain `[T]: impl` can use `sizeOf(T)` but no members of `self`. Two blankets that can't be ranked, because neither one's constraints include the other's, are both errors, and a blanket takes exactly one type parameter:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Eq: trait
@@ -1498,7 +1498,7 @@ Only the project that declares a trait can give it a blanket implementation; any
 
 An `impl` block with no trait adds members to a type declared somewhere else: a built-in type, a type from another module, or every type at once with `[T]`. These are extension methods. They can be methods, static functions, properties, operators and constants, but not fields, constructors or destructors:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1543,7 +1543,7 @@ main: fun
 
 Extensions apply only in the module that declares them and in files that import that module, with `use` or the project's `Imports` list. Here `measure` extends `geometry.Point`, and `main.ce` uses the extension because it says `use measure`:
 
-```cella group=extensions file=geometry.ce
+```celvi group=extensions file=geometry.ce
 mod geometry
 
 Point: rec
@@ -1553,7 +1553,7 @@ Point: rec
 }
 ```
 
-```cella group=extensions file=measure.ce
+```celvi group=extensions file=measure.ce
 mod measure
 
 use geometry.Point
@@ -1565,7 +1565,7 @@ Point: impl
 }
 ```
 
-```cella group=extensions
+```celvi group=extensions
 ~ mod example
 ~
 use geometry.Point
@@ -1589,7 +1589,7 @@ main: fun
 
 A file that doesn't import the module doesn't see its extensions:
 
-```cella group=unimported file=mathx.ce
+```celvi group=unimported file=mathx.ce
 mod mathx
 
 i32: impl
@@ -1598,7 +1598,7 @@ i32: impl
 }
 ```
 
-```cella error group=unimported
+```celvi error group=unimported
 mod example
 
 twice: fun(x: i32) -> i32 => x.doubled()
@@ -1622,7 +1622,7 @@ In the type's own module, an `impl` block without a trait isn't an extension: it
 
 A trait can require constants. `bits: const u32` is a requirement every implementation must give a value, and `bytes: const u32 = bits / 8` is a default that an implementation may replace. A constant is read through a type, as in `Wide.bits` or `T.bits`, or by its bare name inside the trait and its implementations. It folds to a constant for each type, so `T.bytes` can size an array:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1686,7 +1686,7 @@ main: fun
 
 Trait constants are always `const`, and an implementation's constant must have the requirement's type. In a generic argument, `T.bytes` must stand alone, like a [value parameter](generics.md#value-parameters):
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Integer: trait
@@ -1726,7 +1726,7 @@ Cannot use arithmetic on value parameters in generic arguments
 
 Extension blocks and blanket implementations can declare constants too:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

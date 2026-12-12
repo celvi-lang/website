@@ -1,14 +1,14 @@
 # Lexical structure
 
-This chapter covers how Cella source text is put together: source files, comments, names, keywords, where lines may break, and how lists of members are separated.
+This chapter covers how Celvi source text is put together: source files, comments, names, keywords, where lines may break, and how lists of members are separated.
 
 ## Source files
 
-Cella source files have the `.ce` extension and hold UTF-8 text. Lines may end in `\n`, `\r\n` or `\r`. Spaces and tabs separate tokens and mean nothing else: indentation is never significant.
+Celvi source files have the `.ce` extension and hold UTF-8 text. Lines may end in `\n`, `\r\n` or `\r`. Spaces and tabs separate tokens and mean nothing else: indentation is never significant.
 
 Every source file starts with a `mod` line naming the module the file belongs to:
 
-```cella
+```celvi
 mod game
 
 ext
@@ -28,7 +28,7 @@ ready
 
 Only comments and blank lines may come before it. A file without a `mod` line, a file with two of them, and a file with anything else before it are errors:
 
-```cella error
+```celvi error
 ~ mod first
 ~
 main: fun
@@ -62,7 +62,7 @@ Cannot use U+202E in source
 
 `//` starts a comment that runs to the end of the line. `/*` starts a block comment that runs to the next `*/`, across lines if needed. Block comments nest, so a block comment can comment out code that has block comments of its own:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -95,7 +95,7 @@ Unterminated block comment
 
 A name, also called an identifier, starts with a letter or `_` and continues with letters, digits and `_`. Letters include those of every script, not only ASCII, and digits are only allowed after the first character. Names are case-sensitive: `count` and `Count` are different names.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -126,7 +126,7 @@ Names are compared after Unicode normalization (NFC), so a letter written as one
 
 `_` on its own isn't a name. It marks a value or parameter that is never used, such as `val _ = make()` or a parameter written `_: i32`, and it can't be read:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -154,7 +154,7 @@ own      panic    ret      self     sizeOf   true     undef    val
 var      when     while
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -177,7 +177,7 @@ prop     pub      pvt      rec      req      set      trait    union
 use
 ```
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -208,7 +208,7 @@ main: fun
 
 A new line ends a statement. There are no semicolons. Most statements fit on one line:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -234,7 +234,7 @@ Whitespace matters only where the language needs it. Two statements can share a 
 
 A statement continues on the next line when its line ends in a way that needs more: after a binary operator, an assignment operator, `is` or `=>`. Wrap a long expression after an operator. `volume` below has an expression body, `=>` followed by its result, which [Functions](functions.md#expression-bodies) covers:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -262,7 +262,7 @@ main: fun
 
 A line can't start with a binary operator, an assignment operator, `is` or `=>`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -282,7 +282,7 @@ Cannot start a line with 'is'
 
 `+`, `-` and `*` are different, because they can also start an expression: `+ 2`, `- 2` and `* p` are complete expressions on their own. A line that starts with one of them starts a new statement, and a value on its own isn't a statement:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -298,7 +298,7 @@ Cannot use values as statements
 
 The same goes for declarations. The `=` before a value and the `=>` before an expression body must stay on the line before:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 limit: const i32
@@ -321,7 +321,7 @@ Cannot start a line with '=>'
 
 Inside `( )` and `[ ]`, new lines don't end anything, so arguments, array elements and parenthesized expressions can be split anywhere:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -354,7 +354,7 @@ main: fun
 
 The `(` of a call and the `[` of an index must still be on the same line as what they apply to. On the next line, they start a new statement:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 twice: fun(x: i32) -> i32 => x * 2
@@ -374,7 +374,7 @@ Cannot use values as statements
 
 `.` may start a line, so a chain of member accesses can be written one per line:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -411,7 +411,7 @@ main: fun
 
 A prefix operator, such as `-`, `!`, `~`, `@` or `*`, must have its operand on the same line:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -429,7 +429,7 @@ Expected an expression
 
 Lists of members in braces, such as the fields of a record, the cases of an enum and the arms of a `match`, follow one rule: neighbouring items are separated either by a `,` on the same line or by a new line. One item per line needs no commas, and several items on one line need them. [Records](records.md), [Enums](enums.md) and [Pattern matching](pattern-matching.md) cover the forms in this example:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -459,7 +459,7 @@ main: fun
 
 A `,` at the end of a line, a `,` after the last item, and two items on one line without a `,` are errors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Size: rec
@@ -487,7 +487,7 @@ Lists in parentheses and brackets, such as arguments, parameters and array eleme
 
 Top-level declarations are separated by new lines only:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 one: fun -> i32 => 1 two: fun -> i32 => 2
@@ -519,7 +519,7 @@ Literals write values directly in the source. Each kind has its own chapter:
 
 A character that can't start any token is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun

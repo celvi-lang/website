@@ -6,7 +6,7 @@ A union stores several members in the same memory. Writing one member and readin
 
 A union is declared like a record, with `union` in place of `rec`. `T()` creates a union with every byte zero, as does declaring a variable without a value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -45,7 +45,7 @@ Writing `bits.float` stores the four bytes of the float, and reading `bits.raw` 
 
 `T(value)` with one argument creates a union with the member whose type is exactly the type of `value` set to it. Bytes the member doesn't cover are zero:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -75,7 +75,7 @@ main: fun
 
 The member is picked by type alone, so the argument's type must be known. An untyped literal like `1` has none and needs a suffix, as in `1u32`. A union with two members of the argument's type can't pick one either:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Bits: union
@@ -108,7 +108,7 @@ The first error's note lists what `Bits` accepts: "'Bits' takes no arguments, or
 
 Every member of a union starts at offset 0, so they all have the same address:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -147,7 +147,7 @@ A member smaller than the union covers only its first bytes. On the 64-bit Windo
 
 Members are read and written with `.`, like fields, and so are the parts of a member that is a record or an array. A union can be a field of a record, and a record can be a member of a union:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -199,7 +199,7 @@ main: fun
 
 Reading a member whose type allows only some bit patterns makes the value valid first. A `bool` read from a union is `true` when its byte is not zero:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -233,7 +233,7 @@ main: fun
 
 A `char` read from a union is checked: bytes that aren't a valid character panic.
 
-```cella
+```celvi
 ~ mod example
 ~
 Letter: union
@@ -258,7 +258,7 @@ Panic at main.ce:13:10: invalid char
 
 A union is as large as its largest member, rounded up to a multiple of its alignment, and its alignment is the largest alignment of its members:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -295,7 +295,7 @@ main: fun
 
 A union can declare constructors, methods and properties, as a record does; [Records](records.md) and [Methods and properties](methods.md) cover them. A constructor sets the members it wants through `self`. Declaring a constructor removes `T()` and `T(value)`, the same as for records. Properties can give names to the bits of an integer member:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -352,7 +352,7 @@ main: fun
 
 A union can't declare a destructor or `req` members:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Holder: union
@@ -379,7 +379,7 @@ Cannot declare destructors in unions
 
 A union holds only plain data: integers, floats, `bool`, `char`, pointers, `cstr`, `ext enum` values, and arrays and records made of them. A member can't have a destructor, or be a type with no all-zero value such as a function value. Plain enums can't be members either, and neither can records with fields that the union's module can't see or write, such as `pvt` and `pvt set` fields:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Name: own rec
@@ -425,7 +425,7 @@ Cannot store 'Locked' values in unions
 
 All members of a union share one visibility. A member can't be less visible than the others, and a member can't restrict who may write it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Hidden: union
@@ -460,7 +460,7 @@ Cannot restrict writes to union members
 
 Reading a member of a union built from a constant is a constant too, so constants can be written as raw bits. The bits are kept exactly, including those of infinities and NaNs:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -503,7 +503,7 @@ A constant can read a member whose type is an integer, a float, `bool`, `char` o
 
 A union can take type parameters. A type parameter used in a member must have the `ext` and `default` constraints, since a union holds only plain data that is valid when zeroed (see [What a union can hold](#what-a-union-can-hold)). One generic union can then reinterpret the bits of any such type as another:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -535,7 +535,7 @@ abcd 7788
 
 When the two types have different sizes, the union is as large as the larger one: a smaller `From` leaves the rest of `to` zero, and a smaller `To` reads only the first bytes of `from`. Without the constraints, the member is rejected:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Bare[T]: union
@@ -562,7 +562,7 @@ Cannot store values without defaults in unions
 
 A union has the layout of the C union with the same members in the same order, so a union or a record that contains one can be passed to C functions, by value or through a pointer, and C can fill it in. Here C's `memset` writes the bytes of a union through its address:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -594,4 +594,4 @@ main: fun
 3f3f3f3f 63 0.7471
 ```
 
-The record-with-a-union shape from [Reading and writing members](#reading-and-writing-members), a tag field followed by a union, is how C APIs describe a value that can take one of several forms. In Cella's own code, an [enum with payloads](enums.md#payloads) does the same job and checks which case a value is. [Calling C](calling-c.md) covers declaring C functions and the types that can cross into C.
+The record-with-a-union shape from [Reading and writing members](#reading-and-writing-members), a tag field followed by a union, is how C APIs describe a value that can take one of several forms. In Celvi's own code, an [enum with payloads](enums.md#payloads) does the same job and checks which case a value is. [Calling C](calling-c.md) covers declaring C functions and the types that can cross into C.

@@ -6,7 +6,7 @@ An enum is a type whose values come from a fixed list of cases. A case can be a 
 
 An enum declaration lists its cases, one per line or separated by commas on one line:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -40,7 +40,7 @@ A case is written `Type.case`. Two values of a plain enum compare with `==` and 
 
 An enum needs at least one case, and each case name can appear only once:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Direction: enum
@@ -71,7 +71,7 @@ No operation defined for '<' between 'Direction' and 'Direction'
 
 Every case has an integer value. The first case is 0 and each case after it is one more than the case before. A case can set its own value with `=`, and the cases after it count on from there:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -102,7 +102,7 @@ main: fun
 
 A value can be any constant integer expression. It can use constants and earlier cases of the same enum by their bare names, and cases of other enums once they're converted to an integer:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -134,7 +134,7 @@ main: fun
 
 The value has to be known when the program is compiled, and it has to be an integer. Two enums whose values depend on each other are an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ runtime: fun -> i32 => 5
@@ -169,7 +169,7 @@ The value of 'half' must be an integer
 
 Two cases with the same value are two names for the same case. Here `stop` and `halt` are interchangeable:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -198,7 +198,7 @@ main: fun
 
 An enum is stored as an integer, called its tag. Without a tag type, the compiler picks the smallest integer type that holds every case value. Writing an integer type in parentheses after `enum` sets the tag type yourself:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -230,7 +230,7 @@ main: fun
 
 The tag type can be any integer type. With a tag type, every case value must fit in it, and a typed value must convert to it without loss:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Byte: enum(u8)
@@ -273,7 +273,7 @@ Cannot convert type 'u16' to 'u8'
 
 The case with the value 0 is the enum's default. A variable declared without a value starts as that case, and so does an enum field of a record built with `T()`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -308,7 +308,7 @@ main: fun
 
 A case with the value 0 is required. Only an `ext enum`, covered in [Calling C](calling-c.md), and the [tagless enums](#tagless-enums) at the end of this chapter can do without one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Rank: enum
@@ -330,7 +330,7 @@ main: fun
 
 A case can hold values. Its payload is written like a parameter list, with a name and a type for each value. A case with a payload is created by calling it with one argument per value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -370,7 +370,7 @@ The `match` in `area` picks the arm for the case and binds the payload's values 
 
 A case must be given exactly the values it holds, and a case without a payload takes no parentheses:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: enum
@@ -398,7 +398,7 @@ Cannot convert type 'bool' to 'f64'
 
 Each payload value needs a name, and names can't repeat within a case. A case can't hold its own enum directly, since the value would have to contain itself; it can hold a pointer to one instead:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -433,7 +433,7 @@ Payload 'next' of type 'List' causes a cycle in the memory layout
 
 Values of an enum with payloads have no `==`; test them with `is` or `match` instead. Such an enum is stored as its tag followed by room for its largest payload:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -460,7 +460,7 @@ main: fun
 
 If the case with the value 0 holds values, the enum has no default, and a variable of it must be given a value before it's read:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -482,7 +482,7 @@ Cannot use uninitialized values
 
 Cases that share a value must also hold the same payload types:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -506,7 +506,7 @@ main: fun
 
 Where the compiler already knows which enum it needs, a case can be written without the type name. That covers typed declarations, arguments, return values, assignments, array elements and comparisons with a value of the enum:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -551,7 +551,7 @@ main: fun
 
 Without an expected type, a bare case name is an error. A name that could also mean a variable or function of the expected type is ambiguous, and has to be written in full:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Team: enum { red, blue }
@@ -574,7 +574,7 @@ Cannot infer the type of 'red'
 
 `value is case` is `true` when the value is that case. For a case with a payload, the payload goes in parentheses: `_` accepts any value, and `val name` binds the value to a name that can be used where the test is known to be true:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -610,7 +610,7 @@ The case after `is` can be bare or qualified. `is` accepts every pattern `match`
 
 An enum without payloads converts to any integer type with `T(x)`, which gives its case value. An integer converts back with the enum's name:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -643,7 +643,7 @@ main: fun
 
 These conversions are never implicit. A constant that matches no case is a compile error, and a value that matches no case at run time panics:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Code: enum
@@ -665,7 +665,7 @@ number: fun -> i32 => Code.first
 Cannot convert type 'Code' to 'i32'
 ```
 
-```cella
+```celvi
 ~ mod example
 ~
 Code: enum
@@ -687,7 +687,7 @@ Panic at main.ce:12:10: 'Code' has no case with this value
 
 An enum with payloads has no conversion to or from integers. An enum can't declare its own conversions to or from integer types either, since those are built in ([Conversions](conversions.md) covers declared conversions):
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -719,7 +719,7 @@ No constructor for 'i32' accepts argument of type 'Effect'
 
 An enum can declare methods, static functions, properties and static fields, as a record does; [Methods and properties](methods.md) covers them. Inside a method, `self` is the enum value, so `match self` is the usual way to look at it, and a `mut self` method can replace `self` with another case:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -769,7 +769,7 @@ main: fun
 
 An enum can't declare fields, constructors or a destructor, and a method can't share a name with a case:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Effect: enum
@@ -808,7 +808,7 @@ Cannot declare constructors in enums
 
 A plain enum copies like an integer. `own enum` declares an enum whose values can't be copied, only moved, the way `own rec` does for records. After a move, the old variable can't be used:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Ticket: own enum
@@ -835,7 +835,7 @@ An enum whose payloads hold owning values, such as a record with a destructor, m
 
 An enum can take type parameters, written after its name. Each use names the type, or lets the compiler infer it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -882,7 +882,7 @@ odd
 
 `enum match T` declares an enum that stores a value of type `T` and nothing else. Its cases sort the values of `T` into groups: a case lists the values it stands for after `=`, and one case written `= else` takes every other value. A case can have a payload written as a name with no type, which is the value itself, and the `else` case must have one:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -933,7 +933,7 @@ handle 7
 
 A tagless enum takes no more room than `T`, and converting between it and `T` never changes the value. Converting from `T` can't fail, since the `else` case accepts everything the other cases don't. A case with a payload can be created with a value, which has to be one that case stands for; a constant that isn't is a compile error, and a value that isn't panics at run time:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Socket: enum match i32
@@ -952,7 +952,7 @@ main: fun
 'Socket.open' can't hold -1
 ```
 
-```cella
+```celvi
 ~ mod example
 ~
 Socket: enum match i32
@@ -974,7 +974,7 @@ Panic at main.ce:12:18: 'Socket.open' can't hold this value
 
 `T` can be an integer type, `char`, `bool`, a pointer type or a function type. For pointer and function types the only value a case can list is `null`, which makes an enum for pointers that may be null:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1014,7 +1014,7 @@ main: fun
 
 A case without a payload needs a value, the values must be constants, and no value can be listed twice. The `else` case is needed unless the listed values cover every value of `T`, and there can be only one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Repeats: enum match u8

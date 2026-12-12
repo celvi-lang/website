@@ -1,12 +1,12 @@
 # Keywords
 
-Cella has two kinds of keywords. Reserved keywords mean the same thing everywhere and can never be used as names. Contextual keywords have a meaning only in certain places, such as at the start of a declaration, and are ordinary names everywhere else.
+Celvi has two kinds of keywords. Reserved keywords mean the same thing everywhere and can never be used as names. Contextual keywords have a meaning only in certain places, such as at the start of a declaration, and are ordinary names everywhere else.
 
 ## Reserved keywords
 
 A reserved keyword can't name a variable, parameter, function, type, field or case:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -76,7 +76,7 @@ main: fun
 
 These words are keywords only where the grammar expects them. Anywhere else they are ordinary names:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -119,7 +119,7 @@ main: fun
 
 After `atomic`, the words `relaxed`, `acquire` and `release`, and the pair `acquire release`, choose the memory ordering. Without one, the operation is sequentially consistent. Anywhere else these words are ordinary names:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -146,7 +146,7 @@ main: fun
 
 The names of the built-in types (`i32`, `str`, `ptr`, `array` and the rest, listed in [Built-in types](builtin-types.md)) and `Self` aren't keywords, but nothing can be declared with them:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun

@@ -6,7 +6,7 @@ This chapter covers `bool`, `char` for single characters, and the two string typ
 
 A `bool` is `true` or `false` and takes one byte. `!` negates it, and `&&` and `||` are logical and and or. They stop as soon as the result is known, so the right side runs only when it's needed. `&`, `|` and `^` also work on `bool`s and always evaluate both sides; `^` is true when exactly one side is. `==` and `!=` compare two `bool`s.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -38,7 +38,7 @@ first second -> 0
 
 `&=`, `|=` and `^=` assign the result back. `bool`s have no ordering, and no arithmetic.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -62,7 +62,7 @@ main: fun
 
 Conditions in `if`, `while` and the other control-flow forms must be `bool`s. Integers aren't true or false on their own; compare them instead, as in `count != 0`. A `bool` converts to an integer with `i32(flag)`, as 0 or 1, but nothing converts to `bool`.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -86,7 +86,7 @@ No operation defined for '<' between 'bool' and 'bool'
 
 A `char` is one Unicode character, stored as its code point in 4 bytes. Any code point from U+0000 to U+10FFFF is a valid `char` except the surrogates U+D800 to U+DFFF. A `char` literal is a character in single quotes, and the source file's UTF-8 can hold any character directly:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -109,7 +109,7 @@ main: fun
 
 A literal holds exactly one character, or one [escape sequence](#escape-sequences):
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -130,7 +130,7 @@ Invalid character literal
 
 Adding an integer to a `char`, or subtracting one, gives another `char`. Subtracting two `char`s gives the distance between them as an `i32`. `char`s compare by code point, and a `for` loop can walk a range of them, as [Control flow](control-flow.md#for-over-ranges) shows.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -156,7 +156,7 @@ d a 2
 
 A `char` isn't an integer: other arithmetic, the bitwise operators and mixing a `char` with an integer type are errors.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -183,7 +183,7 @@ A step past U+10FFFF or into the surrogates is checked like integer overflow. Wi
 
 A `char` converts to any integer type with `T(c)`, giving its code point, and an integer converts to a `char` with `char(n)`. Neither conversion happens implicitly. Both are checked: a code point that doesn't fit the integer type, or an integer that isn't a valid `char`, is an error for a constant and a "conversion overflow" panic at run time.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -206,7 +206,7 @@ main: fun
 Panic at main.ce:8:35: conversion overflow
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 implicit: fun(letter: char) -> u32 => letter
@@ -228,7 +228,7 @@ Cannot convert type 'char' to 'u32'
 
 An integer type suffix after a `char` literal makes it an integer holding the code point, as in `'a'u8`. This is how byte-oriented code compares bytes with characters, since a `u8` and a `char` don't mix. The code point must fit the type.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -252,7 +252,7 @@ main: fun
 8364 10
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -284,7 +284,7 @@ Cannot use 'f32' on char literals
 
 Strings also take `\{` and `\}` for braces, which [interpolated strings](#interpolated-strings) otherwise use. `\0` always means the zero character, so `"\012"` is a zero followed by the characters `1` and `2`; octal codes are written with `\o`. `\x` and `\o` cover only the ASCII range. `\u` and `\U` take any code point that is a valid `char`, and a string stores it as its two to four UTF-8 bytes.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -320,7 +320,7 @@ main: fun
 
 Any other backslash sequence, or one with the wrong digits, is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -345,7 +345,7 @@ A `str` is a read-only view of UTF-8 text: a pointer to its first byte and the n
 
 The length counts bytes, not characters: a character outside ASCII takes two to four bytes.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -368,7 +368,7 @@ main: fun
 
 C's `printf` prints a `str` with `%.*s`, which takes the length as an `int` and then the pointer:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -394,7 +394,7 @@ main: fun
 
 `text[i]` reads the byte at index `i` as a `u8`. The index is a `usize`, or a type that converts to one implicitly, and it's checked against `byteLength`: reading past the end stops the program with "index out of bounds".
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -423,7 +423,7 @@ Panic at main.ce:8:47: index out of bounds
 
 A `str` can't be changed through: its bytes and its properties are read-only.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -443,7 +443,7 @@ Cannot reassign read-only properties
 
 `str(data, byteLength)` makes a `str` from an `imm[u8]` and a length, the reverse of its two properties. This is how code takes part of a string, or views bytes from elsewhere as text, such as a buffer or a C string. `str()` is the empty string. Below, `text.data + start` points `start` bytes further on; [Raw memory](raw-memory.md#pointer-arithmetic) covers pointer arithmetic.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -479,7 +479,7 @@ main: fun
 
 The compiler doesn't check that the pointer and length describe valid UTF-8. A `str` points to bytes that live somewhere else, so it's only good as long as they are. One built from a local buffer can't be returned:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 local: fun -> str
@@ -507,7 +507,7 @@ Like the check for [returned pointers](pointers.md#storing-and-returning-pointer
 
 A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `ptr`, the untyped pointer described in [Raw memory](raw-memory.md#the-untyped-pointer).
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -536,7 +536,7 @@ world 5 w 0
 
 A `str` doesn't convert to a `cstr`, since its bytes need not be followed by a zero, and a `cstr` has no arithmetic.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -562,7 +562,7 @@ No operation defined for '+' between 'cstr' and 'integer literal'
 
 A string literal in double quotes has no type of its own, like a number. It becomes a `str` or a `cstr` where it's used. As a `cstr`, its bytes are followed by a zero; the zero isn't counted in a `str`'s `byteLength`. A literal's `byteLength` and `data` can be read directly, and `byteLength` is a constant.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -590,7 +590,7 @@ as a cstr
 
 A local declared from a literal takes its type from how the function uses it, and is a `str` when nothing decides. A literal used both ways needs two literals, or an explicit type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -620,7 +620,7 @@ A string literal must end on the line it starts on, and two literals next to eac
 
 A suffix of `u8`, `u16` or `u32` turns a string literal into an array of its encoded text, with no zero at the end: `u8` gives the UTF-8 bytes, `u16` the UTF-16 code units and `u32` the code points. This is useful for byte signatures and for APIs that take UTF-16.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -650,7 +650,7 @@ main: fun
 
 `magic` is an `array[u8, 6]`; [Arrays](arrays.md) covers arrays. Other suffixes are errors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -669,7 +669,7 @@ Cannot use 'f64' on string literals
 
 String literals, `const` declarations of type `str` or `cstr`, and the results of `nameOf` are constant strings. A `val` isn't one, even at the top level of a module. `+` joins constant strings into a new one, at compile time. A `str` constant and a `cstr` constant don't join with each other.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -677,7 +677,7 @@ String literals, `const` declarations of type `str` or `cstr`, and the results o
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-title: const str = "Cella"
+title: const str = "Celvi"
 version: const cstr = "1.0"
 full: const str = title + " " + "language"
 tagged: const cstr = version + "-beta"
@@ -694,15 +694,15 @@ main: fun
 ```
 
 ```output
-Cella language
+Celvi language
 1.0-beta
 xyz
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
-title: const str = "Cella"
+title: const str = "Celvi"
 label: const cstr = "c"
 ~
 main: fun
@@ -724,7 +724,7 @@ No operation defined for '+' between 'string literal' and 'integer literal'
 
 A string literal can contain holes in braces, as in `"{title} v{version}"`. Outside a template, an interpolated string is a constant string: every hole must hold a constant string, and the compiler joins the pieces. The result is a string literal, usable as a `str` or a `cstr`. Holes can hold `str` and `cstr` constants alike, `nameOf`, `+` of constant strings, and other string literals, including interpolated ones.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -732,7 +732,7 @@ A string literal can contain holes in braces, as in `"{title} v{version}"`. Outs
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-title: const str = "Cella"
+title: const str = "Celvi"
 version: const cstr = "1.0"
 banner: const cstr = "{title} v{version}!"
 ~
@@ -750,13 +750,13 @@ main: fun
 ```
 
 ```output
-Cella v1.0!
-Hello, world! Point ab [Cella]
+Celvi v1.0!
+Hello, world! Point ab [Celvi]
 ```
 
 A hole with a value that isn't a constant string is an error. Holes that hold numbers or other run-time values, and holes with format specs like `{price:f2}`, belong to [string templates](templates.md), where a function receives the pieces and the values and decides how to write them.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -764,7 +764,7 @@ A hole with a value that isn't a constant string is an error. Holes that hold nu
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-title: const str = "Cella"
+title: const str = "Celvi"
 ~
 main: fun
 {
@@ -786,7 +786,7 @@ Cannot use format specs in constant strings
 
 A `{` in any string starts a hole, so a literal brace is written `\{`. A `}` on its own is an ordinary character, and `\}` is accepted too. This matters for C format strings and for text like code or JSON:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -806,7 +806,7 @@ main: fun
 struct { int x; }
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -834,7 +834,7 @@ A string literal with holes can't take a suffix: `"a{x}"u8` is "Cannot use 'u8' 
 
 `nameOf` only looks the name up. Inside a type, its fields, methods and cases can be named on their own, as in `nameOf(unwrap)` or `nameOf(none)`, even where using them would need a receiver or a known type. Type arguments pick the type or function and aren't part of the name: `nameOf(Option[i32].none)` is `"none"`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -884,7 +884,7 @@ blue none
 
 A name that doesn't exist is reported as usual, and anything other than a name is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec

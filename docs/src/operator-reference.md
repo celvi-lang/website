@@ -1,6 +1,6 @@
 # Operators and precedence
 
-This page lists every operator and symbol in Cella, how tightly each one binds, which ones records and enums can declare for their own values, and where each is explained. [Operators](operators.md) covers declaring them.
+This page lists every operator and symbol in Celvi, how tightly each one binds, which ones records and enums can declare for their own values, and where each is explained. [Operators](operators.md) covers declaring them.
 
 ## Precedence
 
@@ -23,7 +23,7 @@ From tightest to loosest. Operators in one item have the same precedence.
 
 Unlike C, the bitwise operators `&`, `^` and `|` bind tighter than comparisons, so a mask test needs no parentheses. Shifts bind looser than `+` and `-`, as in C:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -53,7 +53,7 @@ main: fun
 
 A run of `<`, `<=`, `>` and `>=` is one chained comparison: `a < b <= c` means `a < b && b <= c`, with `b` evaluated once. `==` and `!=` chain the same way among themselves. A chain stops at the first comparison that's false:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -87,7 +87,7 @@ main: fun
 
 `is` sits between the comparisons and the equality operators. Its left side can be a comparison or arithmetic, and the result can be compared with `==`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -120,7 +120,7 @@ main: fun
 
 Assignment binds loosest and groups right to left, so `a = b = 5` stores 5 in `b` and then in `a`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -145,7 +145,7 @@ main: fun
 
 A new line ends an expression, so a line can't start with a binary operator, an assignment, `is`, `&&`, `||` or `=>`. Break the line after the operator instead:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ready: fun(a: bool, b: bool) -> bool
@@ -164,7 +164,7 @@ ready: fun(a: bool, b: bool) -> bool
 Cannot start a line with '&&'
 ```
 
-```cella
+```celvi
 ~ mod example
 ~
 ready: fun(a: bool, b: bool) -> bool
@@ -182,7 +182,7 @@ ready: fun(a: bool, b: bool) -> bool
 
 `-`, `+`, `*`, `!`, `~` and `@` can start a line, but there they are prefix operators that begin a new statement:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext

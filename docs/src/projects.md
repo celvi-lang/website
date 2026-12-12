@@ -1,13 +1,13 @@
 # Projects and building
 
-A Cella program is built from a project: a folder with a project file and the source files that belong to it. This chapter covers creating projects, what goes in the project file, building and running with `cella build` and `cella run`, projects that use other projects, and the launcher that manages Cella versions.
+A Celvi program is built from a project: a folder with a project file and the source files that belong to it. This chapter covers creating projects, what goes in the project file, building and running with `celvi build` and `celvi run`, projects that use other projects, and the launcher that manages Celvi versions.
 
 ## Creating a project
 
-`cella new` creates a project in a new folder:
+`celvi new` creates a project in a new folder:
 
 ```sh
-cella new game
+celvi new game
 ```
 
 ```text
@@ -18,24 +18,24 @@ The folder holds two files. `game.celp` is the project file:
 
 ```celp
 OutputType = "Executable"
-CellaVersion = "0.1.0"
+CelviVersion = "0.1.0"
 ```
 
 `main.ce` is the greeting program from [Hello, World](hello-world.md#a-first-program), starting with `mod game`.
 
-The argument can be a path, such as `cella new tools/packer`; the last part of the path is the project's name. Without an argument, `cella new` turns the current folder into a project named after the folder.
+The argument can be a path, such as `celvi new tools/packer`; the last part of the path is the project's name. Without an argument, `celvi new` turns the current folder into a project named after the folder.
 
 The name becomes the project file's name and the name of the module in `main.ce`, so it must be a valid identifier (see [Lexical structure](lexical-structure.md)):
 
 ```sh
-cella new my-game
+celvi new my-game
 ```
 
 ```text
 'my-game' can't be a project name
 ```
 
-`cella new` never overwrites anything. A folder that already exists and isn't empty is an error, and so is a folder that already has a project file:
+`celvi new` never overwrites anything. A folder that already exists and isn't empty is an error, and so is a folder that already has a project file:
 
 ```text
 'game' already exists
@@ -46,16 +46,16 @@ cella new my-game
 `--lib` creates a static library instead of a program:
 
 ```sh
-cella new physics --lib
+celvi new physics --lib
 ```
 
-Its project file has `OutputType = "StaticLibrary"` along with the `CellaVersion` line, and in place of `main.ce` it has a source file named after the project, with one exported function:
+Its project file has `OutputType = "StaticLibrary"` along with the `CelviVersion` line, and in place of `main.ce` it has a source file named after the project, with one exported function:
 
 ```celp group=newlib
 OutputType = "StaticLibrary"
 ```
 
-```cella group=newlib file=physics.ce
+```celvi group=newlib file=physics.ce
 mod physics
 
 add: pub fun(a: i32, b: i32) -> i32 => a + b
@@ -68,7 +68,7 @@ A library has no `main`. Other projects use it through a [project reference](#us
 `--gitignore` also writes a `.gitignore` file that leaves the build folders, `bin/` and `obj/`, out of Git:
 
 ```sh
-cella new game --gitignore
+celvi new game --gitignore
 ```
 
 ## What a project is
@@ -83,7 +83,7 @@ The project file is written in TOML. Each line sets one setting:
 
 ```celp
 OutputType = "Executable"
-CellaVersion = "0.1.0"
+CelviVersion = "0.1.0"
 ```
 
 `OutputType` is the only setting every project needs. It says what the build produces:
@@ -95,10 +95,10 @@ CellaVersion = "0.1.0"
 | `"StaticLibrary"` | a library that is copied into the programs that use it |
 | `"SharedLibrary"` | a library loaded when a program starts (`.dll` on Windows, `.so` on Linux) |
 
-`CellaVersion` pins the project to a Cella version. `cella new` writes the version that created the project. The [launcher](#the-launcher) reads the pin to pick which installed compiler builds the project. A project pinned to a newer version than the compiler building it is an error, and one pinned to an older version gets a warning and builds:
+`CelviVersion` pins the project to a Celvi version. `celvi new` writes the version that created the project. The [launcher](#the-launcher) reads the pin to pick which installed compiler builds the project. A project pinned to a newer version than the compiler building it is an error, and one pinned to an older version gets a warning and builds:
 
 ```text
-game.celp: Pinned to Cella 0.1.0, older than this compiler
+game.celp: Pinned to Celvi 0.1.0, older than this compiler
 ```
 
 A misspelled setting or a missing `OutputType` is an error. Problems in a project file are reported with the file's full path, shortened here:
@@ -112,18 +112,18 @@ game.celp: Missing 'OutputType'
 
 ## Building
 
-`cella build` builds the project in the current folder:
+`celvi build` builds the project in the current folder:
 
 ```sh
 cd game
-cella build
+celvi build
 ```
 
 ```text
 game -> bin\game.exe
 ```
 
-The last line names each project built and the file it produced. `cella build` also takes a project file or a folder: `cella build game.celp`, or `cella build projects`, which builds every project in `projects` and its subfolders.
+The last line names each project built and the file it produced. `celvi build` also takes a project file or a folder: `celvi build game.celp`, or `celvi build projects`, which builds every project in `projects` and its subfolders.
 
 The build writes into two folders beside the project file:
 
@@ -136,7 +136,7 @@ Errors and warnings print with the line they point to. A build with errors produ
 
 ## Build options
 
-`cella build` takes these options, in any order before or after the path:
+`celvi build` takes these options, in any order before or after the path:
 
 | Option | Effect |
 | --- | --- |
@@ -154,7 +154,7 @@ Errors and warnings print with the line they point to. A build with errors produ
 Without `--release`, a build is a debug build: no optimizations, and arithmetic that overflows stops the program with a message. `--release` turns on optimizations and leaves out the overflow checks. Bounds checks on array indexing stay on in both. Both kinds of build write to the same `bin` folder. [Checks and panics](panics.md) covers the checks and the settings that change them.
 
 ```sh
-cella build --release
+celvi build --release
 ```
 
 ### Targets
@@ -169,7 +169,7 @@ cella build --release
 | `linux-x64` | 64-bit Linux |
 
 ```sh
-cella build --target linux-x64
+celvi build --target linux-x64
 ```
 
 ```text
@@ -183,8 +183,8 @@ Without `--target`, the build is for the system it runs on.
 Flags are names that are true or false at build time. Code can test them in `when` blocks to leave parts of a program out of some builds. `--flag` sets one for a build, overriding the project's own setting for it:
 
 ```sh
-cella build --flag logging
-cella build --flag logging=false
+celvi build --flag logging
+celvi build --flag logging=false
 ```
 
 [Conditional compilation](conditional-compilation.md) covers flags and `when`.
@@ -193,7 +193,7 @@ cella build --flag logging=false
 
 `--entry` builds a program that starts in a function other than `main`. The function is named with its module, and it must be `pub` (see [Modules and visibility](modules.md)). This makes it possible to keep small extra programs, such as a demo or a benchmark, in the same project:
 
-```cella norun file=demo.ce
+```celvi norun file=demo.ce
 mod game
 
 demo: pub fun
@@ -212,7 +212,7 @@ demo: pub fun
 ```
 
 ```sh
-cella run --entry game.demo
+celvi run --entry game.demo
 ```
 
 ```text
@@ -226,7 +226,7 @@ A program built with `--entry` goes into `obj/entry/<function>` instead of `bin`
 Hints point at code that works but could be written better, such as a `var` whose value never changes. They aren't shown unless the build is given `--hints`:
 
 ```sh
-cella build --hints
+celvi build --hints
 ```
 
 ```text
@@ -242,24 +242,24 @@ The [`[Lints]` setting](project-settings.md#lints) can turn such checks off or r
 
 ## Running
 
-`cella run` builds a program and runs it. It takes the same path and options as `cella build`:
+`celvi run` builds a program and runs it. It takes the same path and options as `celvi build`:
 
 ```sh
-cella run
-cella run --release
+celvi run
+celvi run --release
 ```
 
-The program runs in the current folder and uses the same terminal. Its output appears as it runs, without the `game -> bin\game.exe` line, and `cella run` exits with the program's exit code. A build with errors doesn't start the program.
+The program runs in the current folder and uses the same terminal. Its output appears as it runs, without the `game -> bin\game.exe` line, and `celvi run` exits with the program's exit code. A build with errors doesn't start the program.
 
 Everything after `--` goes to the program as its command-line arguments:
 
 ```sh
-cella run -- one two
+celvi run -- one two
 ```
 
 The program reads them through the parameters of `main`, as [Functions](functions.md#command-line-arguments) shows.
 
-`cella run` runs only programs built for the system it's on, so `--target` can only name that system:
+`celvi run` runs only programs built for the system it's on, so `--target` can only name that system:
 
 ```text
 Cannot run 'linux-x64' programs on this system
@@ -276,7 +276,7 @@ A library can't be run, and a folder must hold exactly one program:
 
 A project can have any number of source files. Files that declare the same module share their declarations, so a function in one file can be called from another without anything else:
 
-```cella group=files file=main.ce
+```celvi group=files file=main.ce
 ~ mod game
 ~
 ~ ext
@@ -290,7 +290,7 @@ main: fun
 }
 ```
 
-```cella group=files file=geometry.ce
+```celvi group=files file=geometry.ce
 mod game
 
 area: fun(width: i32, height: i32) -> i32 => width * height
@@ -321,7 +321,7 @@ The library lives in its own folder with its own project file:
 OutputType = "StaticLibrary"
 ```
 
-```cella group=reference file=physics/physics.ce norun
+```celvi group=reference file=physics/physics.ce norun
 mod physics
 
 add: pub fun(a: i32, b: i32) -> i32 => a + b
@@ -329,7 +329,7 @@ add: pub fun(a: i32, b: i32) -> i32 => a + b
 
 The program calls the library's functions through the library's module:
 
-```cella group=reference file=main.ce
+```celvi group=reference file=main.ce
 ~ mod game
 ~
 ~ ext
@@ -347,7 +347,7 @@ main: fun
 5
 ```
 
-Building the program builds the library first, so `cella build` and `cella run` in the program's folder are enough. Each project writes its own `bin` and `obj` folders. A static library is copied into the program; a shared library is a separate file the program loads when it starts.
+Building the program builds the library first, so `celvi build` and `celvi run` in the program's folder are enough. Each project writes its own `bin` and `obj` folders. A static library is copied into the program; a shared library is a separate file the program loads when it starts.
 
 Only `pub` declarations can be used from other projects. Declarations without a visibility word belong to their own project. [Modules and visibility](modules.md) covers `pub`, imports with `use`, and the other visibility levels.
 
@@ -383,36 +383,36 @@ The standard library is built with the project, into the project's `obj` folder.
 
 ## The launcher
 
-The `cella` command is a small launcher. It keeps track of the installed Cella versions, and for every command that builds or creates a project it runs the right compiler:
+The `celvi` command is a small launcher. It keeps track of the installed Celvi versions, and for every command that builds or creates a project it runs the right compiler:
 
-- For a project with a `CellaVersion`, it runs that version. When a folder holds several projects, it runs the highest version any of them pins.
-- For a project without a pin, and for `cella new`, it runs the newest installed version.
+- For a project with a `CelviVersion`, it runs that version. When a folder holds several projects, it runs the highest version any of them pins.
+- For a project without a pin, and for `celvi new`, it runs the newest installed version.
 
 A pinned version that isn't installed is an error that names the command to install it:
 
 ```text
-Cella 0.1.0 isn't installed. Run 'cella install 0.1.0'.
+Celvi 0.1.0 isn't installed. Run 'celvi install 0.1.0'.
 ```
 
 The launcher has its own commands:
 
 | Command | Effect |
 | --- | --- |
-| `cella install` | installs the latest release |
-| `cella install <version>` | installs that version |
-| `cella uninstall <version>` | removes that version |
-| `cella list` | lists the installed versions and the ones available to install |
-| `cella list --installed` | lists only the installed versions |
-| `cella self update` | updates the launcher |
-| `cella self uninstall` | removes Cella completely |
-| `cella bind <library.toml>` | [generates bindings](binding-c-libraries.md) for a C library |
-| `cella lsp` | starts the language server for the current folder, for editors |
-| `cella --version` | prints the compiler's version |
+| `celvi install` | installs the latest release |
+| `celvi install <version>` | installs that version |
+| `celvi uninstall <version>` | removes that version |
+| `celvi list` | lists the installed versions and the ones available to install |
+| `celvi list --installed` | lists only the installed versions |
+| `celvi self update` | updates the launcher |
+| `celvi self uninstall` | removes Celvi completely |
+| `celvi bind <library.toml>` | [generates bindings](binding-c-libraries.md) for a C library |
+| `celvi lsp` | starts the language server for the current folder, for editors |
+| `celvi --version` | prints the compiler's version |
 
-`cella install`, `cella list` (without `--installed`) and `cella self update` are the only commands that use the network. Builds never download anything.
+`celvi install`, `celvi list` (without `--installed`) and `celvi self update` are the only commands that use the network. Builds never download anything.
 
 To run one command with another installed version, put `+` and the version before it. This ignores the project's pin for that command only:
 
 ```sh
-cella +0.1.0 build
+celvi +0.1.0 build
 ```

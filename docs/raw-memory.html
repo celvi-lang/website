@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raw memory - Cella Documentation</title>
+<title>Raw memory - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 <link rel="stylesheet" href="docs.css?v=3">
 <script>
@@ -17,14 +17,14 @@ try {
 <body>
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
-	<a class="brand" href="index.html"><img src="../img/cella.png" alt="">Cella Documentation</a>
+	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
 	<span class="version">0.1.0-dev</span>
 	<div class="search">
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
 	<a class="home" href="../index.html">Home</a>
-	<a class="source" href="https://github.com/Anixias/Cella" target="_blank" rel="noopener">Source</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
 </header>
 <div class="layout">
@@ -37,7 +37,7 @@ try {
 <p><a href="pointers.html">Pointers</a> covered pointers to variables. This chapter covers the rest of what C does with pointers: moving through memory with arithmetic, changing what type a pointer points to, getting memory from an allocator, and working with storage that holds no value yet. None of it is checked, so this is code for the inside of a container or an allocator, or for talking to C, rather than for everyday functions.</p>
 <h2 id="the-untyped-pointer"><a class="anchor" href="#the-untyped-pointer">The untyped pointer</a></h2>
 <p><code>ptr</code> without a type argument is an untyped pointer, like C's <code>void *</code>, and <code>imm</code> without one is its read-only version, like <code>const void *</code>. Every <code>ptr[T]</code> converts to <code>ptr</code> or <code>imm</code> implicitly, and every <code>imm[T]</code> to <code>imm</code>. <code>ptr[T](raw)</code> converts back. An untyped pointer has no target type, so it can't be dereferenced, indexed or used with <code>.</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-485"></button><textarea hidden id="copy-485">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-485"></button><textarea hidden id="copy-485">mod example
 
 Point: rec
 {
@@ -54,7 +54,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> point = <span class="c-type">Point</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">val</span> raw: <span class="c-type">ptr</span> = @point</span><span class="line">	<span class="c-keyword">val</span> value = *raw</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:16ch">Cannot dereference untyped pointers</span></span><span class="line">	<span class="c-keyword">val</span> x = raw.x</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:16ch">Type &#x27;ptr&#x27; has no member &#x27;x&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> first = raw[<span class="c-literal">0</span>]</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:3ch"></span><span class="diagnostic-text" style="margin-left:16ch">Cannot index into type &#x27;ptr&#x27;</span></span><span class="line">}</span></code></pre></div>
 <h2 id="pointer-arithmetic"><a class="anchor" href="#pointer-arithmetic">Pointer arithmetic</a></h2>
 <p>Adding an integer to a pointer moves it by that many elements, as in C, and subtracting one moves it back. <code>p[i]</code> is <code>*(p + i)</code>, and the index can be negative:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-486"></button><textarea hidden id="copy-486">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-486"></button><textarea hidden id="copy-486">mod example
 
 ext
 {
@@ -77,7 +77,7 @@ main: fun
 <p>The address of a whole array, <code>@values</code>, is a pointer to the array. It converts to a pointer to the first element where one is expected, as in <code>val p: ptr[i32] = @values</code>.</p>
 <p>The offset can be any integer type that converts to <code>isize</code> or <code>usize</code> without loss on every target: the integer types up to 32 bits, <code>isize</code> and <code>usize</code>. An <code>i64</code> or <code>u64</code> offset needs a conversion, as in <code>p + isize(n)</code>.</p>
 <p>Subtracting two pointers of the same type gives the number of elements between them, as an <code>isize</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-487"></button><textarea hidden id="copy-487">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-487"></button><textarea hidden id="copy-487">mod example
 
 ext
 {
@@ -94,7 +94,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> values = [<span class="c-literal">10</span>, <span class="c-literal">20</span>, <span class="c-literal">30</span>, <span class="c-literal">40</span>]</span><span class="line">	<span class="c-keyword">val</span> first = @values[<span class="c-literal">0</span>]</span><span class="line">	<span class="c-keyword">val</span> last = @values[<span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">val</span> count = last - first</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%lld %d %d\n"</span>, count, <span class="c-type">i32</span>(first &lt; last), <span class="c-type">i32</span>(last == first + <span class="c-literal">3</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>3 1 1</pre></div>
 <p>Arithmetic on an untyped pointer counts bytes. A difference between pointers to a type of size zero has no answer, so it's an error where the size is known and a panic in generic code where it turns out to be zero:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-488"></button><textarea hidden id="copy-488">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-488"></button><textarea hidden id="copy-488">mod example
 
 Empty: rec
 
@@ -107,7 +107,7 @@ main: fun
 <p>A pointer becomes less specific on its own: writable to read-only, typed to untyped. Every other conversion is written out:</p>
 <div class="table-wrap"><table><thead><tr><th>From</th><th>To</th><th>Written</th></tr></thead><tbody><tr><td><code>ptr[T]</code></td><td><code>imm[T]</code></td><td>implicit</td></tr><tr><td><code>ptr[T]</code></td><td><code>ptr</code> or <code>imm</code></td><td>implicit</td></tr><tr><td><code>imm[T]</code></td><td><code>imm</code></td><td>implicit</td></tr><tr><td><code>ptr</code></td><td><code>ptr[T]</code></td><td><code>ptr[T](raw)</code></td></tr><tr><td><code>imm</code></td><td><code>imm[T]</code></td><td><code>imm[T](raw)</code></td></tr><tr><td><code>ptr[T]</code></td><td><code>ptr[U]</code></td><td><code>ptr[U](p)</code></td></tr><tr><td><code>imm[T]</code></td><td><code>ptr[T]</code></td><td><code>ptr[T](p)</code></td></tr><tr><td><code>ptr[T]</code> or <code>imm[T]</code></td><td><code>usize</code> or <code>isize</code></td><td><code>usize(p)</code></td></tr><tr><td><code>usize</code> or <code>isize</code></td><td><code>ptr[T]</code> or <code>imm[T]</code></td><td><code>ptr[T](address)</code></td></tr><tr><td><code>cstr</code></td><td><code>imm[u8]</code></td><td><code>imm[u8](text)</code></td></tr><tr><td><code>imm[u8]</code></td><td><code>cstr</code></td><td><code>cstr(bytes)</code></td></tr></tbody></table></div>
 <p>A converted pointer holds the same address, and reading through it reads the memory there as its new type.</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-489"></button><textarea hidden id="copy-489">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-489"></button><textarea hidden id="copy-489">mod example
 
 ext
 {
@@ -129,7 +129,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>7 1
 e</pre></div>
 <p>A typed pointer never becomes a pointer to a different type on its own:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-490"></button><textarea hidden id="copy-490">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-490"></button><textarea hidden id="copy-490">mod example
 
 main: fun
 {
@@ -139,7 +139,7 @@ main: fun
 <p>Turning an <code>imm[T]</code> into a <code>ptr[T]</code> drops the promise not to write. The storage of a <code>val</code> is ordinary memory, so writing through such a pointer changes it, while string literals and constants are in memory that can't be written, and the program crashes.</p>
 <h2 id="allocating-memory"><a class="anchor" href="#allocating-memory">Allocating memory</a></h2>
 <p>The language has no allocator of its own. Programs call C's <code>malloc</code> and <code>free</code>, declared in an <code>ext</code> block (see <a href="calling-c.html">Calling C</a>), and size the request with <code>sizeOf</code>. <code>defer</code> runs a statement when the block ends, however it ends, which keeps the <code>free</code> next to its <code>malloc</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-491"></button><textarea hidden id="copy-491">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-491"></button><textarea hidden id="copy-491">mod example
 
 ext
 {
@@ -171,7 +171,7 @@ main: fun
 <h2 id="values-with-destructors"><a class="anchor" href="#values-with-destructors">Values with destructors</a></h2>
 <p>Assigning through a pointer is an assignment like any other: <code>*p = v</code> destroys the value that was there before storing the new one. Memory fresh from <code>malloc</code> holds no value yet, so that would run a destructor on garbage. Four forms handle values with destructors in raw memory:</p>
 <ul><li><code>own *p = v</code> stores <code>v</code> without destroying anything first.</li><li><code>own *p</code> moves the value out, leaving the memory without one.</li><li><code>drop *p</code> runs the value's destructor in place.</li><li><code>*p = v</code> destroys the old value, then stores <code>v</code>.</li></ul>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-492"></button><textarea hidden id="copy-492">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-492"></button><textarea hidden id="copy-492">mod example
 
 ext
 {
@@ -213,7 +213,7 @@ end
 close 2</pre></div>
 <p>The compiler doesn't track what the memory holds. After <code>own *p</code> or <code>drop *p</code>, reading <code>*p</code> again, or forgetting to destroy what's there before <code>free</code>, isn't an error.</p>
 <p>The same forms work on fields and elements reached through a pointer, as in <code>own h.file = File(4)</code> and <code>own items[0] = File(5)</code>. They need a pointer that can write, and <code>own</code> assignment works only through pointers and never on compound assignments. Moving a value out always needs the <code>own</code>:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-493"></button><textarea hidden id="copy-493">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-493"></button><textarea hidden id="copy-493">mod example
 
 ext
 {
@@ -249,7 +249,7 @@ main: fun
 <p>A generic function can do the same with a <code>ptr[T]</code> for any <code>T</code>, as in <code>drop *memory</code> on a <code>memory: ptr[T]</code> parameter. <code>drop *p</code> on a pointer to a trait object is covered in <a href="trait-objects.html">Trait objects</a>.</p>
 <h2 id="filling-undef-storage"><a class="anchor" href="#filling-undef-storage">Filling <code>undef</code> storage</a></h2>
 <p>A variable declared <code>= undef</code> has storage but no value (see <a href="variables.html">Variables and constants</a>). Taking the address of a <code>var</code> like that with <code>@</code> doesn't count as reading it. Once its address has been taken, the compiler treats the storage as filled, so C functions that write their result through a pointer, like <code>memset</code>, and loops through a pointer can fill it:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-494"></button><textarea hidden id="copy-494">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-494"></button><textarea hidden id="copy-494">mod example
 
 ext
 {
@@ -281,7 +281,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">memset</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>, <span class="c-parameter">value</span>: <span class="c-type">i32</span>, <span class="c-parameter">size</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">ptr</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">fill</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>])</span><span class="line">{</span><span class="line">	*<span class="c-parameter">target</span> = <span class="c-literal">42</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> cleared: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">memset</span>(@cleared, <span class="c-literal">0</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>]))</span><span class="line">	<span class="c-keyword">var</span> counted: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-keyword">val</span> first = @counted[<span class="c-literal">0</span>]</span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..<span class="c-literal">4</span></span><span class="line">		first[i] = <span class="c-type">i32</span>(i) * <span class="c-literal">3</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> answer: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">fill</span>(@answer)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, cleared[<span class="c-literal">3</span>], counted[<span class="c-literal">2</span>], answer)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>0 6 42</pre></div>
 <p>The address of an element covers the whole array, and the address of a field covers only that field. Elements with destructors are stored with <code>own</code>, as in <code>own first[i] = File(i32(i))</code>. Anything that reads the storage before it's filled is still an error, and so is filling it on only some paths:</p>
-<div class="code cella error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-495"></button><textarea hidden id="copy-495">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-495"></button><textarea hidden id="copy-495">mod example
 
 fill: fun(target: ptr[i32])
 {
@@ -322,7 +322,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">fill</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">i32</span>])</span><span class="line">{</span><span class="line">	*<span class="c-parameter">target</span> = <span class="c-literal">42</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Pair</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">left</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">right</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">early</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> n: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	n += <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot use uninitialized values</span></span><span class="line">	<span class="c-keyword">ret</span> n</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">sometimes</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">flag</span>: <span class="c-type">bool</span>) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> x: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">flag</span></span><span class="line">		<span class="c-function">fill</span>(@x)</span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> x</span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:1ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot use uninitialized values</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">field</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> pair: <span class="c-type">Pair</span> = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">fill</span>(@pair.<span class="c-field">left</span>)</span><span class="line">	<span class="c-keyword">ret</span> pair.<span class="c-field">right</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:10ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
 <h2 id="sizeof-and-alignof"><a class="anchor" href="#sizeof-and-alignof"><code>sizeOf</code> and <code>alignOf</code></a></h2>
 <p><code>sizeOf(X)</code> is the size of a type or of an expression's type in bytes, and <code>alignOf(X)</code> its alignment. Both are compile-time constants of type <code>usize</code>, so they can size arrays and module constants, and they print with <code>%zu</code>:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-496"></button><textarea hidden id="copy-496">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-496"></button><textarea hidden id="copy-496">mod example
 
 ext
 {
@@ -351,7 +351,7 @@ main: fun
 <p><code>place</code> rounds an offset up to the alignment of <code>T</code>, which is what an allocator other than <code>malloc</code>, such as an arena, needs before handing out memory for a <code>T</code>. Since they're <code>usize</code>, storing them in a narrower type needs a conversion, as in <code>i32(sizeOf(Mixed))</code>. How records are laid out is covered in <a href="records.html">Records</a>.</p>
 <h2 id="structures-that-point-into-themselves"><a class="anchor" href="#structures-that-point-into-themselves">Structures that point into themselves</a></h2>
 <p>A value can hold a pointer to its own storage, or to another value that points back. Circular lists are built this way. In this one, an empty list is a single link whose pointers both lead back to itself:</p>
-<div class="code cella"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-497"></button><textarea hidden id="copy-497">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-497"></button><textarea hidden id="copy-497">mod example
 
 ext
 {

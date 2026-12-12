@@ -6,7 +6,7 @@ A conversion turns a value of one type into a value of another. Some happen on t
 
 `T(x)` converts `x` to the type `T`. It's written like a call to a constructor of `T`, and a constructor that takes one value is a conversion into `T`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -55,7 +55,7 @@ A conversion that can lose information, like `u8(x)` for an `i32` `x`, is checke
 
 A conversion happens on its own wherever a value of one type is used as another: a declaration with a type, an assignment, an argument, a returned value or an operand.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -85,7 +85,7 @@ Only conversions that can't lose anything happen on their own. Among the built-i
 
 Everything else has to be written as `T(x)`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -112,7 +112,7 @@ Cannot convert type 'char' to 'u32'
 
 Whether a value converts on its own depends only on its type, never on the value it happens to hold. A constant is no exception: `limit` below is an `i32`, and an `i32` doesn't convert to `usize` on its own, even though 3 would fit.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 limit: const i32 = 3
@@ -140,7 +140,7 @@ Cannot convert type 'f64' to 'f32'
 
 Literals are the one case where the value matters. A literal has no type until it's used, so it takes the type that's expected, as long as its value fits:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 reserve: fun(count: u8)
@@ -179,7 +179,7 @@ Records and enums declare conversions as members. There are four forms, one for 
 
 `as` with a receiver converts the type to another one wherever that other type is expected:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -226,7 +226,7 @@ ready
 
 A static `as`, with one parameter and no receiver, converts the parameter's type into the declaring type. It lets a function take several kinds of values through one parameter:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -275,7 +275,7 @@ flag 0
 
 A conversion that shouldn't happen on its own, because it loses information or does real work, is `new` with a receiver. It only runs when written as `T(x)`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -306,7 +306,7 @@ main: fun
 
 Using it where an `i32` is expected without writing `i32(...)` is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Fixed: rec
@@ -343,7 +343,7 @@ The receiver of an outward conversion says how the value is used, as for any [me
 
 With the first two, a type can give access to something it holds. `Slot` below converts to a pointer to its own `Sprite`: an `imm[Sprite]` where one is only read, and a `ptr[Sprite]` where it's changed.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -384,7 +384,7 @@ draw 15
 
 A string type is a common case. It owns its bytes and gives them out as a `str`, so it can go wherever a `str` is expected:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -437,7 +437,7 @@ The `str` points to bytes that belong to `name`, so it must not be used once `na
 
 An `own self` conversion on a type that can't be copied consumes the value, so converting a named variable moves it, as any move does (see [Ownership and destructors](ownership.md)):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -492,7 +492,7 @@ drop buffer 2
 
 When a call has overloads, one that takes the argument's own type wins over one that needs a conversion. A generic type parameter is inferred from the argument's own type, never from what it converts to:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -534,7 +534,7 @@ same 4
 
 `.` only reaches a type's own members, never the members of what it converts to. A conversion is also not a member that can be called by name:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Sprite: rec
@@ -575,7 +575,7 @@ Write `Sprite(slot).hp` or `i32(id)` instead.
 
 A type can declare both a constructor and an `as` from the same type. `T(x)` then calls the constructor, and the `as` runs only where the conversion happens on its own:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -618,7 +618,7 @@ constructor
 
 `Meters(value)` inside the `as` calls the constructor too, so the `as` doesn't call itself. The same holds for a record's field-by-field constructor, which is why a short `as` can build its result directly:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -648,7 +648,7 @@ main: fun
 
 A value converts at most once. When no single conversion leads from its type to the one expected, there is no conversion, even if two in a row would get there. Below, an `i32` would have to widen to `i64` and then go through `Arg`'s `as`, and an `Id` would have to become an `i32` and then widen to `i64`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Arg: enum
@@ -688,7 +688,7 @@ Cannot convert type 'Id' to 'i64'
 
 Both types can declare a conversion between them: the source with `as` out, and the target with `as` in or a constructor. Neither wins, so every use is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Source: rec
@@ -736,7 +736,7 @@ Conversion to 'Label' is ambiguous
 
 A value with several `as` conversions can also leave an operator with more than one way to go:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Wide: rec
@@ -761,7 +761,7 @@ Operation '-' on 'Wide' is ambiguous
 
 An outward conversion takes only its receiver, and an inward one exactly one parameter. A type can't convert to itself, can't declare two conversions for the same pair of types, and can't declare both an `as` and a `new` to the same target:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Text: rec
@@ -794,7 +794,7 @@ Cannot declare both 'as' and 'new' conversions to 'u32'
 
 An inward `as` must return the declaring type, so it can't be used to add a conversion between two other types:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Text: rec
@@ -817,7 +817,7 @@ Cannot return 'i32' from 'as' operators without 'self'
 
 Where the language already converts between two types, a type can't declare its own conversion between them. An enum without payloads converts to and from every integer type, so it can't declare one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Color: enum
@@ -847,7 +847,7 @@ A case's number is set with a case value instead (see [Enums](enums.md)).
 
 A constraint like `[T: new(Source)]` asks for a way to write `T(source)`. Constructors, a record's field-by-field constructor and `new` conversions meet it; `as` conversions don't:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Source: rec

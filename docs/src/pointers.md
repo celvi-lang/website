@@ -10,7 +10,7 @@ Examples that need a value that can't be copied use the `File` record from [Owne
 
 `@place` is the address of a place: a variable, a field, an array element, or a value behind another pointer. `*p` is the place `p` points to, which can be read and assigned:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -37,7 +37,7 @@ main: fun
 
 A pointer is plain data. It copies, it can be stored in any variable, field or array, and it has no destructor. Assigning to a pointer variable points it somewhere else, while assigning to `*p` changes the target:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -72,7 +72,7 @@ The type of `@place` depends on the place. The address of something writable, li
 
 Writing through an `imm[T]` is an error. A `ptr[T]` converts to an `imm[T]` by itself, but not the other way around:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -92,7 +92,7 @@ Cannot convert type 'imm[i32]' to 'ptr[i32]'
 
 `imm` only says that this pointer doesn't write. The target can still change through its own name or through another pointer, and a read-only pointer to it sees the change:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -115,7 +115,7 @@ main: fun
 
 `imm` also covers only the value it points to, not what that value points to in turn. This is how `const` works in C. Here `team` can't be changed, but the number its field points to can:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -150,7 +150,7 @@ main: fun
 
 A parameter takes its argument by value ([Functions](functions.md#parameters)). For a type that copies, the function gets its own copy. A type that can't be copied moves into the function, and the caller can't use it afterwards. Often neither is what's needed: the function should look at the caller's value, or change it, and leave it where it is. Then it takes a pointer, and the call passes an address:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -207,7 +207,7 @@ Small values that copy, like numbers, are usually passed by value even when the 
 
 The `@` is never added by the compiler, so a call always shows which arguments the function can reach. Leaving it out is an error, and so is passing the address of something that can't be written to a function that writes:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -243,7 +243,7 @@ Cannot convert type 'imm[File]' to 'ptr[File]'
 
 The pointer must point to exactly the parameter's type, because the function reads and writes the memory as that type. An `i64` can't stand in for an `i32`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 damage: fun(health: ptr[i32], amount: i32)
@@ -266,7 +266,7 @@ Cannot convert type 'ptr[i64]' to 'ptr[i32]'
 
 Assigning to `*p` replaces the whole value it points to. As with any assignment, the old value is destroyed first:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -307,7 +307,7 @@ close 2
 
 `.` looks through one pointer, like C's `->`. Fields, methods and properties of the target are reached directly, and fields can be assigned and have their own address taken:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -351,7 +351,7 @@ main: fun
 
 Chains of pointers work the same way, one level per `.`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -380,7 +380,7 @@ main: fun
 
 `.` looks through exactly one pointer. A `ptr[ptr[Point]]` needs a `*` first, as in `(*pp).x`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Point: rec
@@ -413,7 +413,7 @@ A method reaches its value without a pointer in its signature. The way `self` is
 
 A call doesn't write `@`. `x.m()` reaches `x` in the way the method declares:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -466,7 +466,7 @@ left 15
 
 `self` is the value itself, not a pointer to it. A method that needs a pointer to its receiver writes `@self`, which is an `imm[Account]` in a `self` method and a `ptr[Account]` in a `mut self` method. The method can't change a plain `self`, and can't move it or its fields away, because the value belongs to the caller. A `mut self` method needs a receiver that can be changed:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: rec
@@ -506,7 +506,7 @@ Cannot modify unstored values
 
 `null` is the pointer that points nowhere. It converts to every pointer type, and a pointer compares with it using `==` and `!=`. A pointer starts as null when its storage is zeroed, as in a `var` declared without a value or a record built with `T()`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -553,7 +553,7 @@ Nothing stops a null pointer from being dereferenced. Reading or writing through
 
 `@` also works on a value that isn't stored in a variable, such as a literal, a record built inline or the result of a call. The value is stored in a variable without a name, exactly as if a `val` on the line before held it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -585,7 +585,7 @@ main: fun
 
 Because it stands for a `val`, the pointer is an `imm`, and the value lives until the end of the block, not the end of the statement. For a type with a destructor, that's when the destructor runs:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -633,7 +633,7 @@ A value that must be released early, like a file or a lock, goes in a block of i
 
 The block is the one the expression is in. The body of an `if`, an `else` or a loop counts as a block even without braces, so each pass of a loop destroys its own values. A value in the condition of a `while` lives until that pass ends. A value in an arm of a `match` that gives a value belongs to the block around the `match`, so the pointer stays good after it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -678,7 +678,7 @@ close 20
 
 A constant works the same way. `@limit` copies the constant into a variable without a name, just as writing the constant's value there would:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -712,7 +712,7 @@ The same holds wherever a pointer to a value without a name is made without writ
 
 Some things look like stored values but aren't, and `@` rejects them: a property, and the result of a `[]` operator that returns a value instead of a pointer ([Operators](operators.md)).
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Gauge: rec
@@ -746,7 +746,7 @@ A pointer doesn't own its target. Nothing happens to the target when the pointer
 
 It also can't take the value by accident. A plain use of `*p` moves nothing: copying is fine for a type that copies, and for any other type it's an error.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -782,7 +782,7 @@ Looking at the value in place needs no move: `file.id` reads a field, and `@file
 
 To move a value out from behind a pointer, write `own *p`. That leaves the target without a value, and the compiler doesn't keep track of it. The code must put a new value there with `own *p = value`, which stores without destroying anything first. `swap` is the usual example:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -826,7 +826,7 @@ Forgetting to fill the place again isn't an error here. The owner still destroys
 
 Taking the address of a variable after its value was moved, or before it has one, is checked:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -861,7 +861,7 @@ Cannot use uninitialized values
 
 A pointer can be kept in a record, an array or a module variable, and returned from a function. This function returns whichever of its arguments points to the larger value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -892,7 +892,7 @@ main: fun
 
 Returning the address of something that ends with the function is always a mistake, and the compiler rejects it when the returned expression shows it: the address of a local variable, of a parameter taken by value, of a field or element of one, or of a value without a name, and a pointer that a match binds with `@` into one of them. A constructor that keeps such an address in `self` is rejected too:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Holder: rec
@@ -943,7 +943,7 @@ This check only looks at the returned expression itself. An address that takes a
 
 A loop and a pattern can bind a pointer to an element or a payload instead of its value. `for @x in values` points `x` at each element in turn, which is how a loop changes elements, or looks at elements that can't be copied:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -984,7 +984,7 @@ close 1
 
 `full(@file)` does the same for the payload of an enum case:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1030,7 +1030,7 @@ As with `@` on a variable, the pointers are `ptr` when the array or enum can be 
 
 A function type lists its parameters' types, and pointers are types like any other: `fun[ptr[i32], i32]` takes a pointer to an `i32` and an `i32`. A function value is called like the function:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1064,7 +1064,7 @@ main: fun
 
 The parameter types must match exactly. A function that takes an `imm[i32]` isn't a `fun[ptr[i32]]`, even though a `ptr[i32]` converts to an `imm[i32]` in a call:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 look: fun(n: imm[i32])
@@ -1087,7 +1087,7 @@ Cannot convert type 'fun[imm[i32]]' to 'fun[ptr[i32]]'
 
 `==` and `!=` compare two addresses, not the values they point to. To compare the values, dereference both sides:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1111,7 +1111,7 @@ main: fun
 
 A `ptr[T]` and an `imm[T]` compare with each other, and any pointer compares with `null` and with the [untyped pointer](raw-memory.md#the-untyped-pointer). Pointers of one type also have an order by address, with `<`, `<=`, `>` and `>=`, which is useful within one array or allocation. Pointers to different types don't compare:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -1130,7 +1130,7 @@ No operation defined for '==' between 'imm[i64]' and 'imm[i32]'
 
 Arguments are evaluated from left to right, and an argument passed by value is read when its turn comes. An `@` argument runs its own expressions in that order, such as the index in `@values[pick()]`, but the place itself is reached only when the call starts, after all the other arguments:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1184,7 +1184,7 @@ reset
 
 A value can't be moved and pointed to in the same call, since the pointer would be left pointing at nothing:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -1215,7 +1215,7 @@ Cannot use moved values
 
 Apart from the checks in this chapter, the compiler doesn't follow pointers. This program compiles, and `p` points at a variable that no longer exists:
 
-```cella norun
+```celvi norun
 ~ mod example
 ~
 pass: fun(p: imm[i32]) -> imm[i32] => p
@@ -1242,7 +1242,7 @@ None of these are errors, and using the pointer afterwards is undefined, as in C
 
 The compiler doesn't check how pointers overlap either. The same variable can be passed to several parameters of one call, and a change made through one pointer is visible through the others at once, while a copy keeps the value from the time of the call:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

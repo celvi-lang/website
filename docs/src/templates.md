@@ -6,7 +6,7 @@ A template is a string with holes, handed to a function that writes it out. The 
 
 A parameter of type `fstr[K]` takes a template. `K` is a [trait](traits.md) that every hole's value must implement, and it's how the receiving code works with values it knows nothing else about:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -69,7 +69,7 @@ An `fstr[K]` has four members:
 
 There is always one more piece than there are holes, and a piece can be empty. This function prints a template's parts instead of its text:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -120,7 +120,7 @@ main: fun
 
 The indexes are `usize` values, and an index past the end panics like any other bounds check:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ Display: trait
@@ -142,7 +142,7 @@ Panic at main.ce:8:45: index out of bounds
 
 The members can't be assigned to:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Display: trait
@@ -168,7 +168,7 @@ Cannot reassign read-only properties
 
 A hole holds any expression: a name, arithmetic, a call, a comparison, a string literal or a `match`. Holes are evaluated left to right when the template is made, before the receiving function runs:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -223,7 +223,7 @@ quoted 20
 
 Every hole's type must implement the template's trait:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Display: trait
@@ -266,7 +266,7 @@ A hole may end in a format spec: a `:` followed by any text up to the closing br
 
 This `Display` takes the spec as a parameter, and `i32` prints in hex when the spec is `x`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -321,7 +321,7 @@ main: fun
 
 A template parameter also takes a string literal without holes or a `str` value. Either becomes a template with no holes and one piece:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -350,7 +350,7 @@ A template parameter also takes a string literal without holes or a `str` value.
 ~ 	text.piece(text.holes).print()
 ~ }
 ~
-title: fun -> str => "Cella\n"
+title: fun -> str => "Celvi\n"
 
 main: fun
 {
@@ -364,12 +364,12 @@ main: fun
 ```output
 plain
 Ada
-Cella
+Celvi
 ```
 
 Nothing else converts to a template, not even a `cstr`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Display: trait
@@ -398,7 +398,7 @@ Outside a template, a string with holes is a constant: every hole must be a cons
 
 When a function is overloaded for `str` and for a template, a string without holes goes to the `str` overload, and a string with holes goes to the template, even when its holes are constants:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -445,7 +445,7 @@ template, holes: 2
 
 `value(i)` gives a pointer to each hole's value as a [trait object](trait-objects.md), so the receiving code can call the trait's members on it, and the members of the traits it requires. A record takes part by implementing the trait, and its implementation can use a template itself:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -512,7 +512,7 @@ A hole can hold a generic value whose bound is the template's trait, as in `log`
 
 The argument of `fstr` must be a trait, exactly one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Display: trait
@@ -545,7 +545,7 @@ main: fun
 
 A generic function can leave the trait open with a `K: trait` parameter, written out at the call:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -580,7 +580,7 @@ main: fun
 
 `fstr[K]` is an ordinary type. A template can be made explicitly with `fstr[Display](...)`, copied, passed on and returned:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -640,7 +640,7 @@ message 3
 
 A template doesn't hold its holes' values. It holds pointers to them, so it's only good as long as they are, and the compiler doesn't check that. The result of a call or a calculation in a hole isn't stored in a variable, so it's kept until the end of the block, as if its address were [taken with `@`](pointers.md#pointers-to-temporaries-and-constants):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -697,7 +697,7 @@ close 2
 
 The list of pointers belongs to the function that made the template, so a template with holes can't be returned, not even when its holes are module variables. A constructor can't keep one it made in `self` either:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Display: trait
@@ -742,7 +742,7 @@ As with `@`, only mistakes the expression itself shows are caught. A function ca
 
 C has no such type, so a template can't appear in an `ext` signature:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ Display: trait

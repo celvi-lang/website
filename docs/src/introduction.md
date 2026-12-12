@@ -1,10 +1,10 @@
-# Cella Documentation
+# Celvi Documentation
 
-Cella is a systems programming language. It works at the level of C: raw pointers, no garbage collector and no runtime. On top of that it adds ownership and destructors, read-only pointers, enums with payloads, generics, traits and modules. The compiler generates code with LLVM and builds executables and libraries for 64-bit Windows and Linux.
+Celvi is a systems programming language. It works at the level of C: raw pointers, no garbage collector and no runtime. On top of that it adds ownership and destructors, read-only pointers, enums with payloads, generics, traits and modules. The compiler generates code with LLVM and builds executables and libraries for 64-bit Windows and Linux.
 
 This documentation covers the language itself: its syntax, its types and the rules the compiler checks. The standard library is documented separately.
 
-```cella
+```celvi
 mod greeting
 
 ext
@@ -45,7 +45,7 @@ total area 11.14
 
 The chapters build on each other, so reading them in order works best.
 
-- **Getting started** installs Cella and builds a first program.
+- **Getting started** installs Celvi and builds a first program.
 - **Basics** covers the pieces every program uses: literals, numbers, strings, variables, functions and control flow.
 - **Data** covers arrays, records, enums, unions and pattern matching.
 - **Memory** explains ownership, destructors, pointers and raw memory.
@@ -59,4 +59,4 @@ Every example in this documentation is compiled and run with the current compile
 
 The examples print through C's `printf`, declared in an `ext` block as above. Most examples leave that declaration out to stay short; the copy button on each example copies the whole program, declaration included.
 
-> Cella is still changing and hasn't had a release yet. This documentation follows the compiler as it is today.
+> Celvi is still changing and hasn't had a release yet. This documentation follows the compiler as it is today.

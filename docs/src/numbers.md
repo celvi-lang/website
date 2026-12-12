@@ -1,6 +1,6 @@
 # Numbers and arithmetic
 
-Cella has signed and unsigned integers from 8 to 128 bits, two pointer-sized integers and two floating-point types. This chapter covers their literals, how a literal gets its type, the operators, and what happens when a result doesn't fit.
+Celvi has signed and unsigned integers from 8 to 128 bits, two pointer-sized integers and two floating-point types. This chapter covers their literals, how a literal gets its type, the operators, and what happens when a result doesn't fit.
 
 ## Integer types
 
@@ -17,7 +17,7 @@ Each integer type is named for its signedness and its width in bits:
 
 Signed types use two's complement, so an `i8` holds -128 to 127 and a `u8` holds 0 to 255. `usize` is the type of sizes, lengths and array indexes, and `isize` is its signed counterpart, the type of the difference between two pointers. `sizeOf` gives the size of a type or a value, as a `usize`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -42,7 +42,7 @@ main: fun
 
 `f32` and `f64` are IEEE 754 single and double precision numbers, 4 and 8 bytes, like C's `float` and `double`. Arithmetic on them follows IEEE 754: dividing by zero gives an infinity, and a NaN compares unequal to everything, itself included.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -81,7 +81,7 @@ An integer literal is written in decimal, or in hexadecimal, binary or octal wit
 
 Leading zeros don't make a literal octal: `010` is ten. A minus sign is an operator, so `-0x10` is the negation of `0x10`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -105,7 +105,7 @@ main: fun
 
 A digit that doesn't belong to the literal's base, or a prefix with no digits after it, is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -128,7 +128,7 @@ Invalid suffix 'G'
 
 A float literal has a decimal point with digits on both sides, an exponent, or both: `1.5`, `1.5e3`, `2.5E-3`, `1e10`. Underscores separate digits as in integers.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -152,7 +152,7 @@ main: fun
 
 `1.` and `.5` aren't literals:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -169,7 +169,7 @@ Expected a digit before '.'
 
 A float literal too large for `f64` is an error, while one too small to represent becomes zero.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -186,7 +186,7 @@ Float literal too large to fit any type
 
 A suffix names a literal's type directly: `300u16`, `0xFFu8`, `1_000_000u64`, `4usize`, `-128i8`. Integer literals take any integer suffix, and both integer and float literals take `f32` and `f64`, as in `0.5f32` or `2f32`. The value must fit the type.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -213,7 +213,7 @@ main: fun
 
 A bare `u` suffix makes an unsigned literal without fixing its width. It takes whatever unsigned type it's used as, and on its own it's a `u32`, or a `u64` or `u128` when the value needs one. It can't become a signed or float type.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -238,7 +238,7 @@ main: fun
 
 These are errors:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -265,7 +265,7 @@ Invalid suffix 'q'
 
 A literal without a suffix has no type of its own until something decides it. Where a type is expected, as in a typed declaration, an argument or a return value, the literal takes that type, and its value must fit:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -287,7 +287,7 @@ main: fun
 -100 100 3.0
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -312,7 +312,7 @@ An integer literal that becomes a float type must be exactly representable in it
 
 Where nothing decides, an integer literal is an `i32`, or an `i64` or `i128` if its value needs one, and a float literal is an `f64`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -340,7 +340,7 @@ A local declared from a literal without a type, like `val small = 5`, also takes
 
 `+`, `-`, `*`, `/` and `%` work on integers and floats, and `-` and `+` also work as prefix operators. Integer division truncates toward zero, and the remainder has the sign of the left operand, as in C. `%` on floats gives the remainder of a truncating division too.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -366,7 +366,7 @@ Operators bind as in C: prefix operators first, then `*`, `/` and `%`, then `+` 
 
 `-` can't be applied to an unsigned value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -384,7 +384,7 @@ Operator '-' cannot be applied to 'u32'
 
 The operands of an operator decide which operation runs. The type the result is going to doesn't change it; it only receives the result. With two `i32`s, `a * b` multiplies in `i32` even when it's stored in an `i64`, and `a / b` divides as integers even when it's stored in an `f64`. To compute in a wider type, convert an operand first:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -409,7 +409,7 @@ main: fun
 
 When the operands have the same type, the operation happens in that type. When one operand's type converts to the other's without losing anything, the operation happens in the wider type, and otherwise in the narrowest type both convert to. An `i32` and an `i64` add as `i64`s, an `i32` and an `f64` as `f64`s, and an `f32` and an `i32` as `f64`s, since an `f32` can't hold every `i32` exactly. Where no type holds both, the operation is an error:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -436,7 +436,7 @@ main: fun
 8 8 8
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -455,7 +455,7 @@ No operation defined for '*' between 'i64' and 'f64'
 
 A literal next to a typed operand takes that operand's type when it fits, so `small + 1` with a `u8` stays a `u8`, and `single / 2.0` with an `f32` stays an `f32`. A literal that doesn't fit takes its usual type instead, and the rules above apply: `small + 300` adds as `i32`s. A float literal next to an integer is an `f64`, so `count / 2.0` divides in `f64`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -488,7 +488,7 @@ An expression made only of integer literals is computed as if each literal had t
 
 When a literal doesn't fit that type, or a step overflows it, the expression is computed exactly instead, and the result takes the smallest of `i32`, `i64` and `i128` that holds it. So `300 - 100` fits in a `u8`, and `2147483647 + 1` without a destination is an `i64`. Float literals combine in `f64`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -516,7 +516,7 @@ main: fun
 
 An exact result still has to fit the destination:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -537,7 +537,7 @@ Cannot convert type 'float literal' to 'i32'
 
 An operation on a signed and an unsigned integer happens in the smallest signed type that holds both, so `u8 + i8` is an `i16`, `u16 + i8` an `i32` and `u32 + i32` an `i64`. `u128` with a signed operand has nothing wider and is an error, and so are `usize` and `isize` with an operand of the other signedness unless every value fits on every target.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -561,7 +561,7 @@ main: fun
 100 2 2000000000 8
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -584,7 +584,7 @@ No operation defined for '*' between 'usize' and 'i64'
 
 Integer `+`, `-`, `*` and prefix `-`, and their compound assignments, check for overflow in debug builds. A result that doesn't fit the type stops the program with a panic that names the operation and where it happened:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -613,7 +613,7 @@ OutputType = "Executable"
 OverflowChecks = false
 ```
 
-```cella group=unchecked
+```celvi group=unchecked
 ~ mod example
 ~
 ~ ext
@@ -635,7 +635,7 @@ main: fun
 
 When every operand is a constant, the compiler computes the result and reports overflow as an error, in every build:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 limit: const u8 = 200
@@ -658,7 +658,7 @@ Multiplication overflows 'i8'
 
 `+%`, `-%` and `*%` add, subtract and multiply with wraparound in every build, for code like hashes that means to wrap. Their compound forms are `+%=`, `-%=` and `*%=`. They take the same operands as `+`, `-` and `*`, but only integers.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -685,7 +685,7 @@ main: fun
 84696358
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -703,7 +703,7 @@ No operation defined for '+%' between 'f64' and 'float literal'
 
 Integer division and remainder by zero stop the program with "division by zero", and dividing the smallest signed value by -1, whose result doesn't fit, stops it with "division overflow". Unlike the overflow checks, these happen in every build. The remainder of the smallest value and -1 is 0.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -728,7 +728,7 @@ Panic at main.ce:8:39: division by zero
 
 A constant zero divisor is a compile error. Float division by zero isn't checked and gives an infinity or a NaN.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -748,7 +748,7 @@ Division by zero
 
 `&`, `|` and `^` are bitwise and, or and exclusive or, and prefix `~` flips every bit. They work on integers of any width and follow the same typing rules as arithmetic. Floats have no bitwise operators.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -774,7 +774,7 @@ main: fun
 
 `<<` shifts left and `>>` shifts right. A right shift of a signed value copies the sign bit in, and a right shift of an unsigned value shifts zeros in. The result has the left operand's type, and bits shifted past the top are dropped without an overflow check. The shift amount can be any integer type.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -798,7 +798,7 @@ main: fun
 
 A constant shift amount must be from 0 to one less than the width of the type. An amount known only at run time that's the width or more, or negative, shifts every bit out: the result is 0, or -1 for a right shift of a negative value.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -821,7 +821,7 @@ main: fun
 -1 0
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -841,7 +841,7 @@ Shift amount 40 is out of range for 'i32'
 
 `<<<` and `>>>` rotate: bits shifted out of one end come back in at the other. The amount wraps around the width, so rotating a `u8` by 9 is the same as rotating it by 1, and a negative amount rotates the other way.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -867,7 +867,7 @@ main: fun
 
 `<`, `<=`, `>`, `>=`, `==` and `!=` compare two numbers and give a `bool`. Any two integer types can be compared, even pairs with no common type for arithmetic such as `i128` and `u128`, and the comparison is by value, so a negative signed value is less than any unsigned one. Integers and floats compare where they could be added.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -891,7 +891,7 @@ main: fun
 
 Comparisons chain: `a < b < c` means `a < b && b < c`, with `b` evaluated once. Any of `<`, `<=`, `>` and `>=` can be mixed in a chain, and `==` and `!=` chain the same way, so `a == b == c` means `a == b && b == c`. As with `&&`, a chain stops at the first comparison that fails, and the operands after it aren't evaluated.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -924,7 +924,7 @@ main: fun
 
 Every binary arithmetic, bitwise, shift and rotate operator has a compound assignment form: `+=`, `-=`, `*=`, `/=`, `%=`, `+%=`, `-%=`, `*%=`, `&=`, `|=`, `^=`, `<<=`, `>>=`, `<<<=` and `>>>=`. `x += y` works like `x = x + y` with `x` evaluated once, and it's checked for overflow and division by zero like the operator. The right side must convert to the left side's type without loss, except for shifts and rotations, whose amount can be any integer type.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -957,7 +957,7 @@ main: fun
 21 36 200
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -985,7 +985,7 @@ A number converts to another numeric type without being written out only when ev
 
 Everything else is written out. Named constants follow the same rules as variables: a `const` of type `i32` doesn't become a `usize`, even when its value fits. [Conversions](conversions.md) covers conversions in general.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -1009,7 +1009,7 @@ Cannot convert type 'f64' to 'f32'
 
 A conversion is written as a call to the type: `i64(x)`, `u8(x)`, `f32(x)`. Every numeric type converts to every other one this way. Converting a float to an integer truncates toward zero. Converting an `f64` to an `f32` rounds to the nearest value, and a value too large for `f32` becomes an infinity. A `bool` converts to any integer as 0 or 1; nothing converts to `bool`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1036,7 +1036,7 @@ main: fun
 
 A conversion that can lose information is checked like arithmetic. A constant that doesn't fit is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun
@@ -1055,7 +1055,7 @@ main: fun
 
 A value that doesn't fit at run time stops the program with "conversion overflow" in builds with overflow checks:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1079,7 +1079,7 @@ Panic at main.ce:8:34: conversion overflow
 
 Without the checks, integer conversions keep the low bits, so 300 converted to a `u8` is 44 and -1 converted to a `u32` is 4294967295, and float-to-integer conversions saturate at the type's limits, with NaN becoming 0. To keep only the low bits on purpose, mask the value first, so it always fits:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

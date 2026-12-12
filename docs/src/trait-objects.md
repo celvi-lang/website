@@ -8,7 +8,7 @@ A function with a [trait bound](traits.md), like `report[T: Shape]`, is compiled
 
 A pointer to a `dyn[Shape]` holds two addresses: the value's, and that of a table of the value's `Shape` members. A call like `shape.area()` reads the table to find the member to call:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -71,7 +71,7 @@ square 16.00
 
 A pointer to a value converts to a pointer to a `dyn[Shape]` when the value's type implements `Shape`. It happens on its own wherever one is expected: in a call, a declaration with a type, a field, a result or an array. `imm[dyn[Shape]](p)` and `ptr[dyn[Shape]](p)` write the conversion out.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -134,7 +134,7 @@ These pointers follow the rules of all pointers. They can be null, they don't ow
 
 Built-in types can implement traits too, and `@` works on a value that isn't stored, so a literal can become a trait object:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -175,7 +175,7 @@ main: fun
 
 A type that doesn't implement the trait doesn't convert. Neither does the value itself without `@`, and an `imm` pointer can't reach the members that change the value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait
@@ -220,7 +220,7 @@ Cannot convert type 'Circle' to 'imm[dyn[Shape]]'
 
 Code can call the trait's methods and use its properties through a trait object, default bodies included. Some members can't go through the table: static functions, which have no value to look up; members that take or return `Self` in other places, since the type is unknown; generic methods, which have no single compiled copy; and members that take `own self`, since the pointer doesn't own the value:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait
@@ -254,7 +254,7 @@ Cannot call 'take' through 'dyn[Shape]'
 
 Members of a generic trait are called through `dyn[Write[i32]]` like any others:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -299,7 +299,7 @@ main: fun
 
 A `dyn[Shape]` has no fixed size, since the value can be of any type. So it can't be stored, passed, returned, copied or put in an array on its own, only through a pointer. `*p` on a `ptr[dyn[Shape]]` is still useful for calls and for the type tests below, but not as a value. A pointer to a trait object can't be used in an `ext` signature either, since C has no such type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait
@@ -340,7 +340,7 @@ Cannot use 'dyn[Shape]' by value
 
 `sizeOf(*p)` and `alignOf(*p)` do work. They give the size and alignment of the value the pointer points to, read from the table when the program runs. Since that size isn't known before then, the pointer can't be indexed and has no arithmetic:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -385,7 +385,7 @@ main: fun
 
 A generic function with a bound, like `measure[T: Shape]`, can pass a pointer to its `T` on as a trait object. The other way doesn't work: a `dyn[Shape]` can't be its `T`, since that would make `T` a type without a size:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait
@@ -416,7 +416,7 @@ Two pointers to trait objects compare by the address of the value, like other po
 
 When a trait requires another, as `Shape: trait req Named` does, a `dyn[Shape]` reaches `Named`'s members too, and a pointer to one converts to a pointer to a `dyn[Named]`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -464,7 +464,7 @@ hello, circle
 
 The conversion only goes that way. A `dyn[Named]` might hold a type that isn't a `Shape`, so it doesn't convert to a `dyn[Shape]`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Named: trait
@@ -498,7 +498,7 @@ To find out what type a trait object holds, test for the type itself, as the nex
 
 `is` and `match` on `*shape` test which type a trait object holds. The test can look at fields as well, as `Circle(radius: > 10.0)` does, and can bind the value as that type. `Circle c` binds a read-only pointer to it, and `Circle @c` a pointer that can write when the trait object was reached through a `ptr`. A `match` on a trait object needs an `else` arm, since any number of types can implement the trait:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -583,7 +583,7 @@ A tested type can be a generic instantiation, as in `*shape is Box[Circle]`, or 
 
 A type that doesn't implement the trait can never match, and a trait object can't be tested for another trait object type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait
@@ -627,7 +627,7 @@ Cannot test for 'dyn[Shape]'
 
 A pointer to a trait object doesn't own the value. To own one, a record puts the value in memory of its own and destroys it when it's done. `drop *p` runs the destructor of the value a `ptr[dyn[Shape]]` points to, found through its table, and a `ptr[dyn[Shape]]` converts to a plain `ptr`, so it can be freed. `Boxed` below works for any trait: `K: trait` makes `K` a trait parameter, and `of[T: K]` takes any value whose type implements it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -715,7 +715,7 @@ Each `Boxed[Shape]` has the same size whatever it holds, so values of different 
 
 A type parameter declared `K: trait` takes a trait instead of a type. Inside the declaration, `dyn[K]` is a trait object of that trait, and `T: K` bounds another type parameter by it. A trait parameter can't be combined with other constraints, and its argument must be a trait:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -773,7 +773,7 @@ main: fun
 1 0
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Shape: trait

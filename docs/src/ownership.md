@@ -1,12 +1,12 @@
 # Ownership and destructors
 
-Cella has no garbage collector, and it doesn't make you free everything by hand either. Every value has exactly one owner, and when the owner goes away, so does the value. A type can declare a destructor, code that runs when one of its values goes away, so a record that holds memory or a handle can release it at the right moment without any call in the code that uses it. This chapter explains who owns a value, when destructors run, and how a value moves from one owner to another.
+Celvi has no garbage collector, and it doesn't make you free everything by hand either. Every value has exactly one owner, and when the owner goes away, so does the value. A type can declare a destructor, code that runs when one of its values goes away, so a record that holds memory or a handle can release it at the right moment without any call in the code that uses it. This chapter explains who owns a value, when destructors run, and how a value moves from one owner to another.
 
 ## One owner per value
 
 A local variable owns the value stored in it. When the variable's scope ends, the value is destroyed. For a number that means nothing happens, but a record can say what destroying it does with a destructor, written `drop: op` in its body:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -53,7 +53,7 @@ A destructor is a member named `drop`, declared as `drop: op` with a body. It ta
 
 The usual job of a destructor is to give back something the value holds. This `Buffer` gets memory from C's `malloc` in its constructor and returns it with `free`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ext
@@ -97,7 +97,7 @@ freeing 16 bytes
 
 A destructor can't take parameters:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 File: own rec
@@ -120,7 +120,7 @@ Destructors cannot take parameters
 
 It can't replace `self` or move it away, since the value is being destroyed and has nowhere to go:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: own rec
@@ -142,7 +142,7 @@ main: fun
 Cannot reassign 'self' in destructors
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Counter: own rec
@@ -176,7 +176,7 @@ Only records declare destructors, and only in the record's own body: enums, unio
 
 The values a scope owns are destroyed when it ends, in the reverse of the order they were declared. The last one created is the first one destroyed.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -212,7 +212,7 @@ close 1
 
 A scope can end in other ways than reaching its closing brace. `ret`, `break` and `cont` destroy every value owned by the scopes they leave, at the point where they jump:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -262,7 +262,7 @@ Each pass through the loop body is a scope of its own, so `File(0)` is closed at
 
 A value that contains other values destroys them along with itself. A record runs its own destructor first, while its fields are still intact, and then destroys its fields in the reverse of their declared order. An array destroys its elements from the last to the first, and an enum destroys the payload of the case it holds:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -320,7 +320,7 @@ A record doesn't need a destructor of its own for this. A record without `drop: 
 
 A module variable is owned by the program. Module variables are destroyed after `main` returns, in the reverse of the order they were declared:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -368,7 +368,7 @@ Everything else moves: the records and enums declared `own rec` and `own enum`, 
 
 A record of plain data copies, so changing the copy leaves the original alone:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -395,13 +395,13 @@ main: fun
 1 5
 ```
 
-A value with a destructor can't be copied, since two copies would both run the destructor and, for the `Buffer` above, free the same memory twice. Cella moves it instead.
+A value with a destructor can't be copied, since two copies would both run the destructor and, for the `Buffer` above, free the same memory twice. Celvi moves it instead.
 
 ### Owning types
 
 A type whose values must move says so in its declaration. A record with a destructor is declared `own rec`, like `File`, and so is a record or enum that holds an owning value, since destroying it destroys that value too. Leaving out `own` is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 Handle: rec
@@ -443,7 +443,7 @@ A generic record whose fields have its type parameters' types needs no `own`; ea
 
 A value that can't be copied moves wherever it's taken by value: into a parameter, into a constructor or an enum payload, into an element of an array literal, into the left side of an assignment, or into a new variable. Nothing extra is written at the move:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -486,7 +486,7 @@ close 2
 
 Constructors, assignments and declarations move the same way:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -541,7 +541,7 @@ A value moves by its name only out of a place the function owns: a local variabl
 
 After a move, the old place holds nothing, and using it is an error. The message points to the move:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -571,7 +571,7 @@ Cannot use moved values
 
 A moved variable declared with `var` can be given a new value, and is usable again from there on:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -616,7 +616,7 @@ A type that copies is copied in all these places, and the source stays usable.
 
 A module variable can't be moved out of, since the program owns it until it exits:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -648,7 +648,7 @@ Cannot move module variables
 
 `ret` moves the value it returns to the caller. A function can create a value and hand it out:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -690,7 +690,7 @@ The file isn't closed when `open` returns, because `open` no longer owns it. Wri
 
 Returning a field moves just that field. The rest of the value is destroyed when the function ends:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -736,7 +736,7 @@ close 1
 
 A value that isn't stored in a variable is a temporary: a record built inline, or the result of a call, as in `open(1).id`. A temporary is destroyed at the end of the statement that made it, after everything else in the statement has run. Several temporaries in one statement are destroyed in the reverse of the order they were made:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -778,7 +778,7 @@ A temporary passed to a parameter that takes it by value isn't destroyed at the 
 
 A temporary in the condition of an `if`, `while` or `do ... while` is destroyed after the condition is checked, before the body runs. When an `is` pattern in the condition binds part of the temporary, it lives until the end of the body instead, so the binding stays valid:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -830,7 +830,7 @@ A temporary whose address is taken with `@` lives longer. `describe(@File(1))` s
 
 Assigning to a place that already holds a value destroys the old value. The right side is computed first, then the old value is destroyed, then the new one is stored, so the right side can still read the old value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -881,7 +881,7 @@ The same holds for fields, array elements and places reached through a pointer, 
 
 `drop` destroys a value only through a pointer, as in `drop *p` (see [Raw memory](raw-memory.md#values-with-destructors)). Variables are always destroyed by the compiler when their owner lets go of them, so `drop` on a variable is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -910,7 +910,7 @@ To destroy a variable's value before the end of its scope, put the variable in a
 
 A value can be moved on one path through a function and kept on another. The program then checks at run time whether to destroy it: if the move happened, the new owner destroys it, and if not, the scope's end does.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -959,7 +959,7 @@ close 1
 
 After the `if`, `file` might be moved, so the code after it can't use it. The error lists every move that might have happened:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -995,7 +995,7 @@ Cannot use moved values
 
 In a loop, a move in one iteration leaves the value moved for the next one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -1025,7 +1025,7 @@ Cannot use moved values
 
 The message adds "Moved here in an earlier iteration". Giving the variable a new value before the next iteration fixes it:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1074,7 +1074,7 @@ close 3
 
 A field can be moved out of a record on its own. The record is then partly moved: its other fields are still there and are destroyed as usual, but the record as a whole can't be used until the field is filled again:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1123,7 +1123,7 @@ close 11
 
 `show` takes a pointer, so the pair stays in `main`. Using the whole record while a field is missing is an error, and taking its address counts as using it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -1159,7 +1159,7 @@ Cannot use partly moved values
 
 A field can't be moved out of a record that has its own destructor, because the destructor would then run on a record with a hole in it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -1202,7 +1202,7 @@ Array elements can be moved out the same way when the index is a constant. Movin
 
 The one place where fields can be moved out of a record with a destructor is that destructor. The destructor can hand a field to another owner, and the fields it moves are skipped when the record's fields are destroyed afterwards:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1264,7 +1264,7 @@ The destructor may also put a new value into a field it moved; that value is the
 
 A variable must hold a value before it's read. The compiler follows every path through the function, and reading a variable that might not have been given a value is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -1296,7 +1296,7 @@ Cannot use uninitialized values
 
 A `val` declared without a value can be given one later, once on each path:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -1338,7 +1338,7 @@ close 2
 
 A record can also be filled one field at a time. It counts as a whole value once every field is set; before that, the fields that are set can be used on their own, and the record as a whole can't:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ File: own rec
@@ -1374,7 +1374,7 @@ Cannot use partly initialized values
 
 The destructors follow the same tracking. Only what was given a value is destroyed, so a record left half filled when its scope ends destroys just the fields that were set:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

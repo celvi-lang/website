@@ -7,7 +7,7 @@ A project file, the `.celp` file in a project's folder, is written in TOML. This
 | Setting | Values | Default | In `[When]` tables |
 | --- | --- | --- | --- |
 | `OutputType` | `"Executable"`, `"WindowedExecutable"`, `"SharedLibrary"`, `"StaticLibrary"` | required | no |
-| `CellaVersion` | a version such as `"0.1.0"` | none | no |
+| `CelviVersion` | a version such as `"0.1.0"` | none | no |
 | `StandardLibrary` | `"Full"`, `"Core"`, `"None"` | `"Full"` | no |
 | `SystemLinkPreference` | `"Dynamic"`, `"Static"` | `"Dynamic"` | yes |
 | `AssemblyName` | a file name | the project file's name | yes |
@@ -38,11 +38,11 @@ What the project builds. It's the one setting every project file needs; without 
 
 `name` is the [AssemblyName](#assemblyname). Executables need a `main` function, as [Functions](functions.md#the-main-function) explains.
 
-## CellaVersion
+## CelviVersion
 
-The version of Cella the project is written for. `cella new` writes the version that created the project. When you run `cella`, the launcher reads this setting and runs that version of the compiler, which must be installed; without it, the launcher runs the newest version installed. [Projects and building](projects.md#the-launcher) covers the launcher.
+The version of Celvi the project is written for. `celvi new` writes the version that created the project. When you run `celvi`, the launcher reads this setting and runs that version of the compiler, which must be installed; without it, the launcher runs the newest version installed. [Projects and building](projects.md#the-launcher) covers the launcher.
 
-The compiler compares the setting with its own version. A project pinned to a newer version is an error ("Pinned to Cella 99.0.0, newer than this compiler"), and one pinned to an older version gets a warning. The value must be a full version with three numbers, such as `"0.1.0"` or `"0.2.0-dev"`.
+The compiler compares the setting with its own version. A project pinned to a newer version is an error ("Pinned to Celvi 99.0.0, newer than this compiler"), and one pinned to an older version gets a warning. The value must be a full version with three numbers, such as `"0.1.0"` or `"0.2.0-dev"`.
 
 ## StandardLibrary
 
@@ -97,7 +97,7 @@ OutputType = "Executable"
 verbose = true
 ```
 
-```cella group=flags
+```celvi group=flags
 ~ mod example
 ~
 ~ ext
@@ -121,7 +121,7 @@ starting
 done
 ```
 
-A flag's name must be an identifier, and it can't be the name of a built-in flag. `cella build --flag verbose=false` changes a flag's value for one build, as [Projects and building](projects.md#flags) shows. [Conditional compilation](conditional-compilation.md#project-flags) covers `when`.
+A flag's name must be an identifier, and it can't be the name of a built-in flag. `celvi build --flag verbose=false` changes a flag's value for one build, as [Projects and building](projects.md#flags) shows. [Conditional compilation](conditional-compilation.md#project-flags) covers `when`.
 
 The built-in flags are always defined:
 
@@ -146,7 +146,7 @@ UnusedLocal = "Error"
 NeverChanged = "Off"
 ```
 
-```cella error group=lints
+```celvi error group=lints
 ~ mod example
 ~
 main: fun -> i32
@@ -192,7 +192,7 @@ Constants = "{SCREAMING_CASE}"
 Types = "{PascalCase}|C{PascalCase}"
 ```
 
-```cella group=naming
+```celvi group=naming
 ~ mod example
 ~
 ~ ext
@@ -260,13 +260,13 @@ Alias = 'geo'
 OutputType = "StaticLibrary"
 ```
 
-```cella group=alias file=geometry/shapes.ce
+```celvi group=alias file=geometry/shapes.ce
 mod shapes
 
 area: pub fun(width: f64, height: f64) -> f64 => width * height
 ```
 
-```cella group=alias
+```celvi group=alias
 ~ mod example
 ~
 ~ ext
@@ -303,7 +303,7 @@ OverflowChecks = false
 BoundsChecks = false
 ```
 
-```cella group=when
+```celvi group=when
 ~ mod example
 ~
 ~ ext

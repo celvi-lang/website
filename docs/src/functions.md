@@ -4,9 +4,9 @@ A function is a named piece of code that takes parameters and may return a resul
 
 ## Declaring a function
 
-A function is declared like everything else in Cella: a name, a colon, then what the name is. `fun` makes it a function. The parameters follow in parentheses, then `->` and the result type, then the body in braces:
+A function is declared like everything else in Celvi: a name, a colon, then what the name is. `fun` makes it a function. The parameters follow in parentheses, then `->` and the result type, then the body in braces:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -33,7 +33,7 @@ A call names the function and passes its arguments in parentheses, separated by 
 
 A function that takes no parameters leaves out the parentheses, as `main` does above. Empty parentheses, as in `answer: fun() -> i32`, are accepted too, and `--hints` reports them as redundant. A call always has parentheses, even when it passes nothing:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -62,7 +62,7 @@ A function's name without them is a function value, covered in [Function values 
 
 Each parameter has a name and a type, written `name: type`. Parameter names in one function must be different, and `_` names a parameter the body doesn't use:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -87,7 +87,7 @@ main: fun
 
 A parameter like these gets its own copy of the argument. The function can change it, and the caller's value stays as it was. Using one name for two parameters is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 same: fun(a: i32, a: i32) -> i32
@@ -111,7 +111,7 @@ A parameter holds its argument by value: a copy, or the argument itself, moved i
 
 The type after `->` is the function's result. Every path through the body must end in a `ret` with a value of that type, or in something that never finishes, such as an endless `loop`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 sign: fun(n: i32) -> i32
@@ -139,7 +139,7 @@ Not all paths return a value
 
 A function without `->` returns nothing. Its body runs to its end, or to a `ret` with no value:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -172,7 +172,7 @@ nothing
 
 Such a function can't return a value, and a call to it can't be used as one:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -205,7 +205,7 @@ Code right after a `ret`, which can never run, gets the warning "Unreachable cod
 
 When a function's body is a single expression, `=>` replaces the braces and the `ret`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -236,7 +236,7 @@ In a function with a result, the expression is the result. In a function without
 
 The expression can be a `match`, with its arms on the lines below. [Pattern matching](pattern-matching.md) covers `match`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -265,7 +265,7 @@ zero small large
 
 A parameter can have a default value, written `= value` after its type. A call may leave out trailing parameters that have defaults:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -299,7 +299,7 @@ Arguments fill parameters from the left, so a call can't skip a parameter and pa
 - A default must be a constant: a literal, a named `const`, an enum case, `null` or a function's name. It can't call a function.
 - Every parameter after one with a default needs a default too.
 
-```cella error
+```celvi error
 ~ mod example
 ~
 limit: fun -> i32 => 10
@@ -320,7 +320,7 @@ The default value of 'high' must be a constant
 
 Defaults belong to the declaration, not to the function's type. A call through a function value passes every argument:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -345,7 +345,7 @@ main: fun
 
 Several functions can share a name if their parameters differ in number or in type. A call picks the one its arguments fit:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -384,7 +384,7 @@ An argument that matches a parameter's type exactly is the best fit. Otherwise t
 
 When no overload is a better fit than the others, the call is ambiguous, and the error lists the candidates:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 pick: fun(a: i32, b: i64) -> i32 => 1
@@ -403,7 +403,7 @@ Call to 'pick' is ambiguous
 
 A call that fits no overload says so:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 scale: fun(n: i32) -> i32 => n * 2
@@ -423,7 +423,7 @@ No overload of 'scale' accepts these arguments
 
 Overloads must be told apart by the arguments of a call. Parameter names and result types don't count. Pointer types do: `x: i32`, `x: ptr[i32]` and `x: imm[i32]` are three different parameters. Two overloads also conflict when defaults let one call reach both. Each of these is an error on every declaration involved:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -460,7 +460,7 @@ log: fun => printf("log\n")
 
 A function can call itself, and functions can call each other. The order of declarations in a file doesn't matter: a function can call one declared below it, and `main` can come first or last.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -510,13 +510,13 @@ A function that calls itself on every path, such as `count: fun(n: i32) -> i32 =
 
 Every function belongs to the module named by its file's `mod` line. A function in another module is called through that module's name:
 
-```cella group=geometry file=geometry.ce
+```celvi group=geometry file=geometry.ce
 mod geometry
 
 area: fun(width: i32, height: i32) -> i32 => width * height
 ```
 
-```cella group=geometry
+```celvi group=geometry
 ~ mod example
 ~
 ~ ext
@@ -540,7 +540,7 @@ Without the module name, `area` isn't found from `example`, unless the file impo
 
 A function whose result type is `never` doesn't return to its caller: it ends the program, or loops forever. C's `exit` is one, declared that way in an `ext` block:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -584,7 +584,7 @@ error: division by zero
 
 A `never` function can't `ret` at all, and no path may reach the end of its body. `never` is only a result type; parameters, variables and fields can't have it:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ext
@@ -627,7 +627,7 @@ Cannot return from 'stop'
 
 Arguments run from left to right, before the call. Operands of an operator run left to right too, whatever the operator's precedence:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -668,7 +668,7 @@ A program starts in the function named `main`. A project that builds a program n
 - With `-> i32`, the value `main` returns is the program's exit code.
 - With `-> never`, `main` never returns, and the program ends some other way, such as a call to C's `exit`.
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -701,7 +701,7 @@ This program exits with code 1.
 
 To read its command-line arguments, `main` takes a pointer to the first one and their count:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -733,7 +733,7 @@ Each argument is a `str`, UTF-8 text. The first one, at index 0, is the path of 
 
 `main` can instead take one parameter of any type that can be built from that pointer and count, that is, one with a constructor taking a `ptr[str]` and a `usize`. A record with those two fields works, through its field-by-field constructor:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -768,7 +768,7 @@ If the type has a destructor, it runs when `main` ends. [Records](records.md) co
 
 `main` must have one of the shapes above, with no defaults and no type parameters:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun(count: i32) -> i32
@@ -781,7 +781,7 @@ main: fun(count: i32) -> i32
 'main' must take no parameters, 'ptr[str]' and 'usize', or one parameter that meets 'new(ptr[str], usize)'
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun -> i64
@@ -794,7 +794,7 @@ main: fun -> i64
 'main' must return 'i32', 'never' or nothing
 ```
 
-```cella error
+```celvi error
 ~ mod example
 ~
 main: fun -> i32 => 0
@@ -811,9 +811,9 @@ A program with no `main` at all fails with "The program has no 'main' function".
 
 ## Starting somewhere else with `--entry`
 
-`cella build` and `cella run` take `--entry` with a function's full name, module first. The program then starts in that function instead of `main`:
+`celvi build` and `celvi run` take `--entry` with a function's full name, module first. The program then starts in that function instead of `main`:
 
-```cella norun
+```celvi norun
 ~ mod tools
 ~
 ~ ext
@@ -834,8 +834,8 @@ main: fun
 ```
 
 ```sh
-cella run
-cella run --entry tools.selfTest
+celvi run
+celvi run --entry tools.selfTest
 ```
 
 The first command prints `main` and exits with 0. The second prints `self test` and exits with 2.

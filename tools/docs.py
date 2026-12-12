@@ -45,19 +45,19 @@ class BuildError(Exception):
 def compiler_paths(repo, version):
     if repo:
         base = pathlib.Path(repo) / "src" / "csharp"
-        compiler = base / "Cella.Compiler" / "bin" / "Debug" / "net10.0" / "win-x64" / "cella.exe"
-        server = base / "Cella.LanguageServer" / "bin" / "Debug" / "net10.0" / "win-x64" / "cella-lsp.exe"
+        compiler = base / "Celvi.Compiler" / "bin" / "Debug" / "net10.0" / "win-x64" / "celvi.exe"
+        server = base / "Celvi.LanguageServer" / "bin" / "Debug" / "net10.0" / "win-x64" / "celvi-lsp.exe"
         label = (pathlib.Path(repo) / "version.txt").read_text().strip()
     else:
-        home = pathlib.Path(os.environ.get("CELLA_HOME") or ("C:\\cella" if os.name == "nt" else "~/.cella"))
+        home = pathlib.Path(os.environ.get("CELVI_HOME") or ("C:\\celvi" if os.name == "nt" else "~/.celvi"))
         home = home.expanduser()
-        versions = [path for path in home.iterdir() if (path / "cella.exe").exists()] if home.exists() else []
+        versions = [path for path in home.iterdir() if (path / "celvi.exe").exists()] if home.exists() else []
         if version:
             versions = [path for path in versions if path.name == version]
         if not versions:
-            raise BuildError(f"No installed Cella version in {home}; install one or pass --cella <repo>")
-        installed = max(versions, key=lambda path: (path / "cella.exe").stat().st_mtime)
-        compiler, server, label = installed / "cella.exe", installed / "cella-lsp.exe", installed.name
+            raise BuildError(f"No installed Celvi version in {home}; install one or pass --celvi <repo>")
+        installed = max(versions, key=lambda path: (path / "celvi.exe").stat().st_mtime)
+        compiler, server, label = installed / "celvi.exe", installed / "celvi-lsp.exe", installed.name
     for path in (compiler, server):
         if not path.exists():
             raise BuildError(f"Missing {path}")
@@ -67,7 +67,7 @@ def compiler_paths(repo, version):
 def tool_stamp(compiler, server):
     digest = hashlib.sha256()
     for directory in (compiler.parent, server.parent):
-        for name in ("Cella.Core.dll", "cella.dll", "cella-lsp.dll"):
+        for name in ("Celvi.Core.dll", "celvi.dll", "celvi-lsp.dll"):
             path = directory / name
             if path.exists():
                 digest.update(name.encode())
@@ -314,7 +314,7 @@ def collect_tokens(examples, server_path):
                 for name in example.order:
                     path = pathlib.Path(example.result["directory"]) / name
                     server.notify("textDocument/didOpen", {"textDocument": {
-                        "uri": path.as_uri(), "languageId": "cella", "version": 1,
+                        "uri": path.as_uri(), "languageId": "celvi", "version": 1,
                         "text": example.files[name]}})
             for example in batch:
                 tokens = {}
@@ -737,7 +737,7 @@ def prepare_examples(page, blocks):
         if block[0] != "code":
             continue
         _, language, attributes, body, start = block
-        if language == "cella":
+        if language == "celvi":
             key = attributes.get("group")
             if key is None:
                 counter += 1
@@ -828,14 +828,14 @@ def render_page(page, blocks, groups, copy_counter):
                 section["text"].append(" ".join(plain(row) for row in block[1][2:]))
         elif kind == "code":
             _, language, attributes, body, start = block
-            if language == "cella":
+            if language == "celvi":
                 key = attributes.get("group")
                 if key is None:
                     counter += 1
                     key = f"#{counter}"
                 example = groups[key]
                 copy_counter[0] += 1
-                out.append(render_cella(example, attributes.get("file", "main.ce"), body, attributes,
+                out.append(render_celvi(example, attributes.get("file", "main.ce"), body, attributes,
                                         copy_counter[0]))
             elif language == "celp":
                 copy_counter[0] += 1
@@ -865,7 +865,7 @@ def render_block(lines, language, title, raw, number, annotations=None):
     return f'<div class="code {language}">{header}{copy}<pre><code>{"".join(rows)}</code></pre></div>'
 
 
-def render_cella(example, name, body, attributes, number):
+def render_celvi(example, name, body, attributes, number):
     compiled, shown = strip_hidden(body)
     full = example.files[name]
     tokens = (example.result or {}).get("tokens", {}).get(name, [])
@@ -893,7 +893,7 @@ def render_cella(example, name, body, attributes, number):
                 f'width:{max(1, diagnostic["length"])}ch"></span><span class="diagnostic-text" '
                 f'style="margin-left:{indent}ch">{html.escape(diagnostic["message"])}{notes}</span></span>')
     title = attributes.get("file") if attributes.get("file") else None
-    language = "cella error" if example.expects_error else "cella"
+    language = "celvi error" if example.expects_error else "celvi"
     return render_block(lines, language, title, compiled, number, annotations)
 
 
@@ -949,7 +949,7 @@ def write_pages(parts, selected, version, full):
         toc = "".join(f'<li class="level-{level}"><a href="#{anchor}">{html.escape(text)}</a></li>'
                       for level, text, anchor in page.headings)
         toc = f'<div class="toc-title">On this page</div><ul>{toc}</ul>' if toc else ""
-        title = "Cella Documentation" if page.slug == "index" else f"{page.title} - Cella Documentation"
+        title = "Celvi Documentation" if page.slug == "index" else f"{page.title} - Celvi Documentation"
         content = (template.replace("{{title}}", html.escape(title))
                    .replace("{{version}}", version)
                    .replace("{{sidebar}}", sidebar(parts, page))
@@ -967,15 +967,15 @@ def write_pages(parts, selected, version, full):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Builds the Cella documentation")
-    parser.add_argument("--cella", default=os.environ.get("CELLA_REPO"),
-                        help="use the Debug build of this Cella checkout instead of an installed version")
+    parser = argparse.ArgumentParser(description="Builds the Celvi documentation")
+    parser.add_argument("--celvi", default=os.environ.get("CELVI_REPO"),
+                        help="use the Debug build of this Celvi checkout instead of an installed version")
     parser.add_argument("--version", help="the installed version to use, the newest when not given")
     parser.add_argument("--only", action="append", default=[], help="check only these chapter files")
     parser.add_argument("--jobs", type=int, default=8)
     arguments = parser.parse_args()
 
-    compiler, server, version = compiler_paths(arguments.cella, arguments.version)
+    compiler, server, version = compiler_paths(arguments.celvi, arguments.version)
     stamp = tool_stamp(compiler, server)
     CACHE.mkdir(parents=True, exist_ok=True)
     parts = read_summary()

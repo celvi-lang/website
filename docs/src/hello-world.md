@@ -1,34 +1,34 @@
 # Hello, World
 
-## Installing Cella
+## Installing Celvi
 
-Cella installs a small launcher named `cella`, which manages compiler versions and runs the right one for each project. On Windows, run this in PowerShell:
+Celvi installs a small launcher named `celvi`, which manages compiler versions and runs the right one for each project. On Windows, run this in PowerShell:
 
 ```powershell
-irm https://anixias.github.io/Cella/install.ps1 | iex
+irm https://get.celvi-lang.org/install.ps1 | iex
 ```
 
 On Linux:
 
 ```sh
-curl -fsSL https://anixias.github.io/Cella/install.sh | sh
+curl -fsSL https://get.celvi-lang.org/install.sh | sh
 ```
 
-The installer puts everything in `C:\cella` or `~/.cella`, or in `CELLA_HOME` if it's set, and adds `cella` to your path.
+The installer puts everything in `C:\celvi` or `~/.celvi`, or in `CELVI_HOME` if it's set, and adds `celvi` to your path.
 
 Windows programs link with Visual Studio's C++ build tools and the Windows SDK when they're installed, and with MinGW-w64 otherwise. Linux programs need glibc 2.34 or later.
 
 ## A first program
 
-`cella new` creates a project:
+`celvi new` creates a project:
 
 ```sh
-cella new hello
+celvi new hello
 ```
 
 This makes a `hello` folder with two files. `hello.celp` describes the project, and `main.ce` holds the program:
 
-```cella file=main.ce
+```celvi file=main.ce
 mod hello
 
 ext
@@ -47,18 +47,18 @@ main: fun -> i32
 Hello, World!
 ```
 
-`cella run` builds the program and runs it:
+`celvi run` builds the program and runs it:
 
 ```sh
 cd hello
-cella run
+celvi run
 ```
 
 ## What the program says
 
 `mod hello` names the module this file belongs to. Every source file starts with a `mod` line, and any number of files can belong to one module.
 
-The `ext` block declares `puts`, a function from the C library. Cella has no built-in way to print; programs call C functions, or a library that wraps them. `cstr` is a pointer to a zero-terminated string, which is what C expects, and a string literal converts to one.
+The `ext` block declares `puts`, a function from the C library. Celvi has no built-in way to print; programs call C functions, or a library that wraps them. `cstr` is a pointer to a zero-terminated string, which is what C expects, and a string literal converts to one.
 
 `main: fun -> i32` declares the function the program starts in. Every declaration has this shape: a name, a colon, then what the name is. `fun` makes it a function, and `-> i32` says it returns a 32-bit integer, which becomes the program's exit code.
 
@@ -66,7 +66,7 @@ The body is a block of statements, one per line. Calls look as they do in C, and
 
 `main` doesn't have to return anything. Without a return type, the program exits with code 0:
 
-```cella
+```celvi
 mod hello
 
 ext
@@ -88,7 +88,7 @@ Hello again!
 
 `printf` comes from C too. Its declaration ends in `...`, so it takes any number of extra arguments after the format string, and they follow C's rules for variadic calls ([Variadic functions](variadics.md) covers them). `val` declares a named value, covered in [Variables and constants](variables.md):
 
-```cella
+```celvi
 mod hello
 
 ext

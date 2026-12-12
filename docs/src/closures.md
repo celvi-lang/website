@@ -1,6 +1,6 @@
 # Function values and closures
 
-Functions are values in Cella: they can be stored in variables and fields, passed to other functions and returned from them. A *lambda* writes a function in the middle of an expression, and a lambda that uses the variables around it is a *closure*.
+Functions are values in Celvi: they can be stored in variables and fields, passed to other functions and returned from them. A *lambda* writes a function in the middle of an expression, and a lambda that uses the variables around it is a *closure*.
 
 ## Function types
 
@@ -19,7 +19,7 @@ The parameters can be pointers, as in any function: `fun[ptr[i32], i32]` takes a
 
 A function's name, without a call, is a value of its function type:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -63,7 +63,7 @@ main: fun
 
 `var f = double` gives `f` the type `fun[i32 -> i32]`. Calling a function value looks like calling a function. Function values go anywhere other values do, such as arrays, record fields and module variables:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -98,7 +98,7 @@ negate -4 -5
 
 A function value always holds a function, so it can't be `null`. Function values also can't be compared, can't be passed to C's variadic functions, and a declared function can't be assigned to:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ ext
@@ -128,7 +128,7 @@ Cannot reassign functions
 
 The name of an overloaded function stands for the overload whose type is expected. A local without a type waits for its uses to decide (see [Variables and constants](variables.md)):
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -155,7 +155,7 @@ main: fun
 
 When nothing settles it, or no overload has the expected type, the name is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 half: fun(x: i32) -> i32 => x / 2
@@ -177,7 +177,7 @@ No overload of 'half' matches 'fun[i32 -> i64]'
 
 A function that takes pointers is called through a function value with `@`, as it is directly:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -213,9 +213,9 @@ The parameter types are part of the type and must match exactly: `damage` is a `
 
 ## `ext fun` types
 
-`ext fun[A -> R]` is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like `qsort`'s comparison. A function declared with `ext fun`, a function from an `ext` block and any Cella function named directly all give `ext fun` values:
+`ext fun[A -> R]` is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like `qsort`'s comparison. A function declared with `ext fun`, a function from an `ext` block and any Celvi function named directly all give `ext fun` values:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -247,7 +247,7 @@ main: fun
 
 An `ext fun` value converts to the matching `fun` type, as `applyFun(abs, -7)` shows. The other way, a `fun` value can't become an `ext fun`, since C would call it the wrong way:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 double: fun(x: i32) -> i32 => x * 2
@@ -269,7 +269,7 @@ Cannot convert type 'fun[i32 -> i32]' to 'ext fun[i32 -> i32]'
 
 A lambda is a function without a name, written where it's used: `fun`, the parameters, and then `=>` and an expression or a block:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -305,7 +305,7 @@ A lambda with no parameters leaves out the parentheses: `fun => 42`, `fun { ... 
 
 A lambda passed where a function type is expected, or stored in a variable of a function type, takes its parameter types and its result type from that type. They can also be written out, as long as they match:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -341,7 +341,7 @@ In the first call, `value` is a `ptr[i32]` because `bump` is a `fun[ptr[i32]]`, 
 
 A lambda that doesn't fit the expected type is an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 apply: fun(f: fun[i32 -> i32], x: i32) -> i32 => f(x)
@@ -366,7 +366,7 @@ A lambda whose written parameter types don't match keeps its own type, and witho
 
 A lambda stored in a local without a type has nothing to learn its types from, other than the local's later uses. Its parameters take their types from those uses or from the lambda itself, and without `-> R` it returns nothing:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -393,7 +393,7 @@ hi there
 
 `triple` gets its type from `apply`, the one place it's used. When nothing gives a parameter its type, or a lambda without `-> R` has a value as its body, that's an error:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 loose: fun
@@ -420,7 +420,7 @@ Cannot use values as statements
 
 In a call to a generic function, the other arguments settle the type parameters first, and a lambda with an expression body supplies the rest from what it returns:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -445,7 +445,7 @@ main: fun
 
 A block body's result isn't used for inference, so it needs `-> R`:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 transform[T: copy, U]: fun(value: T, f: fun[T -> U]) -> U => f(value)
@@ -464,7 +464,7 @@ Cannot infer the return type
 
 A lambda can use the local variables and parameters of the function around it. It *captures* them, which makes it a closure:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -491,7 +491,7 @@ A closure captures by value: it holds its own copy of each variable, taken when 
 
 The captured copies belong to the closure, and they last from one call to the next. A captured `var` or parameter can be changed inside, so a closure can keep count:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -520,7 +520,7 @@ main: fun
 
 Inside the lambda, `count` is the closure's own copy, and `main`'s `count` is still 0. Since that's easy to get wrong, the compiler rejects it when the function goes on to use its own variable afterwards. A captured `val` can't be changed at all:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ run[F: fun[]]: fun(f: F) => f()
@@ -544,7 +544,7 @@ Cannot reassign values
 
 To let a closure change a variable of the function around it, capture a pointer to the variable. The copy of the pointer still points to the same place:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -577,7 +577,7 @@ The closure is then only good as long as `total` is, like any [pointer](pointers
 
 A variable whose type can't be copied moves into the closure. The function can't use it afterwards, and it's destroyed with the closure:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -615,7 +615,7 @@ free texture 7
 
 A closure can be copied when everything it captured can, and the copy has captured values of its own. Otherwise it moves, as `show` moves into `moved` here. The closure may be called again, so a lambda can't move a captured value out:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 ~ run[F: fun[]]: fun(f: F) => f()
@@ -654,7 +654,7 @@ To read such a value without giving it up, capture a pointer to it, as with `tot
 
 Each pass of a loop has its own variables, and a closure made in one copies them, so closures from different passes don't affect each other:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -685,7 +685,7 @@ main: fun
 
 A lambda that captures nothing is plain code, and fits any `fun[...]` with its signature. A closure also holds data, and every closure has a type of its own, with the size its captures need. So a closure doesn't fit a `fun[...]`, and two closures never have the same type:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 call: fun(f: fun[-> i32]) -> i32 => f()
@@ -716,7 +716,7 @@ There are three ways to take a callback. Which one fits depends on what it must 
 
 `[F: fun[i32 -> i32]]` accepts any value that can be called that way: a function, an `ext fun`, or a closure. The generic function is compiled for each one, so the call goes straight to the code. This is the usual way to take a callback. Generic code can also keep the value in a field:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -768,7 +768,7 @@ A function that passes its callback on to more than one other function needs it 
 
 A value that doesn't fit the function type is an error at the call:
 
-```cella error
+```celvi error
 ~ mod example
 ~
 twice[F: fun[i32 -> i32]]: fun(f: F, x: i32) -> i32 => f(f(x))
@@ -789,7 +789,7 @@ main: fun
 
 A function type also works as a trait, so `dyn[fun[i32]]` is a [trait object](trait-objects.md) for any function or closure with that signature. Pointers to it all have one type, whatever they point to, so closures of different types fit in one array, or in a variable that changes:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -822,7 +822,7 @@ A call through a pointer needs the `*`, as in `(*handler)(5)`. The pointers don'
 
 A call looks through a type's dereference operator (see [Operators](operators.md)). When `*v` gives a function, `v(...)` calls it, the same as `(*v)(...)`:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext
@@ -858,7 +858,7 @@ call 12
 
 This is how a box type that owns a closure on the heap is called like the closure itself. Since a closure's type has no name, a function can't return a closure on its own. It can return a box that owns one, and the box keeps the closure and everything it captured alive:
 
-```cella
+```celvi
 ~ mod example
 ~
 ~ ext

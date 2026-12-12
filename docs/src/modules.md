@@ -6,7 +6,7 @@ A module is a named group of declarations. Every source file belongs to one, and
 
 Every source file starts with a `mod` line that names its module. Only comments and blank lines may come before it:
 
-```cella error
+```celvi error
 ~ ext
 ~ {
 ~ 	printf: fun(format: cstr, ...) -> i32
@@ -33,7 +33,7 @@ The name of a file and the folder it sits in don't matter to the compiler. Only 
 
 All files with the same `mod` line form one module. Their declarations are visible to each other as if they were written in one file, so `main.ce` here calls `twice` from `helpers.ce` without anything extra:
 
-```cella group=sameModule file=main.ce
+```celvi group=sameModule file=main.ce
 ~ mod example
 ~
 ~ ext
@@ -47,7 +47,7 @@ main: fun
 }
 ```
 
-```cella group=sameModule file=helpers.ce
+```celvi group=sameModule file=helpers.ce
 mod example
 
 twice: fun(n: i32) -> i32 => n * 2
@@ -63,7 +63,7 @@ Declaration order doesn't matter within a file, and it doesn't matter across fil
 
 A declaration in another module is reached by writing the module's name, a `.`, and the declaration's name. This works for functions, types, constants, module variables and enum cases alike:
 
-```cella group=qualified file=main.ce
+```celvi group=qualified file=main.ce
 ~ mod example
 ~
 ~ ext
@@ -81,7 +81,7 @@ main: fun
 }
 ```
 
-```cella group=qualified file=geometry.ce
+```celvi group=qualified file=geometry.ce
 mod geometry
 
 sides: const i32 = 4
@@ -112,7 +112,7 @@ Inside `geometry`, its own declarations need no qualifier. A module can also nam
 
 Without a qualifier or an import, a name from another module isn't found:
 
-```cella error group=unqualified file=main.ce
+```celvi error group=unqualified file=main.ce
 ~ mod example
 ~
 main: fun
@@ -121,7 +121,7 @@ main: fun
 }
 ```
 
-```cella group=unqualified file=geometry.ce
+```celvi group=unqualified file=geometry.ce
 mod geometry
 
 area: fun(w: i32, h: i32) -> i32 => w * h
@@ -133,7 +133,7 @@ Symbol 'area' not found in this scope
 
 A module isn't a value, so its name can only be used in front of a `.`:
 
-```cella error group=moduleValue file=main.ce
+```celvi error group=moduleValue file=main.ce
 ~ mod example
 ~
 main: fun
@@ -142,7 +142,7 @@ main: fun
 }
 ```
 
-```cella group=moduleValue file=geometry.ce
+```celvi group=moduleValue file=geometry.ce
 mod geometry
 
 area: fun(w: i32, h: i32) -> i32 => w * h
@@ -156,7 +156,7 @@ Cannot use modules as values
 
 A module name can have several parts separated by dots, as in `mod game.physics`. The parts make a tree of names: `game.physics` is reached as `game.physics.fall`, whether or not a module named `game` exists. `game` and `game.physics` are separate modules, each with its own declarations:
 
-```cella group=nested file=main.ce
+```celvi group=nested file=main.ce
 ~ mod example
 ~
 ~ ext
@@ -170,13 +170,13 @@ main: fun
 }
 ```
 
-```cella group=nested file=game/game.ce
+```celvi group=nested file=game/game.ce
 mod game
 
 speed: fun -> i32 => physics.gravity * 2
 ```
 
-```cella group=nested file=game/physics.ce
+```celvi group=nested file=game/physics.ce
 mod game.physics
 
 gravity: const i32 = 10
@@ -192,7 +192,7 @@ Inside `game`, its nested module `game.physics` can be written `physics`.
 
 A module can't have a member with the same name as a nested module:
 
-```cella error group=moduleMember file=main.ce
+```celvi error group=moduleMember file=main.ce
 ~ mod example
 ~
 main: fun
@@ -200,13 +200,13 @@ main: fun
 }
 ```
 
-```cella group=moduleMember file=game.ce
+```celvi group=moduleMember file=game.ce
 mod game
 
 physics: fun -> i32 => 1
 ```
 
-```cella group=moduleMember file=physics.ce
+```celvi group=moduleMember file=physics.ce
 mod game.physics
 
 gravity: const i32 = 10
@@ -226,7 +226,7 @@ A `use` line after the `mod` line imports names from another module, so the file
 - `use geometry.*` imports everything in `geometry`.
 - `use game.physics` imports a nested module, so the file can write `physics.fall` instead of `game.physics.fall`.
 
-```cella group=imports file=main.ce
+```celvi group=imports file=main.ce
 ~ mod example
 ~
 use geometry.[area, Point]
@@ -246,7 +246,7 @@ main: fun
 }
 ```
 
-```cella group=imports file=geometry.ce
+```celvi group=imports file=geometry.ce
 mod geometry
 
 Point: rec
@@ -258,13 +258,13 @@ Point: rec
 area: fun(w: i32, h: i32) -> i32 => w * h
 ```
 
-```cella group=imports file=shapes.ce
+```celvi group=imports file=shapes.ce
 mod shapes
 
 perimeter: fun(side: i32) -> i32 => side * 4
 ```
 
-```cella group=imports file=game/physics.ce
+```celvi group=imports file=game/physics.ce
 mod game.physics
 
 fall: fun(time: i32) -> i32 => 5 * time * time
@@ -279,7 +279,7 @@ An import applies to the file it's written in, not to the rest of the module. Im
 
 Imports come right after the `mod` line, before any declaration:
 
-```cella error group=lateImport file=main.ce
+```celvi error group=lateImport file=main.ce
 mod example
 
 main: fun
@@ -289,7 +289,7 @@ main: fun
 use geometry.area
 ```
 
-```cella group=lateImport file=geometry.ce
+```celvi group=lateImport file=geometry.ce
 mod geometry
 
 area: fun(w: i32, h: i32) -> i32 => w * h
@@ -301,7 +301,7 @@ Imports must precede all other declarations
 
 An import that names something that doesn't exist is an error, with a suggestion when a close spelling exists:
 
-```cella error group=badImports file=main.ce
+```celvi error group=badImports file=main.ce
 mod example
 
 use geometry.missing
@@ -313,7 +313,7 @@ main: fun
 }
 ```
 
-```cella group=badImports file=geometry.ce
+```celvi group=badImports file=geometry.ce
 mod geometry
 
 area: fun(w: i32, h: i32) -> i32 => w * h
@@ -334,7 +334,7 @@ A file sees its module's declarations and its imports together, and neither one 
 - Functions from both form one set of overloads. When the module declares a function with the same name and parameters as an imported one, the module's own function hides the import; the imported one is still reachable through its qualifier.
 - A type, constant or variable that comes in through `*` is hidden by a module declaration with the same name.
 
-```cella group=precedence file=main.ce
+```celvi group=precedence file=main.ce
 ~ mod example
 ~
 use geometry.area
@@ -358,7 +358,7 @@ main: fun
 }
 ```
 
-```cella group=precedence file=geometry.ce
+```celvi group=precedence file=geometry.ce
 mod geometry
 
 area: fun -> i32 => 2
@@ -374,7 +374,7 @@ limit: val i32 = 7
 
 Naming a type, constant or variable in an import while the module declares the same name is an error, since the import could never be used by its plain name. Both places are reported:
 
-```cella error group=importConflict file=main.ce
+```celvi error group=importConflict file=main.ce
 mod example
 
 use geometry.Point
@@ -389,7 +389,7 @@ main: fun
 }
 ```
 
-```cella group=importConflict file=geometry.ce
+```celvi group=importConflict file=geometry.ce
 mod geometry
 
 Point: rec
@@ -407,7 +407,7 @@ The first error is on the import, with the note "Also declared in 'example'", an
 
 Imports never hide each other. When two imports bring in the same name, using it is ambiguous; for functions, only when they have the same parameters:
 
-```cella error group=importAmbiguity file=main.ce
+```celvi error group=importAmbiguity file=main.ce
 mod example
 
 use geometry.*
@@ -420,7 +420,7 @@ main: fun
 }
 ```
 
-```cella group=importAmbiguity file=geometry.ce
+```celvi group=importAmbiguity file=geometry.ce
 mod geometry
 
 area: fun -> i32 => 2
@@ -431,7 +431,7 @@ Point: rec
 }
 ```
 
-```cella group=importAmbiguity file=shapes.ce
+```celvi group=importAmbiguity file=shapes.ce
 mod shapes
 
 area: fun -> i32 => 3
@@ -453,7 +453,7 @@ The qualified names `geometry.area` and `shapes.area` still work.
 
 A local variable, parameter or declaration can have the same name as a module and hide it. A path starting with `mod.` always starts from the top of the module tree, whatever is in scope:
 
-```cella group=rootPaths file=main.ce
+```celvi group=rootPaths file=main.ce
 ~ mod example
 ~
 ~ ext
@@ -469,7 +469,7 @@ main: fun
 }
 ```
 
-```cella group=rootPaths file=geometry.ce
+```celvi group=rootPaths file=geometry.ce
 mod geometry
 
 Shape: rec
@@ -499,7 +499,7 @@ The keyword goes after the colon, before what the declaration is, as in `helper:
 
 `pvt` keeps a declaration to its file, even from other files of the same module:
 
-```cella error group=pvtFile file=main.ce
+```celvi error group=pvtFile file=main.ce
 ~ mod example
 ~
 main: fun
@@ -508,7 +508,7 @@ main: fun
 }
 ```
 
-```cella group=pvtFile file=helpers.ce
+```celvi group=pvtFile file=helpers.ce
 mod example
 
 helper: pvt fun -> i32 => 1
@@ -520,7 +520,7 @@ helper: pvt fun -> i32 => 1
 
 `mod` keeps a declaration to its module. A nested module is a different module, so `game.physics` can't see `mod` declarations of `game`, and the other way around:
 
-```cella error group=modModule file=main.ce
+```celvi error group=modModule file=main.ce
 ~ mod example
 ~
 main: fun
@@ -529,7 +529,7 @@ main: fun
 }
 ```
 
-```cella group=modModule file=game.ce
+```celvi group=modModule file=game.ce
 mod game
 
 tool: mod fun -> i32 => 1
@@ -543,7 +543,7 @@ The same rules apply to imports: a hidden declaration that comes in through `*` 
 
 Types, functions, constants, module variables, traits and `ext` declarations all take visibility. Local variables don't:
 
-```cella error
+```celvi error
 mod example
 
 main: fun
@@ -562,7 +562,7 @@ Members of records, enums and other types have their own visibility rules, cover
 
 A block gives every declaration in it the same visibility: `pvt { ... }`, `mod { ... }` or `pub { ... }`. It can hold any top-level declarations, `ext` blocks included, and `pvt ext { ... }` is short for an `ext` block inside a `pvt` block:
 
-```cella
+```celvi
 mod example
 
 pvt ext
@@ -588,7 +588,7 @@ main: fun
 
 A declaration inside a block can't name a visibility of its own, and blocks of different levels can't be nested:
 
-```cella error
+```celvi error
 mod example
 
 mod
@@ -618,7 +618,7 @@ Cannot combine 'pvt' and 'mod'
 
 A declaration can't mention a type that is less visible than the declaration itself, since code that can see the declaration couldn't name the type. This covers parameter and result types, field types, payloads and the types of module variables:
 
-```cella error
+```celvi error
 mod example
 
 Node: pvt rec
@@ -667,7 +667,7 @@ Path = 'shapes/shapes.celp'
 OutputType = "StaticLibrary"
 ```
 
-```cella group=library file=shapes/shapes.ce
+```celvi group=library file=shapes/shapes.ce
 mod shapes
 
 Square: pub rec
@@ -680,7 +680,7 @@ area: pub fun(s: Square) -> i32 => s.side * s.side * scale()
 scale: fun -> i32 => 1
 ```
 
-```cella group=library file=main.ce
+```celvi group=library file=main.ce
 ~ mod example
 ~
 use shapes.[Square, area]
@@ -711,7 +711,7 @@ OutputType = "Executable"
 Imports = ["geometry.area", "shapes.*"]
 ```
 
-```cella group=projectImports file=main.ce
+```celvi group=projectImports file=main.ce
 ~ mod example
 ~
 ~ ext
@@ -725,13 +725,13 @@ main: fun
 }
 ```
 
-```cella group=projectImports file=geometry.ce
+```celvi group=projectImports file=geometry.ce
 mod geometry
 
 area: fun(w: i32, h: i32) -> i32 => w * h
 ```
 
-```cella group=projectImports file=shapes.ce
+```celvi group=projectImports file=shapes.ce
 mod shapes
 
 perimeter: fun(side: i32) -> i32 => side * 4
@@ -757,7 +757,7 @@ OutputType = "StaticLibrary"
 Prelude = ["greetings.greet"]
 ```
 
-```cella group=prelude file=greetings/greetings.ce
+```celvi group=prelude file=greetings/greetings.ce
 mod greetings
 
 pvt ext
@@ -768,7 +768,7 @@ pvt ext
 greet: pub fun => printf("hello from the prelude\n")
 ```
 
-```cella group=prelude file=main.ce
+```celvi group=prelude file=main.ce
 mod example
 
 main: fun
