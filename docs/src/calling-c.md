@@ -1,6 +1,6 @@
 # Calling C
 
-Cella calls C functions directly, with no wrappers or generated bindings: you declare a C function's signature in Cella types, and calls to it follow the platform's C calling convention. The same works the other way, so C code can call Cella functions and read Cella globals. Everything that crosses between the two languages is marked with the `ext` keyword.
+Cella calls C functions directly: you declare a C function's signature in Cella types, and calls to it follow the platform's C calling convention. For a large library, [`cella bind`](binding-c-libraries.md) writes the declarations from its headers. The same works the other way, so C code can call Cella functions and read Cella globals. Everything that crosses between the two languages is marked with the `ext` keyword.
 
 ## `ext` blocks
 

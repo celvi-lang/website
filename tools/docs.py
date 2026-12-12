@@ -548,17 +548,14 @@ def slugify(text):
 
 
 def inline(text):
-    parts = re.split(r"(`+)(.+?)\1", text)
-    out = []
-    k = 0
-    while k < len(parts):
-        if k % 3 == 0:
-            out.append(inline_text(parts[k]))
-            k += 1
-        else:
-            out.append(f"<code>{html.escape(parts[k + 1], quote=False)}</code>")
-            k += 2
-    return "".join(out)
+    codes = []
+
+    def keep(match):
+        codes.append(f"<code>{html.escape(match.group(2), quote=False)}</code>")
+        return f"\0{len(codes) - 1}\0"
+
+    text = inline_text(re.sub(r"(`+)(.+?)\1", keep, text))
+    return re.sub(r"\0(\d+)\0", lambda match: codes[int(match.group(1))], text)
 
 
 def inline_text(text):

@@ -405,6 +405,7 @@ The launcher has its own commands:
 | `cella list --installed` | lists only the installed versions |
 | `cella self update` | updates the launcher |
 | `cella self uninstall` | removes Cella completely |
+| `cella bind <library.toml>` | [generates bindings](binding-c-libraries.md) for a C library |
 | `cella lsp` | starts the language server for the current folder, for editors |
 | `cella --version` | prints the compiler's version |
 

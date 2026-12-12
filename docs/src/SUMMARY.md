@@ -40,6 +40,7 @@
 - [Modules and visibility](modules.md)
 - [Conditional compilation](conditional-compilation.md)
 - [Calling C](calling-c.md)
+- [Binding C libraries](binding-c-libraries.md)
 - [Checks and panics](panics.md)
 - [Atomics](atomics.md)
 
