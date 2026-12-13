@@ -364,6 +364,21 @@ Alias = "second"
 
 With these references, `shared.one()` calls the `shared` module from `a`, and `second.shared.one()` the one from `b`.
 
+## Solutions
+
+A folder with many projects can have a solution: a `.cels` file that lists the ones to work on.
+
+```celp
+Projects = [
+	'game/game.celp',
+	'physics/physics.celp',
+]
+```
+
+In a folder with a solution, `celvi build`, `celvi run` and editors use the listed projects and the ones they reference. Without one, they use every project in the folder. Paths are relative to the solution, or absolute, and a folder can have only one solution.
+
+`celvi new` adds the project it creates to the solution in the current folder.
+
 ## The standard library
 
 Every project uses the standard library unless its project file says otherwise. The `StandardLibrary` setting picks how much of it:
