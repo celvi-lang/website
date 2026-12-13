@@ -16,9 +16,10 @@
 		document.body.classList.remove("menu-open");
 	});
 
-	var current = document.querySelector(".chapters a.current");
+	var chapters = document.querySelector(".chapters");
+	var current = chapters.querySelector("a.current");
 	if (current)
-		current.scrollIntoView({ block: "center" });
+		chapters.scrollTop = current.offsetTop - (chapters.clientHeight - current.offsetHeight) / 2;
 
 	var message = document.getElementById("message");
 	var messageTimer = null;
