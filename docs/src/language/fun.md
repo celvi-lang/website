@@ -50,7 +50,7 @@ name: fun(parameters) -> Type
 - Type and value parameters go after the name, as in `pick[T]: fun(a: T, b: T) -> T` ([Type parameters](type-parameters.md)). `const fun` declares a [constant function](../constant-functions.md), and [`when`](when.md) after the signature keeps a function only in some builds.
 - A program starts in `main`, which can be in any module. A program needs exactly one: "The program has no 'main' function", "The program has more than one 'main' function".
 - `main` takes no parameters, a `ptr[str]` and a `usize`, or one parameter of a type that can be built from those two: "'main' must take no parameters, 'ptr[str]' and 'usize', or one parameter that meets 'new(ptr[str], usize)'". The first argument, at index 0, is the program's path.
-- `main` returns nothing, an `i32` that becomes the exit code, or `never`: "'main' must return 'i32', 'never' or nothing". It can't have type parameters: "Cannot declare type parameters on 'main'".
+- `main` returns nothing, an `i32` that becomes the exit code, or `never`: "'main' must return 'i32', 'never' or nothing". It can't have type parameters, "Cannot declare type parameters on 'main'", or default values: "Cannot give 'main' parameters default values".
 - `celvi build --entry module.function` and `celvi run --entry module.function` start the program in another function instead. It must be `pub`, "'tools.check' must be 'pub'", and take no parameters.
 
 ## Example

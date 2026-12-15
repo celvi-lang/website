@@ -25,7 +25,7 @@ value?
 - `?` can't be used inside a `defer`: "Cannot use '?' in 'defer'".
 - `?` takes its operand over: a copy if it copies, and moved otherwise, so a variable used with `?` can't be used again: "Cannot use moved values". It can't take a value through a pointer: "Cannot move 'Option[File]' values implicitly".
 - `?` is a postfix operator, so it binds tighter than prefix ones: `-find(3)?` is `-(find(3)?)`.
-- A `?` without a result, like `Result[E]`'s, is a statement and has no value: "'flush()?' doesn't return a value".
+- A `?` with a result can stand as a statement, and its result is dropped, as for a call. A `?` without a result, like `Result[E]`'s, is a statement and has no value: "'flush()?' doesn't return a value".
 - A type declares `?: op(own self) -> T` with an `=>` body, or `?: op(own self)` without a result and with any body. It takes `own self` and nothing else, has no type parameters of its own, and can't be required by a trait: "Cannot take 'self' in '?' operators", "'?' operators must have an expression body", "Cannot declare '?' operators in traits".
 
 ## Example

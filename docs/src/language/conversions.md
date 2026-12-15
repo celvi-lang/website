@@ -22,7 +22,7 @@ Type(value)
   - any number to any other numeric type; a float becomes an integer by dropping its fraction;
   - `bool` to an integer, as 0 or 1; nothing converts to `bool`;
   - `char` to and from integers, and enums without payloads to and from integers;
-  - pointers to other pointer types, `imm[T]` to `ptr[T]` included, and `ptr` to `cstr`.
+  - pointers to other pointer types, `imm[T]` to `ptr[T]` included, `cstr` to `ptr[u8]` and `ptr[i8]`, and `ptr` to `cstr`.
 - A written conversion that can lose information is checked. A constant that doesn't fit is an error, "'300' doesn't fit in 'u8'", and other values are checked when the program runs, with overflow checks on: `conversion overflow`.
 - Types declare their own conversions: [`as`](as.md) for ones that happen on their own, and [`new`](new.md) for ones that must be written. For `Type(value)`, a constructor of `Type` that takes the value comes before an `as`.
 - A value converts at most once. Conversions never chain, so a value whose type needs two steps to reach the expected one doesn't convert, on its own or written: "Cannot convert type 'i32' to 'Arg'".

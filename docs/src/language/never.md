@@ -16,6 +16,7 @@ fun[Type -> never]
 - A call to a `never` function ends its path, so a function needs no `ret` after one, and code after one gets the "Unreachable code" warning.
 - A call to a `never` function, and `ret`, `break`, `cont` and `panic`, can stand where a value of any type is expected, such as a `match` arm.
 - `main` can return `never`.
+- `never` can't name anything else: "Cannot use 'never' as a name".
 
 ## Example
 
