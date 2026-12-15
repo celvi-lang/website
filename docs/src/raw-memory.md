@@ -123,7 +123,7 @@ A pointer becomes less specific on its own: writable to read-only, typed to unty
 | `ptr[T]` or `imm[T]` | `usize` or `isize` | `usize(p)` |
 | `usize` or `isize` | `ptr[T]` or `imm[T]` | `ptr[T](address)` |
 | `cstr` | `imm[u8]` | implicit |
-| `cstr` | `ptr[u8]` | `ptr[u8](text)` |
+| `cstr` | `ptr` or `ptr[u8]` | `ptr[u8](text)` |
 | `imm[u8]` | `cstr` | `cstr(bytes)` |
 
 A converted pointer holds the same address, and reading through it reads the memory there as its new type.

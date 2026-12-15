@@ -505,7 +505,7 @@ Like the check for [returned pointers](pointers.md#storing-and-returning-pointer
 
 ## `cstr`
 
-A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `ptr` or `imm`, the untyped pointers described in [Raw memory](raw-memory.md#the-untyped-pointer), and to `imm[u8]` and `imm[i8]`.
+A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `imm`, the read-only untyped pointer described in [Raw memory](raw-memory.md#the-untyped-pointer), and to `imm[u8]` and `imm[i8]`. A `cstr` can't be written through, so a writable `ptr`, `ptr[u8]` or `ptr[i8]` takes a written conversion, as in `ptr[u8](text)`.
 
 ```celvi
 ~ mod example

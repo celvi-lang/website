@@ -82,7 +82,7 @@ Only conversions that can't lose anything happen on their own. Among the built-i
 
 - a number to a numeric type that holds every value of its type exactly, like `i32` to `i64`, `u8` to `i16`, `i32` to `f64` or `f32` to `f64` ([Numbers and arithmetic](numbers.md#implicit-numeric-conversions) lists them all);
 - `ptr[T]` to `imm[T]`, `ptr` and `imm`, `imm[T]` and `ptr` to `imm`, and a pointer to an array to a pointer to its first element;
-- `cstr` to `ptr`, `imm`, `imm[u8]` and `imm[i8]`;
+- `cstr` to `imm`, `imm[u8]` and `imm[i8]`;
 - a pointer to a value to a pointer to a trait object its type implements, as in `imm[Square]` to `imm[dyn[Shape]]`;
 - `null` to any pointer.
 
