@@ -455,7 +455,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>4
 42
 10</pre></div>
-<p><code>ext fun</code> declarations with bodies can't be members of a type, and an <code>ext fun</code> value can't be <code>null</code>. A C API whose callback is optional can be declared with a tagless enum over the function type, whose <code>none</code> case is the null pointer. C's <code>signal</code> takes and returns such a callback:</p>
+<p><code>ext fun</code> declarations with bodies can't be members of a type. An <code>ext fun</code> value can be <code>null</code>, as a C function pointer can: <code>null</code> converts to it, it compares with <code>==</code> and <code>!=</code>, and a variable declared without a value starts as <code>null</code>. Calling a null one crashes. So a C API whose callback is optional takes the <code>ext fun</code> type as it is. C's <code>signal</code> takes and returns such a callback:</p>
 <div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-845"></button><textarea hidden id="copy-845">mod example
 
 ext
@@ -463,15 +463,9 @@ ext
 	printf: fun(format: cstr, ...) -&gt; i32
 }
 
-Optional[T: null]: enum match T
-{
-	none = null
-	some(value) = else
-}
-
 ext
 {
-	signal: fun(number: i32, handler: Optional[ext fun[i32]]) -&gt; Optional[ext fun[i32]]
+	signal: fun(number: i32, handler: ext fun[i32]) -&gt; ext fun[i32]
 	raise: fun(number: i32) -&gt; i32
 }
 
@@ -484,12 +478,12 @@ onSignal: ext fun(number: i32)
 
 main: fun
 {
-	val previous = signal(2, some(onSignal))
+	val previous = signal(2, onSignal)
 	raise(2)
-	printf(&quot;%d %d\n&quot;, caught, i32(previous is none))
-}</textarea><pre><code><span class="line"><span class="c-type">Optional</span>[<span class="c-typeparam">T</span>: <span class="c-keyword">null</span>]: <span class="c-keyword">enum</span> <span class="c-keyword">match</span> <span class="c-typeparam">T</span></span><span class="line">{</span><span class="line">	<span class="c-case">none</span> = <span class="c-keyword">null</span></span><span class="line">	<span class="c-case">some</span>(<span class="c-field">value</span>) = <span class="c-keyword">else</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">signal</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">number</span>: <span class="c-type">i32</span>, <span class="c-parameter">handler</span>: <span class="c-type">Optional</span>[<span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">i32</span>]]) -&gt; <span class="c-type">Optional</span>[<span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">i32</span>]]</span><span class="line">	<span class="c-function">raise</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">number</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line">caught: <span class="c-keyword">var</span> <span class="c-type">i32</span> = <span class="c-literal">0</span></span><span class="line"> </span><span class="line"><span class="c-function">onSignal</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>(<span class="c-parameter">number</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	caught = <span class="c-parameter">number</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> previous = <span class="c-function">signal</span>(<span class="c-literal">2</span>, <span class="c-case">some</span>(<span class="c-function">onSignal</span>))</span><span class="line">	<span class="c-function">raise</span>(<span class="c-literal">2</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, caught, <span class="c-type">i32</span>(previous <span class="c-keyword">is</span> <span class="c-case">none</span>))</span><span class="line">}</span></code></pre></div>
+	printf(&quot;%d %d\n&quot;, caught, i32(previous == null))
+}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">signal</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">number</span>: <span class="c-type">i32</span>, <span class="c-parameter">handler</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">i32</span>]) -&gt; <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">i32</span>]</span><span class="line">	<span class="c-function">raise</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">number</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line">caught: <span class="c-keyword">var</span> <span class="c-type">i32</span> = <span class="c-literal">0</span></span><span class="line"> </span><span class="line"><span class="c-function">onSignal</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>(<span class="c-parameter">number</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	caught = <span class="c-parameter">number</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> previous = <span class="c-function">signal</span>(<span class="c-literal">2</span>, <span class="c-function">onSignal</span>)</span><span class="line">	<span class="c-function">raise</span>(<span class="c-literal">2</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, caught, <span class="c-type">i32</span>(previous == <span class="c-keyword">null</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>2 1</pre></div>
-<p><a href="enums.html#tagless-enums">Enums</a> covers tagless enums, and <a href="closures.html">Function values and closures</a> covers function types in general.</p>
+<p>A <a href="enums.html#tagless-enums">tagless enum</a> over an <code>ext fun</code> type can still give the two cases names, and <a href="closures.html">Function values and closures</a> covers function types in general.</p>
 <h2 id="the-t-ext-constraint"><a class="anchor" href="#the-t-ext-constraint">The <code>T: ext</code> constraint</a></h2>
 <p>A type parameter can appear in an <code>ext</code> signature, by value, behind a pointer or in an <code>ext fun</code> type, only when it has the <code>ext</code> constraint. <code>T: ext</code> means <code>T</code> can cross into C, and every type argument is checked for it:</p>
 <div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-846"></button><textarea hidden id="copy-846">mod example
@@ -625,11 +619,41 @@ current: ext var Team = Team.red
 main: fun
 {
 }</textarea><pre><code><span class="line"><span class="c-type">Team</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">red</span></span><span class="line">	<span class="c-case">blue</span></span><span class="line">}</span><span class="line"> </span><span class="line">current: <span class="c-keyword">ext</span> <span class="c-keyword">var</span> <span class="c-type">Team</span> = <span class="c-type">Team</span>.<span class="c-case">red</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:17ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:17ch">Cannot use plain enums in &#x27;ext&#x27; signatures</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
+<h3 id="weak-definitions"><a class="anchor" href="#weak-definitions">Weak definitions</a></h3>
+<p>A library can define a function that a program may replace. <code>weak</code> before <code>ext</code> makes a definition a fallback: if the program has another definition with the same C name, in the same project or any other, that one is used, and calls by either Celvi name reach it. Otherwise the weak one is:</p>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-852"></button><textarea hidden id="copy-852">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+greeting: pvt weak ext(&quot;app_greeting&quot;) fun -&gt; cstr =&gt; &quot;hello&quot;
+volume: pvt weak ext(&quot;app_volume&quot;) fun -&gt; i32 =&gt; 5
+loud: pvt ext(&quot;app_volume&quot;) fun -&gt; i32 =&gt; 11
+
+main: fun
+{
+	printf(&quot;%s %d %d\n&quot;, greeting(), volume(), loud())
+}</textarea><pre><code><span class="line"><span class="c-function">greeting</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">weak</span> <span class="c-keyword">ext</span>(<span class="c-literal">"app_greeting"</span>) <span class="c-keyword">fun</span> -&gt; <span class="c-type">cstr</span> =&gt; <span class="c-literal">"hello"</span></span><span class="line"><span class="c-function">volume</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">weak</span> <span class="c-keyword">ext</span>(<span class="c-literal">"app_volume"</span>) <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">5</span></span><span class="line"><span class="c-function">loud</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">ext</span>(<span class="c-literal">"app_volume"</span>) <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">11</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s %d %d\n"</span>, <span class="c-function">greeting</span>(), <span class="c-function">volume</span>(), <span class="c-function">loud</span>())</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>hello 11 11</pre></div>
+<p>A weak definition needs <code>ext</code> and a C name, since the name is what the other definition is found by. One program can have one weak definition of each name, and one other:</p>
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-853"></button><textarea hidden id="copy-853">mod example
+
+helper: weak fun -&gt; i32 =&gt; 1
+unnamed: weak ext fun -&gt; i32 =&gt; 2
+first: pvt weak ext(&quot;app_twice&quot;) fun -&gt; i32 =&gt; 3
+second: pvt weak ext(&quot;app_twice&quot;) fun -&gt; i32 =&gt; 4
+
+main: fun
+{
+}</textarea><pre><code><span class="line"><span class="c-function">helper</span>: <span class="c-keyword">weak</span> <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot use &#x27;weak&#x27; without &#x27;ext&#x27;</span></span><span class="line"><span class="c-function">unnamed</span>: <span class="c-keyword">weak</span> <span class="c-keyword">ext</span> <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">2</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:9ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:9ch">Cannot use &#x27;weak&#x27; without a C name</span></span><span class="line"><span class="c-function">first</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">weak</span> <span class="c-keyword">ext</span>(<span class="c-literal">"app_twice"</span>) <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">3</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:0ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:0ch">&#x27;app_twice&#x27; is defined by more than one &#x27;ext&#x27; declaration</span></span><span class="line"><span class="c-function">second</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">weak</span> <span class="c-keyword">ext</span>(<span class="c-literal">"app_twice"</span>) <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">4</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:0ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:0ch">&#x27;app_twice&#x27; is defined by more than one &#x27;ext&#x27; declaration</span></span></code></pre></div>
+<p>The standard library's <code>"Core"</code> part uses weak definitions for what needs an operating system, as <a href="panics.html#panics-without-an-operating-system">Checks and panics</a> shows.</p>
 <h2 id="linking"><a class="anchor" href="#linking">Linking</a></h2>
 <p>An <code>ext</code> block with a library name, <code>ext("name") { ... }</code>, takes its functions from that library, and the build links it:</p>
 <ul><li>On Windows, the name is an import or static library, <code>name.lib</code>, found in the project's folder or the linker's library paths. <code>ext("user32")</code> links <code>user32.lib</code>, which makes the program load <code>user32.dll</code>.</li><li>On Linux, the name <code>m</code> means <code>libm.so</code> or <code>libm.a</code>, found in the project's folder or the system's library paths.</li></ul>
 <p>A name can be a path relative to the project's folder, such as <code>ext("lib/bin/plugin")</code>. Without a name, functions come from the C runtime and the system libraries that every program links. Since library names differ between systems, a <a href="conditional-compilation.html#when-blocks"><code>when</code> block</a> picks the right one:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-852"></button><textarea hidden id="copy-852">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-854"></button><textarea hidden id="copy-854">mod example
 
 ext
 {
@@ -657,7 +681,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-keyword">when</span> <span class="c-keyword">windows</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">ext</span>(<span class="c-literal">"kernel32"</span>)</span><span class="line">	{</span><span class="line">		<span class="c-function">processId</span>: <span class="c-keyword">ext</span>(<span class="c-literal">"GetCurrentProcessId"</span>) <span class="c-keyword">fun</span> -&gt; <span class="c-type">u32</span></span><span class="line">	}</span><span class="line">}</span><span class="line"><span class="c-keyword">else</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">ext</span></span><span class="line">	{</span><span class="line">		processId: <span class="c-keyword">ext</span>(<span class="c-literal">"getpid"</span>) <span class="c-keyword">fun</span> -&gt; i32</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-type">i32</span>(<span class="c-function">processId</span>() &gt; <span class="c-literal">0</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>1</pre></div>
 <p>A missing library and a missing function are both reported at their declarations:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-853"></button><textarea hidden id="copy-853">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-855"></button><textarea hidden id="copy-855">mod example
 
 ext(&quot;no_such_library&quot;)
 {
@@ -668,7 +692,7 @@ main: fun
 {
 	missing()
 }</textarea><pre><code><span class="line"><span class="c-keyword">ext</span>(<span class="c-literal">"no_such_library"</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:17ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot find the library &#x27;no_such_library&#x27;</span></span><span class="line">{</span><span class="line">	<span class="c-function">missing</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">missing</span>()</span><span class="line">}</span></code></pre></div>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-854"></button><textarea hidden id="copy-854">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-856"></button><textarea hidden id="copy-856">mod example
 
 ext
 {
@@ -681,14 +705,14 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">no_such_function</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">i32</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:16ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot find &#x27;no_such_function&#x27; in the linked libraries</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">no_such_function</span>()</span><span class="line">}</span></code></pre></div>
 <h3 id="linking-the-c-runtime"><a class="anchor" href="#linking-the-c-runtime">Linking the C runtime</a></h3>
 <p>On Windows, programs built with Visual Studio's tools link the C runtime either as a DLL or into the program itself. The <code>SystemLinkPreference</code> setting picks one: <code>"Dynamic"</code>, the default, uses the DLL, and <code>"Static"</code> copies the runtime into the program, so it runs without the runtime installed:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-855"></button><textarea hidden id="copy-855">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-857"></button><textarea hidden id="copy-857">OutputType = &quot;Executable&quot;
 SystemLinkPreference = &quot;Static&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"><span class="c-field">SystemLinkPreference </span>= <span class="c-literal">"Static"</span></span></code></pre></div>
 <p>Every part of a program has to use the same C runtime, so a program that links it statically can't use a shared library project, and a library used by several programs that link it differently is an error. <a href="language/project-settings.html#systemlinkpreference">Project settings</a> lists the setting with the others.</p>
 </article>
 <nav class="pager"><a class="previous" href="conditional-compilation.html"><span>Previous</span>Conditional compilation</a><a class="next" href="binding-c-libraries.html"><span>Next</span>Binding C libraries</a></nav>
 </main>
 <aside class="toc">
-<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#ext-blocks">ext blocks</a></li><li class="level-3"><a href="#visibility">Visibility</a></li><li class="level-2"><a href="#c-types-in-celvi">C types in Celvi</a></li><li class="level-2"><a href="#renaming-with-extname">Renaming with ext(&quot;name&quot;)</a></li><li class="level-3"><a href="#several-signatures-for-one-c-function">Several signatures for one C function</a></li><li class="level-2"><a href="#strings">Strings</a></li><li class="level-2"><a href="#records-and-unions">Records and unions</a></li><li class="level-2"><a href="#ext-enum">ext enum</a></li><li class="level-2"><a href="#callbacks-with-ext-fun">Callbacks with ext fun</a></li><li class="level-2"><a href="#the-t-ext-constraint">The T: ext constraint</a></li><li class="level-2"><a href="#what-cant-cross-into-c">What can&#x27;t cross into C</a></li><li class="level-2"><a href="#exporting-celvi-to-c">Exporting Celvi to C</a></li><li class="level-2"><a href="#linking">Linking</a></li><li class="level-3"><a href="#linking-the-c-runtime">Linking the C runtime</a></li></ul>
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#ext-blocks">ext blocks</a></li><li class="level-3"><a href="#visibility">Visibility</a></li><li class="level-2"><a href="#c-types-in-celvi">C types in Celvi</a></li><li class="level-2"><a href="#renaming-with-extname">Renaming with ext(&quot;name&quot;)</a></li><li class="level-3"><a href="#several-signatures-for-one-c-function">Several signatures for one C function</a></li><li class="level-2"><a href="#strings">Strings</a></li><li class="level-2"><a href="#records-and-unions">Records and unions</a></li><li class="level-2"><a href="#ext-enum">ext enum</a></li><li class="level-2"><a href="#callbacks-with-ext-fun">Callbacks with ext fun</a></li><li class="level-2"><a href="#the-t-ext-constraint">The T: ext constraint</a></li><li class="level-2"><a href="#what-cant-cross-into-c">What can&#x27;t cross into C</a></li><li class="level-2"><a href="#exporting-celvi-to-c">Exporting Celvi to C</a></li><li class="level-3"><a href="#weak-definitions">Weak definitions</a></li><li class="level-2"><a href="#linking">Linking</a></li><li class="level-3"><a href="#linking-the-c-runtime">Linking the C runtime</a></li></ul>
 </aside>
 </div>
 <div id="message"></div>

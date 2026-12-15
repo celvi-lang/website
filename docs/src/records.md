@@ -207,7 +207,7 @@ main: fun
 
 A type has a *legal default* when all-zero memory is a valid value of it. Numbers, `bool`, `char`, pointers and `str` have one. A record has one when all of its fields have one, it declares no constructor and it has no destructor. Only types with a legal default get the built-in `T()` and start zeroed.
 
-Some types have no legal default, such as function types. A record with a field like that has none either, so `T()` isn't available and only the field-by-field constructor is left:
+Some types have no legal default, such as `fun` types. A record with a field like that has none either, so `T()` isn't available and only the field-by-field constructor is left:
 
 ```celvi error
 ~ mod example
@@ -356,7 +356,7 @@ main: fun
 Cannot use uninitialized values
 ```
 
-When a required field is itself a record, writing any of its fields counts as setting it, and its other fields keep their own defaults. Fields whose type has no default, such as function types, are already required, and `req` on them gets the hint "Redundant 'req'".
+When a required field is itself a record, writing any of its fields counts as setting it, and its other fields keep their own defaults. Fields whose type has no default, such as `fun` types, are already required, and `req` on them gets the hint "Redundant 'req'".
 
 ## Constructors
 

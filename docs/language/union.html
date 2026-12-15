@@ -36,7 +36,7 @@ try {
 <h1><code>union</code></h1>
 <p>A union stores all of its members in the same memory, so writing one member and reading another reads the same bytes as a different type, as in C.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-990"></button><textarea hidden id="copy-990">Name: union
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-994"></button><textarea hidden id="copy-994">Name: union
 {
 	member: Type
 	member: Type
@@ -45,13 +45,13 @@ try {
 
 Name: union impl Trait { ... }
 Name[T: ext + default]: union { ... }</textarea><pre><code><span class="line">Name: union</span><span class="line">{</span><span class="line">	member: Type</span><span class="line">	member: Type</span><span class="line">	member declarations</span><span class="line">}</span><span class="line"> </span><span class="line">Name: union impl Trait { ... }</span><span class="line">Name[T: ext + default]: union { ... }</span></code></pre></div>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-991"></button><textarea hidden id="copy-991">Name()
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-995"></button><textarea hidden id="copy-995">Name()
 Name(value)
 value.member</textarea><pre><code><span class="line">Name()</span><span class="line">Name(value)</span><span class="line">value.member</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A union is declared like a <a href="rec.html">record</a>, with <code>union</code> in place of <code>rec</code>. Every member starts at offset 0, and nothing records which member was written last: every member can be read at any time.</li><li><code>Name()</code>, and a <code>var</code> declared without a value, give a union with every byte zero.</li><li><code>Name(value)</code> sets the member whose type is exactly the type of <code>value</code>, and zeroes the bytes it doesn't cover. The argument's type must be known, so a literal needs a suffix, as in <code>1u32</code>: "No constructor for 'Bits' accepts these arguments". With two members of that type: "Conversion to 'Twin' is ambiguous".</li><li>Members are read and written with <code>.</code>, like fields. Reading a <code>bool</code> member gives <code>true</code> for any byte that isn't zero, and reading a <code>char</code> member whose bytes aren't a valid character panics when overflow checks are on.</li><li>A union is as large as its largest member, rounded up to a multiple of its alignment, which is the largest alignment of its members.</li><li>A member holds plain data: integers, floats, <code>bool</code>, <code>char</code>, pointers, <code>str</code>, <code>cstr</code>, <code>ext enum</code> values, and arrays and records made of them. Anything else is an error:<ul><li>a type with a destructor: "Cannot store values with destructors in unions";</li><li>a type without an all-zero value, such as a function type: "Cannot store values without defaults in unions";</li><li>a plain enum, or a record with fields the union's module can't see or write: "Cannot store 'Color' values in unions".</li></ul></li><li>A type parameter used in a member needs the <code>ext</code> and <code>default</code> <a href="constraints.html">constraints</a>.</li><li>All members share one visibility: "Cannot make union members less visible than other members", "Cannot restrict writes to union members".</li><li>A union can declare constructors, methods, static functions, properties, static fields, constants and conversions. Declaring a constructor removes <code>Name()</code> and <code>Name(value)</code>, as for records. It can't have <code>req</code> members, "Cannot declare required fields in unions", or a destructor, "Cannot declare destructors in unions", and can't be <code>own</code>: "Cannot declare 'own' unions".</li><li>Reading a member of a union built from a constant is a constant, with the bits kept exactly.</li><li>A union has the layout of the C union with the same members in the same order, so it can be passed to C by value or through a pointer.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-992"></button><textarea hidden id="copy-992">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-996"></button><textarea hidden id="copy-996">mod example
 
 ext
 {

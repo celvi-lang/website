@@ -36,7 +36,7 @@ try {
 <h1>Lines and separators</h1>
 <p>A new line ends a statement, and the members of a list in braces are separated by a <code>,</code> or by a new line.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-933"></button><textarea hidden id="copy-933">statement
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-937"></button><textarea hidden id="copy-937">statement
 statement statement
 
 left +
@@ -52,7 +52,7 @@ name: rec
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A new line ends a statement. There are no semicolons. Two statements can share a line when it's clear where the second one starts, as in <code>val width = 3 val height = 4</code>.</li><li>An expression goes on to the next line when its line ends with a binary operator, an assignment operator, <code>is</code> or <code>=&gt;</code>.</li><li>A line can't start with a binary operator, an assignment operator, <code>is</code> or <code>=&gt;</code>: "Cannot start a line with '&amp;&amp;'". <code>+</code>, <code>-</code> and <code>*</code> can also start an expression, so a line that starts with one of them is a new statement: "Cannot use values as statements".</li><li>Inside <code>( )</code> and <code>[ ]</code>, new lines mean nothing, so arguments and array elements can be split anywhere.</li><li>A call's <code>(</code> and an index's <code>[</code> must be on the same line as what they apply to. On the next line they start a new statement.</li><li>A line can start with <code>.</code>, so a chain of member accesses can have one per line.</li><li>A prefix operator, such as <code>-</code>, <code>!</code>, <code>~</code>, <code>@</code> or <code>*</code>, needs its operand on the same line: "Expected an expression".</li><li>A block comment that spans lines counts as a new line. One within a line counts as a space.</li><li>In braces, such as fields, enum cases and <code>match</code> arms, neighboring members are separated by a <code>,</code> on the same line or by a new line, never both:<ul><li>a <code>,</code> at the end of a line: "Cannot separate members on separate lines with ','";</li><li>a <code>,</code> after the last member: "Cannot end lists with ','";</li><li>two members on one line without one: "Expected ',' or a new line before the next member".</li></ul></li><li>Lists in parentheses and brackets, such as arguments, parameters and array elements, always use <code>,</code>, and they can't end with one either.</li><li>Top-level declarations are separated by new lines only.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-934"></button><textarea hidden id="copy-934">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-938"></button><textarea hidden id="copy-938">mod example
 
 ext
 {

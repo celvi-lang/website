@@ -35,7 +35,49 @@ Panic at main.ce:11:6: index out of bounds
 
 The second call fails the bounds check, so the program stops before it prints `done`. The message names the file, line and column of the checked expression, here `values[index]`.
 
-The panic in this program comes from the standard library, which every project uses unless its `StandardLibrary` setting is `"Core"` or `"None"`. Its `panic` first flushes output the program has buffered, such as `printf`'s, then writes `Panic at`, the location and the message to standard error, and then ends the program as a crash, so the operating system's crash handling and an attached debugger see it.
+The panic in this program comes from the standard library, which every project uses unless its `StandardLibrary` setting is `"None"`. Its `panic` first flushes output the program has buffered, such as `printf`'s, then writes `Panic at`, the location and the message to standard error, and then ends the program as a crash, so the operating system's crash handling and an attached debugger see it.
+
+### Panics without an operating system
+
+With `StandardLibrary = "Core"`, the parts of the library that use the operating system are left out, including the one that writes panic messages. A panic then ends the program with C's `abort`, without a message, and allocating memory, as a `List` does, panics with "Cannot allocate memory without a heap allocator".
+
+Both are [weak definitions](calling-c.md#weak-definitions), which a program replaces by defining the same C names. A panic calls `celviStdPanic` with the location, or `celviStdPanicMsg` with the message and the location, each as a pointer to UTF-8 bytes and a length. Allocation calls `celviStdAllocate`, `celviStdResize` and `celviStdRelease`. This program reports panics itself:
+
+```celp group=corePanic
+OutputType = "Executable"
+SystemLinkPreference = "Dynamic"
+StandardLibrary = "Core"
+```
+
+```celvi group=corePanic
+~ mod example
+~
+use std.containers.List
+
+ext
+{
+	printf: fun(format: cstr, ...) -> i32
+	exit: fun(code: i32) -> never
+}
+
+reportPanic: pub ext("celviStdPanicMsg") fun(message: imm[u8], messageLength: usize, location: imm[u8],
+	locationLength: usize) -> never
+{
+	printf("panic: %.*s\n", i32(messageLength), message)
+	exit(3)
+}
+
+main: fun
+{
+	var numbers = List[i32]()
+	numbers.add(1)
+	printf("added\n")
+}
+```
+
+```output group=corePanic
+panic: Cannot allocate memory without a heap allocator
+```
 
 ## Checks at compile time
 

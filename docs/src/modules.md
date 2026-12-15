@@ -337,8 +337,6 @@ A file sees its module's declarations and its imports together, and neither one 
 ```celvi group=precedence file=main.ce
 ~ mod example
 ~
-use geometry.area
-use geometry.scale
 use geometry.*
 
 ~ ext

@@ -36,12 +36,12 @@ try {
 <h1><code>bool</code></h1>
 <p>A <code>bool</code> is <code>true</code> or <code>false</code>, the type of every condition.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1028"></button><textarea hidden id="copy-1028">true
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1032"></button><textarea hidden id="copy-1032">true
 false</textarea><pre><code><span class="line">true</span><span class="line">false</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A <code>bool</code> takes one byte, aligned to 1. The default is <code>false</code>: <code>bool()</code> gives it, and a <code>var</code> declared without a value starts with it. <code>bool</code>s can be copied.</li><li><code>!</code> negates. <code>&amp;&amp;</code> and <code>||</code> are logical and and or, and they evaluate the right side only when it decides the result. <code>&amp;</code>, <code>|</code> and <code>^</code> always evaluate both sides; <code>^</code> is true when exactly one side is. <code>&amp;=</code>, <code>|=</code> and <code>^=</code> assign the result back.</li><li><code>==</code> and <code>!=</code> compare two <code>bool</code>s. There's no ordering and no arithmetic: "No operation defined for '&lt;' between 'bool' and 'bool'".</li><li>The conditions of <code>if</code>, <code>while</code> and <code>match</code> guards must be <code>bool</code>s. A number or a pointer isn't true or false on its own: "Cannot convert type 'i32' to 'bool'". Compare it instead, as in <code>count != 0</code>.</li><li><code>i32(flag)</code> and the other integer conversions give 0 or 1. None happens on its own: "Cannot convert type 'bool' to 'i32'". Nothing converts to <code>bool</code>: "No constructor for 'bool' accepts argument of type 'i32'".</li><li>A <code>match</code> on a <code>bool</code> with arms for <code>true</code> and <code>false</code> covers every value.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1029"></button><textarea hidden id="copy-1029">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1033"></button><textarea hidden id="copy-1033">mod example
 
 ext
 {

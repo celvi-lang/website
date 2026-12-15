@@ -36,7 +36,7 @@ try {
 <h1><code>while</code> and <code>do</code></h1>
 <p><code>while</code> repeats a statement as long as a condition is true, and <code>do</code> does the same but checks the condition after each pass, so its body always runs at least once.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1050"></button><textarea hidden id="copy-1050">while condition
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1054"></button><textarea hidden id="copy-1054">while condition
 	body
 
 do
@@ -45,7 +45,7 @@ while condition</textarea><pre><code><span class="line">while condition</span><s
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>The condition is a <code>bool</code> expression, written without parentheses. <code>while</code> checks it before each pass, so its body may never run. <code>do</code> checks it after each pass.</li><li>A body is one statement or a block, but not a declaration.</li><li>After a block, <code>do</code> usually has <code>while</code> on the closing brace's line: <code>} while n &lt; 3</code>. After a single statement, <code>while</code> goes on its own line.</li><li><code>break</code> leaves the loop, and <code>cont</code> goes straight to the condition. A label before <code>while</code> or <code>do</code> lets a jump in an inner loop name this one.</li><li>A <code>while true</code> that nothing leaves never ends, so a function needs no <code>ret</code> after it.</li><li>Names bound by an <code>is</code> test in the condition of <code>while</code> exist in its body.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1051"></button><textarea hidden id="copy-1051">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1055"></button><textarea hidden id="copy-1055">mod example
 
 ext
 {

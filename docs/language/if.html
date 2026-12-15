@@ -36,7 +36,7 @@ try {
 <h1><code>if</code></h1>
 <p><code>if</code> runs a statement when a condition is true, and <code>else</code> runs another one when it's false.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1048"></button><textarea hidden id="copy-1048">if condition
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1052"></button><textarea hidden id="copy-1052">if condition
 	body
 
 if condition
@@ -46,7 +46,7 @@ else
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>The condition is a <code>bool</code> expression, written without parentheses. A number or a pointer isn't a condition on its own: "Cannot convert type 'i32' to 'bool'".</li><li>A body is one statement or a block. It can't be a declaration, since the name would end with the body: "Cannot use declarations as whole bodies".</li><li><code>else if</code> is an <code>else</code> whose body is another <code>if</code>. There is no <code>elif</code>.</li><li>An <code>else</code> belongs to the nearest <code>if</code> before it that has none.</li><li>Names bound by an <code>is</code> test in the condition exist in the body and on the right of <code>&amp;&amp;</code>, but not in the <code>else</code>.</li><li><code>if</code> gives no value. For a value that depends on a condition, use a <a href="match.html"><code>match</code></a> expression: <code>match a &gt; b { true =&gt; a, else =&gt; b }</code>.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1049"></button><textarea hidden id="copy-1049">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1053"></button><textarea hidden id="copy-1053">mod example
 
 ext
 {

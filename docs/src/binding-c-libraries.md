@@ -101,18 +101,12 @@ Reading: pub rec
 	time: u64
 }
 
-Callback[T: null]: pub enum match T
-{
-	none = null
-	some(value) = else
-}
-
 pub ext("gauge")
 {
 	open: ext("gauge_open") fun(name: cstr) -> ptr[Device]
 	close: ext("gauge_close") fun(device: ptr[Device])
 	read: ext("gauge_read") fun(device: ptr[Device], channel: i32, reading: ptr[Reading]) -> bool
-	watch: ext("gauge_watch") fun(device: ptr[Device], callback: Callback[ext fun[imm[Reading], ptr]], data: ptr)
+	watch: ext("gauge_watch") fun(device: ptr[Device], callback: ext fun[imm[Reading], ptr], data: ptr)
 }
 
 pub ext("gauge-wrappers")
@@ -141,7 +135,7 @@ start: pub fun(name: cstr) -> ptr[gauge.Device]
 {
 	val device = gauge.open(name)
 	if device != null
-		gauge.watch(device, some(onReading), null)
+		gauge.watch(device, onReading, null)
 
 	ret device
 }
@@ -167,7 +161,7 @@ The build still has to find the C library itself, as [Linking](calling-c.md#link
 | `const T*`, `T*` | `imm[T]`, `ptr[T]` |
 | `const char*` | `cstr` |
 | `const void*`, `void*` | `imm`, `ptr` |
-| function pointer | `Callback[ext fun[...]]`, where `none` is the null pointer |
+| function pointer | `ext fun[...]`, which can be `null` |
 | bit fields, packed structs | `rec` with a property for each field |
 
 Any pointer in C can be null, so check for it where the library's documentation says one can be. A `const char*` becomes a `cstr` even when the text isn't zero-terminated, so for a function that takes a pointer and a length, pass the length that goes with it.

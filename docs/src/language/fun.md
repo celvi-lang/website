@@ -29,7 +29,7 @@ name: fun(parameters) -> Type
 
 ## Rules
 
-- Functions are declared at the top level of a file or in a type's body, in any order. A function body can't declare another function; a [lambda](lambdas.md) takes its place.
+- Functions are declared at the top level of a file or in a type's body, in any order. A function body can't declare another function, "Cannot nest 'fun' declarations"; a [lambda](lambdas.md) takes its place.
 - A function without parameters leaves out the parentheses. Empty ones get the hint "Redundant '()'". A call always has parentheses.
 - Each parameter is `name: Type`, and names can't repeat: "Parameter 'a' is declared more than once". `_` names a parameter the body doesn't use.
 - A parameter holds its own copy of the argument, or the argument itself, moved in, when its type can't be copied. The body can change it, and the caller's value stays as it was. To work on the caller's variable, a function takes a [`ptr[T]` or an `imm[T]`](ptr.md).

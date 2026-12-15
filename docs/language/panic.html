@@ -36,16 +36,16 @@ try {
 <h1><code>panic</code></h1>
 <p><code>panic</code> stops the program with an optional message, through the <code>panic</code> operator that the file can see.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1099"></button><textarea hidden id="copy-1099">panic
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1103"></button><textarea hidden id="copy-1103">panic
 panic message
 module.panic message</textarea><pre><code><span class="line">panic</span><span class="line">panic message</span><span class="line">module.panic message</span></code></pre></div>
 <p>A module's panic operators:</p>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1100"></button><textarea hidden id="copy-1100">panic: op(message: Type, location: str) -&gt; never
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1104"></button><textarea hidden id="copy-1104">panic: op(message: Type, location: str) -&gt; never
 panic: op(location: str) -&gt; never</textarea><pre><code><span class="line">panic: op(message: Type, location: str) -&gt; never</span><span class="line">panic: op(location: str) -&gt; never</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li><code>panic</code> is a keyword, not a function: the message follows it like an operand, as in <code>panic "not a digit"</code>. The message is optional, and a <code>panic</code> at the end of a line has none.</li><li>A <code>panic</code> expression's type is <a href="never.html"><code>never</code></a>. The path that reaches it ends there, so it can end a function that returns a value or fill a <code>match</code> arm of any type. It can't be stored: "'never' can only be a return type".</li><li><code>panic message</code> calls the visible operator that takes a message, passing the message and the location where the <code>panic</code> is written, such as <code>main.ce:11:3</code>. A bare <code>panic</code> calls the location-only operator.</li><li>A project that uses the whole standard library sees its two operators in every file. Their message is a <code>str</code>, so a string with holes must be a constant one, and a run-time value in a hole is an error: "'i32' is not a string". They write <code>Panic at</code>, the location and the message to standard error, and end the program as a crash.</li><li>Failed run-time checks panic like a <code>panic</code> at the checked expression, with a fixed message such as <code>index out of bounds</code>, <code>addition overflow</code> or <code>division by zero</code>. They pass the message to the operator that takes one, or call the location-only one when it's the only one visible.</li><li>A panic operator is declared at the top level of a module, never in a type: "Cannot declare 'panic' operators in types". Its rules:<ul><li>one or two parameters: "'panic' operators need one or two parameters";</li><li>the last one is a <code>str</code> location: "'panic' operators need a 'str' location";</li><li>a message must accept a <code>str</code>, since checks pass theirs as <code>str</code>: "'panic' operators need a message that accepts 'str'";</li><li>it returns <code>never</code>: "'panic' operators must return 'never'".</li></ul></li><li>A message type other than <code>str</code>, or a generic one, lets <code>panic</code> take other values.</li><li><code>panic</code> is found like any other name: a file uses the operator its module declares or imports, and checks use the one visible in the file where the checked code is written. <code>module.panic</code> names one directly. Two wildcard imports that both bring one in are reported at each: "'panic' is ambiguous".</li><li>With a message, <code>panic</code> needs an operator that takes one: "'panic' doesn't accept a message". When no operator is visible at all, a bare <code>panic</code> and failed checks crash the program without a message.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1101"></button><textarea hidden id="copy-1101">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1105"></button><textarea hidden id="copy-1105">mod example
 
 ext
 {
@@ -74,9 +74,9 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>4
 Panic at main.ce:19:12: a circle has no corners</pre></div>
 <p>A project without the standard library declares its own operators:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1102"></button><textarea hidden id="copy-1102">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1106"></button><textarea hidden id="copy-1106">OutputType = &quot;Executable&quot;
 StandardLibrary = &quot;None&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"><span class="c-field">StandardLibrary </span>= <span class="c-literal">"None"</span></span></code></pre></div>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1103"></button><textarea hidden id="copy-1103">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1107"></button><textarea hidden id="copy-1107">mod example
 
 ext
 {

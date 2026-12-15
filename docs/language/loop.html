@@ -36,12 +36,12 @@ try {
 <h1><code>loop</code></h1>
 <p><code>loop</code> repeats a statement until a jump leaves it.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1052"></button><textarea hidden id="copy-1052">loop
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1056"></button><textarea hidden id="copy-1056">loop
 	body</textarea><pre><code><span class="line">loop</span><span class="line">	body</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>The body is one statement or a block, but not a declaration.</li><li><code>break</code> leaves the loop, and <code>ret</code> leaves the whole function. <code>cont</code> goes on with the next pass.</li><li>A label before <code>loop</code> names it, so that a jump in an inner loop can leave it or go on with its next pass.</li><li>A <code>loop</code> that no <code>break</code> leaves never ends, so the code after it can't be reached, and a function that ends with one needs no <code>ret</code> after it.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1053"></button><textarea hidden id="copy-1053">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1057"></button><textarea hidden id="copy-1057">mod example
 
 ext
 {

@@ -36,14 +36,14 @@ try {
 <h1><code>char</code></h1>
 <p>A <code>char</code> is one Unicode character, stored as its code point.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1030"></button><textarea hidden id="copy-1030">&#x27;a&#x27;
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1034"></button><textarea hidden id="copy-1034">&#x27;a&#x27;
 &#x27;\n&#x27;
 &#x27;é&#x27;
 &#x27;a&#x27;u8</textarea><pre><code><span class="line">'a'</span><span class="line">'\n'</span><span class="line">'é'</span><span class="line">'a'u8</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A <code>char</code> takes 4 bytes, aligned to 4. It holds a code point from U+0000 to U+10FFFF, other than the surrogates U+D800 to U+DFFF.</li><li>The default is the character with code 0: <code>char()</code> gives it, and a <code>var</code> declared without a value starts with it. <code>char</code>s can be copied.</li><li>A literal holds exactly one character, or one escape sequence, in single quotes: "Invalid character literal". An integer type suffix makes it an integer holding the code point, as in <code>'a'u8</code>, and the code point must fit: "'€' doesn't fit in 'u8'". <a href="literals.html">Literals</a> has the escape sequences.</li><li>Adding an integer to a <code>char</code>, or subtracting one from it, gives a <code>char</code>, and so do <code>+=</code> and <code>-=</code>. Subtracting two <code>char</code>s gives the distance between them as an <code>i32</code>.</li><li><code>char</code>s compare by code point, with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code>. A <code>for</code> loop can walk a range of them, as in <code>'a'..='z'</code>.</li><li>A <code>char</code> isn't an integer: other arithmetic, the bitwise operators and mixing it with an integer in a comparison are errors, such as "No operation defined for '+' between 'char' and 'char'" and "No operation defined for '==' between 'u8' and 'char'".</li><li>A step past U+10FFFF or into the surrogates is checked like integer overflow: with constants it's an error, "Addition overflows 'char'", and at run time it stops the program with "char overflow" when overflow checks are on.</li><li><code>u32(c)</code> and the other integer conversions give the code point, and <code>char(n)</code> turns an integer into a <code>char</code>. Neither happens on its own: "Cannot convert type 'char' to 'u32'". Both are checked: a code point that doesn't fit, or an integer that isn't a valid <code>char</code>, is an error for a constant, "'55296' doesn't fit in 'char'", and stops the program with "conversion overflow" at run time when overflow checks are on.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1031"></button><textarea hidden id="copy-1031">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1035"></button><textarea hidden id="copy-1035">mod example
 
 ext
 {

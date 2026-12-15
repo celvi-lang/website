@@ -42,7 +42,7 @@ trait
 | `default` | types whose all-zero value is valid | declare a `T` without a value, which starts as zeros, and call `T()` | "'Fixed' has no default" |
 | `new` | types with a constructor that takes nothing, or the field-by-field one when they declare none | call `T()` | "'Fixed' has no constructor without parameters" |
 | `new(usize)` | types with a constructor that takes exactly those types, built-in conversions included | call `T(64)` | "'bool' has no constructor taking 'usize'" |
-| `null` | pointers and `cstr` | use `null` as a `T` and compare a `T` with it | "'i32' has no null" |
+| `null` | pointers, `cstr` and `ext fun` types | use `null` as a `T` and compare a `T` with it | "'i32' has no null" |
 | `ext` | types that can cross into C | use `T` in `ext` signatures, which otherwise is "Cannot use 'T' in 'ext' signatures" | "'Token' can't be used in 'ext' signatures" |
 | `atomic` | types the target can access atomically | load, store and compare-and-swap a `T` with `atomic`; updates such as `+=` are checked for each type used | "'Fixed' can't be accessed atomically" |
 | `enum` | enums without payloads, plain or `ext`; `ext + enum` accepts only `ext` ones | convert a `T` to and from integers, and compare with `==` and `!=` | "'Fixed' isn't an enum", "'Shape' has payloads", "'Socket' has no tag type" |

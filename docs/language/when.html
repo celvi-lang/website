@@ -36,7 +36,7 @@ try {
 <h1><code>when</code></h1>
 <p><code>when</code> keeps or leaves out code depending on the build's flags.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1062"></button><textarea hidden id="copy-1062">when condition
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1066"></button><textarea hidden id="copy-1066">when condition
 {
 	code
 }
@@ -55,7 +55,7 @@ name: fun(parameters) when condition</textarea><pre><code><span class="line">whe
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A condition is made of flag names, <code>!</code>, <code>&amp;&amp;</code>, <code>||</code> and parentheses, with the usual precedence. Values, comparisons and calls aren't allowed, and a name that isn't a flag is an error: "Flag 'debg' not found".</li><li>The first branch whose condition holds is kept, or <code>else</code> when none does. Its contents are compiled as if the <code>when</code> weren't there. The braces are required, and they don't start a scope, so a declaration inside stays visible after the block.</li><li>Branches that aren't kept are parsed but not checked, so they can use names that exist only on other systems. Syntax errors are still reported.</li><li><code>when</code> blocks can surround declarations, members of types, enum cases, the members of an <code>ext</code> block, the contents of visibility blocks, statements and match arms.</li><li><code>use when condition</code>, right after the <code>mod</code> line, keeps or leaves out the whole file. A file has at most one.</li><li>A <code>when</code> function is checked in every build. Where its condition doesn't hold, it doesn't exist, and every call to it is removed along with its arguments.</li><li>The built-in flags include <code>windows</code>, <code>linux</code>, <code>x64</code>, <code>debug</code> and <code>release</code>. A project declares its own flags in <code>[Flags]</code>.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1063"></button><textarea hidden id="copy-1063">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1067"></button><textarea hidden id="copy-1067">mod example
 
 ext
 {

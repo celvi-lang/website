@@ -20,6 +20,7 @@ symbol=: op(mut self, value: Type)
 ```text
 in: op(self) -> Cursor
 for: op(mut self) -> bool
+for: op(mut self, item: ptr[Item]) -> bool
 ?: op(own self) -> Type => expression
 ```
 
@@ -36,9 +37,10 @@ for: op(mut self) -> bool
 - Two operators with the same parameter types in one type are reported at both: "'Point.<' is declared more than once with the same signature". When both operand types declare the same operator, using it is "Operation '*' between 'Matrix' and 'Vector' is ambiguous".
 - `Type.symbol(operands)` calls an operator like a static function, as in `Vector.+(a, b)` or `i32.+(1, 2)`, and picks between ambiguous ones. It can't be called through a value: "Cannot call '-' through a value".
 - An operator can be `pvt` like other members, and constant as `const op`. Type parameters go after the symbol, `+[T]: op`, and must be inferable from the operands: "Cannot infer 'T' from the operands of '+'".
-- `[]` is an indexer. It takes a receiver and at least one parameter of any types. A type has at most one with `self` and one with `mut self`, with the same parameters and element type. The `mut self` one returns a `ptr[T]`; the `self` one returns an `imm[T]`, a `T`, or a `ptr[T]` to elements outside the value. Messages include "'[]' with 'self' is declared more than once in 'Grid'", "Cannot declare '[]' operators with different parameters" and "Cannot return 'i32' from '[]' with 'mut self'".
-- `*` with a receiver and no parameters makes `*value` reach a target, in a `self` and a `mut self` form like an indexer's, and `.` on the value looks through it to the target's members.
-- `for: op(mut self) -> bool` and `*` make a type a cursor that [`for`](for.md) can walk. `in` with `self`, `mut self` or `own self` and no other parameters hands out a cursor: "Cannot take parameters in 'in' operators", "Cannot take 'self' in 'for' operators".
+- `[]` is an indexer. It takes a receiver and at least one parameter of any types. A type has at most one with `self` and one with `mut self`, with the same parameters and element type. The `mut self` one returns a `ptr[T]`; the `self` one returns an `imm[T]`, or a `ptr[T]` to elements outside the value. Either way, `v[i]` is the element the pointer points to. Messages include "'[]' with 'self' is declared more than once in 'Grid'", "Cannot declare '[]' operators with different parameters" and "Cannot return 'i32' from '[]' with 'mut self'". A computed element, one that isn't stored anywhere, is a method instead: "Cannot return 'bool' from '[]' with 'self'".
+- `*` with a receiver and no parameters makes `*value` reach a target, in a `self` and a `mut self` form like an indexer's that also return pointers: "Cannot return 'i32' from '*' with 'self'". `.` on the value looks through it to the target's members.
+- A cursor is a type that [`for`](for.md) can walk, in one of two forms. `for: op(mut self) -> bool` moves to the next element and returns `false` at the end, and `*` names the element, which the loop reads in place. `for: op(mut self, item: ptr[T]) -> bool` produces each item as a value: it fills `item` and returns `true`, or returns `false` without filling it. It writes `own *item = value` when `T` has a destructor, since the slot holds nothing yet. The loop owns each produced item and drops it at the end of the step unless the body moves it; `for @x` points at it. Messages: "Cannot take 'self' in 'for' operators", "Cannot take 'imm[i32]' in 'for' operators", "Cannot take more than one parameter in 'for' operators".
+- `in` with `self`, `mut self` or `own self` and no other parameters hands out a cursor: "Cannot take parameters in 'in' operators".
 - `?` unwraps a value or returns early from the function that uses it. It takes `own self` and nothing else, needs an expression body when it has a result, can't be generic and can't be required by a trait: "'?' operators must have an expression body"; see [`?`](question.md).
 - `new: op` declares a [constructor](new.md), `drop: op` a [destructor](drop.md), and `as: op` and `new: op(self)` [conversions](as.md).
 
@@ -73,13 +75,15 @@ Countdown: rec
 {
 	left: i32
 
-	for: op(mut self) -> bool
+	for: op(mut self, item: ptr[i32]) -> bool
 	{
-		self.left -= 1
-		ret self.left >= 0
-	}
+		if self.left == 0
+			ret false
 
-	*: op(self) -> i32 => self.left
+		self.left -= 1
+		*item = self.left
+		ret true
+	}
 }
 
 main: fun

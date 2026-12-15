@@ -709,7 +709,7 @@ main: fun
 
 ### null
 
-`T: null` accepts types that have a `null` value, such as pointers and `cstr`. The generic code can then use `null` as a `T` and compare a `T` with it:
+`T: null` accepts types that have a `null` value: pointers, `cstr` and `ext fun` types. The generic code can then use `null` as a `T` and compare a `T` with it:
 
 ```celvi
 ~ mod example
@@ -746,7 +746,7 @@ Nullable[T: null]: rec
 
 main: fun
 {
-	val n: Nullable[i32] = undef
+	val n: Nullable[i32]
 }
 ```
 
@@ -1097,7 +1097,7 @@ Pair[K, V = K]: rec
 
 main: fun
 {
-	val many: Pair[i32, i32, i32] = undef
+	val many: Pair[i32, i32, i32]
 	val pair: Pair[i32] = Pair[i32, bool](1, true)
 }
 ```

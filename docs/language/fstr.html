@@ -36,7 +36,7 @@ try {
 <h1><code>fstr</code></h1>
 <p><code>fstr[Trait]</code> holds a string template: the literal pieces of a string with holes, each hole's format spec, and a pointer to each hole's value, for a function to write out as it chooses.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1044"></button><textarea hidden id="copy-1044">fstr[Trait]
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1048"></button><textarea hidden id="copy-1048">fstr[Trait]
 &quot;text {value} text {value:spec}&quot;
 fstr[Trait](&quot;text {value}&quot;)</textarea><pre><code><span class="line">fstr[Trait]</span><span class="line">"text {value} text {value:spec}"</span><span class="line">fstr[Trait]("text {value}")</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
@@ -44,7 +44,7 @@ fstr[Trait](&quot;text {value}&quot;)</textarea><pre><code><span class="line">fs
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <div class="table-wrap"><table><thead><tr><th>Member</th><th>Type</th><th>Gives</th></tr></thead><tbody><tr><td><code>holes</code></td><td><code>usize</code></td><td>the number of holes</td></tr><tr><td><code>piece(i)</code></td><td><code>str</code></td><td>the text before hole <code>i</code>; <code>piece(holes)</code> is the text after the last hole</td></tr><tr><td><code>spec(i)</code></td><td><code>str</code></td><td>the format spec of hole <code>i</code>, empty when it has none</td></tr><tr><td><code>value(i)</code></td><td><code>imm[dyn[K]]</code></td><td>a pointer to hole <code>i</code>'s value</td></tr></tbody></table></div>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1045"></button><textarea hidden id="copy-1045">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1049"></button><textarea hidden id="copy-1049">mod example
 
 ext
 {

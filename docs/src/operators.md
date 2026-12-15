@@ -800,9 +800,9 @@ main: fun
 '[]' is read-only outside its type
 ```
 
-### Indexers that return values
+### Elements that aren't stored
 
-The read-only indexer can return a value instead of a pointer. This is how a type gives out elements that aren't stored anywhere, such as single bits:
+Both indexers return pointers, so `v[i]` is always an element in memory, like an array's: it can be read, assigned and passed on with `@`, whatever its type. An element that's worked out rather than stored, such as a single bit, is read with a method instead:
 
 ```celvi
 ~ mod example
@@ -816,13 +816,13 @@ Bits: rec
 {
 	word: u64
 
-	[]: op(self, i: usize) -> bool => ((self.word >> u64(i)) & 1) != 0
+	get: fun(self, i: usize) -> bool => ((self.word >> u64(i)) & 1) != 0
 }
 
 main: fun
 {
 	val bits = Bits(0b1010)
-	printf("%d %d %d %d\n", i32(bits[0]), i32(bits[1]), i32(bits[2]), i32(bits[3]))
+	printf("%d %d %d %d\n", i32(bits.get(0)), i32(bits.get(1)), i32(bits.get(2)), i32(bits.get(3)))
 }
 ```
 
@@ -830,7 +830,7 @@ main: fun
 0 1 0 1
 ```
 
-A value that an indexer returns isn't stored in the type, so it can't be assigned or changed, and it has no address:
+An indexer that returns the value itself is an error:
 
 ```celvi error
 ~ mod example
@@ -841,26 +841,15 @@ Bits: rec
 
 	[]: op(self, i: usize) -> bool => ((self.word >> u64(i)) & 1) != 0
 }
-
-flip: fun(value: ptr[bool])
-{
-	*value = !*value
-}
-
-main: fun
-{
-	var bits = Bits(5)
-	bits[0] = true
-	flip(@bits[1])
-}
+~
+~ main: fun
+~ {
+~ }
 ```
 
 ```errors
-Cannot assign to unstored values
-Cannot take the address of unstored values
+Cannot return 'bool' from '[]' with 'self'
 ```
-
-A by-value indexer can be paired with a writable one, which handles every write while the by-value one handles reads.
 
 ### Several parameters
 
@@ -893,7 +882,7 @@ Table: rec
 {
 	values: array[i32, 3]
 
-	[]: op(self, color: Color) -> i32 => self.values[usize(color)]
+	[]: op(self, color: Color) -> imm[i32] => @self.values[usize(color)]
 	[]: op(mut self, color: Color) -> ptr[i32] => @self.values[usize(color)]
 }
 
@@ -920,7 +909,7 @@ A bare case name like `green` works as an index because the parameter expects a 
 
 ### Indexer rules
 
-An indexer needs a receiver and at least one parameter. A type has at most one indexer with `self` and one with `mut self`, and the two must take the same parameters and give the same element type. The one with `mut self` returns a `ptr[T]`. The one with `self` returns an `imm[T]` or a `T`, or a `ptr[T]` when the elements aren't part of the value itself, as in a window onto an array that lives elsewhere:
+An indexer needs a receiver and at least one parameter. A type has at most one indexer with `self` and one with `mut self`, and the two must take the same parameters and give the same element type. The one with `mut self` returns a `ptr[T]`. The one with `self` returns an `imm[T]`, or a `ptr[T]` when the elements aren't part of the value itself, as in a window onto an array that lives elsewhere:
 
 ```celvi error
 ~ mod example
@@ -1108,7 +1097,7 @@ The type's own members come first: `boxed.describe()` calls `EnemyBox.describe`,
 
 ### Dereference rules
 
-`*` takes a receiver and no other parameters. A type has at most one form of each kind, and both must give the same target type:
+`*` takes a receiver and no other parameters, and returns a pointer, like an indexer: "Cannot return 'i32' from '*' with 'self'". A type has at most one form of each kind, and both must give the same target type:
 
 ```celvi error
 ~ mod example
@@ -1143,7 +1132,9 @@ Cannot declare '*' operators with different target types
 
 ## Custom `for` loops
 
-`for` walks integer ranges and arrays on its own (see [Control flow](control-flow.md) and [Arrays](arrays.md)). Any other type takes part through two operators: `for: op(mut self) -> bool` and `*`. A type with both is a *cursor*. Before each pass, the loop calls `for`; when it returns `true`, the loop reads the element with `*` and runs the body, and when it returns `false`, the loop ends.
+`for` walks integer ranges and arrays on its own (see [Control flow](control-flow.md) and [Arrays](arrays.md)). Any other type takes part through the `for` operator, and a type that has one is a *cursor*. Before each pass, the loop calls `for`; when it returns `true`, the loop runs the body with the next element, and when it returns `false`, the loop ends.
+
+A cursor hands out its elements in one of two ways. One that produces values, computed or taken over, fills each one in: `for: op(mut self, item: ptr[T]) -> bool` writes the next value into `item` and returns `true`, or returns `false` without writing anything:
 
 ```celvi
 ~ mod example
@@ -1157,13 +1148,15 @@ Countdown: rec
 {
 	left: i32
 
-	for: op(mut self) -> bool
+	for: op(mut self, item: ptr[i32]) -> bool
 	{
-		self.left -= 1
-		ret self.left >= 0
-	}
+		if self.left == 0
+			ret false
 
-	*: op(self) -> i32 => self.left
+		self.left -= 1
+		*item = self.left
+		ret true
+	}
 }
 
 main: fun
@@ -1179,7 +1172,9 @@ main: fun
 2 1 0 
 ```
 
-`for` takes `mut self` and nothing else, and returns `bool`. `break`, `cont` and `ret` work as in any loop.
+The loop owns each value. It's dropped at the end of its pass unless the body moves it, and `for @x` points at it. When the type has a destructor, the cursor writes it with `own *item = value`, since the slot holds nothing yet.
+
+A cursor over elements that are stored somewhere, such as in a collection, uses `for: op(mut self) -> bool` and `*` instead: `for` moves to the next element, `*` returns a pointer to it, and the loop reads it in place, as [Collections](#collections) shows. `break`, `cont` and `ret` work as in any loop.
 
 ### Stepping a cursor in place
 
@@ -1197,13 +1192,15 @@ A cursor in a variable is copied into the loop, like an argument, so the variabl
 ~ {
 ~ 	left: i32
 ~
-~ 	for: op(mut self) -> bool
+~ 	for: op(mut self, item: ptr[i32]) -> bool
 ~ 	{
-~ 		self.left -= 1
-~ 		ret self.left >= 0
-~ 	}
+~ 		if self.left == 0
+~ 			ret false
 ~
-~ 	*: op(self) -> i32 => self.left
+~ 		self.left -= 1
+~ 		*item = self.left
+~ 		ret true
+~ 	}
 ~ }
 ~
 main: fun
@@ -1232,7 +1229,7 @@ main: fun
 ```output
 5 4 3 2 1 0 | left 6
 left 3
-2 1 0 | left -1
+2 1 0 | left 0
 ```
 
 A cursor that can't be copied moves into `for x in c`, and can't be used after the loop.
@@ -1307,7 +1304,7 @@ main: fun
 
 A collection that can change uses the `mut self` form, and any other the `self` form. As in a loop over an array, `for x in bag` gives each element as a value, which needs a type that copies, and `for @x in bag` gives a pointer to it. A cursor that points into its collection is an ordinary record with a pointer in it, so nothing stops the loop's body from changing the collection underneath it.
 
-A collection of elements that can't be copied can give them away, with a third form, `in: op(own self)`. `for x in bag` then moves the whole collection into the loop, and each `x` is owned by its pass. `for @x in bag` still uses the other two.
+A collection of elements that can't be copied can give them away, with a third form, `in: op(own self)`. `for x in bag` then moves the whole collection into the loop, and its cursor hands each element over with the value form of `for`, so each `x` is owned by its pass. `for @x in bag` still uses the other two.
 
 ### When a loop ends
 
@@ -1325,13 +1322,15 @@ Countdown: own rec
 {
 	left: i32
 
-	for: op(mut self) -> bool
+	for: op(mut self, item: ptr[i32]) -> bool
 	{
-		self.left -= 1
-		ret self.left >= 0
-	}
+		if self.left == 0
+			ret false
 
-	*: op(self) -> i32 => self.left
+		self.left -= 1
+		*item = self.left
+		ret true
+	}
 
 	drop: op
 	{
@@ -1376,7 +1375,7 @@ main: fun
 
 ### Loop operator rules
 
-`in` takes a receiver, which can be `self`, `mut self` or `own self`, and no other parameters, and returns a cursor. `for` takes `mut self` only and returns `bool`. A type declares each form once:
+`in` takes a receiver, which can be `self`, `mut self` or `own self`, and no other parameters, and returns a cursor. `for` takes `mut self`, plus a `ptr` to the item in the value form, and returns `bool`. A type declares each form once:
 
 ```celvi error
 ~ mod example
@@ -1404,7 +1403,7 @@ main: fun
 
 ```errors
 Cannot take 'self' in 'for' operators
-Cannot take parameters in 'for' operators
+Cannot take 'i32' in 'for' operators
 Cannot return 'i32' from 'for' operators
 Cannot take parameters in 'in' operators
 ```

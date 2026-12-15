@@ -36,7 +36,7 @@ try {
 <h1><code>break</code> and <code>cont</code></h1>
 <p><code>break</code> leaves a loop, and <code>cont</code> ends the current pass and goes on with the next one.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1056"></button><textarea hidden id="copy-1056">break
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1060"></button><textarea hidden id="copy-1060">break
 cont
 break label
 cont label
@@ -47,7 +47,7 @@ label: for name in source
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>Without a label, both act on the innermost loop around them. With a label, they act on the loop it names, and leave every loop inside that one.</li><li><code>cont</code> goes on with the next value in a <code>for</code> loop, and to the condition in <code>while</code> and <code>do</code>.</li><li>Only loops take labels. Labels have their own names, so a label can share a name with a variable. A loop inside another can reuse its label, and a jump with that name then means the inner loop.</li><li>Outside a loop, both are errors: "Cannot use 'break' outside loops".</li><li>Leaving a block this way runs its <code>defer</code> statements and destroys its variables, as reaching its end would.</li><li>Like <code>ret</code>, they are expressions that never give a value, so they fit wherever a value is expected: <code>match x % 2 { 0 =&gt; cont, else =&gt; x }</code>.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1057"></button><textarea hidden id="copy-1057">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1061"></button><textarea hidden id="copy-1061">mod example
 
 ext
 {

@@ -363,7 +363,7 @@ main: fun
 Cannot use uninitialized values
 ```
 
-`var x = undef` without a type takes its type from later uses, like a variable that starts from a literal, and `var x = undef[i64]` names the type in place. `undef` is only allowed as the initial value of a local variable; a module variable can't start with it:
+`var x = undef` without a type takes its type from later uses, like a variable that starts from a literal, and `var x = undef[i64]` names the type in place. `undef` is only allowed as the initial value of a local `var`; a `val` or a module variable can't start with it:
 
 ```celvi error
 ~ mod example
@@ -432,7 +432,7 @@ main: fun
 {
 	const rows = 3
 	const cells = rows * 4
-	val grid: array[i32, cells] = undef
+	val grid: array[i32, cells]
 	printf("%zu\n", grid.length)
 }
 ```
@@ -449,7 +449,7 @@ Constants can be used where a value must be known while compiling, such as the l
 main: fun
 {
 	val rows = 3
-	val grid: array[i32, rows] = undef
+	val grid: array[i32, rows]
 }
 ```
 

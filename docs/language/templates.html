@@ -36,7 +36,7 @@ try {
 <h1>Templates</h1>
 <p>A string literal with holes in braces is either a template, which hands its pieces and values to a function that writes them out, or a constant string that the compiler joins.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1089"></button><textarea hidden id="copy-1089">&quot;text {expression} text&quot;
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1093"></button><textarea hidden id="copy-1093">&quot;text {expression} text&quot;
 &quot;text {expression:spec} text&quot;
 &quot;\{ text }&quot;</textarea><pre><code><span class="line">"text {expression} text"</span><span class="line">"text {expression:spec} text"</span><span class="line">"\{ text }"</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
@@ -45,7 +45,7 @@ try {
 <p>The language passes a spec on as text, and the receiving code decides what it means. The standard library's <code>print</code>, <code>printLine</code> and <code>format</code> read a spec as <code>[[fill]arrow width][+][#][kind[digits]]</code>, as in <code>{price:&gt;10f2}</code> or <code>{mask:x8}</code>, and ignore a spec that doesn't fit that shape:</p>
 <div class="table-wrap"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>&lt;</code>, <code>&gt;</code>, <code>^</code> and a width</td><td>Pads the text to the width, aligned left, right or centered. The arrow and the width go together.</td></tr><tr><td>a character before the arrow</td><td>Pads with it instead of spaces: <code>*^9</code>.</td></tr><tr><td><code>+</code></td><td>Shows a <code>+</code> on numbers that aren't negative.</td></tr><tr><td><code>#</code></td><td>Adds <code>0x</code>, <code>0X</code>, <code>0b</code> or <code>0o</code> before hexadecimal, binary or octal digits.</td></tr><tr><td><code>d</code> and digits</td><td>Writes an integer in decimal, padded with zeros to at least that many digits.</td></tr><tr><td><code>x</code>, <code>X</code>, <code>b</code>, <code>o</code> and digits</td><td>Writes an integer in hexadecimal, lowercase or uppercase, in binary or in octal, padded with zeros to at least that many digits.</td></tr><tr><td><code>f</code> and digits</td><td>Writes a number with that many digits after the point, or as many as it needs without digits.</td></tr><tr><td><code>e</code>, <code>E</code> and digits</td><td>Writes a number with an exponent, <code>e</code> or <code>E</code>, and that many digits after the point.</td></tr></tbody></table></div>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1090"></button><textarea hidden id="copy-1090">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1094"></button><textarea hidden id="copy-1094">mod example
 
 use std.io.printLine
 

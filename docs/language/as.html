@@ -36,7 +36,7 @@ try {
 <h1><code>as</code></h1>
 <p><code>as: op</code> declares an implicit conversion, one that happens on its own wherever a value of one type is used as another.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1007"></button><textarea hidden id="copy-1007">as: op(self) -&gt; Target =&gt; value
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1011"></button><textarea hidden id="copy-1011">as: op(self) -&gt; Target =&gt; value
 as: op(mut self) -&gt; Target =&gt; value
 as: op(own self) -&gt; Target =&gt; value
 
@@ -44,7 +44,7 @@ as: op(value: Source) -&gt; Name =&gt; value</textarea><pre><code><span class="l
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>With a receiver, <code>as</code> converts the declaring type to <code>Target</code>. It takes no other parameters: "Cannot take parameters in 'as' operators with 'self'".</li><li>Without a receiver, it takes exactly one parameter, "'as' operators need 'self' or one parameter", and converts that parameter's type to the declaring type <code>Name</code>, which it must return: "Cannot return 'i32' from 'as' operators without 'self'".</li><li>Records, enums, unions, traits and extension blocks can declare conversions.</li><li>A conversion runs wherever its source type is used as its target type: a declaration with a type, an assignment, an argument, a returned value, an array element, an operand or a condition. <code>Target(value)</code> runs it too. <a href="conversions.html">Conversions</a> covers using them, and the built-in ones.</li><li><code>self</code> converts the value where it is, so a temporary it converts lives until the end of the block. <code>mut self</code> can change the value, and must return a writable pointer, a record, an enum or a union: "Cannot return 'i32' from 'as' with 'mut self'". <code>own self</code> takes the value, which moves it if it can't be copied.</li><li>Conversions never chain. A value converts at most once, so two in a row are never found: "Cannot convert type 'i32' to 'Arg'".</li><li>An overload that takes the value's own type wins over one that needs a conversion, and type parameters are inferred from the value's own type. <code>.</code> never looks through a conversion, "Type 'Slot' has no member 'hp'", and a conversion can't be called by name: "Type 'Id' has no member 'as'".</li><li>A type can't convert to itself, "Cannot convert 'Text' to itself", declare two conversions between the same types, "Conversion to 'u16' with 'self' is declared more than once in 'Text'", or declare both an <code>as</code> and a <a href="new.html"><code>new</code></a> conversion to one target: "Cannot declare both 'as' and 'new' conversions to 'u32'".</li><li>Where the language already converts between two types, no type can declare a conversion between them: "Conversion to 'i32' is built in", "Conversion from 'i32' is built in". That covers two number types, and an enum without payloads and an integer type.</li><li>When <code>Name</code> has both a constructor and an <code>as</code> that take the same type, <code>Name(value)</code> calls the constructor. The <code>as</code> then runs only implicitly, and <code>Name(value)</code> inside it doesn't call itself.</li><li>When the source type has an <code>as</code> to the target and the target has an <code>as</code> or a constructor from the source, neither wins: "Conversion from 'Source' to 'Name' is ambiguous", "Conversion to 'Label' is ambiguous". Several <code>as</code> conversions out of one type can leave an operator with more than one way to go: "Operation '-' on 'Wide' is ambiguous".</li><li>A conversion whose body converts its own parameter to its own target again would call itself forever. The <code>SelfConversion</code> lint reports it, a warning by default: "Conversion 'as' calls itself".</li><li>An <code>as</code> doesn't meet a <code>T: new(Source)</code> constraint; a constructor or a <code>new</code> conversion does.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1008"></button><textarea hidden id="copy-1008">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1012"></button><textarea hidden id="copy-1012">mod example
 
 ext
 {
@@ -87,7 +87,7 @@ main: fun
 int 5
 flag 1
 int 7</pre></div>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1009"></button><textarea hidden id="copy-1009">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1013"></button><textarea hidden id="copy-1013">mod example
 
 Id: rec
 {

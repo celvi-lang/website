@@ -972,7 +972,7 @@ main: fun
 Panic at main.ce:12:18: 'Socket.open' can't hold this value
 ```
 
-`T` can be an integer type, `char`, `bool`, a pointer type or a function type. For pointer and function types the only value a case can list is `null`, which makes an enum for pointers that may be null:
+`T` can be an integer type, `char`, `bool`, a pointer type or an `ext fun` type. For pointer and `ext fun` types the only value a case can list is `null`, which makes an enum for pointers that may be null:
 
 ```celvi
 ~ mod example

@@ -710,7 +710,7 @@ Copying a large constant on every call is rarely wanted, so a copy of more than 
 
 The same holds wherever a pointer to a value without a name is made without writing `@`. A method, property, indexer or [conversion](conversions.md#receivers) with a `self` receiver gets the address of its value, so `open(1).describe()` keeps the file until the end of the block. So do a loop such as `for @x in names()` and a match with `@` bindings on the result of a call. A receiver taken with `own self` is moved instead, and destroyed by the method.
 
-Some things look like stored values but aren't, and `@` rejects them: a property, and the result of a `[]` operator that returns a value instead of a pointer ([Operators](operators.md)).
+A [property](methods.md#properties) looks like a stored value but isn't, so `@` rejects it:
 
 ```celvi error
 ~ mod example

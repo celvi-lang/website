@@ -36,7 +36,7 @@ try {
 <h1>Comments</h1>
 <p><code>//</code> starts a comment that runs to the end of the line, and <code>/*</code> starts one that runs to its matching <code>*/</code>.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-937"></button><textarea hidden id="copy-937">// text
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-941"></button><textarea hidden id="copy-941">// text
 
 /* text */
 
@@ -46,7 +46,7 @@ try {
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A line comment runs to the end of its line. Exactly three slashes, <code>///</code>, start a <a href="documentation-comments.html">documentation comment</a> instead. Four or more start an ordinary one.</li><li>A block comment runs to its matching <code>*/</code>, across lines if needed. Block comments nest, so one can hide code that has block comments of its own.</li><li><code>/**</code> starts an ordinary block comment.</li><li>A block comment that is never closed is an error, reported at its <code>/*</code>: "Unterminated block comment".</li><li>A comment can go wherever a space can. Within a string or a character literal, <code>//</code> and <code>/*</code> are text.</li><li>A block comment that spans lines counts as a new line, so it can end a statement. Within a line it counts as a space.</li><li>The compiler doesn't read comments, apart from documentation comments and the hidden characters that are errors in any <a href="source-files.html">source file</a>.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-938"></button><textarea hidden id="copy-938">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-942"></button><textarea hidden id="copy-942">mod example
 
 ext
 {

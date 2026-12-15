@@ -36,7 +36,7 @@ try {
 <h1><code>sizeOf</code>, <code>alignOf</code> and <code>nameOf</code></h1>
 <p><code>sizeOf</code> and <code>alignOf</code> give the size and alignment of a type in bytes, and <code>nameOf</code> gives a declaration's name as a string.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1094"></button><textarea hidden id="copy-1094">sizeOf(Type)
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1098"></button><textarea hidden id="copy-1098">sizeOf(Type)
 sizeOf(value)
 alignOf(Type)
 alignOf(value)
@@ -45,7 +45,7 @@ nameOf(name.name)</textarea><pre><code><span class="line">sizeOf(Type)</span><sp
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li><code>sizeOf</code> and <code>alignOf</code> take a type or an expression. For an expression they use its type, and the expression isn't run.</li><li>Their result is a <code>usize</code> constant, so it can size an array, set a <code>const</code> and be used as a value argument. Like any <code>usize</code>, it doesn't convert on its own to a narrower type such as <code>i32</code>: "Cannot convert type 'usize' to 'i32'". In a generic function, <code>sizeOf(T)</code> is a constant in each instance.</li><li>For a value behind a pointer to a trait object, as in <code>sizeOf(*shape)</code> with a <code>shape: imm[dyn[Shape]]</code>, they give the size and alignment of the value the pointer points to, found when the program runs. A trait object type on its own has no size: "Cannot use 'dyn[Shape]' by value".</li><li><code>never</code> has no size, "'never' can only be a return type", and neither has a call that returns nothing: "'greet' doesn't return a value".</li><li><code>nameOf</code> takes a name or a path of names, and gives the last name as it's written, without its qualifiers or type arguments: <code>nameOf(geometry.area)</code> is <code>"area"</code>, <code>nameOf(Option[i32].none)</code> is <code>"none"</code>. Anything else: "Expected a name".</li><li>It takes anything with a name: a module, type, function, variable, parameter, field, method, property, enum case or label, and <code>self</code>.</li><li>The result is a constant string, usable as a <code>str</code> or a <code>cstr</code>, joinable with <code>+</code> and usable in the holes of a constant string.</li><li><code>nameOf</code> only looks the name up, so inside a type its members and cases can be named on their own, as in <code>nameOf(length)</code>, even where using them would need a receiver. The name of an overloaded function needs no type to pick an overload.</li><li>The name must exist, "Type 'Point' has no member 'z'", and be visible where <code>nameOf</code> is written: "'secret' is private to its type".</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1095"></button><textarea hidden id="copy-1095">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1099"></button><textarea hidden id="copy-1099">mod example
 
 ext
 {

@@ -36,7 +36,7 @@ try {
 <h1><code>prop</code>, <code>get</code> and <code>set</code></h1>
 <p>A property is a member that is used like a field, but runs a getter when it's read and a setter when it's written.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-980"></button><textarea hidden id="copy-980">name: prop Type
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-984"></button><textarea hidden id="copy-984">name: prop Type
 {
 	get(self) =&gt; expression
 	set(mut self, value)
@@ -44,15 +44,15 @@ try {
 		body
 	}
 }</textarea><pre><code><span class="line">name: prop Type</span><span class="line">{</span><span class="line">	get(self) =&gt; expression</span><span class="line">	set(mut self, value)</span><span class="line">	{</span><span class="line">		body</span><span class="line">	}</span><span class="line">}</span></code></pre></div>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-981"></button><textarea hidden id="copy-981">name: get(self) -&gt; Type =&gt; expression
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-985"></button><textarea hidden id="copy-985">name: get(self) -&gt; Type =&gt; expression
 name: set(mut self, value: Type) =&gt; expression
 name: get -&gt; Type =&gt; expression</textarea><pre><code><span class="line">name: get(self) -&gt; Type =&gt; expression</span><span class="line">name: set(mut self, value: Type) =&gt; expression</span><span class="line">name: get -&gt; Type =&gt; expression</span></code></pre></div>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-982"></button><textarea hidden id="copy-982">name: const prop Type { accessors }
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-986"></button><textarea hidden id="copy-986">name: const prop Type { accessors }
 name: const get(self) -&gt; Type =&gt; expression</textarea><pre><code><span class="line">name: const prop Type { accessors }</span><span class="line">name: const get(self) -&gt; Type =&gt; expression</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>Properties are members of types. Reading <code>value.name</code> calls the getter, <code>value.name = x</code> calls the setter with <code>x</code>, and a compound assignment such as <code>value.name += x</code> calls the getter, then the setter with the result.</li><li>A <code>prop</code> has a getter and a setter, each once: "'health' needs a setter", "'mana' needs a getter", "'get' is declared more than once in 'health'". Their types can be left out, since they come from the property's type, and types that are written must match it: "'get' must return 'i32'", "'value' must be 'i32'".</li><li>A property with one accessor is a standalone <code>get</code> or <code>set</code> member, with its types written out. A getter-only property can't be written, "Cannot reassign read-only properties", and a setter-only one can't be read, compound assignments included: "Cannot read write-only properties".</li><li>A name has one member: two standalone accessors with the same name, or a property and a field, are reported at both: "'hp' is declared more than once in 'Unit'".</li><li>A getter takes nothing but its receiver, and a setter takes exactly one value and returns nothing: "Getters cannot take parameters", "Setters must take one parameter", "Setters cannot return values".</li><li>An accessor's receiver is <code>self</code>, <code>mut self</code>, or <code>own self</code> for a type that copies. A getter with <code>mut self</code> can only be read on a value that can change: "Cannot modify values".</li><li>An accessor without a receiver is static and is used through the type's name, as in <code>Unit.count</code>. A <code>prop</code>'s two accessors are both static or both not: "Cannot combine static and instance accessors".</li><li>A property isn't stored, so it has no address, "Cannot take the address of properties", and an assignment to it gives no value: "'hero.health = 5' doesn't return a value".</li><li><code>pvt</code> or <code>mod</code> before <code>prop</code>, <code>get</code> or <code>set</code> restricts the whole member. In a <code>prop</code>, one accessor can be restricted instead: a <code>pvt set</code> makes the property read-only outside the type, and a <code>pvt get</code> makes it write-only. A field that should only be read outside its type needs no property: <code>count: pvt set usize</code> (see <a href="visibility.html">Visibility</a>).</li><li><code>const get</code> and <code>const set</code> make an accessor constant, so it can be used in constants and constant functions, and <code>const prop</code> makes both constant; <code>const</code> on an accessor of a <code>const prop</code> gets the hint "Redundant 'const'". A constant function can't use an accessor that isn't constant: "Cannot read 'Bits.low' in constant functions".</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-983"></button><textarea hidden id="copy-983">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-987"></button><textarea hidden id="copy-987">mod example
 
 ext
 {

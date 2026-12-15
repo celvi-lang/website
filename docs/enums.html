@@ -744,7 +744,7 @@ main: fun
 	val _: Socket = open(raw)
 }</textarea><pre><code><span class="line"><span class="c-type">Socket</span>: <span class="c-keyword">enum</span> <span class="c-keyword">match</span> <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-case">invalid</span> = -<span class="c-literal">1</span></span><span class="line">	<span class="c-case">open</span>(<span class="c-field">handle</span>) = <span class="c-keyword">else</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> raw = -<span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> _: <span class="c-type">Socket</span> = <span class="c-case">open</span>(raw)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>Panic at main.ce:12:18: 'Socket.open' can't hold this value</pre></div>
-<p><code>T</code> can be an integer type, <code>char</code>, <code>bool</code>, a pointer type or a function type. For pointer and function types the only value a case can list is <code>null</code>, which makes an enum for pointers that may be null:</p>
+<p><code>T</code> can be an integer type, <code>char</code>, <code>bool</code>, a pointer type or an <code>ext fun</code> type. For pointer and <code>ext fun</code> types the only value a case can list is <code>null</code>, which makes an enum for pointers that may be null:</p>
 <div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-352"></button><textarea hidden id="copy-352">mod example
 
 ext

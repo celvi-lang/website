@@ -36,16 +36,16 @@ try {
 <h1>Source files</h1>
 <p>A program is written in <code>.ce</code> files of UTF-8 text, and each file starts with a <code>mod</code> line that names its module.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-928"></button><textarea hidden id="copy-928">mod name
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-932"></button><textarea hidden id="copy-932">mod name
 
 declarations</textarea><pre><code><span class="line">mod name</span><span class="line"> </span><span class="line">declarations</span></code></pre></div>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-929"></button><textarea hidden id="copy-929">mod name.part.part
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-933"></button><textarea hidden id="copy-933">mod name.part.part
 
 declarations</textarea><pre><code><span class="line">mod name.part.part</span><span class="line"> </span><span class="line">declarations</span></code></pre></div>
 <h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
 <ul><li>A project's files are every <code>.ce</code> file in its project file's folder and the folders below it. A folder with a <code>.celp</code> file of its own is a separate project, and folders that are links to other places are skipped.</li><li>A file's name and folder don't decide its module. Its <code>mod</code> line does, and all files with the same <code>mod</code> line form one module.</li><li>The <code>mod</code> line comes first, with only comments and blank lines before it:<ul><li>a file without one: "All files must begin with a module name";</li><li>a file with something else first: "Module name must precede all other declarations or imports";</li><li>a second <code>mod</code> line, reported on both: "Cannot declare more than one module name".</li></ul></li><li>The text is UTF-8, with or without a byte order mark. Anything else is an error: "Invalid UTF-8".</li><li>Lines end in <code>\n</code>, <code>\r\n</code> or <code>\r</code>. Spaces and tabs separate tokens and mean nothing else, so indentation is never significant.</li><li>Characters that editors may show differently from how the compiler reads them are errors anywhere, comments and strings included: the line separators U+0085, U+2028 and U+2029, and the direction controls U+202A to U+202E and U+2066 to U+2069. The message names the character: "Cannot use U+202E in source".</li><li>A character that can't start a token is an error: "Unexpected character '$'".</li><li>Each top-level declaration starts on a new line: "Expected a new line before the next declaration".</li><li>A file that has only a <code>mod</code> line with a <a href="documentation-comments.html">documentation comment</a> above it describes its module. By convention it's called <code>doc.ce</code>.</li></ul>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-930"></button><textarea hidden id="copy-930">mod game
+<div class="code celvi"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-934"></button><textarea hidden id="copy-934">mod game
 
 ext
 {
@@ -56,11 +56,11 @@ main: fun
 {
 	printf(&quot;%d\n&quot;, area(3, 4))
 }</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">game</span></span><span class="line"> </span><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">format</span>: <span class="c-type">cstr</span>, ...) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">area</span>(<span class="c-literal">3</span>, <span class="c-literal">4</span>))</span><span class="line">}</span></code></pre></div>
-<div class="code celvi"><div class="code-title">shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-931"></button><textarea hidden id="copy-931">// Notes about this file can come before the mod line.
+<div class="code celvi"><div class="code-title">shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-935"></button><textarea hidden id="copy-935">// Notes about this file can come before the mod line.
 mod game
 
 area: fun(width: i32, height: i32) -&gt; i32 =&gt; width * height</textarea><pre><code><span class="line"><span class="c-comment">// Notes about this file can come before the mod line.</span></span><span class="line"><span class="c-keyword">mod</span> <span class="c-module">game</span></span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">width</span>: <span class="c-type">i32</span>, <span class="c-parameter">height</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">width</span> * <span class="c-parameter">height</span></span></code></pre></div>
-<div class="code celvi"><div class="code-title">doc.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-932"></button><textarea hidden id="copy-932">/// Works out the sizes of the board&#x27;s pieces.
+<div class="code celvi"><div class="code-title">doc.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-936"></button><textarea hidden id="copy-936">/// Works out the sizes of the board&#x27;s pieces.
 mod game</textarea><pre><code><span class="line"><span class="c-comment">/// Works out the sizes of the board's pieces.</span></span><span class="line"><span class="c-keyword">mod</span> <span class="c-module">game</span></span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>12</pre></div>
 <h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>

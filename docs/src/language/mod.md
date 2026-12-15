@@ -21,6 +21,7 @@ mod.module.name
 - A module can't have a member with the same name as a module nested in it. Both are reported: "'game.physics' is both a module and a member of 'game'".
 - A local variable, parameter or declaration with the same name as a module hides the module. A name that starts with `mod.` always starts from the top of the module tree: `mod.geometry.area`.
 - Another project's modules are reached by name in the same way, the standard library's under `std`, as in `std.io.printLine`. Only their `pub` declarations can be used; [Visibility](visibility.md) covers that and the `mod` visibility level.
+- A module that a program and a library it uses both declare is one module. The program's files in it see the library's `pub` declarations by their plain names, as with `use geometry.*`, and a name the program declares there hides the library's declarations of that name.
 
 ## Example
 

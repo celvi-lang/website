@@ -63,7 +63,7 @@ Type(field: val name)
 - Outside parentheses only type tests bind, so `x is val n` and a `1..10 val n =>` arm are errors. A name can be bound once per pattern: "'n' is bound more than once". An arm with several patterns can't bind: "Cannot bind names in arms with several patterns". A `val` binding can't be assigned: "Cannot reassign read-only pattern bindings".
 - A binding that moves a part out takes the whole input, which must be a value the function owns, such as a local, a parameter or a temporary. The parts left unbound are destroyed at the end of the arm, or of the body of the `if` with the `is`. Through a pointer it's "Cannot copy 'Buffer'", and in an arm with a guard "Cannot move values in arms with 'if'".
 - An `@` binding into a temporary input, such as the result of a call, keeps the temporary until the end of the block.
-- The bindings of a `match` arm exist in its guard and its body. Those of `is` exist where the test is known to have passed: on the right of `&&`, and in the body of the `if` or `while` whose condition holds it. Not in an `else`, after `||`, under `!`, or after the statement: "Symbol 'n' not found in this scope".
+- The bindings of a `match` arm exist in its guard and its body. Those of `is` exist where the test is known to have passed: on the right of `&&`, in the body of the `if` or `while` whose condition holds it, and in the `match` arm whose guard holds it, which can't bind a name of the arm's pattern again: "'n' is bound more than once". Not in an `else`, after `||`, under `!`, or after the statement: "Symbol 'n' not found in this scope".
 - The input is evaluated once. A pattern's values are evaluated only when it's tried, from left to right, and a `match` tries its arms from top to bottom.
 
 ## Example

@@ -600,7 +600,7 @@ main: fun
 10
 ```
 
-`ext fun` declarations with bodies can't be members of a type, and an `ext fun` value can't be `null`. A C API whose callback is optional can be declared with a tagless enum over the function type, whose `none` case is the null pointer. C's `signal` takes and returns such a callback:
+`ext fun` declarations with bodies can't be members of a type. An `ext fun` value can be `null`, as a C function pointer can: `null` converts to it, it compares with `==` and `!=`, and a variable declared without a value starts as `null`. Calling a null one crashes. So a C API whose callback is optional takes the `ext fun` type as it is. C's `signal` takes and returns such a callback:
 
 ```celvi
 ~ mod example
@@ -610,15 +610,9 @@ main: fun
 ~ 	printf: fun(format: cstr, ...) -> i32
 ~ }
 ~
-Optional[T: null]: enum match T
-{
-	none = null
-	some(value) = else
-}
-
 ext
 {
-	signal: fun(number: i32, handler: Optional[ext fun[i32]]) -> Optional[ext fun[i32]]
+	signal: fun(number: i32, handler: ext fun[i32]) -> ext fun[i32]
 	raise: fun(number: i32) -> i32
 }
 
@@ -631,9 +625,9 @@ onSignal: ext fun(number: i32)
 
 main: fun
 {
-	val previous = signal(2, some(onSignal))
+	val previous = signal(2, onSignal)
 	raise(2)
-	printf("%d %d\n", caught, i32(previous is none))
+	printf("%d %d\n", caught, i32(previous == null))
 }
 ```
 
@@ -641,7 +635,7 @@ main: fun
 2 1
 ```
 
-[Enums](enums.md#tagless-enums) covers tagless enums, and [Function values and closures](closures.md) covers function types in general.
+A [tagless enum](enums.md#tagless-enums) over an `ext fun` type can still give the two cases names, and [Function values and closures](closures.md) covers function types in general.
 
 ## The `T: ext` constraint
 
@@ -841,6 +835,56 @@ main: fun
 ```errors
 Cannot use plain enums in 'ext' signatures
 ```
+
+### Weak definitions
+
+A library can define a function that a program may replace. `weak` before `ext` makes a definition a fallback: if the program has another definition with the same C name, in the same project or any other, that one is used, and calls by either Celvi name reach it. Otherwise the weak one is:
+
+```celvi
+~ mod example
+~
+~ ext
+~ {
+~ 	printf: fun(format: cstr, ...) -> i32
+~ }
+~
+greeting: pvt weak ext("app_greeting") fun -> cstr => "hello"
+volume: pvt weak ext("app_volume") fun -> i32 => 5
+loud: pvt ext("app_volume") fun -> i32 => 11
+
+main: fun
+{
+	printf("%s %d %d\n", greeting(), volume(), loud())
+}
+```
+
+```output
+hello 11 11
+```
+
+A weak definition needs `ext` and a C name, since the name is what the other definition is found by. One program can have one weak definition of each name, and one other:
+
+```celvi error
+~ mod example
+~
+helper: weak fun -> i32 => 1
+unnamed: weak ext fun -> i32 => 2
+first: pvt weak ext("app_twice") fun -> i32 => 3
+second: pvt weak ext("app_twice") fun -> i32 => 4
+~
+~ main: fun
+~ {
+~ }
+```
+
+```errors
+Cannot use 'weak' without 'ext'
+Cannot use 'weak' without a C name
+'app_twice' is defined by more than one 'ext' declaration
+'app_twice' is defined by more than one 'ext' declaration
+```
+
+The standard library's `"Core"` part uses weak definitions for what needs an operating system, as [Checks and panics](panics.md#panics-without-an-operating-system) shows.
 
 ## Linking
 

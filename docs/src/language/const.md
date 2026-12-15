@@ -58,7 +58,7 @@ Board: rec
 main: fun
 {
 	const rows = 3
-	val grid: array[i32, rows * 2] = undef
+	val grid: array[i32, rows * 2]
 	printf("%d %s %zu %zu\n", cells, greeting, grid.length, sizeOf(Board))
 }
 ```
@@ -74,7 +74,7 @@ main: fun
 {
 	val rows = 3
 	const cells = rows * 2
-	val grid: array[i32, rows] = undef
+	val grid: array[i32, rows]
 }
 ```
 

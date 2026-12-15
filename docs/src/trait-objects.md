@@ -799,7 +799,7 @@ second[T: dyn[Shape]]: fun(x: T) -> i32 => 0
 
 main: fun
 {
-	val c: Cell[Circle] = undef
+	val c: Cell[Circle]
 }
 ```
 

@@ -28,6 +28,7 @@ pvt ext { ... }
 name: ext fun(parameter: Type) -> Type => body
 name: pub ext("cName") fun(parameter: Type) -> Type => body
 name: pub ext("cName") var Type = value
+name: weak ext("cName") fun(parameter: Type) -> Type => body
 ext fun[Type, Type -> Type]
 ```
 
@@ -41,9 +42,10 @@ ext fun[Type, Type -> Type]
 - Since the names are separate, one C function can be declared several times with different Celvi signatures, in one module or in several. Each call uses the signature of the declaration it names.
 - `var` and `val` in a block declare C globals, without a value: "Cannot initialize values in 'ext' blocks".
 - `ext("library")` on a block links that library, from the project's folder or the linker's library paths: `ext("user32")` links `user32.lib` on Windows, and `ext("m")` links `libm.so` or `libm.a` on Linux. A block without a library uses the C runtime and the system libraries every program links. A missing library: "Cannot find the library 'no_such_library'".
-- A [visibility](visibility.md) word before the block applies to every member, which then can't have one of its own: "Cannot use 'mod' in 'pvt' blocks". In a plain block, each member can have its own, as in `puts: pvt fun(text: cstr) -> i32`.
+- A [visibility](visibility.md) word before the block applies to every member, which then can't have one of its own: "Cannot use 'mod' in 'pvt' blocks". In a plain block, each member can have its own, as in `puts: pvt fun(text: cstr) -> i32`, but not before its name: "Cannot use 'pvt' in 'ext' blocks".
 - A top-level `ext fun` with a body is a Celvi function that uses the C calling convention. Made `pub`, it's exported under a plain C symbol, its own name or the one in `ext("cName")`, and so are `pub ext val` and `pub ext var` with a value. Two `ext` definitions of one C name: "'shared' is defined by more than one 'ext' declaration". Types can't have `ext` members: "Cannot declare 'ext' functions in types".
-- `ext fun[A, B -> R]` is the type of a C function pointer. Functions from `ext` blocks and `ext fun` definitions are values of it, and other functions named directly and lambdas without captures convert to it: "Cannot convert a lambda with captures to 'ext fun[i32 -> i32]'". It converts to the matching [function type](function-types.md), but not the other way, and it can't be `null`.
+- `weak` before `ext` makes an `ext fun` with a body a [fallback](../calling-c.md#weak-definitions): when the program has another definition of the same C name, from any of its projects, that one is used instead, and calls to the weak function reach it too. A weak definition needs `ext` and a C name: "Cannot use 'weak' without 'ext'", "Cannot use 'weak' without a C name". A program has at most one weak definition of a name, as it has at most one other: "'shared' is defined by more than one 'ext' declaration", and across projects "'shared' has weak definitions in both 'a' and 'b'".
+- `ext fun[A, B -> R]` is the type of a C function pointer. Functions from `ext` blocks and `ext fun` definitions are values of it, and other functions named directly and lambdas without captures convert to it: "Cannot convert a lambda with captures to 'ext fun[i32 -> i32]'". It converts to the matching [function type](function-types.md), but not the other way. Like a C function pointer, it can be `null` and compares with `==` and `!=`; calling a null one crashes.
 - What appears in an `ext` signature must have the same meaning in C: numbers, `bool`, `char`, `cstr`, pointers, `ext enum` values, `ext fun` types, and records and unions made of them. Pointers can point to anything but trait objects. Everything else is an error:
   - `str`: "Cannot use 'str' in 'ext' signatures";
   - a type with a destructor: "Cannot use types with destructors in 'ext' signatures";

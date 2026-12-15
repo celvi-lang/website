@@ -277,7 +277,7 @@ main: fun
 	var count: i32 = undef
 	count += 1
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> count: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	count += <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
-<p><code>var x = undef</code> without a type takes its type from later uses, like a variable that starts from a literal, and <code>var x = undef[i64]</code> names the type in place. <code>undef</code> is only allowed as the initial value of a local variable; a module variable can't start with it:</p>
+<p><code>var x = undef</code> without a type takes its type from later uses, like a variable that starts from a literal, and <code>var x = undef[i64]</code> names the type in place. <code>undef</code> is only allowed as the initial value of a local <code>var</code>; a <code>val</code> or a module variable can't start with it:</p>
 <div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-165"></button><textarea hidden id="copy-165">mod example
 
 take: fun(value: i32)
@@ -324,9 +324,9 @@ main: fun
 {
 	const rows = 3
 	const cells = rows * 4
-	val grid: array[i32, cells] = undef
+	val grid: array[i32, cells]
 	printf(&quot;%zu\n&quot;, grid.length)
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">rows</span> = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">cells</span> = <span class="c-constant">rows</span> * <span class="c-literal">4</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-constant">cells</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu\n"</span>, grid.<span class="c-field">length</span>)</span><span class="line">}</span></code></pre></div>
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">rows</span> = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">cells</span> = <span class="c-constant">rows</span> * <span class="c-literal">4</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-constant">cells</span>]</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu\n"</span>, grid.<span class="c-field">length</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>12</pre></div>
 <p>Constants can be used where a value must be known while compiling, such as the length of an array type. A <code>val</code> can't, even when its value is a literal: a <code>val</code> is storage that holds a value at run time, and a constant isn't.</p>
 <div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-168"></button><textarea hidden id="copy-168">mod example
@@ -334,8 +334,8 @@ main: fun
 main: fun
 {
 	val rows = 3
-	val grid: array[i32, rows] = undef
-}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> rows = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, rows] = <span class="c-keyword">undef</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:25ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:25ch">&#x27;rows&#x27; is not a constant</span></span><span class="line">}</span></code></pre></div>
+	val grid: array[i32, rows]
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> rows = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, rows]</span><span class="diagnostic"><span class="squiggle" style="margin-left:25ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:25ch">&#x27;rows&#x27; is not a constant</span></span><span class="line">}</span></code></pre></div>
 <p>A constant needs a value, the value must be a constant, and its type can't have a destructor:</p>
 <div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-169"></button><textarea hidden id="copy-169">mod example
 

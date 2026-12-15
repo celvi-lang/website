@@ -23,14 +23,14 @@ use when condition
 - An import keeps the declaration's name; there is no way to rename it.
 - An import applies to the file it's written in, not to the module's other files. Imported names can still be written in full.
 - A path that leads nowhere is an error, with a suggestion when a name is close: "Module 'gemoetry' not found", "Module 'geometry' has no member 'missing'", "'geometry.area' is not a module".
-- Naming the same declaration twice in one file's imports is reported at both: "'area' is imported more than once".
+- Naming the same declaration twice in one file's imports is reported at both: "'area' is imported more than once". So is the same `*` import twice: "'geometry.*' is imported more than once".
 - A declaration the file can't see can't be named in an import: "'game.tool' is private to its module". One that comes in through `*` can't be used either.
 - Imported functions and the module's own functions with the same name form one set of overloads. A module function with the same parameters as an imported one hides it.
 - Any other name that comes in through `*` is hidden by a module declaration with the same name.
 - Naming something in an import that the module also declares is an error at both places, unless both are functions: "'Point' is ambiguous".
 - Imports never hide each other. Two imports that bring in the same name are an error only where the name is used: "Call to 'area' is ambiguous", "Reference to 'Point' is ambiguous". Functions with different parameters are overloads as usual.
 - An import that the file never uses gets the hint "Unused import", from the `UnusedImport` lint. When only some names of a list are unused, each of them gets the hint.
-- The project file's `Imports` setting lists imports that apply to every file of the project, written as strings: `Imports = ["geometry.area", "shapes.*"]`. A library's `Prelude` lists imports that every project referencing it gets. A `use` line that names something either one already imports gets the hint "Redundant import", from the `RedundantImport` lint.
+- The project file's `Imports` setting lists imports that apply to every file of the project, written as strings: `Imports = ["geometry.area", "shapes.*"]`. A library's `Prelude` lists imports that every project referencing it gets. A `use` line that names something either one already imports gets the hint "Redundant import", from the `RedundantImport` lint, and so does one naming a declaration that a `*` import of the same file brings in or that the file's own module declares.
 - `use when condition` keeps or leaves out the whole file. It must come directly after the `mod` line: "'use when' must directly follow the module name". [`when`](when.md) covers conditions.
 
 ## Example

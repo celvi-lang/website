@@ -36,7 +36,7 @@ try {
 <h1>Project settings</h1>
 <p>A project file, the <code>.celp</code> file in a project's folder, holds the settings that say what the project builds and how, written in TOML.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1109"></button><textarea hidden id="copy-1109">Setting = value
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1113"></button><textarea hidden id="copy-1113">Setting = value
 Setting = [&quot;value&quot;, &quot;value&quot;]
 
 [Table]
@@ -80,11 +80,11 @@ Setting = value</textarea><pre><code><span class="line">Setting = value</span><s
 <p><code>Imports</code> lists imports for every source file in the project, written as they would be after <code>use</code>. <code>Prelude</code> lists imports for every project that references this one directly. Each must be a list of strings: "'Imports' must be a list of strings". <a href="../modules.html#project-imports">Project imports</a> covers both.</p>
 <h2 id="flags"><a class="anchor" href="#flags">Flags</a></h2>
 <p><code>[Flags]</code> declares the project's own flags, each set to <code>true</code> or <code>false</code>. Code tests them with <a href="when.html"><code>when</code></a>:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1110"></button><textarea hidden id="copy-1110">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1114"></button><textarea hidden id="copy-1114">OutputType = &quot;Executable&quot;
 
 [Flags]
 verbose = true</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Flags]</span></span><span class="line"><span class="c-field">verbose </span>= <span class="c-literal">true</span></span></code></pre></div>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1111"></button><textarea hidden id="copy-1111">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1115"></button><textarea hidden id="copy-1115">mod example
 
 ext
 {
@@ -107,12 +107,12 @@ done</pre></div>
 <div class="table-wrap"><table><thead><tr><th>Flag</th><th>True when</th></tr></thead><tbody><tr><td><code>windows</code>, <code>linux</code>, <code>macos</code></td><td>building for that operating system</td></tr><tr><td><code>x64</code>, <code>x86</code>, <code>arm64</code>, <code>wasm64</code></td><td>building for that processor</td></tr><tr><td><code>debug</code></td><td>building without <code>--release</code></td></tr><tr><td><code>release</code></td><td>building with <code>--release</code></td></tr><tr><td><code>boundsChecks</code></td><td>bounds checks are on</td></tr><tr><td><code>overflowChecks</code></td><td>overflow checks are on</td></tr></tbody></table></div>
 <h2 id="lints"><a class="anchor" href="#lints">Lints</a></h2>
 <p>Some of the compiler's hints and warnings come from lints, checks for code that works but is likely a mistake or could be simpler. <code>[Lints]</code> sets how each one is reported: <code>"Off"</code> drops it, and <code>"Hint"</code>, <code>"Warning"</code> and <code>"Error"</code> report it at that level. An error from a lint stops the build like any other:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1112"></button><textarea hidden id="copy-1112">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1116"></button><textarea hidden id="copy-1116">OutputType = &quot;Executable&quot;
 
 [Lints]
 UnusedLocal = &quot;Error&quot;
 NeverChanged = &quot;Off&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Lints]</span></span><span class="line"><span class="c-field">UnusedLocal </span>= <span class="c-literal">"Error"</span></span><span class="line"><span class="c-field">NeverChanged </span>= <span class="c-literal">"Off"</span></span></code></pre></div>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1113"></button><textarea hidden id="copy-1113">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1117"></button><textarea hidden id="copy-1117">mod example
 
 main: fun -&gt; i32
 {
@@ -125,12 +125,12 @@ main: fun -&gt; i32
 <p><code>UnusedDeclaration</code> leaves out <code>pub</code> declarations, <code>main</code>, operators, properties, <code>ext</code> functions and the members that implement a trait. Hints are shown only in builds given <code>--hints</code> (see <a href="../projects.html#hints">Hints</a>). A lint name that doesn't exist is an error: "Unknown lint 'Unused' in [Lints]". <code>[When."condition".Lints]</code> tables change single lints in some builds, so <code>[When.release.Lints]</code> with <code>UnusedLocal = "Warning"</code> keeps release builds going.</p>
 <h2 id="naming"><a class="anchor" href="#naming">Naming</a></h2>
 <p>The <code>Naming</code> lint checks every name a project declares against a pattern for its kind. <code>[Naming]</code> replaces the pattern for some kinds:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1114"></button><textarea hidden id="copy-1114">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1118"></button><textarea hidden id="copy-1118">OutputType = &quot;Executable&quot;
 
 [Naming]
 Constants = &quot;{SCREAMING_CASE}&quot;
 Types = &quot;{PascalCase}|C_{PascalCase}&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Naming]</span></span><span class="line"><span class="c-field">Constants </span>= <span class="c-literal">"{SCREAMING_CASE}"</span></span><span class="line"><span class="c-field">Types </span>= <span class="c-literal">"{PascalCase}|C_{PascalCase}"</span></span></code></pre></div>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1115"></button><textarea hidden id="copy-1115">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1119"></button><textarea hidden id="copy-1119">mod example
 
 ext
 {
@@ -157,16 +157,16 @@ main: fun
 <p>Each <code>[[ProjectReferences]]</code> table makes the project use another one, usually a library. It has two settings:</p>
 <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Path</code></td><td>The other project's <code>.celp</code> file, relative to this project's folder. Required.</td></tr><tr><td><code>Alias</code></td><td>A name to reach the other project's modules through. Optional.</td></tr></tbody></table></div>
 <p>Without an alias, the other project's modules are reached by their own names. With one, they're reached only through the alias, which keeps modules of the same name in different projects apart:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1116"></button><textarea hidden id="copy-1116">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1120"></button><textarea hidden id="copy-1120">OutputType = &quot;Executable&quot;
 
 [[ProjectReferences]]
 Path = &#x27;geometry/geometry.celp&#x27;
 Alias = &#x27;geo&#x27;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[[ProjectReferences]]</span></span><span class="line"><span class="c-field">Path </span>= <span class="c-literal">'geometry/geometry.celp'</span></span><span class="line"><span class="c-field">Alias </span>= <span class="c-literal">'geo'</span></span></code></pre></div>
-<div class="code toml"><div class="code-title">geometry/geometry.celp</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1117"></button><textarea hidden id="copy-1117">OutputType = &quot;StaticLibrary&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"StaticLibrary"</span></span></code></pre></div>
-<div class="code celvi"><div class="code-title">geometry/shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1118"></button><textarea hidden id="copy-1118">mod shapes
+<div class="code toml"><div class="code-title">geometry/geometry.celp</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1121"></button><textarea hidden id="copy-1121">OutputType = &quot;StaticLibrary&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"StaticLibrary"</span></span></code></pre></div>
+<div class="code celvi"><div class="code-title">geometry/shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1122"></button><textarea hidden id="copy-1122">mod shapes
 
 area: pub fun(width: f64, height: f64) -&gt; f64 =&gt; width * height</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">shapes</span></span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">pub</span> <span class="c-keyword">fun</span>(<span class="c-parameter">width</span>: <span class="c-type">f64</span>, <span class="c-parameter">height</span>: <span class="c-type">f64</span>) -&gt; <span class="c-type">f64</span> =&gt; <span class="c-parameter">width</span> * <span class="c-parameter">height</span></span></code></pre></div>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1119"></button><textarea hidden id="copy-1119">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1123"></button><textarea hidden id="copy-1123">mod example
 
 ext
 {
@@ -181,7 +181,7 @@ main: fun
 <p>An alias must be an identifier other than a built-in type's name, "'i32' is not a valid alias". It can't name two references, "'geo' names more than one project reference", or a module of the project: "'geo' names a project reference and a module". A path must lead to a project file: "Project 'lib/lib.celp' not found". <a href="../projects.html#using-a-library-project">Using a library project</a> covers library projects.</p>
 <h2 id="when-tables"><a class="anchor" href="#when-tables">When tables</a></h2>
 <p>A <code>[When."condition"]</code> table changes settings in the builds where its condition holds. The condition uses flags, built-in or the project's own, with <code>!</code>, <code>&amp;&amp;</code>, <code>||</code> and parentheses, as in a <a href="when.html"><code>when</code></a> block, and a flag it names must exist. A condition that is a single flag can leave out the quotes: <code>[When.debug]</code>.</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1120"></button><textarea hidden id="copy-1120">OutputType = &quot;Executable&quot;
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1124"></button><textarea hidden id="copy-1124">OutputType = &quot;Executable&quot;
 
 [Flags]
 fast = false
@@ -191,7 +191,7 @@ OverflowChecks = false
 
 [When.&quot;release || fast&quot;]
 BoundsChecks = false</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"> </span><span class="line"><span class="c-type">[Flags]</span></span><span class="line"><span class="c-field">fast </span>= <span class="c-literal">false</span></span><span class="line"> </span><span class="line"><span class="c-type">[When.debug]</span></span><span class="line"><span class="c-field">OverflowChecks </span>= <span class="c-literal">false</span></span><span class="line"> </span><span class="line"><span class="c-type">[When."release || fast"]</span></span><span class="line"><span class="c-field">BoundsChecks </span>= <span class="c-literal">false</span></span></code></pre></div>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1121"></button><textarea hidden id="copy-1121">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1125"></button><textarea hidden id="copy-1125">mod example
 
 ext
 {
@@ -218,7 +218,7 @@ main: fun
 bounds checks on</pre></div>
 <p>This is a debug build, so the first table applies and the second doesn't. A release build, or one with <code>--flag fast</code>, would also turn bounds checks off.</p>
 <p>A setting in a <code>When</code> table replaces the one at the top level. Only <code>SystemLinkPreference</code>, <code>AssemblyName</code>, <code>BoundsChecks</code>, <code>OverflowChecks</code>, <code>DebugInfo</code>, <code>Referenceable</code>, <code>[Lints]</code> and project references can go in one: "Cannot set 'OutputType' in [When."debug"]", "Unknown setting 'StandardLibrary' in [When."debug"]". A <code>Lints</code> table replaces only the lints it names. <code>[[When."condition".ProjectReferences]]</code> tables add references in the builds where the condition holds, after the ones at the top level:</p>
-<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1122"></button><textarea hidden id="copy-1122">[[When.windows.ProjectReferences]]
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1126"></button><textarea hidden id="copy-1126">[[When.windows.ProjectReferences]]
 Path = &#x27;win32/win32.celp&#x27;</textarea><pre><code><span class="line"><span class="c-type">[[When.windows.ProjectReferences]]</span></span><span class="line"><span class="c-field">Path </span>= <span class="c-literal">'win32/win32.celp'</span></span></code></pre></div>
 <p>Two tables whose conditions both hold can't set the same setting or lint: "'BoundsChecks' is set more than once, by [When."windows || linux"] and [When."x64"]".</p>
 <h2 id="problems-in-project-files"><a class="anchor" href="#problems-in-project-files">Problems in project files</a></h2>

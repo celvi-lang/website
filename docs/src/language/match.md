@@ -22,7 +22,7 @@ match value { pattern => expression, else => expression }
 - An `else` arm fits every value. It must be the last arm, and a match has at most one.
 - A match statement doesn't need to cover every value; when no arm fits, it does nothing. A match expression must: the compiler counts enum cases, the values of `bool`, integers and `char`, and record fields, and anything else needs an `else`.
 - An arm that can never run is an error, such as one after `else`, or a value an earlier arm already matched.
-- `if` after a pattern adds a guard. The arm runs only when the pattern fits and the condition is true, and the condition can use the pattern's bindings.
+- `if` after a pattern adds a guard. The arm runs only when the pattern fits and the condition is true, and the condition can use the pattern's bindings. Names an [`is`](is.md) binds in the guard can be used in the arm.
 - An arm with several patterns can't bind names, and a name can be bound only once per pattern.
 - A `when` block among the arms holds arms that exist only in some builds.
 

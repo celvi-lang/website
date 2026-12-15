@@ -36,7 +36,7 @@ try {
 <h1>Operators and precedence</h1>
 <p>Operators combine values into expressions; this page lists every operator and symbol, how tightly each binds, and which ones a type can declare.</p>
 <h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1068"></button><textarea hidden id="copy-1068">left operator right
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1072"></button><textarea hidden id="copy-1072">left operator right
 operator operand
 operand?
 value is pattern
@@ -52,7 +52,7 @@ place operator= value</textarea><pre><code><span class="line">left operator righ
 <h2 id="other-symbols"><a class="anchor" href="#other-symbols">Other symbols</a></h2>
 <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><code>a..b</code></td><td>The values from <code>a</code> up to but not including <code>b</code>, in <a href="for.html"><code>for</code></a> loops and <a href="is.html">patterns</a>.</td></tr><tr><td><code>a..=b</code></td><td>The values from <code>a</code> up to and including <code>b</code>, in <code>for</code> loops and patterns.</td></tr><tr><td><code>...</code></td><td>Extra C arguments in an <a href="ext.html"><code>ext</code></a> function, a typed variadic parameter, and spreading arguments in a <a href="calls.html">call</a>.</td></tr><tr><td><code>-&gt;</code></td><td>The result type of a <a href="fun.html">function</a> or <a href="function-types.html">function type</a>.</td></tr><tr><td><code>=&gt;</code></td><td>An expression body, a <a href="lambdas.html">lambda</a> body or a <a href="match.html"><code>match</code></a> arm.</td></tr><tr><td><code>:</code></td><td>Separates a name from what it declares, and a binding from its type.</td></tr><tr><td><code>,</code></td><td>Separates arguments, elements, and members on one line.</td></tr><tr><td><code>{ }</code></td><td>A block or body, and a hole in an interpolated string.</td></tr><tr><td><code>[ ]</code></td><td>Array literals, type arguments and indexing.</td></tr><tr><td><code>( )</code></td><td>Grouping, calls and parameter lists.</td></tr></tbody></table></div>
 <h2 id="example"><a class="anchor" href="#example">Example</a></h2>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1069"></button><textarea hidden id="copy-1069">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1073"></button><textarea hidden id="copy-1073">mod example
 
 ext
 {
@@ -84,7 +84,7 @@ main: fun
 [3][2] 0
 1 1
 5 5</pre></div>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1070"></button><textarea hidden id="copy-1070">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1074"></button><textarea hidden id="copy-1074">mod example
 
 ready: fun(a: bool, b: bool) -&gt; bool
 {

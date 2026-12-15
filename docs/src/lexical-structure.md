@@ -174,6 +174,7 @@ Contextual keywords mean something only in certain places, such as the start of 
 ```text
 as       copy     enum     ext      get      impl     mod      op
 prop     pub      pvt      rec      req      set      trait    union
+weak
 ```
 
 ```celvi

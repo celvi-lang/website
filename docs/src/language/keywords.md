@@ -19,6 +19,7 @@ Contextual keywords:
 ```text
 as       copy     enum     ext      get      impl     mod      op
 prop     pub      pvt      rec      req      set      trait    union
+weak
 ```
 
 Memory orderings, after `atomic`:
@@ -90,6 +91,7 @@ relaxed  acquire  release  acquire release
 | [`use`](use.md) | Imports names from other modules; `use when` keeps a file only in some builds; `@use` shares a [documentation comment](documentation-comments.md). |
 | [`val`](val.md) | Declares a binding that can't be reassigned. |
 | [`var`](val.md) | Declares a binding that can be reassigned. |
+| [`weak`](ext.md) | Marks an `ext` function as a fallback that a definition elsewhere in the program replaces. |
 | [`when`](when.md) | Keeps code only when a flag condition holds. |
 | [`while`](while.md) | Repeats a statement while a condition is true. |
 

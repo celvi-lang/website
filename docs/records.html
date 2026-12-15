@@ -177,7 +177,7 @@ main: fun
 0 7</pre></div>
 <h3 id="legal-defaults"><a class="anchor" href="#legal-defaults">Legal defaults</a></h3>
 <p>A type has a <em>legal default</em> when all-zero memory is a valid value of it. Numbers, <code>bool</code>, <code>char</code>, pointers and <code>str</code> have one. A record has one when all of its fields have one, it declares no constructor and it has no destructor. Only types with a legal default get the built-in <code>T()</code> and start zeroed.</p>
-<p>Some types have no legal default, such as function types. A record with a field like that has none either, so <code>T()</code> isn't available and only the field-by-field constructor is left:</p>
+<p>Some types have no legal default, such as <code>fun</code> types. A record with a field like that has none either, so <code>T()</code> isn't available and only the field-by-field constructor is left:</p>
 <div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-269"></button><textarea hidden id="copy-269">mod example
 
 Handler: rec
@@ -280,7 +280,7 @@ main: fun
 	b.flags = 1
 	val h = b.handle
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> b: <span class="c-type">File</span></span><span class="line">	b.<span class="c-field">flags</span> = <span class="c-literal">1</span></span><span class="line">	<span class="c-keyword">val</span> h = b.<span class="c-field">handle</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:8ch"></span><span class="diagnostic-text" style="margin-left:12ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
-<p>When a required field is itself a record, writing any of its fields counts as setting it, and its other fields keep their own defaults. Fields whose type has no default, such as function types, are already required, and <code>req</code> on them gets the hint "Redundant 'req'".</p>
+<p>When a required field is itself a record, writing any of its fields counts as setting it, and its other fields keep their own defaults. Fields whose type has no default, such as <code>fun</code> types, are already required, and <code>req</code> on them gets the hint "Redundant 'req'".</p>
 <h2 id="constructors"><a class="anchor" href="#constructors">Constructors</a></h2>
 <p>A record can declare its own constructors. A constructor is a member named <code>new</code>, declared as <code>op</code> with parameters and a block body. It's called with the record's name, like the built-in ones:</p>
 <div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-275"></button><textarea hidden id="copy-275">mod example
