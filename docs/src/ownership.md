@@ -1200,7 +1200,7 @@ Array elements can be moved out the same way when the index is a constant. Movin
 
 ## Destructors that move fields
 
-The one place where fields can be moved out of a record with a destructor is that destructor. The destructor can hand a field to another owner, and the fields it moves are skipped when the record's fields are destroyed afterwards:
+Fields can be moved out of a record with a destructor only in that destructor and in the record's `own self` methods, which [Methods](methods.md#consuming-the-value) covers. The destructor can hand a field to another owner, and the fields it moves are skipped when the record's fields are destroyed afterwards:
 
 ```celvi
 ~ mod example

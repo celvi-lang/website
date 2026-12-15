@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literals - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html" class="current">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Literals</h1>
+<p>A literal writes a value directly in the source: a number, a <code>bool</code>, a character, a string, an array or <code>null</code>.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1064"></button><textarea hidden id="copy-1064">42   1_000_000   0xFF   0b1010_0101   0o755   300u16   4usize   5u
+1.5   1e10   2.5E-3   1_000.000_5   0.5f32   2f64
+true   false
+&#x27;a&#x27;   &#x27;é&#x27;   &#x27;\n&#x27;   &#x27;a&#x27;u8
+&quot;text&quot;   &quot;tab\there&quot;   &quot;GIF89a&quot;u8   &quot;{title} v{version}&quot;
+[1, 2, 3]   []
+null
+undef   undef[Type]</textarea><pre><code><span class="line">42   1_000_000   0xFF   0b1010_0101   0o755   300u16   4usize   5u</span><span class="line">1.5   1e10   2.5E-3   1_000.000_5   0.5f32   2f64</span><span class="line">true   false</span><span class="line">'a'   'é'   '\n'   'a'u8</span><span class="line">"text"   "tab\there"   "GIF89a"u8   "{title} v{version}"</span><span class="line">[1, 2, 3]   []</span><span class="line">null</span><span class="line">undef   undef[Type]</span></code></pre></div>
+<p>Escape sequences, in character and string literals:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1065"></button><textarea hidden id="copy-1065">\n  \r  \t  \0  \\  \&#x27;  \&quot;  \a  \b  \f  \v
+\xHH  \oNNN  \uXXXX  \UXXXXXXXX
+\{  \}</textarea><pre><code><span class="line">\n  \r  \t  \0  \\  \'  \"  \a  \b  \f  \v</span><span class="line">\xHH  \oNNN  \uXXXX  \UXXXXXXXX</span><span class="line">\{  \}</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>An integer is decimal, or hexadecimal after <code>0x</code>, binary after <code>0b</code> or octal after <code>0o</code>; <code>0X</code>, <code>0B</code> and <code>0O</code> work too. Leading zeros don't make it octal: <code>010</code> is ten. <code>_</code> among the digits is ignored.</li><li>A float has a <code>.</code> with digits on both sides, an exponent (<code>e</code> or <code>E</code>, then an optional sign and digits), or both: "Expected a digit after '.'", "Expected a digit before '.'", "Expected exponent digits".</li><li>A wrong digit or a missing one is an error: "Invalid digit '2' in binary literal", "Expected hex digits". Letters after a literal that aren't a suffix: "Invalid suffix 'q'".</li><li><code>-</code> is an operator, so <code>-0x10</code> is the negation of <code>0x10</code>. A negated literal must fit as a whole, so <code>-128i8</code> is fine.</li><li>A suffix names the type: any integer type after an integer, and <code>f32</code> or <code>f64</code> after an integer or a float, as in <code>2f32</code>. In a hexadecimal literal those letters are digits: <code>0x10f32</code> is 69426. The value must fit: "'300' doesn't fit in 'u8'". A float takes no integer suffix: "Cannot use 'i32' on float literals".</li><li>A bare <code>u</code> suffix makes an unsigned literal of no fixed width. It becomes whatever unsigned type it's used as, and on its own a <code>u32</code>, or a <code>u64</code> or <code>u128</code> when the value needs one. It never becomes a signed or float type: "Cannot convert type 'unsigned integer literal' to 'i32'".</li><li>A number without a suffix takes the type that its use expects, such as a typed declaration, a parameter or a result, and must fit it: "'3000000000' doesn't fit in 'i32'". An integer that becomes a float must be exact: "'16777217' can't be represented exactly in 'f32'". A float with a fraction rounds, so <code>0.1</code> is fine as an <code>f32</code>.</li><li>Where nothing decides, an integer is an <code>i32</code>, or an <code>i64</code> or <code>i128</code> when its value needs one, and a float is an <code>f64</code>. Larger values are errors: "Integer literal too large to fit any type", "Float literal too large to fit any type". A float too small to represent becomes zero.</li><li>A local declared from a literal, such as <code>var count = 5</code>, takes its type from how the function uses it. Next to an operand that has a type, a literal takes that type when it fits; <a href="integers.html">Integers</a> covers arithmetic on literals.</li><li><code>true</code> and <code>false</code> are the two <code>bool</code> values.</li><li>A character literal is one character or one escape in single quotes, and is a <code>char</code>. Anything else is "Invalid character literal". An integer suffix makes it an integer holding the code point, <code>'a'u8</code>, which must fit: "'€' doesn't fit in 'u8'". Other suffixes: "Cannot use 'f32' on char literals".</li><li><code>\xHH</code> takes exactly two hex digits up to <code>7F</code>, and <code>\oNNN</code> exactly three octal digits up to <code>177</code>. <code>\uXXXX</code> and <code>\UXXXXXXXX</code> take four and eight hex digits naming any <code>char</code>, surrogates excluded. <code>\0</code> is always the zero character, so <code>"\012"</code> is a zero followed by <code>1</code> and <code>2</code>. <code>\{</code> and <code>\}</code> exist only in strings. Any other escape: "Invalid escape sequence in string literal".</li><li>A string literal has no type of its own: it becomes a <code>str</code> or a <code>cstr</code> where it's used, and a <code>str</code> where nothing decides. As a <code>cstr</code>, its bytes are followed by a zero. It must end on the line it starts on: "Unterminated string literal". Two literals side by side don't join; <code>+</code> joins constant strings.</li><li>The suffix <code>u8</code>, <code>u16</code> or <code>u32</code> turns a string into an array of its UTF-8 bytes, UTF-16 code units or code points, with no zero at the end: <code>"GIF89a"u8</code> is an <code>array[u8, 6]</code>. Other suffixes: "Cannot use 'i32' on string literals".</li><li>A <code>{</code> in a string starts a hole, which makes it an interpolated string. Outside a <a href="templates.html">template</a>, every hole must hold a constant string, and the result is a string literal. It takes no suffix: "Cannot use 'u8' on interpolated strings". A literal brace is <code>\{</code>.</li><li>An array literal is an <code>array[T, N]</code> of its elements, where <code>T</code> is a type every element converts to: "The elements of this array have incompatible types: 'i32', 'str'". An expected type gives the elements their type, and the counts must match: "Cannot convert type 'array[u8, 2]' to 'array[u8, 4]'". <code>[]</code> needs an expected type: "Cannot infer the type of '[]'".</li><li><code>null</code> is the pointer that points nowhere. It converts to every pointer type and to <code>cstr</code>. A local declared from <code>null</code> takes its type from its uses, and is an untyped <code>ptr</code> when nothing decides.</li><li><a href="undef.html"><code>undef</code></a> is allowed only as a variable's initial value, and leaves it uninitialized: "Cannot use 'undef' outside variable initializers".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1066"></button><textarea hidden id="copy-1066">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	val mask = 0xFF
+	val flags = 0b1010_0101
+	val big = 1_000_000u64
+	val ratio = 2.5e-1
+	val byte: u8 = 200
+	printf(&quot;%d %d %llu %.2f %d %d\n&quot;, mask, flags, big, ratio, byte, 010)
+
+	val letter = &#x27;é&#x27;
+	val bytes = &quot;hé&quot;u8
+	val quoted: cstr = &quot;say \&quot;hi\&quot; \{ok}&quot;
+	printf(&quot;%u %zu %d %s\n&quot;, u32(letter), bytes.length, bytes[1], quoted)
+
+	val primes = [2, 3, 5]
+	val nothing: ptr[i32] = null
+	printf(&quot;%zu %d %d\n&quot;, sizeOf(primes), primes[2], nothing == null)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> mask = <span class="c-literal">0xFF</span></span><span class="line">	<span class="c-keyword">val</span> flags = <span class="c-literal">0b1010_0101</span></span><span class="line">	<span class="c-keyword">val</span> big = <span class="c-literal">1_000_000u64</span></span><span class="line">	<span class="c-keyword">val</span> ratio = <span class="c-literal">2.5e-1</span></span><span class="line">	<span class="c-keyword">val</span> byte: <span class="c-type">u8</span> = <span class="c-literal">200</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %llu %.2f %d %d\n"</span>, mask, flags, big, ratio, byte, <span class="c-literal">010</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> letter = <span class="c-literal">'é'</span></span><span class="line">	<span class="c-keyword">val</span> bytes = <span class="c-literal">"hé"u8</span></span><span class="line">	<span class="c-keyword">val</span> quoted: <span class="c-type">cstr</span> = <span class="c-literal">"say \"hi\" \{ok}"</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%u %zu %d %s\n"</span>, <span class="c-type">u32</span>(letter), bytes.<span class="c-field">length</span>, bytes[<span class="c-literal">1</span>], quoted)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> primes = [<span class="c-literal">2</span>, <span class="c-literal">3</span>, <span class="c-literal">5</span>]</span><span class="line">	<span class="c-keyword">val</span> nothing: <span class="c-type">ptr</span>[<span class="c-type">i32</span>] = <span class="c-keyword">null</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu %d %d\n"</span>, <span class="c-keyword">sizeOf</span>(primes), primes[<span class="c-literal">2</span>], nothing == <span class="c-keyword">null</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>255 165 1000000 0.25 200 10
+233 3 195 say "hi" {ok}
+12 5 1</pre></div>
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1067"></button><textarea hidden id="copy-1067">mod example
+
+main: fun
+{
+	val a = 0b102
+	val b = 300u8
+	val c = 1.
+	val d = &#x27;ab&#x27;
+	val e = &quot;\q&quot;
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> a = <span class="c-literal">0b102</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:12ch">Invalid digit &#x27;2&#x27; in binary literal</span></span><span class="line">	<span class="c-keyword">val</span> b = <span class="c-literal">300u8</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:12ch">&#x27;300&#x27; doesn&#x27;t fit in &#x27;u8&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> c = <span class="c-literal">1</span>.</span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:12ch">Expected a digit after &#x27;.&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> d = <span class="c-literal">'ab'</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:12ch">Invalid character literal</span></span><span class="line">	<span class="c-keyword">val</span> e = <span class="c-literal">"\q"</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:12ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:12ch">Invalid escape sequence in string literal</span></span><span class="line">}</span></code></pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../lexical-structure.html#literals">Literals</a> in the guide</li><li><a href="integers.html">Integers</a>, <a href="floats.html">Floats</a>, <a href="bool.html"><code>bool</code></a>, <a href="char.html"><code>char</code></a>, <a href="str.html"><code>str</code> and <code>cstr</code></a>, <a href="array.html"><code>array</code></a></li><li><a href="templates.html">Templates</a>, <a href="undef.html"><code>undef</code></a></li><li><a href="../numbers.html#integer-literals">Integer literals</a>, <a href="../text.html#escape-sequences">Escape sequences</a> and <a href="../text.html#string-literals">String literals</a> in the guide</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/when.html"><span>Previous</span>when</a><a class="next" href="../language/operators.html"><span>Next</span>Operators and precedence</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

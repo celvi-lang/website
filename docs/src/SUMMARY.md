@@ -43,9 +43,3 @@
 - [Binding C libraries](binding-c-libraries.md)
 - [Checks and panics](panics.md)
 - [Atomics](atomics.md)
-
-# Reference
-- [Keywords](keywords.md)
-- [Operators and precedence](operator-reference.md)
-- [Built-in types](builtin-types.md)
-- [Project settings](project-settings.md)

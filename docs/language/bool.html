@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bool - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html" class="current">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>bool</code></h1>
+<p>A <code>bool</code> is <code>true</code> or <code>false</code>, the type of every condition.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1028"></button><textarea hidden id="copy-1028">true
+false</textarea><pre><code><span class="line">true</span><span class="line">false</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A <code>bool</code> takes one byte, aligned to 1. The default is <code>false</code>: <code>bool()</code> gives it, and a <code>var</code> declared without a value starts with it. <code>bool</code>s can be copied.</li><li><code>!</code> negates. <code>&amp;&amp;</code> and <code>||</code> are logical and and or, and they evaluate the right side only when it decides the result. <code>&amp;</code>, <code>|</code> and <code>^</code> always evaluate both sides; <code>^</code> is true when exactly one side is. <code>&amp;=</code>, <code>|=</code> and <code>^=</code> assign the result back.</li><li><code>==</code> and <code>!=</code> compare two <code>bool</code>s. There's no ordering and no arithmetic: "No operation defined for '&lt;' between 'bool' and 'bool'".</li><li>The conditions of <code>if</code>, <code>while</code> and <code>match</code> guards must be <code>bool</code>s. A number or a pointer isn't true or false on its own: "Cannot convert type 'i32' to 'bool'". Compare it instead, as in <code>count != 0</code>.</li><li><code>i32(flag)</code> and the other integer conversions give 0 or 1. None happens on its own: "Cannot convert type 'bool' to 'i32'". Nothing converts to <code>bool</code>: "No constructor for 'bool' accepts argument of type 'i32'".</li><li>A <code>match</code> on a <code>bool</code> with arms for <code>true</code> and <code>false</code> covers every value.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1029"></button><textarea hidden id="copy-1029">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+check: fun(name: cstr, value: bool) -&gt; bool
+{
+	printf(&quot;%s &quot;, name)
+	ret value
+}
+
+main: fun
+{
+	val a = check(&quot;first&quot;, false) &amp;&amp; check(&quot;second&quot;, true)
+	printf(&quot;-&gt; %d\n&quot;, a)
+	var b = check(&quot;first&quot;, false) | check(&quot;second&quot;, true)
+	printf(&quot;-&gt; %d\n&quot;, b)
+	b ^= true
+	printf(&quot;%d %d %d\n&quot;, !a, b, i32(true) + i32(a))
+	val word = match a
+	{
+		true =&gt; &quot;yes&quot;
+		false =&gt; &quot;no&quot;
+	}
+
+	printf(&quot;%s\n&quot;, word)
+}</textarea><pre><code><span class="line"><span class="c-function">check</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">name</span>: <span class="c-type">cstr</span>, <span class="c-parameter">value</span>: <span class="c-type">bool</span>) -&gt; <span class="c-type">bool</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s "</span>, <span class="c-parameter">name</span>)</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">value</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> a = <span class="c-function">check</span>(<span class="c-literal">"first"</span>, <span class="c-keyword">false</span>) &amp;&amp; <span class="c-function">check</span>(<span class="c-literal">"second"</span>, <span class="c-keyword">true</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"-&gt; %d\n"</span>, a)</span><span class="line">	<span class="c-keyword">var</span> b = <span class="c-function">check</span>(<span class="c-literal">"first"</span>, <span class="c-keyword">false</span>) | <span class="c-function">check</span>(<span class="c-literal">"second"</span>, <span class="c-keyword">true</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"-&gt; %d\n"</span>, b)</span><span class="line">	b ^= <span class="c-keyword">true</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, !a, b, <span class="c-type">i32</span>(<span class="c-keyword">true</span>) + <span class="c-type">i32</span>(a))</span><span class="line">	<span class="c-keyword">val</span> word = <span class="c-keyword">match</span> a</span><span class="line">	{</span><span class="line">		<span class="c-keyword">true</span> =&gt; <span class="c-literal">"yes"</span></span><span class="line">		<span class="c-keyword">false</span> =&gt; <span class="c-literal">"no"</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s\n"</span>, word)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>first -&gt; 0
+first second -&gt; 1
+1 0 1
+no</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../text.html#bool"><code>bool</code></a> in the guide</li><li><a href="if.html"><code>if</code></a>, <a href="match.html"><code>match</code></a></li><li><a href="operators.html">Operators and precedence</a>, <a href="conversions.html">Conversions</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/floats.html"><span>Previous</span>Floats</a><a class="next" href="../language/char.html"><span>Next</span>char</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

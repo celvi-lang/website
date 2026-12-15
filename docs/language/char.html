@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>char - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html" class="current">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>char</code></h1>
+<p>A <code>char</code> is one Unicode character, stored as its code point.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1030"></button><textarea hidden id="copy-1030">&#x27;a&#x27;
+&#x27;\n&#x27;
+&#x27;é&#x27;
+&#x27;a&#x27;u8</textarea><pre><code><span class="line">'a'</span><span class="line">'\n'</span><span class="line">'é'</span><span class="line">'a'u8</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A <code>char</code> takes 4 bytes, aligned to 4. It holds a code point from U+0000 to U+10FFFF, other than the surrogates U+D800 to U+DFFF.</li><li>The default is the character with code 0: <code>char()</code> gives it, and a <code>var</code> declared without a value starts with it. <code>char</code>s can be copied.</li><li>A literal holds exactly one character, or one escape sequence, in single quotes: "Invalid character literal". An integer type suffix makes it an integer holding the code point, as in <code>'a'u8</code>, and the code point must fit: "'€' doesn't fit in 'u8'". <a href="literals.html">Literals</a> has the escape sequences.</li><li>Adding an integer to a <code>char</code>, or subtracting one from it, gives a <code>char</code>, and so do <code>+=</code> and <code>-=</code>. Subtracting two <code>char</code>s gives the distance between them as an <code>i32</code>.</li><li><code>char</code>s compare by code point, with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code>. A <code>for</code> loop can walk a range of them, as in <code>'a'..='z'</code>.</li><li>A <code>char</code> isn't an integer: other arithmetic, the bitwise operators and mixing it with an integer in a comparison are errors, such as "No operation defined for '+' between 'char' and 'char'" and "No operation defined for '==' between 'u8' and 'char'".</li><li>A step past U+10FFFF or into the surrogates is checked like integer overflow: with constants it's an error, "Addition overflows 'char'", and at run time it stops the program with "char overflow" when overflow checks are on.</li><li><code>u32(c)</code> and the other integer conversions give the code point, and <code>char(n)</code> turns an integer into a <code>char</code>. Neither happens on its own: "Cannot convert type 'char' to 'u32'". Both are checked: a code point that doesn't fit, or an integer that isn't a valid <code>char</code>, is an error for a constant, "'55296' doesn't fit in 'char'", and stops the program with "conversion overflow" at run time when overflow checks are on.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1031"></button><textarea hidden id="copy-1031">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+rotate: fun(letter: char, by: i32) -&gt; char
+{
+	if letter &lt; &#x27;a&#x27; || letter &gt; &#x27;z&#x27;
+		ret letter
+
+	ret &#x27;a&#x27; + (letter - &#x27;a&#x27; + by) % 26
+}
+
+toChar: fun(code: u32) -&gt; char =&gt; char(code)
+
+main: fun
+{
+	for letter in &#x27;w&#x27;..=&#x27;z&#x27;
+		printf(&quot;%c&quot;, rotate(letter, 3))
+
+	printf(&quot; %c\n&quot;, rotate(&#x27;!&#x27;, 3))
+	val euro = &#x27;€&#x27;
+	printf(&quot;%u %u %zu\n&quot;, u32(euro), &#x27;€&#x27;u16, sizeOf(euro))
+	printf(&quot;%d %c\n&quot;, &#x27;z&#x27; - &#x27;a&#x27;, toChar(66))
+	printf(&quot;%c\n&quot;, toChar(0xD800))
+}</textarea><pre><code><span class="line"><span class="c-function">rotate</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">letter</span>: <span class="c-type">char</span>, <span class="c-parameter">by</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">char</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">letter</span> &lt; <span class="c-literal">'a'</span> || <span class="c-parameter">letter</span> &gt; <span class="c-literal">'z'</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-parameter">letter</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> <span class="c-literal">'a'</span> + (<span class="c-parameter">letter</span> - <span class="c-literal">'a'</span> + <span class="c-parameter">by</span>) % <span class="c-literal">26</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">toChar</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">code</span>: <span class="c-type">u32</span>) -&gt; <span class="c-type">char</span> =&gt; <span class="c-type">char</span>(<span class="c-parameter">code</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">for</span> letter <span class="c-keyword">in</span> <span class="c-literal">'w'</span>..=<span class="c-literal">'z'</span></span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"%c"</span>, <span class="c-function">rotate</span>(letter, <span class="c-literal">3</span>))</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">" %c\n"</span>, <span class="c-function">rotate</span>(<span class="c-literal">'!'</span>, <span class="c-literal">3</span>))</span><span class="line">	<span class="c-keyword">val</span> euro = <span class="c-literal">'€'</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%u %u %zu\n"</span>, <span class="c-type">u32</span>(euro), <span class="c-literal">'€'u16</span>, <span class="c-keyword">sizeOf</span>(euro))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %c\n"</span>, <span class="c-literal">'z'</span> - <span class="c-literal">'a'</span>, <span class="c-function">toChar</span>(<span class="c-literal">66</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%c\n"</span>, <span class="c-function">toChar</span>(<span class="c-literal">0xD800</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>zabc !
+8364 8364 4
+25 B
+Panic at main.ce:16:35: conversion overflow</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../text.html#char"><code>char</code></a> in the guide</li><li><a href="integers.html">Integers</a>, <a href="str.html"><code>str</code> and <code>cstr</code></a></li><li><a href="literals.html">Literals</a>, <a href="conversions.html">Conversions</a>, <a href="for.html"><code>for</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/bool.html"><span>Previous</span>bool</a><a class="next" href="../language/str.html"><span>Next</span>str and cstr</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

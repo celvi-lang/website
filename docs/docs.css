@@ -225,7 +225,7 @@ button {
 	color: var(--text-muted);
 }
 
-.home, .source, .library {
+.home, .source {
 	color: var(--text);
 	font-size: 15px;
 	white-space: nowrap;
@@ -270,6 +270,33 @@ button {
 	padding: 20px 12px 40px 16px;
 	border-right: 1px solid var(--border);
 	font-size: 15px;
+}
+
+.sections {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 20px;
+}
+
+.sections a {
+	flex: 1;
+	padding: 5px 0;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	color: var(--text-muted);
+	font-size: 14px;
+	text-align: center;
+}
+
+.sections a:hover {
+	color: var(--text);
+	text-decoration: none;
+}
+
+.sections a.current {
+	color: var(--text);
+	background: var(--surface-raised);
+	font-weight: 600;
 }
 
 .chapters ul {

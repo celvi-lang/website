@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>str and cstr - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html" class="current">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>str</code> and <code>cstr</code></h1>
+<p>A <code>str</code> is a read-only view of UTF-8 text, a pointer and a length, and a <code>cstr</code> is a pointer to zero-terminated text, the strings C uses.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1032"></button><textarea hidden id="copy-1032">str
+cstr
+&quot;text&quot;
+str(data, byteLength)</textarea><pre><code><span class="line">str</span><span class="line">cstr</span><span class="line">"text"</span><span class="line">str(data, byteLength)</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A <code>str</code> takes 16 bytes, aligned to 8: its read-only properties <code>data</code>, an <code>imm[u8]</code> to the first byte, and <code>byteLength</code>, a <code>usize</code>. It doesn't own its bytes, and nothing guarantees a zero byte after them. The length counts bytes, not characters.</li><li><code>text[i]</code> reads byte <code>i</code> as a <code>u8</code>. The index is a <code>usize</code>, or an unsigned type that converts to one, and it's checked against <code>byteLength</code>: a constant index on a literal is an error, "Index 5 is out of range for 'str'", and any other index past the end stops the program with "index out of bounds", unless the <code>BoundsChecks</code> setting is off. Nothing can be written through a <code>str</code>: "Cannot write through 'str'", "Cannot reassign read-only properties".</li><li><code>str(data, byteLength)</code> makes a <code>str</code> from an <code>imm[u8]</code> and a length, without checking that the bytes are UTF-8. Returning one built from a local's address is an error: "Cannot return addresses of locals".</li><li>The default <code>str</code> is the empty string, all zero bytes: a null <code>data</code> and a <code>byteLength</code> of 0. <code>str()</code> gives it, and a <code>var</code> declared without a value starts with it.</li><li>A <code>str</code> can be copied. A copy shares the bytes; only the pointer and the length are copied.</li><li>The language gives <code>str</code> no <code>==</code>, and <code>+</code> joins only constant strings. The standard library adds <code>==</code> and <code>!=</code>, which compare the bytes, so a <code>str</code> can also be matched against string literals.</li><li>A <code>str</code> can't appear in an <code>ext</code> signature, "Cannot use 'str' in 'ext' signatures", and doesn't convert to a <code>cstr</code>: "Cannot convert type 'str' to 'cstr'".</li><li>A <code>cstr</code> takes 8 bytes, aligned to 8, and has no length: C functions such as <code>strlen</code> look for the zero byte. <code>c[i]</code> reads byte <code>i</code> as a <code>u8</code>, and the index isn't checked.</li><li>A <code>cstr</code> can be <code>null</code>, which is its default. <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> compare addresses, as with pointers. It has no arithmetic: "No operation defined for '+' between 'cstr' and 'integer literal'".</li><li>A <code>cstr</code> converts on its own to <code>ptr</code>, <code>imm</code>, <code>imm[u8]</code> and <code>imm[i8]</code>. The other way is written out, as in <code>cstr(bytes)</code>, and so are conversions to and from <code>usize</code> and <code>isize</code>.</li><li>A string literal has no type of its own. It becomes a <code>str</code> or a <code>cstr</code> where it's used, and as a <code>cstr</code> its bytes are followed by a zero that a <code>str</code>'s <code>byteLength</code> doesn't count. A local declared from one takes its type from how it's used, and is a <code>str</code> when nothing decides; used both ways, it's an error: "Cannot infer the type of 'greeting' from 'str' and 'cstr'". <a href="literals.html">Literals</a> has the full syntax.</li><li>String literals, <code>const</code> declarations of type <code>str</code> or <code>cstr</code>, and the results of <code>nameOf</code> are constant strings, and <code>nameOf</code> too becomes a <code>str</code> or a <code>cstr</code> where it's used. <code>+</code> joins them at compile time, and so does an interpolated string whose holes are all constant strings. A <code>str</code> constant and a <code>cstr</code> constant don't join: "No operation defined for '+' between 'str' and 'cstr'".</li><li>To make a <code>str</code> from a <code>cstr</code>, give the length: <code>str(text, strlen(text))</code>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1033"></button><textarea hidden id="copy-1033">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+ext
+{
+	strlen: fun(text: cstr) -&gt; usize
+}
+
+show: fun(text: str) =&gt; printf(&quot;[%.*s] %zu\n&quot;, i32(text.byteLength), text.data, text.byteLength)
+
+main: fun
+{
+	val word: cstr = &quot;hello world&quot;
+	val text = str(word, strlen(word))
+	show(text)
+	show(str(text.data + 6, 5))
+	printf(&quot;%c %c %d\n&quot;, text[1], word[4], word[11])
+	printf(&quot;%d %d\n&quot;, text == &quot;hello world&quot;, word == null)
+	val title: cstr = &quot;{nameOf(show)}!&quot;
+	printf(&quot;%s %zu %zu\n&quot;, title, sizeOf(text), sizeOf(word))
+}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">strlen</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">text</span>: <span class="c-type">cstr</span>) -&gt; <span class="c-type">usize</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">text</span>: <span class="c-type">str</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"[%.*s] %zu\n"</span>, <span class="c-type">i32</span>(<span class="c-parameter">text</span>.<span class="c-field">byteLength</span>), <span class="c-parameter">text</span>.<span class="c-field">data</span>, <span class="c-parameter">text</span>.<span class="c-field">byteLength</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> word: <span class="c-type">cstr</span> = <span class="c-literal">"hello world"</span></span><span class="line">	<span class="c-keyword">val</span> text = <span class="c-type">str</span>(word, <span class="c-function">strlen</span>(word))</span><span class="line">	<span class="c-function">show</span>(text)</span><span class="line">	<span class="c-function">show</span>(<span class="c-type">str</span>(text.<span class="c-field">data</span> + <span class="c-literal">6</span>, <span class="c-literal">5</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%c %c %d\n"</span>, text[<span class="c-literal">1</span>], word[<span class="c-literal">4</span>], word[<span class="c-literal">11</span>])</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, text <span class="c-function">==</span> <span class="c-literal">"hello world"</span>, word == <span class="c-keyword">null</span>)</span><span class="line">	<span class="c-keyword">val</span> title: <span class="c-type">cstr</span> = <span class="c-literal">"{</span><span class="c-keyword">nameOf</span>(<span class="c-function">show</span>)<span class="c-literal">}!"</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s %zu %zu\n"</span>, title, <span class="c-keyword">sizeOf</span>(text), <span class="c-keyword">sizeOf</span>(word))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>[hello world] 11
+[world] 5
+e o 0
+1 0
+show! 16 8</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../text.html#str"><code>str</code></a> and <a href="../text.html#cstr"><code>cstr</code></a> in the guide</li><li><a href="fstr.html"><code>fstr</code></a>, <a href="array.html"><code>array</code></a>, <a href="ptr.html"><code>ptr</code> and <code>imm</code></a></li><li><a href="literals.html">Literals</a>, <a href="sizeof.html"><code>sizeOf</code>, <code>alignOf</code> and <code>nameOf</code></a>, <a href="conversions.html">Conversions</a></li><li><a href="../std/text/Text.html">Text</a> in the standard library</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/char.html"><span>Previous</span>char</a><a class="next" href="../language/array.html"><span>Next</span>array</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

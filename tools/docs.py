@@ -578,14 +578,14 @@ def inline_text(text):
 
 
 class Page:
-    def __init__(self, path, title, part, base=SOURCE):
+    def __init__(self, path, title, part, base, section):
         self.path = path
         self.title = title
         self.part = part
         self.name = path.relative_to(base).as_posix()
         self.slug = "index" if self.name == "introduction.md" else self.name[:-3]
         self.root = "../" * self.slug.count("/")
-        self.reference = base != SOURCE
+        self.section = section
         self.html = ""
         self.headings = []
         self.examples = []
@@ -680,7 +680,7 @@ def wrap_example(body):
 def find_types(pages):
     found = {}
     for page in pages:
-        blocks = parse_page(page) if page.reference else []
+        blocks = parse_page(page) if page.section == "library" else []
         if len(blocks) > 1 and blocks[1][:2] == ("code", "celvi") and blocks[1][2].get("signature"):
             found.setdefault(page.title, []).append(page.slug)
     return {title: slugs[0] for title, slugs in found.items() if len(slugs) == 1}
@@ -844,7 +844,7 @@ def render_page(page, blocks, groups, copy_counter, types):
         if kind == "heading":
             level, text = block[1], block[2]
             code = re.fullmatch(r"`([^`]+)`", text)
-            anchor = html.escape(code.group(1)) if page.reference and code else slugify(inline(text))
+            anchor = html.escape(code.group(1)) if page.section == "library" and code else slugify(inline(text))
             base, n = anchor, 2
             while anchor in used:
                 anchor, n = f"{base}-{n}", n + 1
@@ -953,7 +953,7 @@ def render_celvi(example, name, body, attributes, number):
 
 # ---------------------------------------------------------------- site
 
-def read_summary(path=SOURCE / "SUMMARY.md"):
+def read_summary(path, base, section):
     parts = []
     current = None
     for line in path.read_text(encoding="utf-8").split("\n"):
@@ -966,8 +966,8 @@ def read_summary(path=SOURCE / "SUMMARY.md"):
                 if current is None:
                     current = {"title": "", "pages": []}
                     parts.append(current)
-                current["pages"].append(Page(path.parent / match.group(2), match.group(1), current["title"],
-                                             path.parent))
+                current["pages"].append(Page(path.parent / match.group(2), match.group(1), current["title"], base,
+                                             section))
     return parts
 
 
@@ -977,24 +977,30 @@ def generate_reference(compiler):
     build = subprocess.run(command, capture_output=True, timeout=600)
     output = (build.stdout + build.stderr).decode("utf-8", "replace").replace("\r\n", "\n").strip()
     problems = [f"Standard library reference:\n{output}"] if build.returncode else []
-    return (read_summary(REFERENCE / "index.md") if (REFERENCE / "index.md").exists() else []), problems
+    index = REFERENCE / "index.md"
+    return (read_summary(index, REFERENCE, "library") if index.exists() else []), problems
 
 
 def sidebar(parts, page):
     out = []
     number = 0
-    for part in [part for part in parts if part["pages"][0].reference == page.reference]:
+    for part in [part for part in parts if part["pages"][0].section == page.section]:
         if part["title"]:
             out.append(f'<li class="part">{html.escape(part["title"])}</li>')
         for entry in part["pages"]:
-            numbered = entry.slug != "index" and not entry.reference
+            numbered = entry.slug != "index" and entry.section == "guide"
             if numbered:
                 number += 1
             label = f'<span class="number">{number}.</span> ' if numbered else ""
             current = ' class="current"' if entry is page else ""
             out.append(f'<li><a href="{page.root}{entry.slug}.html"{current}>{label}'
                        f'{html.escape(entry.title)}</a></li>')
-    return "<ul>" + "".join(out) + "</ul>"
+    links = []
+    for section, slug, title in (("guide", "index", "Guide"), ("language", "language/index", "Language"),
+                                 ("library", "std/index", "Library")):
+        current = ' class="current"' if section == page.section else ""
+        links.append(f'<a href="{page.root}{slug}.html"{current}>{title}</a>')
+    return f'<div class="sections">{"".join(links)}</div><ul>' + "".join(out) + "</ul>"
 
 
 def write_pages(parts, selected, version, full):
@@ -1002,7 +1008,7 @@ def write_pages(parts, selected, version, full):
     pages = [page for part in parts for page in part["pages"]]
     search = []
     for page in selected:
-        siblings = [other for other in pages if other.reference == page.reference]
+        siblings = [other for other in pages if other.section == page.section]
         k = siblings.index(page)
         previous = siblings[k - 1] if k > 0 else None
         following = siblings[k + 1] if k + 1 < len(siblings) else None
@@ -1046,7 +1052,8 @@ def main():
     compiler, server, version = compiler_paths(arguments.celvi, arguments.version)
     stamp = tool_stamp(compiler, server)
     CACHE.mkdir(parents=True, exist_ok=True)
-    parts = read_summary()
+    parts = read_summary(SOURCE / "SUMMARY.md", SOURCE, "guide")
+    parts += read_summary(SOURCE / "language" / "SUMMARY.md", SOURCE, "language")
     reference, problems = generate_reference(compiler)
     parts += reference
     pages = [page for part in parts for page in part["pages"]]

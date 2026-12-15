@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>when - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html" class="current">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>when</code></h1>
+<p><code>when</code> keeps or leaves out code depending on the build's flags.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1062"></button><textarea hidden id="copy-1062">when condition
+{
+	code
+}
+else when condition
+{
+	code
+}
+else
+{
+	code
+}
+
+use when condition
+
+name: fun(parameters) when condition</textarea><pre><code><span class="line">when condition</span><span class="line">{</span><span class="line">	code</span><span class="line">}</span><span class="line">else when condition</span><span class="line">{</span><span class="line">	code</span><span class="line">}</span><span class="line">else</span><span class="line">{</span><span class="line">	code</span><span class="line">}</span><span class="line"> </span><span class="line">use when condition</span><span class="line"> </span><span class="line">name: fun(parameters) when condition</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A condition is made of flag names, <code>!</code>, <code>&amp;&amp;</code>, <code>||</code> and parentheses, with the usual precedence. Values, comparisons and calls aren't allowed, and a name that isn't a flag is an error: "Flag 'debg' not found".</li><li>The first branch whose condition holds is kept, or <code>else</code> when none does. Its contents are compiled as if the <code>when</code> weren't there. The braces are required, and they don't start a scope, so a declaration inside stays visible after the block.</li><li>Branches that aren't kept are parsed but not checked, so they can use names that exist only on other systems. Syntax errors are still reported.</li><li><code>when</code> blocks can surround declarations, members of types, enum cases, the members of an <code>ext</code> block, the contents of visibility blocks, statements and match arms.</li><li><code>use when condition</code>, right after the <code>mod</code> line, keeps or leaves out the whole file. A file has at most one.</li><li>A <code>when</code> function is checked in every build. Where its condition doesn't hold, it doesn't exist, and every call to it is removed along with its arguments.</li><li>The built-in flags include <code>windows</code>, <code>linux</code>, <code>x64</code>, <code>debug</code> and <code>release</code>. A project declares its own flags in <code>[Flags]</code>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1063"></button><textarea hidden id="copy-1063">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	when release
+	{
+		val mode: cstr = &quot;release&quot;
+	}
+	else when debug
+	{
+		val mode: cstr = &quot;debug&quot;
+	}
+	else
+	{
+		val mode: cstr = &quot;other&quot;
+	}
+
+	printf(&quot;%s\n&quot;, mode)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">when</span> <span class="c-keyword">release</span></span><span class="line">	{</span><span class="line">		<span class="c-keyword">val</span> mode: cstr = <span class="c-literal">"release"</span></span><span class="line">	}</span><span class="line">	<span class="c-keyword">else</span> <span class="c-keyword">when</span> <span class="c-keyword">debug</span></span><span class="line">	{</span><span class="line">		<span class="c-keyword">val</span> mode: <span class="c-type">cstr</span> = <span class="c-literal">"debug"</span></span><span class="line">	}</span><span class="line">	<span class="c-keyword">else</span></span><span class="line">	{</span><span class="line">		<span class="c-keyword">val</span> mode: cstr = <span class="c-literal">"other"</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s\n"</span>, mode)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>debug</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../conditional-compilation.html">Conditional compilation</a> in the guide, with the list of <a href="../conditional-compilation.html#built-in-flags">built-in flags</a></li><li><a href="project-settings.html#flags">Project settings</a></li><li><a href="match.html"><code>match</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/defer.html"><span>Previous</span>defer</a><a class="next" href="../language/literals.html"><span>Next</span>Literals</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

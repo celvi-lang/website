@@ -210,7 +210,7 @@ main: fun
 14 16 30
 ```
 
-A constructor declared `new: op() = default` is always constant, and so is building a record field by field. Destructors can't be constant.
+A constructor declared `new: op = default` is always constant, and so is building a record field by field. Destructors can't be constant.
 
 ## Properties
 

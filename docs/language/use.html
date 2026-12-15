@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>use - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html" class="current">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>use</code></h1>
+<p><code>use</code> imports names from another module, so a file can write them without the module's name.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-950"></button><textarea hidden id="copy-950">use module.name
+use module.[name, name]
+use module.*
+use module.nested</textarea><pre><code><span class="line">use module.name</span><span class="line">use module.[name, name]</span><span class="line">use module.*</span><span class="line">use module.nested</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-951"></button><textarea hidden id="copy-951">use when condition</textarea><pre><code><span class="line">use when condition</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>use</code> lines come after the <code>mod</code> line and before every declaration, <code>ext</code> blocks included: "Imports must precede all other declarations".</li><li><code>use module.name</code> imports one declaration, or a module nested in <code>module</code>, which the file can then name by its last part. A list in brackets imports several. <code>use module.*</code> imports every declaration of the module, but not the modules nested in it.</li><li>A path always starts at the top of the module tree, so declarations in scope never hide it, and it isn't written with <code>mod.</code>.</li><li>An import keeps the declaration's name; there is no way to rename it.</li><li>An import applies to the file it's written in, not to the module's other files. Imported names can still be written in full.</li><li>A path that leads nowhere is an error, with a suggestion when a name is close: "Module 'gemoetry' not found", "Module 'geometry' has no member 'missing'", "'geometry.area' is not a module".</li><li>Naming the same declaration twice in one file's imports is reported at both: "'area' is imported more than once".</li><li>A declaration the file can't see can't be named in an import: "'game.tool' is private to its module". One that comes in through <code>*</code> can't be used either.</li><li>Imported functions and the module's own functions with the same name form one set of overloads. A module function with the same parameters as an imported one hides it.</li><li>Any other name that comes in through <code>*</code> is hidden by a module declaration with the same name.</li><li>Naming something in an import that the module also declares is an error at both places, unless both are functions: "'Point' is ambiguous".</li><li>Imports never hide each other. Two imports that bring in the same name are an error only where the name is used: "Call to 'area' is ambiguous", "Reference to 'Point' is ambiguous". Functions with different parameters are overloads as usual.</li><li>An import that the file never uses gets the hint "Unused import", from the <code>UnusedImport</code> lint. When only some names of a list are unused, each of them gets the hint.</li><li>The project file's <code>Imports</code> setting lists imports that apply to every file of the project, written as strings: <code>Imports = ["geometry.area", "shapes.*"]</code>. A library's <code>Prelude</code> lists imports that every project referencing it gets. A <code>use</code> line that names something either one already imports gets the hint "Redundant import", from the <code>RedundantImport</code> lint.</li><li><code>use when condition</code> keeps or leaves out the whole file. It must come directly after the <code>mod</code> line: "'use when' must directly follow the module name". <a href="when.html"><code>when</code></a> covers conditions.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-952"></button><textarea hidden id="copy-952">mod example
+
+use game.physics
+use geometry.[area, Point]
+use shapes.*
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+perimeter: fun(side: i32) -&gt; i32 =&gt; side * 3
+
+main: fun
+{
+	val p = Point(2, 3)
+	printf(&quot;%d %d %d\n&quot;, area(p), physics.fall(2), square(4))
+	printf(&quot;%d %d\n&quot;, perimeter(5), shapes.perimeter(5))
+}</textarea><pre><code><span class="line"><span class="c-keyword">use</span> <span class="c-module">game</span>.<span class="c-module">physics</span></span><span class="line"><span class="c-keyword">use</span> <span class="c-module">geometry</span>.[<span class="c-function">area</span>, <span class="c-type">Point</span>]</span><span class="line"><span class="c-keyword">use</span> <span class="c-module">shapes</span>.*</span><span class="line"> </span><span class="line"><span class="c-function">perimeter</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">side</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">side</span> * <span class="c-literal">3</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> p = <span class="c-type">Point</span>(<span class="c-literal">2</span>, <span class="c-literal">3</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-function">area</span>(p), <span class="c-module">physics</span>.<span class="c-function">fall</span>(<span class="c-literal">2</span>), <span class="c-function">square</span>(<span class="c-literal">4</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">perimeter</span>(<span class="c-literal">5</span>), <span class="c-module">shapes</span>.<span class="c-function">perimeter</span>(<span class="c-literal">5</span>))</span><span class="line">}</span></code></pre></div>
+<div class="code celvi"><div class="code-title">geometry.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-953"></button><textarea hidden id="copy-953">mod geometry
+
+Point: rec
+{
+	x: i32
+	y: i32
+}
+
+area: fun(p: Point) -&gt; i32 =&gt; p.x * p.y</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">geometry</span></span><span class="line"> </span><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">y</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">p</span>: <span class="c-type">Point</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">p</span>.<span class="c-field">x</span> * <span class="c-parameter">p</span>.<span class="c-field">y</span></span></code></pre></div>
+<div class="code celvi"><div class="code-title">shapes.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-954"></button><textarea hidden id="copy-954">mod shapes
+
+perimeter: fun(side: i32) -&gt; i32 =&gt; side * 4
+square: fun(side: i32) -&gt; i32 =&gt; side * side</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">shapes</span></span><span class="line"> </span><span class="line"><span class="c-function">perimeter</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">side</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">side</span> * <span class="c-literal">4</span></span><span class="line"><span class="c-function">square</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">side</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">side</span> * <span class="c-parameter">side</span></span></code></pre></div>
+<div class="code celvi"><div class="code-title">game/physics.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-955"></button><textarea hidden id="copy-955">mod game.physics
+
+fall: fun(time: i32) -&gt; i32 =&gt; 5 * time * time</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">game</span>.<span class="c-module">physics</span></span><span class="line"> </span><span class="line"><span class="c-function">fall</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">time</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">5</span> * <span class="c-parameter">time</span> * <span class="c-parameter">time</span></span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>6 20 16
+15 20</pre></div>
+<div class="code celvi error"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-956"></button><textarea hidden id="copy-956">mod example
+
+use geometry.Point
+
+Point: rec
+{
+	z: i32
+}
+
+main: fun
+{
+}</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">example</span></span><span class="line"> </span><span class="line"><span class="c-keyword">use</span> <span class="c-module">geometry</span>.<span class="c-type">Point</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:13ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:13ch">&#x27;Point&#x27; is ambiguous<span class="diagnostic-note">Also declared in &#x27;example&#x27;</span></span></span><span class="line"> </span><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:0ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:0ch">&#x27;Point&#x27; is ambiguous<span class="diagnostic-note">Also imported from &#x27;geometry&#x27;</span></span></span><span class="line">{</span><span class="line">	<span class="c-field">z</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
+<div class="code celvi error"><div class="code-title">geometry.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-957"></button><textarea hidden id="copy-957">mod geometry
+
+Point: rec
+{
+	x: i32
+}</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">geometry</span></span><span class="line"> </span><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">}</span></code></pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../modules.html#imports">Imports</a> in the guide</li><li><a href="../modules.html#imports-and-the-modules-own-names">Imports and the module's own names</a>, <a href="../modules.html#project-imports">Project imports</a></li><li><a href="project-settings.html#imports-and-prelude"><code>Imports</code> and <code>Prelude</code></a>, <a href="project-settings.html#lints">Lints</a> in project settings</li><li><a href="mod.html"><code>mod</code></a>, <a href="visibility.html">Visibility</a>, <a href="when.html"><code>when</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/mod.html"><span>Previous</span>mod</a><a class="next" href="../language/visibility.html"><span>Next</span>Visibility</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

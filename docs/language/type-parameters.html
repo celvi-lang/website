@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type parameters - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html" class="current">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Type parameters</h1>
+<p>Type parameters in brackets after a declaration's name make it generic: it works for every type it's given, and each set of type arguments gets its own compiled copy.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1010"></button><textarea hidden id="copy-1010">name[T]: fun(parameters) -&gt; Type
+Name[T, U]: rec
+Name[T]: enum
+Name[T: constraint]: union
+Name[T]: trait
+Name[T: constraint]: impl</textarea><pre><code><span class="line">name[T]: fun(parameters) -&gt; Type</span><span class="line">Name[T, U]: rec</span><span class="line">Name[T]: enum</span><span class="line">Name[T: constraint]: union</span><span class="line">Name[T]: trait</span><span class="line">Name[T: constraint]: impl</span></code></pre></div>
+<p>Defaults, and a parameter declared inside a bound:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1011"></button><textarea hidden id="copy-1011">Name[T, U = T]: rec
+name[I: Trait[T]]: fun(parameters)</textarea><pre><code><span class="line">Name[T, U = T]: rec</span><span class="line">name[I: Trait[T]]: fun(parameters)</span></code></pre></div>
+<p>Type arguments, written or inferred:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1012"></button><textarea hidden id="copy-1012">name[Type](arguments)
+name(arguments)
+Name[Type, Type]
+Name[Type].member</textarea><pre><code><span class="line">name[Type](arguments)</span><span class="line">name(arguments)</span><span class="line">Name[Type, Type]</span><span class="line">Name[Type].member</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>Functions, methods, records, enums, unions, traits and <code>impl</code> blocks take type parameters, in brackets after the name and separated by commas. A method's parameters come beside its type's and can't reuse their names: "Type parameter 'T' is declared more than once".</li><li>An operator takes them only when its operands decide them: "Cannot infer 'T' from the operands of '-'". Globals, constants, fields, properties, constructors, destructors, <code>ext</code> functions and <code>ext enum</code>s take none: "Cannot declare type parameters on constructors".</li><li>Inside the declaration, a type parameter is a type like any other. Its name hides a type with the same name.</li><li>A call writes all of its type arguments or none of them; ones with defaults can be left off the end. Unwritten arguments are inferred from the arguments, then from the type the result is expected to have: "Cannot infer 'T' for 'make'". The wrong number is an error: "'make' takes one generic argument".</li><li>When several arguments decide one parameter, the type they all convert to wins: a literal takes the type of the others, and two integer types widen to the larger one. With no such type: "Cannot infer 'T' for 'same' from 'i32' and 'bool'".</li><li>A generic type is named with its arguments, <code>Pair[u8, bool]</code>, or gets them from a constructor or a case, <code>Pair(1, 2.5)</code> or <code>Option.some(true)</code>. Static members are reached through an instantiation, <code>Counted[i32].made</code>.</li><li>Each instantiation is its own type, with its own layout, code and static fields.</li><li>A generic body is checked once, where it's declared, against what every type allows. Without <a href="constraints.html">constraints</a>, a <code>T</code> can be moved, stored in fields and arrays, pointed to and measured with <code>sizeOf</code>, but not copied or used with operators or members: "No operation defined for '+' between 'T' and 'integer literal'".</li><li>A function that would need endless instantiations, such as one that calls itself with a bigger type each time, is an error: "Instantiating 'nest' never ends".</li><li>Generic and plain overloads can share a name. A call takes the plain one when its arguments already have its parameter types, and otherwise prefers a generic one to a conversion. Overloads that differ only in their type parameters' names have the same signature: "'same' is declared more than once with the same signature".</li><li><code>= Type</code> gives a parameter a default, which fills it only when nothing else settles it. Parameters with defaults come last: "Cannot take parameters without defaults after parameters with defaults". A default can use the parameters before it, the owning type's parameters in a method, and <code>Self</code> in a trait, but not itself or later ones: "Cannot use 'U' in defaults of earlier parameters". It must meet the parameter's constraints.</li><li>A type whose parameters all have defaults is written by its name alone; <code>Name[]</code> gets the hint "Redundant '[]'". Messages leave out trailing arguments that equal their defaults.</li><li>Overloads that a call reaches the same way, with or without a defaulted argument, are an error: "'first' overloads cannot accept the same arguments".</li><li>An <code>impl</code> block names every parameter of its type, and gives none a default: "Cannot declare defaults in impl blocks". Its constraints decide which instantiations get its members (see <a href="impl.html"><code>impl</code></a>).</li><li>In a bound's brackets, a name that doesn't name anything else declares a new parameter: <code>[I: Iterator[T]]</code> declares <code>T</code>, inferred from the arguments, then from <code>I</code>'s implementation. It gets the constraints the trait puts on that position, and can add its own: <code>[I: Iterator[T: copy]]</code>.</li><li>Types can share a name when their parameter lists differ in length, or in which positions take <a href="value-parameters.html">values</a>; so can traits. The arguments pick the declaration: "No 'Pair' takes 3 generic arguments". The name alone means the one that takes none, counting one whose parameters all have defaults, and needs arguments when there's no such one: "'Pair' needs generic arguments". Lists that could take the same arguments are an error: "'Box' declarations cannot take the same generic arguments", or "'Box' is declared more than once in this module" when they're alike. A type and a trait can't share a name.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1013"></button><textarea hidden id="copy-1013">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Pair[A, B = A]: rec
+{
+	first: A
+	second: B
+
+	swapped: fun(own self) -&gt; Pair[B, A] =&gt; Pair(self.second, self.first)
+}
+
+pick[T]: fun(useFirst: bool, a: T, b: T) -&gt; T
+{
+	if useFirst
+		ret a
+
+	ret b
+}
+
+main: fun
+{
+	val same = Pair[i32](1, 2)
+	val flipped = Pair(2.5, &#x27;x&#x27;).swapped()
+	val small: i32 = 3
+	val large: i64 = 4000000000
+	printf(&quot;%d %d | %c %.1f\n&quot;, same.first, same.second, flipped.first, flipped.second)
+	printf(&quot;%lld %s\n&quot;, pick(false, small, large), pick[cstr](true, &quot;yes&quot;, &quot;no&quot;))
+	printf(&quot;%zu %zu\n&quot;, sizeOf(Pair[u8]), sizeOf(Pair[i64, u8]))
+}</textarea><pre><code><span class="line"><span class="c-type">Pair</span>[<span class="c-typeparam">A</span>, <span class="c-typeparam">B</span> = <span class="c-typeparam">A</span>]: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">first</span>: <span class="c-typeparam">A</span></span><span class="line">	<span class="c-field">second</span>: <span class="c-typeparam">B</span></span><span class="line"> </span><span class="line">	<span class="c-function">swapped</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">own</span> <span class="c-keyword">self</span>) -&gt; <span class="c-type">Pair</span>[<span class="c-typeparam">B</span>, <span class="c-typeparam">A</span>] =&gt; <span class="c-type">Pair</span>(<span class="c-keyword">self</span>.<span class="c-field">second</span>, <span class="c-keyword">self</span>.<span class="c-field">first</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">pick</span>[<span class="c-typeparam">T</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">useFirst</span>: <span class="c-type">bool</span>, <span class="c-parameter">a</span>: <span class="c-typeparam">T</span>, <span class="c-parameter">b</span>: <span class="c-typeparam">T</span>) -&gt; <span class="c-typeparam">T</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">useFirst</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-parameter">a</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">b</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> same = <span class="c-type">Pair</span>[<span class="c-type">i32</span>](<span class="c-literal">1</span>, <span class="c-literal">2</span>)</span><span class="line">	<span class="c-keyword">val</span> flipped = <span class="c-type">Pair</span>(<span class="c-literal">2.5</span>, <span class="c-literal">'x'</span>).<span class="c-function">swapped</span>()</span><span class="line">	<span class="c-keyword">val</span> small: <span class="c-type">i32</span> = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> large: <span class="c-type">i64</span> = <span class="c-literal">4000000000</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d | %c %.1f\n"</span>, same.<span class="c-field">first</span>, same.<span class="c-field">second</span>, flipped.<span class="c-field">first</span>, flipped.<span class="c-field">second</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%lld %s\n"</span>, <span class="c-function">pick</span>(<span class="c-keyword">false</span>, small, large), <span class="c-function">pick</span>[<span class="c-type">cstr</span>](<span class="c-keyword">true</span>, <span class="c-literal">"yes"</span>, <span class="c-literal">"no"</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu %zu\n"</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">Pair</span>[<span class="c-type">u8</span>]), <span class="c-keyword">sizeOf</span>(<span class="c-type">Pair</span>[<span class="c-type">i64</span>, <span class="c-type">u8</span>]))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>1 2 | x 2.5
+4000000000 yes
+2 16</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../generics.html">Generics</a> in the guide</li><li><a href="value-parameters.html">Value parameters</a>, <a href="constraints.html">Constraints</a></li><li><a href="impl.html"><code>impl</code></a>, <a href="trait.html"><code>trait</code></a></li><li><a href="../traits.html#generic-traits">Generic traits</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/as.html"><span>Previous</span>as</a><a class="next" href="../language/value-parameters.html"><span>Next</span>Value parameters</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

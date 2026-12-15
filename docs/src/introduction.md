@@ -51,7 +51,8 @@ The chapters build on each other, so reading them in order works best.
 - **Memory** explains ownership, destructors, pointers and raw memory.
 - **Abstraction** covers generics, traits, operators, conversions and closures.
 - **Programs** covers modules, conditional compilation, calling C, checks and atomics.
-- **Reference** lists keywords, operators, built-in types and project settings.
+
+The [language reference](language/index.md) is separate from the chapters: a short page for each part of the language, such as each statement, type and operator, and every project setting.
 
 ## Examples
 

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>panic - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html" class="current">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>panic</code></h1>
+<p><code>panic</code> stops the program with an optional message, through the <code>panic</code> operator that the file can see.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1099"></button><textarea hidden id="copy-1099">panic
+panic message
+module.panic message</textarea><pre><code><span class="line">panic</span><span class="line">panic message</span><span class="line">module.panic message</span></code></pre></div>
+<p>A module's panic operators:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1100"></button><textarea hidden id="copy-1100">panic: op(message: Type, location: str) -&gt; never
+panic: op(location: str) -&gt; never</textarea><pre><code><span class="line">panic: op(message: Type, location: str) -&gt; never</span><span class="line">panic: op(location: str) -&gt; never</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>panic</code> is a keyword, not a function: the message follows it like an operand, as in <code>panic "not a digit"</code>. The message is optional, and a <code>panic</code> at the end of a line has none.</li><li>A <code>panic</code> expression's type is <a href="never.html"><code>never</code></a>. The path that reaches it ends there, so it can end a function that returns a value or fill a <code>match</code> arm of any type. It can't be stored: "'never' can only be a return type".</li><li><code>panic message</code> calls the visible operator that takes a message, passing the message and the location where the <code>panic</code> is written, such as <code>main.ce:11:3</code>. A bare <code>panic</code> calls the location-only operator.</li><li>A project that uses the whole standard library sees its two operators in every file. Their message is a <code>str</code>, so a string with holes must be a constant one, and a run-time value in a hole is an error: "'i32' is not a string". They write <code>Panic at</code>, the location and the message to standard error, and end the program as a crash.</li><li>Failed run-time checks panic like a <code>panic</code> at the checked expression, with a fixed message such as <code>index out of bounds</code>, <code>addition overflow</code> or <code>division by zero</code>. They pass the message to the operator that takes one, or call the location-only one when it's the only one visible.</li><li>A panic operator is declared at the top level of a module, never in a type: "Cannot declare 'panic' operators in types". Its rules:<ul><li>one or two parameters: "'panic' operators need one or two parameters";</li><li>the last one is a <code>str</code> location: "'panic' operators need a 'str' location";</li><li>a message must accept a <code>str</code>, since checks pass theirs as <code>str</code>: "'panic' operators need a message that accepts 'str'";</li><li>it returns <code>never</code>: "'panic' operators must return 'never'".</li></ul></li><li>A message type other than <code>str</code>, or a generic one, lets <code>panic</code> take other values.</li><li><code>panic</code> is found like any other name: a file uses the operator its module declares or imports, and checks use the one visible in the file where the checked code is written. <code>module.panic</code> names one directly. Two wildcard imports that both bring one in are reported at each: "'panic' is ambiguous".</li><li>With a message, <code>panic</code> needs an operator that takes one: "'panic' doesn't accept a message". When no operator is visible at all, a bare <code>panic</code> and failed checks crash the program without a message.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1101"></button><textarea hidden id="copy-1101">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Shape: enum
+{
+	triangle
+	square
+	circle
+}
+
+corners: fun(shape: Shape) -&gt; i32 =&gt; match shape
+{
+	triangle =&gt; 3
+	square =&gt; 4
+	circle =&gt; panic &quot;a circle has no {nameOf(corners)}&quot;
+}
+
+main: fun
+{
+	printf(&quot;%d\n&quot;, corners(Shape.square))
+	printf(&quot;%d\n&quot;, corners(Shape.circle))
+}</textarea><pre><code><span class="line"><span class="c-type">Shape</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">triangle</span></span><span class="line">	<span class="c-case">square</span></span><span class="line">	<span class="c-case">circle</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">corners</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">shape</span>: <span class="c-type">Shape</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">match</span> <span class="c-parameter">shape</span></span><span class="line">{</span><span class="line">	<span class="c-case">triangle</span> =&gt; <span class="c-literal">3</span></span><span class="line">	<span class="c-case">square</span> =&gt; <span class="c-literal">4</span></span><span class="line">	<span class="c-case">circle</span> =&gt; <span class="c-function">panic</span> <span class="c-literal">"a circle has no {</span><span class="c-keyword">nameOf</span>(<span class="c-function">corners</span>)<span class="c-literal">}"</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">corners</span>(<span class="c-type">Shape</span>.<span class="c-case">square</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-function">corners</span>(<span class="c-type">Shape</span>.<span class="c-case">circle</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>4
+Panic at main.ce:19:12: a circle has no corners</pre></div>
+<p>A project without the standard library declares its own operators:</p>
+<div class="code toml"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1102"></button><textarea hidden id="copy-1102">OutputType = &quot;Executable&quot;
+StandardLibrary = &quot;None&quot;</textarea><pre><code><span class="line"><span class="c-field">OutputType </span>= <span class="c-literal">"Executable"</span></span><span class="line"><span class="c-field">StandardLibrary </span>= <span class="c-literal">"None"</span></span></code></pre></div>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1103"></button><textarea hidden id="copy-1103">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+	exit: fun(code: i32) -&gt; never
+}
+
+panic: op(message: str, location: str) -&gt; never
+{
+	printf(&quot;stopped at %.*s: %.*s\n&quot;, i32(location.byteLength), location.data, i32(message.byteLength),
+		message.data)
+	exit(3)
+}
+
+main: fun
+{
+	val values = [1, 2, 3]
+	for i in 0..4
+		printf(&quot;%d\n&quot;, values[usize(i)])
+}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">format</span>: <span class="c-type">cstr</span>, ...) -&gt; <span class="c-type">i32</span></span><span class="line">	<span class="c-function">exit</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">code</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">never</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">panic</span>: <span class="c-keyword">op</span>(<span class="c-parameter">message</span>: <span class="c-type">str</span>, <span class="c-parameter">location</span>: <span class="c-type">str</span>) -&gt; <span class="c-type">never</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"stopped at %.*s: %.*s\n"</span>, <span class="c-type">i32</span>(<span class="c-parameter">location</span>.<span class="c-field">byteLength</span>), <span class="c-parameter">location</span>.<span class="c-field">data</span>, <span class="c-type">i32</span>(<span class="c-parameter">message</span>.<span class="c-field">byteLength</span>),</span><span class="line">		<span class="c-parameter">message</span>.<span class="c-field">data</span>)</span><span class="line">	<span class="c-function">exit</span>(<span class="c-literal">3</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> values = [<span class="c-literal">1</span>, <span class="c-literal">2</span>, <span class="c-literal">3</span>]</span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..<span class="c-literal">4</span></span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, values[<span class="c-type">usize</span>(i)])</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>1
+2
+3
+stopped at main.ce:20:18: index out of bounds</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../panics.html#panicking-on-purpose">Panicking on purpose</a> in the guide</li><li><a href="../panics.html#the-built-in-checks">The built-in checks</a> and <a href="../panics.html#which-panic-a-file-uses">Which panic a file uses</a> in the guide</li><li><a href="never.html"><code>never</code></a>, <a href="op.html"><code>op</code></a>, <a href="project-settings.html">Project settings</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/undef.html"><span>Previous</span>undef</a><a class="next" href="../language/atomic.html"><span>Next</span>atomic</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

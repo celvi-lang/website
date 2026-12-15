@@ -625,4 +625,4 @@ A conditional table can also add project references, which are added to the ones
 Path = 'platform/platform.celp'
 ```
 
-`OutputType` and `[Flags]` can't be set in a conditional table. When two tables that both apply set the same setting, the build fails with an error naming both tables. [Project settings](project-settings.md) lists which settings can be conditional.
+`OutputType` and `[Flags]` can't be set in a conditional table. When two tables that both apply set the same setting, the build fails with an error naming both tables. [Project settings](language/project-settings.md) lists which settings can be conditional.

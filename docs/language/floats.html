@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floats - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html" class="current">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Floats</h1>
+<p><code>f32</code> and <code>f64</code> are IEEE 754 single and double precision floating-point numbers, like C's <code>float</code> and <code>double</code>.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1025"></button><textarea hidden id="copy-1025">f32   f64</textarea><pre><code><span class="line">f32   f64</span></code></pre></div>
+<p>Literals:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1026"></button><textarea hidden id="copy-1026">1.5   1.5e3   2.5E-3   1e10   0.5f32   2f64</textarea><pre><code><span class="line">1.5   1.5e3   2.5E-3   1e10   0.5f32   2f64</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>An <code>f32</code> takes 4 bytes and an <code>f64</code> 8, and each is aligned to its size.</li><li>The default is <code>0.0</code>: <code>f64()</code> gives it, and a <code>var</code> declared without a value starts with it. Floats can be copied.</li><li>A float literal has a decimal point with digits on both sides, an exponent, or both. It takes the float type that's expected, and is an <code>f64</code> when nothing decides. A fraction rounds to the nearest value of the type, but an integer literal used as a float must be exact: "'16777217' can't be represented exactly in 'f32'". The suffixes <code>f32</code> and <code>f64</code> work on integer and float literals. <a href="literals.html">Literals</a> has the full syntax.</li><li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>%</code> do arithmetic, and <code>-</code> and <code>+</code> also work as prefix operators. <code>%</code> gives the remainder of a division truncated toward zero. There are no bitwise, shift or wrapping operators: "No operation defined for '&amp;' between 'f64' and 'integer literal'".</li><li>Arithmetic follows IEEE 754 and is never checked: dividing by zero gives an infinity or a NaN, and a result too large for the type becomes an infinity.</li><li>An <code>f32</code> and an <code>f64</code> meet as <code>f64</code>s. A float meets an integer in the float type that holds every value of the integer exactly, so an <code>f32</code> and an <code>i32</code> meet as <code>f64</code>s. With a 64-bit or wider integer, <code>isize</code> or <code>usize</code>, there's none: "No operation defined for '*' between 'i64' and 'f64'".</li><li><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> compare floats with each other and with integers where they could be added. A NaN is unequal to everything, itself included, and every ordering with one is false. <code>-0.0 == 0.0</code>.</li><li><code>f32</code> converts to <code>f64</code> on its own, as do <code>i8</code>, <code>i16</code>, <code>u8</code> and <code>u16</code> to <code>f32</code>, and those, <code>i32</code> and <code>u32</code> to <code>f64</code>. <code>f64</code> to <code>f32</code> is written <code>f32(x)</code>: it rounds to the nearest value, and one too large becomes an infinity. A constant that doesn't fit is an error: "'1e39' doesn't fit in 'f32'".</li><li><code>i32(x)</code> and the other integer conversions cut off the fraction, toward zero. With overflow checks on, a value out of the integer's range stops the program with "conversion overflow"; with them off, it becomes the type's smallest or largest value, and a NaN becomes 0. Nothing converts between floats and <code>bool</code>: "No constructor for 'f64' accepts argument of type 'bool'".</li><li>The standard library gives <code>f32</code> and <code>f64</code> constants such as <code>nan</code>, <code>posInf</code>, <code>negInf</code> and <code>epsilon</code>, and functions such as <code>isNan</code> and <code>round</code>, as in <code>f64.isNan(x)</code>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1027"></button><textarea hidden id="copy-1027">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	val half: f32 = 0.5
+	val scaled = half * 3
+	val count: i32 = 7
+	printf(&quot;%.2f %zu %.2f\n&quot;, scaled, sizeOf(scaled), count / 2.0)
+
+	val zero = 0.0
+	val nan = zero / zero
+	printf(&quot;%f %d %d %d\n&quot;, 1.0 / zero, nan == nan, nan &lt; 1.0, f64.isNan(nan))
+	printf(&quot;%d %d %.1f\n&quot;, i32(2.9), i32(-2.9), -7.5 % 2.0)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> half: <span class="c-type">f32</span> = <span class="c-literal">0.5</span></span><span class="line">	<span class="c-keyword">val</span> scaled = half * <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> count: <span class="c-type">i32</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%.2f %zu %.2f\n"</span>, scaled, <span class="c-keyword">sizeOf</span>(scaled), count / <span class="c-literal">2.0</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> zero = <span class="c-literal">0.0</span></span><span class="line">	<span class="c-keyword">val</span> nan = zero / zero</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%f %d %d %d\n"</span>, <span class="c-literal">1.0</span> / zero, nan == nan, nan &lt; <span class="c-literal">1.0</span>, <span class="c-type">f64</span>.<span class="c-function">isNan</span>(nan))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %.1f\n"</span>, <span class="c-type">i32</span>(<span class="c-literal">2.9</span>), <span class="c-type">i32</span>(-<span class="c-literal">2.9</span>), -<span class="c-literal">7.5</span> % <span class="c-literal">2.0</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>1.50 4 3.50
+inf 0 0 1
+2 -2 -1.5</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../numbers.html#floating-point-types">Floating-point types</a> in the guide</li><li><a href="integers.html">Integers</a></li><li><a href="literals.html">Literals</a>, <a href="operators.html">Operators and precedence</a>, <a href="conversions.html">Conversions</a></li><li><a href="../std/num/Float.html">Float</a> in the standard library</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/integers.html"><span>Previous</span>Integers</a><a class="next" href="../language/bool.html"><span>Next</span>bool</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

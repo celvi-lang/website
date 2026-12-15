@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fstr - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html" class="current">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>fstr</code></h1>
+<p><code>fstr[Trait]</code> holds a string template: the literal pieces of a string with holes, each hole's format spec, and a pointer to each hole's value, for a function to write out as it chooses.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1044"></button><textarea hidden id="copy-1044">fstr[Trait]
+&quot;text {value} text {value:spec}&quot;
+fstr[Trait](&quot;text {value}&quot;)</textarea><pre><code><span class="line">fstr[Trait]</span><span class="line">"text {value} text {value:spec}"</span><span class="line">fstr[Trait]("text {value}")</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A string literal with holes becomes a template where an <code>fstr[K]</code> is expected. Each hole is an expression, and its type must implement <code>K</code>: "'f64' doesn't implement 'Show'". The holes are evaluated left to right when the template is made.</li><li>A string without holes, or a <code>str</code> value, becomes a template with no holes and one piece. Nothing else converts: "Cannot convert type 'cstr' to 'fstr[Show]'".</li><li>When a function is overloaded for <code>str</code> and for a template, a string without holes goes to the <code>str</code> overload, and a string with holes to the template.</li><li>A hole may end in a format spec: a <code>:</code> and any text up to the closing brace, as in <code>{price:f2}</code>. The spec is passed along as text, and its meaning is up to the code that reads it.</li><li><code>K</code> must be exactly one trait: "'i32' is not a trait", "'fstr' takes one generic argument". A generic declaration can leave it open with a <code>K: trait</code> parameter.</li><li>An <code>fstr[K]</code> takes 24 bytes, aligned to 8. It has no default, so it doesn't meet <code>T: default</code>, and a variable of the type must be given a value before it's used: "Cannot use uninitialized values". It can be copied, and the copy shares the same values.</li><li>A template holds pointers to its holes' values, not the values, so it's good only as long as they are. A value computed in a hole, such as a call's result, is kept until the end of the block. A template with holes can't be returned, "Cannot return templates with holes", or kept in <code>self</code> by the constructor that made it: "Cannot keep templates with holes". It can't appear in an <code>ext</code> signature: "Cannot use 'fstr[Show]' in 'ext' signatures".</li><li>The members can't be assigned to: "Cannot reassign read-only properties". An index past the end stops the program with "index out of bounds".</li><li>Outside a template, a string with holes is a constant string, and every hole must be a constant string (<a href="str.html"><code>str</code> and <code>cstr</code></a>).</li><li>The standard library's <code>print</code>, <code>printLine</code> and <code>format</code> take an <code>fstr[Display]</code>.</li></ul>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Type</th><th>Gives</th></tr></thead><tbody><tr><td><code>holes</code></td><td><code>usize</code></td><td>the number of holes</td></tr><tr><td><code>piece(i)</code></td><td><code>str</code></td><td>the text before hole <code>i</code>; <code>piece(holes)</code> is the text after the last hole</td></tr><tr><td><code>spec(i)</code></td><td><code>str</code></td><td>the format spec of hole <code>i</code>, empty when it has none</td></tr><tr><td><code>value(i)</code></td><td><code>imm[dyn[K]]</code></td><td>a pointer to hole <code>i</code>'s value</td></tr></tbody></table></div>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1045"></button><textarea hidden id="copy-1045">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Show: trait
+{
+	show: fun(self, spec: str)
+}
+
+i32: impl Show
+{
+	show: fun(self, spec: str)
+	{
+		if spec.byteLength == 1 &amp;&amp; spec[0] == &#x27;x&#x27;u8
+			printf(&quot;%x&quot;, self)
+		else
+			printf(&quot;%d&quot;, self)
+	}
+}
+
+str: impl Show
+{
+	show: fun(self, spec: str) =&gt; printf(&quot;%.*s&quot;, i32(self.byteLength), self.data)
+}
+
+say: fun(text: fstr[Show])
+{
+	for i in 0..text.holes
+	{
+		text.piece(i).show(&quot;&quot;)
+		text.value(i).show(text.spec(i))
+	}
+
+	text.piece(text.holes).show(&quot;&quot;)
+}
+
+main: fun
+{
+	val name: str = &quot;Ada&quot;
+	val color = 16753920
+	say(&quot;{name} picked {color:x}, {color / 2} at half\n&quot;)
+	val line: str = &quot;a str\n&quot;
+	say(line)
+	val kept = fstr[Show](&quot;{name} again\n&quot;)
+	say(kept)
+	printf(&quot;%zu\n&quot;, sizeOf(kept))
+}</textarea><pre><code><span class="line"><span class="c-trait">Show</span>: <span class="c-keyword">trait</span></span><span class="line">{</span><span class="line">	<span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>, <span class="c-parameter">spec</span>: <span class="c-type">str</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">i32</span>: <span class="c-keyword">impl</span> <span class="c-trait">Show</span></span><span class="line">{</span><span class="line">	<span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>, <span class="c-parameter">spec</span>: <span class="c-type">str</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">if</span> <span class="c-parameter">spec</span>.<span class="c-field">byteLength</span> == <span class="c-literal">1</span> &amp;&amp; <span class="c-parameter">spec</span>[<span class="c-literal">0</span>] == <span class="c-literal">'x'u8</span></span><span class="line">			<span class="c-function">printf</span>(<span class="c-literal">"%x"</span>, <span class="c-keyword">self</span>)</span><span class="line">		<span class="c-keyword">else</span></span><span class="line">			<span class="c-function">printf</span>(<span class="c-literal">"%d"</span>, <span class="c-keyword">self</span>)</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">str</span>: <span class="c-keyword">impl</span> <span class="c-trait">Show</span></span><span class="line">{</span><span class="line">	<span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>, <span class="c-parameter">spec</span>: <span class="c-type">str</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"%.*s"</span>, <span class="c-type">i32</span>(<span class="c-keyword">self</span>.<span class="c-field">byteLength</span>), <span class="c-keyword">self</span>.<span class="c-field">data</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">say</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">text</span>: <span class="c-type">fstr</span>[<span class="c-trait">Show</span>])</span><span class="line">{</span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..<span class="c-parameter">text</span>.<span class="c-field">holes</span></span><span class="line">	{</span><span class="line">		<span class="c-parameter">text</span>.<span class="c-function">piece</span>(i).<span class="c-function">show</span>(<span class="c-literal">""</span>)</span><span class="line">		<span class="c-parameter">text</span>.<span class="c-function">value</span>(i).<span class="c-function">show</span>(<span class="c-parameter">text</span>.<span class="c-function">spec</span>(i))</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-parameter">text</span>.<span class="c-function">piece</span>(<span class="c-parameter">text</span>.<span class="c-field">holes</span>).<span class="c-function">show</span>(<span class="c-literal">""</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> name: <span class="c-type">str</span> = <span class="c-literal">"Ada"</span></span><span class="line">	<span class="c-keyword">val</span> color = <span class="c-literal">16753920</span></span><span class="line">	<span class="c-function">say</span>(<span class="c-literal">"{</span>name<span class="c-literal">} picked {</span>color<span class="c-literal">:x}, {</span>color / <span class="c-literal">2} at half\n"</span>)</span><span class="line">	<span class="c-keyword">val</span> line: <span class="c-type">str</span> = <span class="c-literal">"a str\n"</span></span><span class="line">	<span class="c-function">say</span>(line)</span><span class="line">	<span class="c-keyword">val</span> kept = <span class="c-type">fstr</span>[<span class="c-trait">Show</span>](<span class="c-literal">"{</span>name<span class="c-literal">} again\n"</span>)</span><span class="line">	<span class="c-function">say</span>(kept)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu\n"</span>, <span class="c-keyword">sizeOf</span>(kept))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>Ada picked ffa500, 8376960 at half
+a str
+Ada again
+24</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../templates.html">String templates</a> in the guide</li><li><a href="templates.html">Templates</a>, <a href="str.html"><code>str</code> and <code>cstr</code></a>, <a href="dyn.html"><code>dyn</code></a></li><li><a href="trait.html"><code>trait</code></a>, <a href="literals.html">Literals</a></li><li><a href="../std/fmt/Display.html">Display</a> in the standard library</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/dyn.html"><span>Previous</span>dyn</a><a class="next" href="../language/never.html"><span>Next</span>never</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#members">Members</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>never - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html" class="current">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>never</code></h1>
+<p><code>never</code> is the result type of a function that never returns to its caller, because it ends the program or loops forever.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1046"></button><textarea hidden id="copy-1046">name: fun(parameters) -&gt; never
+fun[Type -&gt; never]</textarea><pre><code><span class="line">name: fun(parameters) -&gt; never</span><span class="line">fun[Type -&gt; never]</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>never</code> is only a result type: of a function, an <code>ext</code> function or a function type. Anywhere else, such as a parameter, a variable, a field, a type argument or <code>sizeOf</code>, it's an error: "'never' can only be a return type". It has no values and no size.</li><li>A <code>never</code> function can't <code>ret</code>, "Cannot return from 'stop'", and no path may reach the end of its body: "'falls' can reach its end". It ends by calling another <code>never</code> function, such as C's <code>exit</code>, by panicking, or by looping forever.</li><li>A call to a <code>never</code> function ends its path, so a function needs no <code>ret</code> after one, and code after one gets the "Unreachable code" warning.</li><li>A call to a <code>never</code> function, and <code>ret</code>, <code>break</code>, <code>cont</code> and <code>panic</code>, can stand where a value of any type is expected, such as a <code>match</code> arm.</li><li><code>main</code> can return <code>never</code>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1047"></button><textarea hidden id="copy-1047">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+ext
+{
+	exit: fun(code: i32) -&gt; never
+}
+
+fail: fun(message: cstr) -&gt; never
+{
+	printf(&quot;error: %s\n&quot;, message)
+	exit(1)
+}
+
+divide: fun(a: i32, b: i32) -&gt; i32
+{
+	if b != 0
+		ret a / b
+
+	fail(&quot;division by zero&quot;)
+}
+
+half: fun(n: i32) -&gt; i32 =&gt; match n % 2
+{
+	0 =&gt; n / 2
+	else =&gt; fail(&quot;odd number&quot;)
+}
+
+main: fun
+{
+	printf(&quot;%d %d\n&quot;, divide(10, 2), half(8))
+	divide(1, 0)
+}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">exit</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">code</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">never</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">fail</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">message</span>: <span class="c-type">cstr</span>) -&gt; <span class="c-type">never</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"error: %s\n"</span>, <span class="c-parameter">message</span>)</span><span class="line">	<span class="c-function">exit</span>(<span class="c-literal">1</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">divide</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">i32</span>, <span class="c-parameter">b</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">b</span> != <span class="c-literal">0</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-parameter">a</span> / <span class="c-parameter">b</span></span><span class="line"> </span><span class="line">	<span class="c-function">fail</span>(<span class="c-literal">"division by zero"</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">half</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">match</span> <span class="c-parameter">n</span> % <span class="c-literal">2</span></span><span class="line">{</span><span class="line">	<span class="c-literal">0</span> =&gt; <span class="c-parameter">n</span> / <span class="c-literal">2</span></span><span class="line">	<span class="c-keyword">else</span> =&gt; <span class="c-function">fail</span>(<span class="c-literal">"odd number"</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">divide</span>(<span class="c-literal">10</span>, <span class="c-literal">2</span>), <span class="c-function">half</span>(<span class="c-literal">8</span>))</span><span class="line">	<span class="c-function">divide</span>(<span class="c-literal">1</span>, <span class="c-literal">0</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>5 4
+error: division by zero</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../functions.html#functions-that-never-return">Functions that never return</a> in the guide</li><li><a href="fun.html"><code>fun</code></a>, <a href="ret.html"><code>ret</code></a>, <a href="panic.html"><code>panic</code></a></li><li><a href="function-types.html">Function types</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/fstr.html"><span>Previous</span>fstr</a><a class="next" href="../language/if.html"><span>Next</span>if</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

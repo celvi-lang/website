@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>as - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html" class="current">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>as</code></h1>
+<p><code>as: op</code> declares an implicit conversion, one that happens on its own wherever a value of one type is used as another.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1007"></button><textarea hidden id="copy-1007">as: op(self) -&gt; Target =&gt; value
+as: op(mut self) -&gt; Target =&gt; value
+as: op(own self) -&gt; Target =&gt; value
+
+as: op(value: Source) -&gt; Name =&gt; value</textarea><pre><code><span class="line">as: op(self) -&gt; Target =&gt; value</span><span class="line">as: op(mut self) -&gt; Target =&gt; value</span><span class="line">as: op(own self) -&gt; Target =&gt; value</span><span class="line"> </span><span class="line">as: op(value: Source) -&gt; Name =&gt; value</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>With a receiver, <code>as</code> converts the declaring type to <code>Target</code>. It takes no other parameters: "Cannot take parameters in 'as' operators with 'self'".</li><li>Without a receiver, it takes exactly one parameter, "'as' operators need 'self' or one parameter", and converts that parameter's type to the declaring type <code>Name</code>, which it must return: "Cannot return 'i32' from 'as' operators without 'self'".</li><li>Records, enums, unions, traits and extension blocks can declare conversions.</li><li>A conversion runs wherever its source type is used as its target type: a declaration with a type, an assignment, an argument, a returned value, an array element, an operand or a condition. <code>Target(value)</code> runs it too. <a href="conversions.html">Conversions</a> covers using them, and the built-in ones.</li><li><code>self</code> converts the value where it is, so a temporary it converts lives until the end of the block. <code>mut self</code> can change the value, and must return a writable pointer, a record, an enum or a union: "Cannot return 'i32' from 'as' with 'mut self'". <code>own self</code> takes the value, which moves it if it can't be copied.</li><li>Conversions never chain. A value converts at most once, so two in a row are never found: "Cannot convert type 'i32' to 'Arg'".</li><li>An overload that takes the value's own type wins over one that needs a conversion, and type parameters are inferred from the value's own type. <code>.</code> never looks through a conversion, "Type 'Slot' has no member 'hp'", and a conversion can't be called by name: "Type 'Id' has no member 'as'".</li><li>A type can't convert to itself, "Cannot convert 'Text' to itself", declare two conversions between the same types, "Conversion to 'u16' with 'self' is declared more than once in 'Text'", or declare both an <code>as</code> and a <a href="new.html"><code>new</code></a> conversion to one target: "Cannot declare both 'as' and 'new' conversions to 'u32'".</li><li>Where the language already converts between two types, no type can declare a conversion between them: "Conversion to 'i32' is built in", "Conversion from 'i32' is built in". That covers two number types, and an enum without payloads and an integer type.</li><li>When <code>Name</code> has both a constructor and an <code>as</code> that take the same type, <code>Name(value)</code> calls the constructor. The <code>as</code> then runs only implicitly, and <code>Name(value)</code> inside it doesn't call itself.</li><li>When the source type has an <code>as</code> to the target and the target has an <code>as</code> or a constructor from the source, neither wins: "Conversion from 'Source' to 'Name' is ambiguous", "Conversion to 'Label' is ambiguous". Several <code>as</code> conversions out of one type can leave an operator with more than one way to go: "Operation '-' on 'Wide' is ambiguous".</li><li>A conversion whose body converts its own parameter to its own target again would call itself forever. The <code>SelfConversion</code> lint reports it, a warning by default: "Conversion 'as' calls itself".</li><li>An <code>as</code> doesn't meet a <code>T: new(Source)</code> constraint; a constructor or a <code>new</code> conversion does.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1008"></button><textarea hidden id="copy-1008">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Id: rec
+{
+	value: i32
+
+	as: op(self) -&gt; i32 =&gt; self.value
+}
+
+Arg: enum
+{
+	int(value: i64)
+	flag(value: bool)
+
+	as: op(value: i64) -&gt; Arg =&gt; int(value)
+	as: op(value: bool) -&gt; Arg =&gt; flag(value)
+}
+
+log: fun(arg: Arg) =&gt; match arg
+{
+	int(val n) =&gt; printf(&quot;int %lld\n&quot;, n)
+	flag(val b) =&gt; printf(&quot;flag %d\n&quot;, i32(b))
+}
+
+main: fun
+{
+	val id = Id(4)
+	val plain: i32 = id
+	printf(&quot;%d %d\n&quot;, plain, id + 1)
+	log(5)
+	log(true)
+	val wide: i64 = 7
+	log(wide)
+}</textarea><pre><code><span class="line"><span class="c-type">Id</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">as</span>: <span class="c-keyword">op</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">value</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Arg</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">int</span>(<span class="c-field">value</span>: <span class="c-type">i64</span>)</span><span class="line">	<span class="c-case">flag</span>(<span class="c-field">value</span>: <span class="c-type">bool</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">as</span>: <span class="c-keyword">op</span>(<span class="c-parameter">value</span>: <span class="c-type">i64</span>) -&gt; <span class="c-type">Arg</span> =&gt; <span class="c-case">int</span>(<span class="c-parameter">value</span>)</span><span class="line">	<span class="c-keyword">as</span>: <span class="c-keyword">op</span>(<span class="c-parameter">value</span>: <span class="c-type">bool</span>) -&gt; <span class="c-type">Arg</span> =&gt; <span class="c-case">flag</span>(<span class="c-parameter">value</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">log</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">arg</span>: <span class="c-type">Arg</span>) =&gt; <span class="c-keyword">match</span> <span class="c-parameter">arg</span></span><span class="line">{</span><span class="line">	<span class="c-case">int</span>(<span class="c-keyword">val</span> n) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"int %lld\n"</span>, n)</span><span class="line">	<span class="c-case">flag</span>(<span class="c-keyword">val</span> b) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"flag %d\n"</span>, <span class="c-type">i32</span>(b))</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> id = <span class="c-type">Id</span>(<span class="c-literal">4</span>)</span><span class="line">	<span class="c-keyword">val</span> plain: <span class="c-type">i32</span> = id</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, plain, id + <span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">log</span>(<span class="c-literal">5</span>)</span><span class="line">	<span class="c-function">log</span>(<span class="c-keyword">true</span>)</span><span class="line">	<span class="c-keyword">val</span> wide: <span class="c-type">i64</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-function">log</span>(wide)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>4 5
+int 5
+flag 1
+int 7</pre></div>
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1009"></button><textarea hidden id="copy-1009">mod example
+
+Id: rec
+{
+	value: i32
+
+	as: op(self) -&gt; i32 =&gt; self.value
+}
+
+Arg: enum
+{
+	int(value: i64)
+
+	as: op(value: i64) -&gt; Arg =&gt; int(value)
+}
+
+log: fun(arg: Arg)
+{
+}
+
+main: fun
+{
+	val count: i32 = 5
+	log(count)
+	val wide: i64 = Id(4)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> count: <span class="c-type">i32</span> = <span class="c-literal">5</span></span><span class="line">	<span class="c-function">log</span>(count)</span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot convert type &#x27;i32&#x27; to &#x27;Arg&#x27;</span></span><span class="line">	<span class="c-keyword">val</span> wide: <span class="c-type">i64</span> = <span class="c-type">Id</span>(<span class="c-literal">4</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:20ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:20ch">Cannot convert type &#x27;Id&#x27; to &#x27;i64&#x27;</span></span><span class="line">}</span></code></pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../conversions.html#declaring-conversions">Declaring conversions</a> in the guide</li><li><a href="conversions.html">Conversions</a>, <a href="new.html"><code>new</code></a></li><li><a href="project-settings.html#lints">Lints</a> in project settings</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/drop.html"><span>Previous</span>drop</a><a class="next" href="../language/type-parameters.html"><span>Next</span>Type parameters</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

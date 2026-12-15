@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines and separators - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html" class="current">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Lines and separators</h1>
+<p>A new line ends a statement, and the members of a list in braces are separated by a <code>,</code> or by a new line.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-933"></button><textarea hidden id="copy-933">statement
+statement statement
+
+left +
+	right
+
+name: rec { member, member }
+
+name: rec
+{
+	member
+	member
+}</textarea><pre><code><span class="line">statement</span><span class="line">statement statement</span><span class="line"> </span><span class="line">left +</span><span class="line">	right</span><span class="line"> </span><span class="line">name: rec { member, member }</span><span class="line"> </span><span class="line">name: rec</span><span class="line">{</span><span class="line">	member</span><span class="line">	member</span><span class="line">}</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A new line ends a statement. There are no semicolons. Two statements can share a line when it's clear where the second one starts, as in <code>val width = 3 val height = 4</code>.</li><li>An expression goes on to the next line when its line ends with a binary operator, an assignment operator, <code>is</code> or <code>=&gt;</code>.</li><li>A line can't start with a binary operator, an assignment operator, <code>is</code> or <code>=&gt;</code>: "Cannot start a line with '&amp;&amp;'". <code>+</code>, <code>-</code> and <code>*</code> can also start an expression, so a line that starts with one of them is a new statement: "Cannot use values as statements".</li><li>Inside <code>( )</code> and <code>[ ]</code>, new lines mean nothing, so arguments and array elements can be split anywhere.</li><li>A call's <code>(</code> and an index's <code>[</code> must be on the same line as what they apply to. On the next line they start a new statement.</li><li>A line can start with <code>.</code>, so a chain of member accesses can have one per line.</li><li>A prefix operator, such as <code>-</code>, <code>!</code>, <code>~</code>, <code>@</code> or <code>*</code>, needs its operand on the same line: "Expected an expression".</li><li>A block comment that spans lines counts as a new line. One within a line counts as a space.</li><li>In braces, such as fields, enum cases and <code>match</code> arms, neighboring members are separated by a <code>,</code> on the same line or by a new line, never both:<ul><li>a <code>,</code> at the end of a line: "Cannot separate members on separate lines with ','";</li><li>a <code>,</code> after the last member: "Cannot end lists with ','";</li><li>two members on one line without one: "Expected ',' or a new line before the next member".</li></ul></li><li>Lists in parentheses and brackets, such as arguments, parameters and array elements, always use <code>,</code>, and they can't end with one either.</li><li>Top-level declarations are separated by new lines only.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-934"></button><textarea hidden id="copy-934">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Size: rec { width: i32, height: i32 }
+
+Color: enum
+{
+	red
+	green
+}
+
+area: fun(size: Size) -&gt; i32 =&gt;
+	size.width * size.height
+
+main: fun
+{
+	val size = Size(
+		3,
+		4
+	)
+	val large = area(size) &gt; 10 &amp;&amp;
+		size.width &gt; 2
+	val code = match Color.green { red =&gt; 1, green =&gt; 2 }
+	val width = size
+		.width
+	printf(&quot;%d %d %d %d\n&quot;, area(size), large, code, width)
+}</textarea><pre><code><span class="line"><span class="c-type">Size</span>: <span class="c-keyword">rec</span> { <span class="c-field">width</span>: <span class="c-type">i32</span>, <span class="c-field">height</span>: <span class="c-type">i32</span> }</span><span class="line"> </span><span class="line"><span class="c-type">Color</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">red</span></span><span class="line">	<span class="c-case">green</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">size</span>: <span class="c-type">Size</span>) -&gt; <span class="c-type">i32</span> =&gt;</span><span class="line">	<span class="c-parameter">size</span>.<span class="c-field">width</span> * <span class="c-parameter">size</span>.<span class="c-field">height</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> size = <span class="c-type">Size</span>(</span><span class="line">		<span class="c-literal">3</span>,</span><span class="line">		<span class="c-literal">4</span></span><span class="line">	)</span><span class="line">	<span class="c-keyword">val</span> large = <span class="c-function">area</span>(size) &gt; <span class="c-literal">10</span> &amp;&amp;</span><span class="line">		size.<span class="c-field">width</span> &gt; <span class="c-literal">2</span></span><span class="line">	<span class="c-keyword">val</span> code = <span class="c-keyword">match</span> <span class="c-type">Color</span>.<span class="c-case">green</span> { <span class="c-case">red</span> =&gt; <span class="c-literal">1</span>, <span class="c-case">green</span> =&gt; <span class="c-literal">2</span> }</span><span class="line">	<span class="c-keyword">val</span> width = size</span><span class="line">		.<span class="c-field">width</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d %d\n"</span>, <span class="c-function">area</span>(size), large, code, width)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>12 1 2 3</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../lexical-structure.html#lines-and-statements">Lines and statements</a> and <a href="../lexical-structure.html#separating-members">Separating members</a> in the guide</li><li><a href="source-files.html">Source files</a></li><li><a href="comments.html">Comments</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/source-files.html"><span>Previous</span>Source files</a><a class="next" href="../language/names.html"><span>Next</span>Names</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

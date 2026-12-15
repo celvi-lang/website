@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Function types - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html" class="current">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Function types</h1>
+<p>A function type, <code>fun[Parameters -&gt; Result]</code>, holds a function that takes those parameter types and returns that result.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1038"></button><textarea hidden id="copy-1038">fun[Type, Type -&gt; Result]
+fun[Type]
+fun[-&gt; Result]
+fun[]</textarea><pre><code><span class="line">fun[Type, Type -&gt; Result]</span><span class="line">fun[Type]</span><span class="line">fun[-&gt; Result]</span><span class="line">fun[]</span></code></pre></div>
+<p>C function pointers:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1039"></button><textarea hidden id="copy-1039">ext fun[Type, Type -&gt; Result]
+ext fun[Type, ... -&gt; Result]</textarea><pre><code><span class="line">ext fun[Type, Type -&gt; Result]</span><span class="line">ext fun[Type, ... -&gt; Result]</span></code></pre></div>
+<p>Any function or closure with a signature, behind a pointer:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1040"></button><textarea hidden id="copy-1040">imm[dyn[fun[Type -&gt; Result]]]</textarea><pre><code><span class="line">imm[dyn[fun[Type -&gt; Result]]]</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A function's name without a call is a value of its function type, and so is a <a href="lambdas.html">lambda</a> that captures nothing. Function values can be stored in variables, fields, arrays and module variables, passed and returned, and are called like functions. An overloaded name stands for the overload whose type is expected.</li><li>The parameter types and the result must match exactly, pointers included: "Cannot convert type 'fun[imm[i32]]' to 'fun[ptr[i32]]'".</li><li>A <code>fun[...]</code> takes 16 bytes, aligned to 8, and holds code only. A lambda with captures has a type of its own, so it doesn't fit one: "Cannot convert a lambda with captures to 'fun[-&gt; i32]'". A parameter takes closures with a constraint, <code>F: fun[i32 -&gt; i32]</code>, or as a pointer to a <code>dyn[fun[i32 -&gt; i32]]</code>.</li><li>A function value always holds a function, so it can't be <code>null</code>, "Cannot convert type 'null' to 'fun[i32 -&gt; i32]'", and has no default, since all zero bytes isn't a function. A variable of a function type must be given a value before it's used, "Cannot use uninitialized values", and function types don't meet <code>T: default</code>.</li><li>Function values can be copied, but not compared: "No operation defined for '==' between 'fun[i32 -&gt; i32]' and 'fun[i32 -&gt; i32]'". A <code>fun[...]</code> can't be passed to a variadic function, "Cannot pass 'fun[i32 -&gt; i32]' values to variadic functions", or appear in an <code>ext</code> signature: "Cannot use 'fun[i32]' in 'ext' signatures".</li><li>A declared function can't be assigned to: "Cannot reassign functions".</li><li><code>ext fun[...]</code> is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, aligned to 8. Functions declared with <code>ext fun</code>, functions from <code>ext</code> blocks, any other function named directly and lambdas that capture nothing give one. It's the type for callbacks that C calls, and <code>...</code> makes it a variadic C function.</li><li>An <code>ext fun</code> value converts to the <code>fun</code> type with the same signature, but a <code>fun</code> value never becomes an <code>ext fun</code>: "Cannot convert type 'fun[i32 -&gt; i32]' to 'ext fun[i32 -&gt; i32]'". Like a <code>fun</code>, it has no default, isn't <code>null</code> and doesn't compare.</li><li><code>dyn[fun[...]]</code> is a <a href="dyn.html">trait object</a> for any function or closure with that signature, reached through a pointer of 16 bytes. A call through the pointer needs the <code>*</code>, as in <code>(*f)(x)</code>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1041"></button><textarea hidden id="copy-1041">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+ext
+{
+	qsort: fun(base: ptr, count: usize, size: usize, compare: ext fun[imm, imm -&gt; i32])
+	abs: fun(value: i32) -&gt; i32
+}
+
+double: fun(x: i32) -&gt; i32 =&gt; x * 2
+
+compare: ext fun(a: imm, b: imm) -&gt; i32 =&gt; *imm[i32](a) - *imm[i32](b)
+
+apply: fun(f: fun[i32 -&gt; i32], x: i32) -&gt; i32 =&gt; f(x)
+
+main: fun
+{
+	val handlers: array[fun[i32 -&gt; i32], 3] = [double, abs, fun(x) =&gt; x + 1]
+	for handler in handlers
+		printf(&quot;%d &quot;, apply(handler, -5))
+
+	var values = [30, 10, 20]
+	qsort(@values, values.length, sizeOf(i32), compare)
+	printf(&quot;%d %d %d\n&quot;, values[0], values[1], values[2])
+
+	val offset = 100
+	val shift = fun(x: i32) -&gt; i32 =&gt; x + offset
+	val any: imm[dyn[fun[i32 -&gt; i32]]] = @shift
+	printf(&quot;%d %zu %zu\n&quot;, (*any)(1), sizeOf(fun[i32 -&gt; i32]), sizeOf(ext fun[i32 -&gt; i32]))
+}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">qsort</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">base</span>: <span class="c-type">ptr</span>, <span class="c-parameter">count</span>: <span class="c-type">usize</span>, <span class="c-parameter">size</span>: <span class="c-type">usize</span>, <span class="c-parameter">compare</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">imm</span>, <span class="c-type">imm</span> -&gt; <span class="c-type">i32</span>])</span><span class="line">	<span class="c-function">abs</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">double</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> * <span class="c-literal">2</span></span><span class="line"> </span><span class="line"><span class="c-function">compare</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">imm</span>, <span class="c-parameter">b</span>: <span class="c-type">imm</span>) -&gt; <span class="c-type">i32</span> =&gt; *<span class="c-type">imm</span>[<span class="c-type">i32</span>](<span class="c-parameter">a</span>) - *<span class="c-type">imm</span>[<span class="c-type">i32</span>](<span class="c-parameter">b</span>)</span><span class="line"> </span><span class="line"><span class="c-function">apply</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">f</span>: <span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>], <span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">f</span>(<span class="c-parameter">x</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> handlers: <span class="c-type">array</span>[<span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>], <span class="c-literal">3</span>] = [<span class="c-function">double</span>, <span class="c-function">abs</span>, <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>) =&gt; <span class="c-parameter">x</span> + <span class="c-literal">1</span>]</span><span class="line">	<span class="c-keyword">for</span> handler <span class="c-keyword">in</span> handlers</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"%d "</span>, <span class="c-function">apply</span>(handler, -<span class="c-literal">5</span>))</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> values = [<span class="c-literal">30</span>, <span class="c-literal">10</span>, <span class="c-literal">20</span>]</span><span class="line">	<span class="c-function">qsort</span>(@values, values.<span class="c-field">length</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">i32</span>), <span class="c-function">compare</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, values[<span class="c-literal">0</span>], values[<span class="c-literal">1</span>], values[<span class="c-literal">2</span>])</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> offset = <span class="c-literal">100</span></span><span class="line">	<span class="c-keyword">val</span> shift = <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> + offset</span><span class="line">	<span class="c-keyword">val</span> any: <span class="c-type">imm</span>[<span class="c-keyword">dyn</span>[<span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>]]] = @shift</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %zu %zu\n"</span>, (*any)(<span class="c-literal">1</span>), <span class="c-keyword">sizeOf</span>(<span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>]), <span class="c-keyword">sizeOf</span>(<span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">i32</span> -&gt; <span class="c-type">i32</span>]))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>-10 5 -4 10 20 30
+101 16 8</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../closures.html#function-types">Function types</a> and <a href="../closures.html#ext-fun-types"><code>ext fun</code> types</a> in the guide</li><li><a href="lambdas.html">Lambdas</a>, <a href="fun.html"><code>fun</code></a>, <a href="ext.html"><code>ext</code></a></li><li><a href="dyn.html"><code>dyn</code></a>, <a href="constraints.html">Constraints</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/ptr.html"><span>Previous</span>ptr and imm</a><a class="next" href="../language/dyn.html"><span>Next</span>dyn</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

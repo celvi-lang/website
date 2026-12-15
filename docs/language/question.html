@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>? - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html" class="current">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>?</code></h1>
+<p>Postfix <code>?</code> unwraps a value, or returns early from the function that wrote it.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1080"></button><textarea hidden id="copy-1080">value?
+
+?: op(own self) -&gt; Type =&gt; expression
+
+?: op(own self)
+{
+	statements
+}</textarea><pre><code><span class="line">value?</span><span class="line"> </span><span class="line">?: op(own self) -&gt; Type =&gt; expression</span><span class="line"> </span><span class="line">?: op(own self)</span><span class="line">{</span><span class="line">	statements</span><span class="line">}</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>x?</code> works on any type that declares a <code>?</code> operator, such as the standard library's <code>Option[T]</code>, <code>Result[T, E]</code> and <code>Result[E]</code>. On any other type: "Cannot use '?' on 'i32'".</li><li>The operator's body runs in the function that wrote <code>x?</code>. Its value is the value of <code>x?</code>, and a <code>ret</code> in it returns from that function. <code>Option[T]</code> gives the value of a <code>some</code> and returns <code>none</code>; <code>Result[T, E]</code> gives the value of an <code>ok</code> and returns <code>err</code> with the error.</li><li>What the body returns must suit the function's result type. <code>none</code> suits any <code>Option</code>, and <code>err(error)</code> any <code>Result</code> whose error type the error converts to. Anywhere else, including a function without a result such as <code>main</code>: "Cannot use '?' on 'Option[i32]' in 'plain'", with a note saying what the function returns.</li><li>In a <a href="lambdas.html">lambda</a>, <code>?</code> returns from the lambda.</li><li>An early return through <code>?</code> is a <code>ret</code>: the <a href="defer.html"><code>defer</code></a> statements of the blocks it leaves run, and the variables declared so far are destroyed, in reverse order. Nothing after the <code>?</code> runs, so in <code>parse(a)? + parse(b)?</code>, <code>parse(b)</code> doesn't run when <code>parse(a)</code> fails.</li><li><code>?</code> can't be used inside a <code>defer</code>: "Cannot use '?' in 'defer'".</li><li><code>?</code> takes its operand over: a copy if it copies, and moved otherwise, so a variable used with <code>?</code> can't be used again: "Cannot use moved values". It can't take a value through a pointer: "Cannot move 'Option[File]' values implicitly".</li><li><code>?</code> is a postfix operator, so it binds tighter than prefix ones: <code>-find(3)?</code> is <code>-(find(3)?)</code>.</li><li>A <code>?</code> without a result, like <code>Result[E]</code>'s, is a statement and has no value: "'flush()?' doesn't return a value".</li><li>A type declares <code>?: op(own self) -&gt; T</code> with an <code>=&gt;</code> body, or <code>?: op(own self)</code> without a result and with any body. It takes <code>own self</code> and nothing else, has no type parameters of its own, and can't be required by a trait: "Cannot take 'self' in '?' operators", "'?' operators must have an expression body", "Cannot declare '?' operators in traits".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1081"></button><textarea hidden id="copy-1081">mod example
+
+use std.Option
+use std.Result
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+half: fun(n: i32) -&gt; Option[i32]
+{
+	if n % 2 != 0
+		ret none
+	ret some(n / 2)
+}
+
+quarter: fun(n: i32) -&gt; Option[i32]
+{
+	defer printf(&quot;checked %d\n&quot;, n)
+	val h = half(n)?
+	ret some(half(h)?)
+}
+
+parse: fun(n: i32) -&gt; Result[i32, i32]
+{
+	if n &lt; 0
+		ret err(n)
+	ret ok(n * 2)
+}
+
+sum: fun(a: i32, b: i32) -&gt; Result[i32, i32] =&gt; ok(parse(a)? + parse(b)?)
+
+main: fun
+{
+	printf(&quot;%d %d\n&quot;, quarter(8) is some(2), quarter(6) is none)
+	printf(&quot;%d %d\n&quot;, sum(1, 2) is ok(6), sum(-1, 2) is err(-1))
+}</textarea><pre><code><span class="line"><span class="c-keyword">use</span> <span class="c-module">std</span>.<span class="c-type">Option</span></span><span class="line"><span class="c-keyword">use</span> <span class="c-module">std</span>.<span class="c-type">Result</span></span><span class="line"> </span><span class="line"><span class="c-function">half</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">Option</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">n</span> % <span class="c-literal">2</span> != <span class="c-literal">0</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-case">none</span></span><span class="line">	<span class="c-keyword">ret</span> <span class="c-case">some</span>(<span class="c-parameter">n</span> / <span class="c-literal">2</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">quarter</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">Option</span>[<span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">defer</span> <span class="c-function">printf</span>(<span class="c-literal">"checked %d\n"</span>, <span class="c-parameter">n</span>)</span><span class="line">	<span class="c-keyword">val</span> h = <span class="c-function">half</span>(<span class="c-parameter">n</span>)<span class="c-function">?</span></span><span class="line">	<span class="c-keyword">ret</span> <span class="c-case">some</span>(<span class="c-function">half</span>(h)<span class="c-function">?</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">parse</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">Result</span>[<span class="c-type">i32</span>, <span class="c-type">i32</span>]</span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">n</span> &lt; <span class="c-literal">0</span></span><span class="line">		<span class="c-keyword">ret</span> <span class="c-case">err</span>(<span class="c-parameter">n</span>)</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-case">ok</span>(<span class="c-parameter">n</span> * <span class="c-literal">2</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">sum</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">i32</span>, <span class="c-parameter">b</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">Result</span>[<span class="c-type">i32</span>, <span class="c-type">i32</span>] =&gt; <span class="c-case">ok</span>(<span class="c-function">parse</span>(<span class="c-parameter">a</span>)<span class="c-function">?</span> + <span class="c-function">parse</span>(<span class="c-parameter">b</span>)<span class="c-function">?</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">quarter</span>(<span class="c-literal">8</span>) <span class="c-keyword">is</span> <span class="c-case">some</span>(<span class="c-literal">2</span>), <span class="c-function">quarter</span>(<span class="c-literal">6</span>) <span class="c-keyword">is</span> <span class="c-case">none</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">sum</span>(<span class="c-literal">1</span>, <span class="c-literal">2</span>) <span class="c-keyword">is</span> <span class="c-case">ok</span>(<span class="c-literal">6</span>), <span class="c-function">sum</span>(-<span class="c-literal">1</span>, <span class="c-literal">2</span>) <span class="c-keyword">is</span> <span class="c-case">err</span>(-<span class="c-literal">1</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>checked 8
+checked 6
+1 1
+1 1</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../operators.html#the-operator">The <code>?</code> operator</a> in the guide</li><li><a href="operators.html">Operators and precedence</a>, <a href="ret.html"><code>ret</code></a>, <a href="defer.html"><code>defer</code></a>, <a href="op.html"><code>op</code></a></li><li><a href="../std/Option.html">Option</a> and <a href="../std/Result.html">Result</a> in the standard library</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/is.html"><span>Previous</span>is and patterns</a><a class="next" href="../language/address.html"><span>Next</span>@ and *</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

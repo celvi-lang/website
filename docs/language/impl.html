@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>impl - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html" class="current">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>impl</code></h1>
+<p><code>impl</code> makes a type implement traits, and an <code>impl</code> block without a trait adds members to a type.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<p>Implementing traits:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-996"></button><textarea hidden id="copy-996">Name: rec impl Trait + Trait { ... }
+Name: enum impl Trait { ... }
+Name: union impl Trait { ... }
+
+Type: impl Trait
+Type: impl Trait
+{
+	members
+}
+
+Type[T]: impl Trait { ... }
+Type[T: Constraint]: impl Trait { ... }
+Type[Argument]: impl Trait { ... }
+[T]: impl Trait { ... }
+[T: Constraint]: impl Trait { ... }
+Type: impl const Trait { ... }</textarea><pre><code><span class="line">Name: rec impl Trait + Trait { ... }</span><span class="line">Name: enum impl Trait { ... }</span><span class="line">Name: union impl Trait { ... }</span><span class="line"> </span><span class="line">Type: impl Trait</span><span class="line">Type: impl Trait</span><span class="line">{</span><span class="line">	members</span><span class="line">}</span><span class="line"> </span><span class="line">Type[T]: impl Trait { ... }</span><span class="line">Type[T: Constraint]: impl Trait { ... }</span><span class="line">Type[Argument]: impl Trait { ... }</span><span class="line">[T]: impl Trait { ... }</span><span class="line">[T: Constraint]: impl Trait { ... }</span><span class="line">Type: impl const Trait { ... }</span></code></pre></div>
+<p>Adding members:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-997"></button><textarea hidden id="copy-997">Type: impl { members }
+[T]: impl { members }
+Type[T: Constraint]: impl { members }</textarea><pre><code><span class="line">Type: impl { members }</span><span class="line">[T]: impl { members }</span><span class="line">Type[T: Constraint]: impl { members }</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A type implements a trait in its own declaration, as in <code>Circle: rec impl Shape</code>, or in a separate block, as in <code>Circle: impl Shape</code>, which can name any type, built-in types included. Several traits are joined with <code>+</code>.</li><li>The type must have every requirement that has no default: "'Missing' needs 'Shape.sides'". Members it already has count, so a block only supplies the rest, and one with nothing to supply has no body. A member must match its requirement's signature: "'area' doesn't match 'Shape.area'".</li><li>A block that implements a trait holds only the trait's members and <code>pvt</code> helpers: "'extra' isn't a member of 'Shape'", "Cannot declare fields in impl blocks", "Cannot declare static fields in impl blocks", "Cannot declare constructors in trait impls", "Cannot declare destructors in impl blocks".</li><li>The trait's members become members of the type, so they can be called outside generic code too.</li><li>A type implements a trait at most once: "'Twice' implements 'Shape' more than once".</li><li>For a generic type, <code>Box[T]: impl Show</code> covers every instantiation, <code>Box[T: Show]: impl Show</code> only those that meet its constraints, and <code>Box[i32]: impl Show</code> only <code>Box[i32]</code>. Two that cover the same type, such as <code>Box[T]</code> and <code>Box[i32]</code>: "'Box[i32]' implements 'Show' more than once".</li><li>A blanket implementation, <code>[T]: impl Trait</code>, covers every type, and <code>[T: Constraint]</code> the types that meet its constraints. It takes exactly one type parameter: "Blanket impls take one type parameter". Its body can only use what its constraints allow. A type parameter gets the trait when its bounds meet the blanket's constraints.</li><li>A type's own implementation always wins over a blanket one, and the more constrained of two blankets wins for the types it covers. Two blankets that can't be ranked: "'T' implements 'Describe' more than once".</li><li>An implementation must be in the project that declares the trait or the one that declares the type: "'Shape' and 'f64' are both declared in other projects". A blanket one must be in the trait's project: "'Shape' is declared in another project".</li><li><code>impl const Trait</code> promises that every member is constant, "'score' must be 'const' in 'impl const Score'", and only it meets a <code>T: const Trait</code> bound.</li><li>A block without a trait on a type from another module, a built-in type or <code>[T]</code> is an extension. It can add methods, static functions, properties, operators, constants and conversions, but no fields, static fields, constructors or destructors: "Cannot declare constructors in extension blocks".</li><li>Extensions apply only in their own module and in files that import that module or a name from it, with <code>use</code> or the project's <code>Imports</code> list. Anywhere else: "Type 'i32' has no member 'doubled'". A visibility word before <code>impl</code>, as in <code>i32: pvt impl</code>, applies to every member.</li><li>A type's own member wins over an extension with the same signature, and extensions with other signatures overload it. Two imported extensions with the same signature make a call ambiguous: "Call to 'doubled' is ambiguous".</li><li>In the type's own module, a block without a trait adds members, constructors included, that exist only for instantiations that meet its constraints, such as <code>Pair[T: copy]: impl</code> or <code>Pair[i32]: impl</code>. Using one on another instantiation: "Type 'Pair[f64]' has no member 'sum'". A block that adds no constraints: "Cannot declare 'impl' blocks that add no bounds".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-998"></button><textarea hidden id="copy-998">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Show: trait
+{
+	show: fun(self) -&gt; i32
+}
+
+Describe: trait
+{
+	describe: fun(self) -&gt; cstr
+}
+
+i32: impl Show
+{
+	show: fun(self) -&gt; i32 =&gt; self
+}
+
+Pair[T]: rec
+{
+	a: T
+	b: T
+}
+
+Pair[T: Show]: impl Show
+{
+	show: fun(self) -&gt; i32 =&gt; self.a.show() + self.b.show()
+}
+
+Pair[i32]: impl
+{
+	product: fun(self) -&gt; i32 =&gt; self.a * self.b
+}
+
+[T]: impl Describe
+{
+	describe: fun(self) -&gt; cstr =&gt; &quot;value&quot;
+}
+
+[T: Show]: impl Describe
+{
+	describe: fun(self) -&gt; cstr =&gt; &quot;showable&quot;
+}
+
+main: fun
+{
+	val p = Pair(3, 4)
+	printf(&quot;%d %d %d\n&quot;, p.show(), Pair(p, p).show(), p.product())
+	printf(&quot;%s %s\n&quot;, p.describe(), 2.5.describe())
+}</textarea><pre><code><span class="line"><span class="c-trait">Show</span>: <span class="c-keyword">trait</span></span><span class="line">{</span><span class="line">	<span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-trait">Describe</span>: <span class="c-keyword">trait</span></span><span class="line">{</span><span class="line">	<span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">cstr</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">i32</span>: <span class="c-keyword">impl</span> <span class="c-trait">Show</span></span><span class="line">{</span><span class="line">	<span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">self</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Pair</span>[<span class="c-typeparam">T</span>]: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">a</span>: <span class="c-typeparam">T</span></span><span class="line">	<span class="c-field">b</span>: <span class="c-typeparam">T</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Pair</span>[<span class="c-typeparam">T</span>: <span class="c-trait">Show</span>]: <span class="c-keyword">impl</span> <span class="c-trait">Show</span></span><span class="line">{</span><span class="line">	<span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">a</span>.<span class="c-function">show</span>() + <span class="c-keyword">self</span>.<span class="c-field">b</span>.<span class="c-function">show</span>()</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Pair</span>[<span class="c-type">i32</span>]: <span class="c-keyword">impl</span></span><span class="line">{</span><span class="line">	<span class="c-function">product</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">a</span> * <span class="c-keyword">self</span>.<span class="c-field">b</span></span><span class="line">}</span><span class="line"> </span><span class="line">[<span class="c-typeparam">T</span>]: <span class="c-keyword">impl</span> <span class="c-trait">Describe</span></span><span class="line">{</span><span class="line">	<span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">cstr</span> =&gt; <span class="c-literal">"value"</span></span><span class="line">}</span><span class="line"> </span><span class="line">[<span class="c-typeparam">T</span>: <span class="c-trait">Show</span>]: <span class="c-keyword">impl</span> <span class="c-trait">Describe</span></span><span class="line">{</span><span class="line">	<span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">cstr</span> =&gt; <span class="c-literal">"showable"</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> p = <span class="c-type">Pair</span>(<span class="c-literal">3</span>, <span class="c-literal">4</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, p.<span class="c-function">show</span>(), <span class="c-type">Pair</span>(p, p).<span class="c-function">show</span>(), p.<span class="c-function">product</span>())</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s %s\n"</span>, p.<span class="c-function">describe</span>(), <span class="c-literal">2.5</span>.<span class="c-function">describe</span>())</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>7 14 12
+showable value</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../traits.html#implementing-a-trait">Implementing a trait</a> in the guide</li><li><a href="trait.html"><code>trait</code></a>, <a href="constraints.html">Constraints</a>, <a href="visibility.html">Visibility</a></li><li><a href="../traits.html#blanket-implementations">Blanket implementations</a>, <a href="../traits.html#extension-methods">Extension methods</a>, <a href="../generics.html#adding-members-under-bounds">Adding members under bounds</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/trait.html"><span>Previous</span>trait</a><a class="next" href="../language/ext.html"><span>Next</span>ext</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

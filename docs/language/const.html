@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>const - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html" class="current">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>const</code></h1>
+<p><code>const</code> declares a constant, a named value worked out while compiling.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-965"></button><textarea hidden id="copy-965">name: const Type = value</textarea><pre><code><span class="line">name: const Type = value</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-966"></button><textarea hidden id="copy-966">const name = value
+const name: Type = value</textarea><pre><code><span class="line">const name = value</span><span class="line">const name: Type = value</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>At module level and in a type's body, a constant needs a type and a value: "Expected a type", "Expected '=' and an initial value". In a function, it needs a value, "Cannot declare constants without values", and its type can be inferred like a variable's (see <a href="val.html"><code>val</code> and <code>var</code></a>).</li><li>The value must be a constant: "The initial value of 'total' must be a constant". Literals, other constants, enum cases, <code>null</code>, function names and <code>sizeOf</code> are constants, and so are operators on constants, arrays and records built from them, and calls to <a href="../constant-functions.html">constant functions</a> and constant constructors. A <code>val</code> isn't, even when its value is a literal, and neither is <code>undef</code>.</li><li>A constant can be used where a value must be known while compiling, such as the length of an array type. A <code>val</code> can't: "'rows' is not a constant".</li><li>Constant expressions are computed while compiling, so overflow and division by zero are errors there: "Addition overflows 'i8'", "Division by zero".</li><li>A constant's type can't have a destructor: "Cannot store values with destructors in constants".</li><li>A constant can't be assigned: "Cannot reassign values".</li><li>Module-level constants can use each other in any order, but not in a circle; each constant in the circle is reported: "'first' depends on its own value".</li><li>A constant is a value, not a place in memory, so each use is the value itself. <code>@</code> on one gives the address of a read-only copy that lasts until the end of the block. A copy of more than 256 bytes gets the warning "Copies 320 bytes", from the <code>LargeConstantCopy</code> lint; a module-level <code>val</code> is stored once instead.</li><li>A constant in a type's body belongs to the type. It's named through the type, as <code>Board.width</code>, or by its bare name inside the type, and never through a value: "Cannot use static fields through values".</li><li>A module-level constant takes a <a href="visibility.html">visibility</a> like other declarations.</li><li><code>const</code> also marks other things that are known while compiling:<ul><li>constant functions and operators, <code>const fun</code> and <code>const op</code> (<a href="../constant-functions.html">Constant functions</a>);</li><li>constant accessors, <code>const get</code>, <code>const set</code> and <code>const prop</code> (<a href="prop.html"><code>prop</code>, <code>get</code> and <code>set</code></a>);</li><li>value parameters, <code>const length: usize</code> (<a href="value-parameters.html">Value parameters</a>);</li><li>constant implementations and bounds, <code>impl const Trait</code> and <code>T: const Trait</code> (<a href="impl.html"><code>impl</code></a>, <a href="constraints.html">Constraints</a>);</li><li>constants that a trait requires, <code>bits: const u32</code> (<a href="trait.html"><code>trait</code></a>).</li></ul></li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-967"></button><textarea hidden id="copy-967">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+square: const fun(x: i32) -&gt; i32 =&gt; x * x
+
+cells: const i32 = square(side)
+side: const i32 = 4
+greeting: const cstr = &quot;hello&quot;
+
+Board: rec
+{
+	width: const usize = 8
+
+	squares: array[u8, width * width]
+}
+
+main: fun
+{
+	const rows = 3
+	val grid: array[i32, rows * 2] = undef
+	printf(&quot;%d %s %zu %zu\n&quot;, cells, greeting, grid.length, sizeOf(Board))
+}</textarea><pre><code><span class="line"><span class="c-function">square</span>: <span class="c-keyword">const</span> <span class="c-keyword">fun</span>(<span class="c-parameter">x</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">x</span> * <span class="c-parameter">x</span></span><span class="line"> </span><span class="line"><span class="c-constant">cells</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span> = <span class="c-function">square</span>(<span class="c-constant">side</span>)</span><span class="line"><span class="c-constant">side</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span> = <span class="c-literal">4</span></span><span class="line"><span class="c-constant">greeting</span>: <span class="c-keyword">const</span> <span class="c-type">cstr</span> = <span class="c-literal">"hello"</span></span><span class="line"> </span><span class="line"><span class="c-type">Board</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-constant">width</span>: <span class="c-keyword">const</span> <span class="c-type">usize</span> = <span class="c-literal">8</span></span><span class="line"> </span><span class="line">	<span class="c-field">squares</span>: <span class="c-type">array</span>[<span class="c-type">u8</span>, <span class="c-constant">width</span> * <span class="c-constant">width</span>]</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">rows</span> = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-constant">rows</span> * <span class="c-literal">2</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %s %zu %zu\n"</span>, <span class="c-constant">cells</span>, <span class="c-constant">greeting</span>, grid.<span class="c-field">length</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">Board</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>16 hello 6 64</pre></div>
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-968"></button><textarea hidden id="copy-968">mod example
+
+main: fun
+{
+	val rows = 3
+	const cells = rows * 2
+	val grid: array[i32, rows] = undef
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> rows = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">cells</span> = rows * <span class="c-literal">2</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:18ch;width:8ch"></span><span class="diagnostic-text" style="margin-left:18ch">The initial value of &#x27;cells&#x27; must be a constant</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, rows] = <span class="c-keyword">undef</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:25ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:25ch">&#x27;rows&#x27; is not a constant</span></span><span class="line">}</span></code></pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../variables.html#constants">Constants</a> in the guide</li><li><a href="../variables.html#module-level-variables-and-constants">Module-level variables and constants</a></li><li><a href="../methods.html#static-fields-and-constants">Static fields and constants</a></li><li><a href="../constant-functions.html">Constant functions</a></li><li><a href="val.html"><code>val</code> and <code>var</code></a>, <a href="undef.html"><code>undef</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/visibility.html"><span>Previous</span>Visibility</a><a class="next" href="../language/val.html"><span>Next</span>val and var</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

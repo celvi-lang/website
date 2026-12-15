@@ -377,7 +377,7 @@ Cannot declare destructors in unions
 
 ## What a union can hold
 
-A union holds only plain data: integers, floats, `bool`, `char`, pointers, `cstr`, `ext enum` values, and arrays and records made of them. A member can't have a destructor, or be a type with no all-zero value such as a function value. Plain enums can't be members either, and neither can records with fields that the union's module can't see or write, such as `pvt` and `pvt set` fields:
+A union holds only plain data: integers, floats, `bool`, `char`, pointers, `str`, `cstr`, `ext enum` values, and arrays and records made of them. A member can't have a destructor, or be a type with no all-zero value such as a function value. Plain enums can't be members either, and neither can records with fields that the union's module can't see or write, such as `pvt` and `pvt set` fields:
 
 ```celvi error
 ~ mod example

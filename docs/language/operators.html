@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operators and precedence - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html" class="current">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Operators and precedence</h1>
+<p>Operators combine values into expressions; this page lists every operator and symbol, how tightly each binds, and which ones a type can declare.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1068"></button><textarea hidden id="copy-1068">left operator right
+operator operand
+operand?
+value is pattern
+place = value
+place operator= value</textarea><pre><code><span class="line">left operator right</span><span class="line">operator operand</span><span class="line">operand?</span><span class="line">value is pattern</span><span class="line">place = value</span><span class="line">place operator= value</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>An operator on a higher row of the <a href="#precedence">precedence table</a> binds tighter. Prefix operators group right to left, postfix and binary ones left to right, and assignments right to left, so <code>a = b = 5</code> stores 5 in <code>b</code> and then in <code>a</code>.</li><li>Unlike C, <code>&amp;</code>, <code>^</code> and <code>|</code> bind tighter than comparisons, so a mask test needs no parentheses: <code>flags &amp; mask == mask</code> is <code>(flags &amp; mask) == mask</code>, and <code>1 | 2 == 3</code> is <code>(1 | 2) == 3</code>. As in C, shifts bind looser than <code>+</code> and <code>-</code>: <code>1 + 2 &lt;&lt; 1</code> is 6.</li><li>Postfix operators bind tighter than prefix ones: <code>*p.next</code> is <code>*(p.next)</code>, <code>@values[i]</code> is <code>@(values[i])</code> and <code>-parse(a)?</code> is <code>-(parse(a)?)</code>.</li><li>A run of <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> is one chained comparison: <code>a &lt; b &lt;= c</code> means <code>a &lt; b &amp;&amp; b &lt;= c</code>, with <code>b</code> evaluated once. <code>==</code> and <code>!=</code> chain the same way among themselves, so <code>a == b == c</code> compares three values. A chain stops at the first comparison that's false, and the operands after it don't run.</li><li><code>is</code> sits between the comparisons and <code>==</code>. Its left side can be arithmetic or a comparison, and its result can be compared with <code>==</code>, as in <code>a is circle(_) == b is circle(_)</code>. It doesn't chain: <code>x is 1 is true</code> is an error.</li><li>Operands run from left to right, whatever the precedence. <code>&amp;&amp;</code> and <code>||</code> run their right side only when it's needed; <code>&amp;</code>, <code>|</code> and <code>^</code> on <code>bool</code> always run both sides.</li><li>A new line ends an expression, so a line can't start with a binary operator, an assignment, <code>is</code>, <code>&amp;&amp;</code>, <code>||</code> or <code>=&gt;</code>: "Cannot start a line with '&amp;&amp;'". Break the line after the operator instead. <code>-</code>, <code>+</code>, <code>*</code>, <code>!</code>, <code>~</code> and <code>@</code> can start a line, but there they are prefix operators that start a new statement: "Cannot use values as statements". <a href="lines.html">Lines and separators</a> has the full rules.</li><li>Records, enums and unions can declare the arithmetic, wrapping, bitwise, shift, rotation and comparison operators, prefix <code>-</code>, <code>+</code> and <code>~</code>, the compound assignments, <code>*</code>, <code>[]</code>, <code>?</code>, and the loop operators <code>in</code> and <code>for</code>. A declared operator keeps the precedence of the built-in one. <code>=</code>, <code>!</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>is</code>, <code>@</code>, <code>.</code> and calls can't be declared: "Cannot declare '&amp;&amp;' operators".</li><li>Ranges aren't values: <code>..</code> and <code>..=</code> appear only in <code>for</code> loops and patterns.</li><li>The conditions of <a href="when.html"><code>when</code></a>, <code>use when</code> and <code>[When."..."]</code> project tables have their own small set of operators: <code>!</code>, <code>&amp;&amp;</code>, <code>||</code> and parentheses, with <code>!</code> binding tightest and <code>||</code> loosest.</li></ul>
+<h2 id="precedence"><a class="anchor" href="#precedence">Precedence</a></h2>
+<p>From tightest to loosest:</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Operators</th><th>Grouping</th></tr></thead><tbody><tr><td>1</td><td>Postfix <code>.</code>, <code>()</code>, <code>[]</code>, <code>?</code></td><td>left to right</td></tr><tr><td>2</td><td>Prefix <code>-</code>, <code>+</code>, <code>!</code>, <code>~</code>, <code>*</code>, <code>@</code>, <code>own</code>, <code>atomic</code></td><td>right to left</td></tr><tr><td>3</td><td><code>*</code>, <code>/</code>, <code>%</code>, <code>*%</code></td><td>left to right</td></tr><tr><td>4</td><td><code>+</code>, <code>-</code>, <code>+%</code>, <code>-%</code></td><td>left to right</td></tr><tr><td>5</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&lt;&lt;&lt;</code>, <code>&gt;&gt;&gt;</code></td><td>left to right</td></tr><tr><td>6</td><td><code>&amp;</code></td><td>left to right</td></tr><tr><td>7</td><td><code>^</code></td><td>left to right</td></tr><tr><td>8</td><td><code>|</code></td><td>left to right</td></tr><tr><td>9</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>chained</td></tr><tr><td>10</td><td><code>is</code></td><td>doesn't chain</td></tr><tr><td>11</td><td><code>==</code>, <code>!=</code></td><td>chained</td></tr><tr><td>12</td><td><code>&amp;&amp;</code></td><td>left to right</td></tr><tr><td>13</td><td><code>||</code></td><td>left to right</td></tr><tr><td>14</td><td><code>=</code> and the compound assignments</td><td>right to left</td></tr></tbody></table></div>
+<h2 id="operators"><a class="anchor" href="#operators">Operators</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Declared as</th></tr></thead><tbody><tr><td><a href="integers.html"><code>a + b</code>, <code>a - b</code>, <code>a * b</code>, <code>a / b</code>, <code>a % b</code></a></td><td>Addition, subtraction, multiplication, division, remainder.</td><td><code>+: op(a: T, b: T)</code></td></tr><tr><td><a href="integers.html"><code>a +% b</code>, <code>a -% b</code>, <code>a *% b</code></a></td><td>Addition, subtraction and multiplication that wrap around in every build.</td><td><code>+%: op(a: T, b: T)</code></td></tr><tr><td><code>-a</code>, <code>+a</code></td><td>Negation, and the value unchanged.</td><td><code>-: op(self)</code></td></tr><tr><td><a href="integers.html"><code>a &amp; b</code>, <code>a | b</code>, <code>a ^ b</code></a></td><td>Bitwise and, or and exclusive or. On <code>bool</code>, and and or without short-circuiting, and true when the two differ.</td><td><code>&amp;: op(a: T, b: T)</code></td></tr><tr><td><code>~a</code></td><td>Bitwise not.</td><td><code>~: op(self)</code></td></tr><tr><td><code>a &lt;&lt; b</code>, <code>a &gt;&gt; b</code></td><td>Shifts. A right shift of a signed value keeps the sign bit.</td><td><code>&lt;&lt;: op(a: T, b: U)</code></td></tr><tr><td><code>a &lt;&lt;&lt; b</code>, <code>a &gt;&gt;&gt; b</code></td><td>Rotations.</td><td><code>&lt;&lt;&lt;: op(a: T, b: U)</code></td></tr><tr><td><code>a == b</code>, <code>a != b</code></td><td>Equal, not equal.</td><td><code>==: op(a: T, b: T)</code></td></tr><tr><td><code>a &lt; b</code>, <code>a &lt;= b</code>, <code>a &gt; b</code>, <code>a &gt;= b</code></td><td>Less than, less than or equal, greater than, greater than or equal.</td><td><code>&lt;: op(a: T, b: T)</code></td></tr><tr><td><a href="bool.html"><code>a &amp;&amp; b</code>, <code>a || b</code></a></td><td>Logical and and or; <code>b</code> runs only when <code>a</code> doesn't decide.</td><td></td></tr><tr><td><a href="bool.html"><code>!a</code></a></td><td>Logical not.</td><td></td></tr><tr><td><a href="is.html"><code>a is p</code></a></td><td>Tests <code>a</code> against the pattern <code>p</code>.</td><td></td></tr><tr><td><a href="assignment.html"><code>a = b</code></a></td><td>Assignment.</td><td></td></tr><tr><td><a href="assignment.html"><code>a += b</code></a> and the others</td><td>Operate and assign: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>+%=</code>, <code>-%=</code>, <code>*%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code>, <code>&gt;&gt;=</code>, <code>&lt;&lt;&lt;=</code>, <code>&gt;&gt;&gt;=</code>.</td><td><code>+=: op(mut self, b: U)</code></td></tr><tr><td><a href="address.html"><code>@a</code></a></td><td>The address of <code>a</code>.</td><td></td></tr><tr><td><a href="address.html"><code>*a</code></a></td><td>The place a pointer points to.</td><td><code>*: op(self)</code></td></tr><tr><td><code>a.b</code></td><td>A member, also through a pointer.</td><td></td></tr><tr><td><a href="array.html"><code>a[i]</code></a></td><td>An element of an array, a pointer or a string.</td><td><code>[]: op(self, i: I)</code></td></tr><tr><td><a href="calls.html"><code>f(x)</code></a></td><td>A call.</td><td></td></tr><tr><td><a href="question.html"><code>a?</code></a></td><td>Unwraps a value, or returns early from the function.</td><td><code>?: op(own self)</code></td></tr><tr><td><a href="own.html"><code>own a</code></a></td><td>Moves <code>a</code> where a plain use wouldn't, such as out of a place reached through a pointer.</td><td></td></tr><tr><td><a href="atomic.html"><code>atomic ...</code></a></td><td>An atomic load, store, update or fence.</td><td></td></tr></tbody></table></div>
+<h2 id="other-symbols"><a class="anchor" href="#other-symbols">Other symbols</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><code>a..b</code></td><td>The values from <code>a</code> up to but not including <code>b</code>, in <a href="for.html"><code>for</code></a> loops and <a href="is.html">patterns</a>.</td></tr><tr><td><code>a..=b</code></td><td>The values from <code>a</code> up to and including <code>b</code>, in <code>for</code> loops and patterns.</td></tr><tr><td><code>...</code></td><td>Extra C arguments in an <a href="ext.html"><code>ext</code></a> function, a typed variadic parameter, and spreading arguments in a <a href="calls.html">call</a>.</td></tr><tr><td><code>-&gt;</code></td><td>The result type of a <a href="fun.html">function</a> or <a href="function-types.html">function type</a>.</td></tr><tr><td><code>=&gt;</code></td><td>An expression body, a <a href="lambdas.html">lambda</a> body or a <a href="match.html"><code>match</code></a> arm.</td></tr><tr><td><code>:</code></td><td>Separates a name from what it declares, and a binding from its type.</td></tr><tr><td><code>,</code></td><td>Separates arguments, elements, and members on one line.</td></tr><tr><td><code>{ }</code></td><td>A block or body, and a hole in an interpolated string.</td></tr><tr><td><code>[ ]</code></td><td>Array literals, type arguments and indexing.</td></tr><tr><td><code>( )</code></td><td>Grouping, calls and parameter lists.</td></tr></tbody></table></div>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1069"></button><textarea hidden id="copy-1069">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+trace: fun(value: i32) -&gt; i32
+{
+	printf(&quot;[%d]&quot;, value)
+	ret value
+}
+
+main: fun
+{
+	val flags = 0b0110
+	val mask = 0b0100
+	printf(&quot;%d %d %d\n&quot;, flags &amp; mask == mask, 1 | 2 == 3, 1 + 2 &lt;&lt; 1)
+	printf(&quot; %d\n&quot;, 1 &lt; trace(5) &lt;= 10)
+	printf(&quot; %d\n&quot;, trace(3) &lt; trace(2) &lt; trace(1))
+	printf(&quot;%d %d\n&quot;, 2 == 2 != 3, flags + 1 is 7)
+
+	var a = 0
+	var b = 0
+	a = b = 5
+	printf(&quot;%d %d\n&quot;, a, b)
+}</textarea><pre><code><span class="line"><span class="c-function">trace</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"[%d]"</span>, <span class="c-parameter">value</span>)</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">value</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> flags = <span class="c-literal">0b0110</span></span><span class="line">	<span class="c-keyword">val</span> mask = <span class="c-literal">0b0100</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, flags &amp; mask == mask, <span class="c-literal">1</span> | <span class="c-literal">2</span> == <span class="c-literal">3</span>, <span class="c-literal">1</span> + <span class="c-literal">2</span> &lt;&lt; <span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">" %d\n"</span>, <span class="c-literal">1</span> &lt; <span class="c-function">trace</span>(<span class="c-literal">5</span>) &lt;= <span class="c-literal">10</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">" %d\n"</span>, <span class="c-function">trace</span>(<span class="c-literal">3</span>) &lt; <span class="c-function">trace</span>(<span class="c-literal">2</span>) &lt; <span class="c-function">trace</span>(<span class="c-literal">1</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-literal">2</span> == <span class="c-literal">2</span> != <span class="c-literal">3</span>, flags + <span class="c-literal">1</span> <span class="c-keyword">is</span> <span class="c-literal">7</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> a = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">var</span> b = <span class="c-literal">0</span></span><span class="line">	a = b = <span class="c-literal">5</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, a, b)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>1 1 6
+[5] 1
+[3][2] 0
+1 1
+5 5</pre></div>
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1070"></button><textarea hidden id="copy-1070">mod example
+
+ready: fun(a: bool, b: bool) -&gt; bool
+{
+	val both = a
+		&amp;&amp; b
+	ret both
+}
+
+main: fun
+{
+}</textarea><pre><code><span class="line"><span class="c-function">ready</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">bool</span>, <span class="c-parameter">b</span>: <span class="c-type">bool</span>) -&gt; <span class="c-type">bool</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> both = a</span><span class="line">		&amp;&amp; b</span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:2ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot start a line with &#x27;&amp;&amp;&#x27;</span></span><span class="line">	<span class="c-keyword">ret</span> both</span><span class="line">}</span></code></pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../numbers.html#arithmetic">Arithmetic</a> and <a href="../numbers.html#comparisons">Comparisons</a> in the guide</li><li><a href="../operators.html">Operators</a> in the guide, for declaring them</li><li><a href="assignment.html">Assignment</a>, <a href="is.html"><code>is</code> and patterns</a>, <a href="address.html"><code>@</code> and <code>*</code></a>, <a href="question.html"><code>?</code></a></li><li><a href="lines.html">Lines and separators</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/literals.html"><span>Previous</span>Literals</a><a class="next" href="../language/calls.html"><span>Next</span>Calls</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#precedence">Precedence</a></li><li class="level-2"><a href="#operators">Operators</a></li><li class="level-2"><a href="#other-symbols">Other symbols</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sizeOf, alignOf and nameOf - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html" class="current">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>sizeOf</code>, <code>alignOf</code> and <code>nameOf</code></h1>
+<p><code>sizeOf</code> and <code>alignOf</code> give the size and alignment of a type in bytes, and <code>nameOf</code> gives a declaration's name as a string.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1094"></button><textarea hidden id="copy-1094">sizeOf(Type)
+sizeOf(value)
+alignOf(Type)
+alignOf(value)
+nameOf(name)
+nameOf(name.name)</textarea><pre><code><span class="line">sizeOf(Type)</span><span class="line">sizeOf(value)</span><span class="line">alignOf(Type)</span><span class="line">alignOf(value)</span><span class="line">nameOf(name)</span><span class="line">nameOf(name.name)</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>sizeOf</code> and <code>alignOf</code> take a type or an expression. For an expression they use its type, and the expression isn't run.</li><li>Their result is a <code>usize</code> constant, so it can size an array, set a <code>const</code> and be used as a value argument. Like any <code>usize</code>, it doesn't convert on its own to a narrower type such as <code>i32</code>: "Cannot convert type 'usize' to 'i32'". In a generic function, <code>sizeOf(T)</code> is a constant in each instance.</li><li>For a value behind a pointer to a trait object, as in <code>sizeOf(*shape)</code> with a <code>shape: imm[dyn[Shape]]</code>, they give the size and alignment of the value the pointer points to, found when the program runs. A trait object type on its own has no size: "Cannot use 'dyn[Shape]' by value".</li><li><code>never</code> has no size, "'never' can only be a return type", and neither has a call that returns nothing: "'greet' doesn't return a value".</li><li><code>nameOf</code> takes a name or a path of names, and gives the last name as it's written, without its qualifiers or type arguments: <code>nameOf(geometry.area)</code> is <code>"area"</code>, <code>nameOf(Option[i32].none)</code> is <code>"none"</code>. Anything else: "Expected a name".</li><li>It takes anything with a name: a module, type, function, variable, parameter, field, method, property, enum case or label, and <code>self</code>.</li><li>The result is a constant string, usable as a <code>str</code> or a <code>cstr</code>, joinable with <code>+</code> and usable in the holes of a constant string.</li><li><code>nameOf</code> only looks the name up, so inside a type its members and cases can be named on their own, as in <code>nameOf(length)</code>, even where using them would need a receiver. The name of an overloaded function needs no type to pick an overload.</li><li>The name must exist, "Type 'Point' has no member 'z'", and be visible where <code>nameOf</code> is written: "'secret' is private to its type".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1095"></button><textarea hidden id="copy-1095">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Mixed: rec
+{
+	flag: bool
+	count: u16
+	total: f64
+
+	describe: fun -&gt; cstr =&gt; nameOf(total) + &quot; of &quot; + nameOf(Mixed)
+}
+
+slots: const usize = sizeOf(Mixed) / alignOf(Mixed)
+
+place[T]: fun(offset: usize) -&gt; usize =&gt; (offset + alignOf(T) - 1) / alignOf(T) * alignOf(T)
+
+main: fun
+{
+	var bytes: array[u8, sizeOf(u64)]
+	val value: u16 = 7
+	printf(&quot;%zu %zu %zu %zu\n&quot;, sizeOf(Mixed), alignOf(Mixed), sizeOf(value), bytes.length)
+	printf(&quot;%zu %zu %zu\n&quot;, slots, place[i32](5), place[f64](5))
+	printf(&quot;%s, %s\n&quot;, Mixed.describe(), nameOf(value))
+}</textarea><pre><code><span class="line"><span class="c-type">Mixed</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">flag</span>: <span class="c-type">bool</span></span><span class="line">	<span class="c-field">count</span>: <span class="c-type">u16</span></span><span class="line">	<span class="c-field">total</span>: <span class="c-type">f64</span></span><span class="line"> </span><span class="line">	<span class="c-function">describe</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">cstr</span> =&gt; <span class="c-keyword">nameOf</span>(<span class="c-field">total</span>) + <span class="c-literal">" of "</span> + <span class="c-keyword">nameOf</span>(<span class="c-type">Mixed</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-constant">slots</span>: <span class="c-keyword">const</span> <span class="c-type">usize</span> = <span class="c-keyword">sizeOf</span>(<span class="c-type">Mixed</span>) / <span class="c-keyword">alignOf</span>(<span class="c-type">Mixed</span>)</span><span class="line"> </span><span class="line"><span class="c-function">place</span>[<span class="c-typeparam">T</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">offset</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">usize</span> =&gt; (<span class="c-parameter">offset</span> + <span class="c-keyword">alignOf</span>(<span class="c-typeparam">T</span>) - <span class="c-literal">1</span>) / <span class="c-keyword">alignOf</span>(<span class="c-typeparam">T</span>) * <span class="c-keyword">alignOf</span>(<span class="c-typeparam">T</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> bytes: <span class="c-type">array</span>[<span class="c-type">u8</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">u64</span>)]</span><span class="line">	<span class="c-keyword">val</span> value: <span class="c-type">u16</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu %zu %zu %zu\n"</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">Mixed</span>), <span class="c-keyword">alignOf</span>(<span class="c-type">Mixed</span>), <span class="c-keyword">sizeOf</span>(value), bytes.<span class="c-field">length</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu %zu %zu\n"</span>, <span class="c-constant">slots</span>, <span class="c-function">place</span>[<span class="c-type">i32</span>](<span class="c-literal">5</span>), <span class="c-function">place</span>[<span class="c-type">f64</span>](<span class="c-literal">5</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s, %s\n"</span>, <span class="c-type">Mixed</span>.<span class="c-function">describe</span>(), <span class="c-keyword">nameOf</span>(value))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>16 8 2 8
+2 8 8
+total of Mixed, value</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../raw-memory.html#sizeof-and-alignof"><code>sizeOf</code> and <code>alignOf</code></a> and <a href="../text.html#nameof"><code>nameOf</code></a> in the guide</li><li><a href="integers.html">Integers</a>, <a href="const.html"><code>const</code></a>, <a href="templates.html">Templates</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/conversions.html"><span>Previous</span>Conversions</a><a class="next" href="../language/undef.html"><span>Next</span>undef</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

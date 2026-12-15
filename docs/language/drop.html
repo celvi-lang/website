@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drop - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html" class="current">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>drop</code></h1>
+<p><code>drop: op</code> declares a destructor, code that runs when a value of its type is destroyed, and <code>drop *p</code> destroys the value a pointer points to.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1005"></button><textarea hidden id="copy-1005">Name: own rec
+{
+	fields
+
+	drop: op
+	{
+		body
+	}
+}
+
+drop *pointer</textarea><pre><code><span class="line">Name: own rec</span><span class="line">{</span><span class="line">	fields</span><span class="line"> </span><span class="line">	drop: op</span><span class="line">	{</span><span class="line">		body</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line">drop *pointer</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>Only records declare destructors, in their own body, and the record must be an <code>own rec</code>: "Cannot declare 'drop' in records that aren't 'own'". Enums, unions, traits and <code>impl</code> blocks can't: "Cannot declare destructors in enums". A record has at most one: "'drop' is declared more than once in 'File'".</li><li>A destructor has a block body, takes no parameters, "Destructors cannot take parameters", and returns nothing: "Destructors cannot return values".</li><li>Inside it, <code>self</code> is the value being destroyed. It can read and change fields, call methods and pass <code>@self</code> on, but can't replace <code>self</code>, "Cannot reassign 'self' in destructors", or move it: "Cannot move 'self' in destructors". It can move fields out, and those are skipped when the fields are destroyed afterwards.</li><li>No code calls a destructor by name. A variable's value is destroyed when its scope ends, however it ends, including through <code>ret</code>, <code>break</code> or <code>cont</code>. Values in one scope are destroyed in the reverse of the order they were declared.</li><li>A temporary is destroyed at the end of its statement, in the reverse of the order temporaries were made, and a call result that isn't used is destroyed right away. Assignment destroys the old value after the right side is computed. Module variables are destroyed after <code>main</code> returns, in reverse order.</li><li>A value that was moved is destroyed by its new owner. When it was moved on only some paths, the program checks at run time which owner destroys it.</li><li>Destroying a record runs its destructor first, then destroys its fields in the reverse of their declared order. An array destroys its elements from last to first, and an enum the payload of the case it holds. A record without a <code>drop: op</code> still destroys the fields that own something.</li><li>A field can't be moved out of a value whose type has a destructor, except in that destructor and in the type's <code>own self</code> methods: "Cannot move fields out of values with destructors". When an <code>own self</code> method moves a field out, the value's destructor doesn't run, and its other fields are destroyed.</li><li><code>drop</code> on a variable is an error: "Cannot use 'drop' except through pointers". To destroy a variable's value early, put it in a block of its own, assign it a new value, or move it away.</li><li><code>drop *p</code> runs the destructor of the value <code>p</code> points to, in place. It needs a pointer that can write: "Cannot move through read-only pointers". Nothing tracks that the memory then holds no value.</li><li>A type with a destructor never copies, has no legal default unless it declares <a href="new.html"><code>new: op = default</code></a>, and can't be stored in a constant, "Cannot store values with destructors in constants", a union or an <code>ext</code> signature.</li><li><code>T: drop</code> accepts only types with a destructor, written or inherited from a field: "'hold' requires 'T: drop'". See <a href="constraints.html">Constraints</a>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1006"></button><textarea hidden id="copy-1006">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+Log: own rec
+{
+	primary: File
+	backup: File
+
+	drop: op
+	{
+		printf(&quot;log %d and %d\n&quot;, self.primary.id, self.backup.id)
+	}
+}
+
+main: fun
+{
+	val log = Log(File(1), File(2))
+	val files = [File(3), File(4)]
+	{
+		val inner = File(5)
+	}
+
+	var current = File(6)
+	current = File(7)
+	printf(&quot;end\n&quot;)
+}</textarea><pre><code><span class="line"><span class="c-type">File</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">id</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"close %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>)</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Log</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">primary</span>: <span class="c-type">File</span></span><span class="line">	<span class="c-field">backup</span>: <span class="c-type">File</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"log %d and %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">primary</span>.<span class="c-field">id</span>, <span class="c-keyword">self</span>.<span class="c-field">backup</span>.<span class="c-field">id</span>)</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> log = <span class="c-type">Log</span>(<span class="c-type">File</span>(<span class="c-literal">1</span>), <span class="c-type">File</span>(<span class="c-literal">2</span>))</span><span class="line">	<span class="c-keyword">val</span> files = [<span class="c-type">File</span>(<span class="c-literal">3</span>), <span class="c-type">File</span>(<span class="c-literal">4</span>)]</span><span class="line">	{</span><span class="line">		<span class="c-keyword">val</span> inner = <span class="c-type">File</span>(<span class="c-literal">5</span>)</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> current = <span class="c-type">File</span>(<span class="c-literal">6</span>)</span><span class="line">	current = <span class="c-type">File</span>(<span class="c-literal">7</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"end\n"</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>close 5
+close 6
+end
+close 7
+close 4
+close 3
+log 1 and 2
+close 2
+close 1</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../ownership.html">Ownership and destructors</a> in the guide</li><li><a href="rec.html"><code>rec</code></a>, <a href="new.html"><code>new</code></a>, <a href="own.html"><code>own</code></a>, <a href="defer.html"><code>defer</code></a></li><li><a href="../raw-memory.html#values-with-destructors">Values with destructors</a> in Raw memory</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/new.html"><span>Previous</span>new</a><a class="next" href="../language/as.html"><span>Next</span>as</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

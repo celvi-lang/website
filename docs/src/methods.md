@@ -325,7 +325,7 @@ got 3
 drop 3
 ```
 
-Without `own`, `val letter = self.letter` is an error, since a field of a value with a destructor can't be moved out any other way.
+A plain `val letter = self.letter` moves the field out the same way, since the method owns `self`.
 
 ### Reading and writing versions
 

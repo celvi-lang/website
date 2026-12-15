@@ -332,7 +332,7 @@ Importing the same name twice is "'area' is imported more than once".
 A file sees its module's declarations and its imports together, and neither one wins over the other:
 
 - Functions from both form one set of overloads. When the module declares a function with the same name and parameters as an imported one, the module's own function hides the import; the imported one is still reachable through its qualifier.
-- A type, constant or variable that comes in through `*` is hidden by a module declaration with the same name.
+- Anything else that comes in through `*` is hidden by a module declaration with the same name, such as an imported function by a type or constant.
 
 ```celvi group=precedence file=main.ce
 ~ mod example
@@ -372,7 +372,7 @@ limit: val i32 = 7
 3 7
 ```
 
-Naming a type, constant or variable in an import while the module declares the same name is an error, since the import could never be used by its plain name. Both places are reported:
+Naming something in an import while the module declares the same name is an error unless both are functions, since the import could never be used by its plain name. Both places are reported:
 
 ```celvi error group=importConflict file=main.ce
 mod example
@@ -741,7 +741,7 @@ perimeter: fun(side: i32) -> i32 => side * 4
 6 20
 ```
 
-Project imports combine with the module's own declarations by the same rules as `use` lines. An import listed there and in a file's `use` line is "'area' is imported more than once", and errors in the list point into the `.celp` file.
+Project imports combine with the module's own declarations by the same rules as `use` lines. An import listed there and again in a file's `use` line gets the hint "Redundant import", and errors in the list point into the `.celp` file.
 
 A library's `.celp` can list a `Prelude` instead: imports that every project referencing the library gets automatically. A `use` line that repeats one of them gets the hint "Redundant import".
 

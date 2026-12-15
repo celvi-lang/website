@@ -727,8 +727,10 @@ C knows nothing about Celvi's ownership, traits or closures, so types that depen
 - types with destructors, since C would copy them bit by bit and never drop them
 - plain `enum`s, since C can hand back a value that isn't a case
 - `str`, which is a pointer and a length rather than a C string
-- Celvi function types (`fun[...]`) and closures, trait objects (`dyn[...]`), also behind a pointer, and templates (`fstr[...]`)
+- Celvi function types (`fun[...]`) and closures, trait objects (`dyn[...]`) and templates (`fstr[...]`)
 - arrays by value
+
+A pointer to any of these can cross, since C sees only an address, except a pointer to a trait object, which holds two.
 
 ```celvi error
 ~ mod example
@@ -929,4 +931,4 @@ OutputType = "Executable"
 SystemLinkPreference = "Static"
 ```
 
-Every part of a program has to use the same C runtime, so a program that links it statically can't use a shared library project, and a library used by several programs that link it differently is an error. [Project settings](project-settings.md#systemlinkpreference) lists the setting with the others.
+Every part of a program has to use the same C runtime, so a program that links it statically can't use a shared library project, and a library used by several programs that link it differently is an error. [Project settings](language/project-settings.md#systemlinkpreference) lists the setting with the others.

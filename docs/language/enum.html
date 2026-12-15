@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enum - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html" class="current">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>enum</code></h1>
+<p>An enum is a type whose values come from a fixed list of cases, and a case can hold values of its own, its payload.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-987"></button><textarea hidden id="copy-987">Name: enum
+{
+	case
+	case = value
+	case(name: Type, name: Type)
+	member declarations
+}
+
+Name: enum { case, case, case }
+
+Name: enum(Tag) { ... }
+Name: own enum { ... }
+Name: ext enum { ... }
+Name: ext enum(Tag) { ... }
+Name[T]: enum { ... }</textarea><pre><code><span class="line">Name: enum</span><span class="line">{</span><span class="line">	case</span><span class="line">	case = value</span><span class="line">	case(name: Type, name: Type)</span><span class="line">	member declarations</span><span class="line">}</span><span class="line"> </span><span class="line">Name: enum { case, case, case }</span><span class="line"> </span><span class="line">Name: enum(Tag) { ... }</span><span class="line">Name: own enum { ... }</span><span class="line">Name: ext enum { ... }</span><span class="line">Name: ext enum(Tag) { ... }</span><span class="line">Name[T]: enum { ... }</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-988"></button><textarea hidden id="copy-988">Name.case
+Name.case(value, value)
+case</textarea><pre><code><span class="line">Name.case</span><span class="line">Name.case(value, value)</span><span class="line">case</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>Cases go one per line, or on one line separated by commas. An enum needs at least one case, "'Nothing' needs at least one case", and each name appears once: "Case 'north' is declared more than once in 'Direction'".</li><li>Every case has an integer value. The first is 0 and each next one is one more than the case before; <code>= value</code> sets it, and later cases count on from there. A value is a constant integer expression that can use constants and earlier cases by their bare names: "The value of 'other' must be a constant", "The value of 'half' must be an integer". Two cases with the same value are two names for one case.</li><li>An enum needs a case with the value 0, "'Rank' needs a case with the value 0", and that case is its default: a <code>var</code> declared without a value starts as it. If that case has a payload, the enum has no default.</li><li>An enum is stored as its tag, the smallest integer type that holds every case value. <code>enum(Tag)</code> picks any integer type: "'f32' isn't an integer type". Every value must fit in it: "'past' is 256, which doesn't fit in 'u8'".</li><li>A payload is written like a parameter list, and each value needs a name. A case with a payload is made by calling it with one argument per value: "'Shape.rect' holds 2 values: width, height". A case without one takes no parentheses: "'Shape.empty' holds no values". Cases that share a value must hold the same payload types, and a case can hold its own enum only through a pointer.</li><li>A case is written <code>Name.case</code>. Where the expected type is already known, as in a typed declaration, an argument, a returned value, an assignment, an array element or a comparison with a value of the enum, the bare case name works. Elsewhere: "Cannot infer the type of 'red'".</li><li>Values of an enum without payloads compare with <code>==</code> and <code>!=</code> only. An enum with payloads has no <code>==</code>; test its values with <a href="is.html"><code>is</code></a> or <a href="match.html"><code>match</code></a>, which also take the payload apart.</li><li>An enum without payloads converts to any integer type with <code>i32(x)</code>, giving its case value, and back with <code>Name(n)</code>. Neither is implicit. A constant that matches no case is an error, "'Code' has no case with the value 50", and a value that matches none at run time panics.</li><li>An enum can declare methods, static functions, properties, static fields, constants, operators and conversions, but no fields, constructors or destructor: "Cannot declare fields in enums". A member can't share a name with a case.</li><li>A plain enum copies. <code>own enum</code> makes its values move instead, and an enum whose payloads hold owning values must be one: "Cannot store owning values in enums that aren't 'own'".</li><li><code>ext enum</code> is a C enum: any value of its tag type is valid, named or not. Its tag is <code>i32</code> unless written <code>ext enum(Tag)</code>, converting an integer to it never fails, it needs no case with the value 0, and a <code>match</code> expression on it needs an <code>else</code> arm. It keeps its own name: "Cannot name 'ext' enums".</li><li><code>enum match T</code> declares a tagless enum, which sorts the values of <code>T</code> into cases; see <a href="../enums.html#tagless-enums">Tagless enums</a>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-989"></button><textarea hidden id="copy-989">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Status: enum(u8)
+{
+	ok
+	retry = 10
+	failed
+}
+
+Shape: enum
+{
+	empty
+	circle(radius: f64)
+	rect(width: f64, height: f64)
+
+	area: fun(self) -&gt; f64 =&gt; match self
+	{
+		empty =&gt; 0.0
+		circle(val r) =&gt; 3.0 * r * r
+		rect(val w, val h) =&gt; w * h
+	}
+}
+
+main: fun
+{
+	val status: Status = failed
+	printf(&quot;%d %d %d\n&quot;, i32(status), i32(sizeOf(Status)), i32(status == Status(11)))
+
+	val shapes = [Shape.circle(2.0), Shape.rect(3.0, 4.0), Shape.empty]
+	for shape in shapes
+		printf(&quot;%.1f %d\n&quot;, shape.area(), i32(shape is circle(_)))
+}</textarea><pre><code><span class="line"><span class="c-type">Status</span>: <span class="c-keyword">enum</span>(<span class="c-type">u8</span>)</span><span class="line">{</span><span class="line">	<span class="c-case">ok</span></span><span class="line">	<span class="c-case">retry</span> = <span class="c-literal">10</span></span><span class="line">	<span class="c-case">failed</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Shape</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">empty</span></span><span class="line">	<span class="c-case">circle</span>(<span class="c-field">radius</span>: <span class="c-type">f64</span>)</span><span class="line">	<span class="c-case">rect</span>(<span class="c-field">width</span>: <span class="c-type">f64</span>, <span class="c-field">height</span>: <span class="c-type">f64</span>)</span><span class="line"> </span><span class="line">	<span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">f64</span> =&gt; <span class="c-keyword">match</span> <span class="c-keyword">self</span></span><span class="line">	{</span><span class="line">		<span class="c-case">empty</span> =&gt; <span class="c-literal">0.0</span></span><span class="line">		<span class="c-case">circle</span>(<span class="c-keyword">val</span> r) =&gt; <span class="c-literal">3.0</span> * r * r</span><span class="line">		<span class="c-case">rect</span>(<span class="c-keyword">val</span> w, <span class="c-keyword">val</span> h) =&gt; w * h</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> status: <span class="c-type">Status</span> = <span class="c-case">failed</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-type">i32</span>(status), <span class="c-type">i32</span>(<span class="c-keyword">sizeOf</span>(<span class="c-type">Status</span>)), <span class="c-type">i32</span>(status == <span class="c-type">Status</span>(<span class="c-literal">11</span>)))</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> shapes = [<span class="c-type">Shape</span>.<span class="c-case">circle</span>(<span class="c-literal">2.0</span>), <span class="c-type">Shape</span>.<span class="c-case">rect</span>(<span class="c-literal">3.0</span>, <span class="c-literal">4.0</span>), <span class="c-type">Shape</span>.<span class="c-case">empty</span>]</span><span class="line">	<span class="c-keyword">for</span> shape <span class="c-keyword">in</span> shapes</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"%.1f %d\n"</span>, shape.<span class="c-function">area</span>(), <span class="c-type">i32</span>(shape <span class="c-keyword">is</span> <span class="c-case">circle</span>(_)))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>11 1 1
+12.0 1
+12.0 0
+0.0 0</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../enums.html">Enums</a> in the guide</li><li><a href="match.html"><code>match</code></a>, <a href="is.html"><code>is</code> and patterns</a>, <a href="rec.html"><code>rec</code></a></li><li><a href="../calling-c.html#ext-enum"><code>ext enum</code></a> in Calling C</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/rec.html"><span>Previous</span>rec</a><a class="next" href="../language/union.html"><span>Next</span>union</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

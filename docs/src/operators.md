@@ -1,6 +1,6 @@
 # Operators
 
-Records and enums can declare their own operators. An operator member is a function written with `op` and named by its symbol, and `a + b` on that type calls it. The same form declares indexers (`v[i]`), the dereference operator (`*p`) and the operators that let `for` walk a type.
+Records, enums and unions can declare their own operators. An operator member is a function written with `op` and named by its symbol, and `a + b` on that type calls it. The same form declares indexers (`v[i]`), the dereference operator (`*p`) and the operators that let `for` walk a type.
 
 ## Declaring an operator
 
@@ -39,7 +39,7 @@ main: fun
 2.0 3.0
 ```
 
-The member's name is the operator, followed by a colon and `op`. The body is a block or `=>` and an expression, as for any function. Operators keep the precedence and associativity of the built-in ones (see [Operators and precedence](operator-reference.md)).
+The member's name is the operator, followed by a colon and `op`. The body is a block or `=>` and an expression, as for any function. Operators keep the precedence and associativity of the built-in ones (see [Operators and precedence](language/operators.md#precedence)).
 
 ## Binary operators
 

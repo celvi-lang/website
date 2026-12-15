@@ -213,7 +213,7 @@ The parameter types are part of the type and must match exactly: `damage` is a `
 
 ## `ext fun` types
 
-`ext fun[A -> R]` is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like `qsort`'s comparison. A function declared with `ext fun`, a function from an `ext` block and any Celvi function named directly all give `ext fun` values:
+`ext fun[A -> R]` is a C function pointer: the address of a function that uses C's calling convention, 8 bytes, with no captured data. It's the type for callbacks that C code calls, like `qsort`'s comparison, and `ext fun[cstr, ... -> i32]` points to a variadic C function such as `printf`. A function declared with `ext fun`, a function from an `ext` block, any Celvi function named directly and a lambda that captures nothing all give `ext fun` values:
 
 ```celvi
 ~ mod example

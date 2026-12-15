@@ -363,7 +363,7 @@ main: fun
 Cannot use uninitialized values
 ```
 
-`var x = undef` without a type takes its type from later uses, like a variable that starts from a literal. `undef` is only allowed as the initial value of a variable:
+`var x = undef` without a type takes its type from later uses, like a variable that starts from a literal, and `var x = undef[i64]` names the type in place. `undef` is only allowed as the initial value of a local variable; a module variable can't start with it:
 
 ```celvi error
 ~ mod example

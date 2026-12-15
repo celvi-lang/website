@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atomic - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html" class="current">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>atomic</code></h1>
+<p><code>atomic</code> turns one access through a pointer into an indivisible load, store, update or compare-and-swap, and on its own it's a memory fence.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1104"></button><textarea hidden id="copy-1104">atomic *pointer
+atomic *pointer = value
+atomic *pointer += value
+atomic *pointer == expected = desired
+atomic ordering *pointer
+atomic ordering
+atomic</textarea><pre><code><span class="line">atomic *pointer</span><span class="line">atomic *pointer = value</span><span class="line">atomic *pointer += value</span><span class="line">atomic *pointer == expected = desired</span><span class="line">atomic ordering *pointer</span><span class="line">atomic ordering</span><span class="line">atomic</span></code></pre></div>
+<p>The orderings:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1105"></button><textarea hidden id="copy-1105">relaxed
+acquire
+release
+acquire release</textarea><pre><code><span class="line">relaxed</span><span class="line">acquire</span><span class="line">release</span><span class="line">acquire release</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>atomic</code> covers only the dereference after it: <code>atomic *p * 2</code> loads <code>*p</code> atomically and multiplies the result as usual. Parentheses end it, so <code>(atomic *p) = 5</code> assigns to the loaded value: "Cannot assign to unstored values".</li><li>Something other than a dereference after <code>atomic</code> is an error: "Expected '*'". The pointer must be a <code>ptr[T]</code> or an <code>imm[T]</code>; an untyped pointer, or a type with its own <code>*</code> operator, can't be: "Cannot access values atomically through 'ptr'". Constants and computed values have no place to access: "Cannot access constants atomically", "Cannot access unstored values atomically".</li><li>An atomic store or update works through an <code>imm[T]</code> too.</li><li>A load's value is the value read, a store's the value stored, and an update's the new value.</li><li>An update is <code>+=</code>, <code>-=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>+%=</code> or <code>-%=</code>; others are errors, "Cannot use '*=' atomically". Which ones work depends on the type: all of them on integers, <code>+=</code> and <code>-=</code> on floats, <code>&amp;=</code>, <code>|=</code> and <code>^=</code> on <code>bool</code>, and <code>+=</code> and <code>-=</code> with an <code>i32</code> on <code>char</code>. Others: "Cannot use '+=' atomically on 'bool'".</li><li>Atomic <code>+=</code> and <code>-=</code> are checked for overflow like the plain operators; <code>+%=</code> and <code>-%=</code> wrap.</li><li><code>atomic *p == expected = desired</code> stores <code>desired</code> only if the value is <code>expected</code>, and gives a <code>bool</code> that says whether it stored. It compares bits, so a NaN matches the same NaN and <code>-0.0</code> doesn't match <code>0.0</code>. Without <code>= desired</code>, <code>atomic *p == x</code> is an atomic load compared as usual.</li><li>Without an ordering, an operation is sequentially consistent. A load takes <code>relaxed</code> or <code>acquire</code>, a store <code>relaxed</code> or <code>release</code>, and an update or compare-and-swap any of them: "Cannot use 'release' on atomic loads", "Cannot use 'acquire' on atomic stores". <code>acquire release</code> is written in that order.</li><li><code>atomic</code> with an ordering and nothing after it is a fence, and <code>atomic</code> alone a sequentially consistent one. <code>relaxed</code> orders nothing: "Cannot use 'relaxed' on fences". A fence has no value: "'atomic acquire' doesn't return a value".</li><li>The types that can be accessed atomically are integers up to 64 bits, <code>bool</code>, <code>char</code>, <code>f32</code>, <code>f64</code>, pointers other than pointers to trait objects, <code>cstr</code>, <code>ext fun</code> values, enums without payloads whose tag isn't <code>i128</code> or <code>u128</code>, and tagless enums over these. Records, <code>str</code>, <code>i128</code>, <code>u128</code>, enums with payloads, pointers to trait objects and <code>fun</code> values can't be: "Cannot access 'Point' values atomically".</li><li>In generic code, a type parameter needs the <code>atomic</code> constraint: "Cannot access 'T' values atomically". <code>T: atomic</code> allows loads, stores and compare-and-swap, and requires a type argument that can be accessed atomically: "'Slot' requires 'T: atomic'". An update on a <code>T</code> is checked where the function is used with a concrete type.</li><li>A type that can be accessed atomically always copies, so <code>atomic</code> can't be combined with <code>drop</code>: "Cannot combine 'atomic' and 'drop'".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1106"></button><textarea hidden id="copy-1106">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+message: var i32 = 0
+ready: var bool = false
+
+Counter[T: atomic]: rec
+{
+	value: T
+
+	add: fun(self, amount: T) -&gt; T =&gt; atomic *@self.value += amount
+	load: fun(self) -&gt; T =&gt; atomic acquire *@self.value
+}
+
+publish: fun(value: i32)
+{
+	message = value
+	atomic release *@ready = true
+}
+
+main: fun
+{
+	publish(25)
+	if atomic acquire *@ready
+		printf(&quot;message %d\n&quot;, message)
+
+	var owner = 0
+	val first = atomic *@owner == 0 = 7
+	val second = atomic *@owner == 0 = 9
+	printf(&quot;%d %d %d\n&quot;, i32(first), i32(second), owner)
+
+	val hits = Counter[u64](0)
+	hits.add(3)
+	hits.add(4)
+	atomic
+	printf(&quot;%llu\n&quot;, hits.load())
+}</textarea><pre><code><span class="line">message: <span class="c-keyword">var</span> <span class="c-type">i32</span> = <span class="c-literal">0</span></span><span class="line">ready: <span class="c-keyword">var</span> <span class="c-type">bool</span> = <span class="c-keyword">false</span></span><span class="line"> </span><span class="line"><span class="c-type">Counter</span>[<span class="c-typeparam">T</span>: <span class="c-keyword">atomic</span>]: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">value</span>: <span class="c-typeparam">T</span></span><span class="line"> </span><span class="line">	<span class="c-function">add</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>, <span class="c-parameter">amount</span>: <span class="c-typeparam">T</span>) -&gt; <span class="c-typeparam">T</span> =&gt; <span class="c-keyword">atomic</span> *@<span class="c-keyword">self</span>.<span class="c-field">value</span> += <span class="c-parameter">amount</span></span><span class="line">	<span class="c-function">load</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-typeparam">T</span> =&gt; <span class="c-keyword">atomic</span> <span class="c-keyword">acquire</span> *@<span class="c-keyword">self</span>.<span class="c-field">value</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">publish</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-type">i32</span>)</span><span class="line">{</span><span class="line">	message = <span class="c-parameter">value</span></span><span class="line">	<span class="c-keyword">atomic</span> <span class="c-keyword">release</span> *@ready = <span class="c-keyword">true</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">publish</span>(<span class="c-literal">25</span>)</span><span class="line">	<span class="c-keyword">if</span> <span class="c-keyword">atomic</span> <span class="c-keyword">acquire</span> *@ready</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"message %d\n"</span>, message)</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> owner = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">val</span> first = <span class="c-keyword">atomic</span> *@owner == <span class="c-literal">0</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-keyword">val</span> second = <span class="c-keyword">atomic</span> *@owner == <span class="c-literal">0</span> = <span class="c-literal">9</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, <span class="c-type">i32</span>(first), <span class="c-type">i32</span>(second), owner)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> hits = <span class="c-type">Counter</span>[<span class="c-type">u64</span>](<span class="c-literal">0</span>)</span><span class="line">	hits.<span class="c-function">add</span>(<span class="c-literal">3</span>)</span><span class="line">	hits.<span class="c-function">add</span>(<span class="c-literal">4</span>)</span><span class="line">	<span class="c-keyword">atomic</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%llu\n"</span>, hits.<span class="c-function">load</span>())</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>message 25
+1 0 7
+7</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../atomics.html">Atomics</a> in the guide</li><li><a href="../atomics.html#memory-orderings">Memory orderings</a> in the guide</li><li><a href="address.html"><code>@</code> and <code>*</code></a>, <a href="ptr.html"><code>ptr</code> and <code>imm</code></a>, <a href="constraints.html">Constraints</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/panic.html"><span>Previous</span>panic</a><a class="next" href="../language/ret.html"><span>Next</span>ret</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

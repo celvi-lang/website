@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation comments - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html" class="current">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Documentation comments</h1>
+<p>A <code>///</code> comment describes the declaration below it, in Markdown, and editors and <code>celvi docs</code> show that text.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-939"></button><textarea hidden id="copy-939">/// Summary.
+///
+/// More text.
+///
+/// @parameter Text.
+/// @ret Text.
+/// @panic Text.
+declaration
+
+/// @use [name]
+declaration</textarea><pre><code><span class="line">/// Summary.</span><span class="line">///</span><span class="line">/// More text.</span><span class="line">///</span><span class="line">/// @parameter Text.</span><span class="line">/// @ret Text.</span><span class="line">/// @panic Text.</span><span class="line">declaration</span><span class="line"> </span><span class="line">/// @use [name]</span><span class="line">declaration</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-940"></button><textarea hidden id="copy-940">@[name]
+@[Type.member]
+@[name(Type, Type)]</textarea><pre><code><span class="line">@[name]</span><span class="line">@[Type.member]</span><span class="line">@[name(Type, Type)]</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A comment belongs to the next declaration, and blank lines between them don't matter. Types, traits, functions, methods, operators, constructors, properties, fields, enum cases, constants and module variables can have one, private ones included. Anywhere else, such as above a <code>use</code> line, an <code>ext</code> or <code>impl</code> block or a local variable, or after code on the same line: "Documentation comments must be above a declaration".</li><li>A module is described above the <code>mod</code> line of a file that declares nothing, by convention <code>doc.ce</code>. In a file with declarations: "'game' must be documented in a file without declarations". Two such files are each reported, "'game' is documented more than once", and their texts are joined in file name order.</li><li>The text is Markdown. Its first paragraph is the summary that completion lists and tables show. A <code>celvi</code> code block is an example, written as the inside of a program, <code>use</code> lines first, and an <code>output</code> block after it shows what it prints.</li><li>Labels start a line after the text, and each runs until the next one. <code>@</code> and the name of a parameter, a type or value parameter, or an enum case's value describes it: "'add' has no parameter 'c'". <code>@ret</code> describes the result, errors included: "'close' returns nothing". <code>@panic</code> says when it panics.</li><li>A label used twice is reported on both: "'@a' is declared more than once". One inside a line is text, and reported: "'@b' is not at the start of a line". <code>@@</code> writes an <code>@</code>, and an <code>@</code> after a letter or digit, as in an email address, is text.</li><li><code>@use [name]</code> takes what the comment leaves out from another declaration's comment, dropping labels for parameters this one doesn't have. Overloads share a comment this way. Comments can't use each other in a circle: "'show' uses its own documentation".</li><li>A member that implements a trait's member shows the trait's comment unless it has its own.</li><li><code>@[name]</code> links to a declaration, which must exist: "'mvoe' not found". Brackets without the <code>@</code> and text in backticks are never links.</li><li>A single name is looked up among the parameters and type parameters first, then the members of the type the comment is in or above, then what the file can name, then everything the project can see. No <code>use</code> line is needed. A longer path picks one of several matches: "Reference to 'notFound' is ambiguous".</li><li>Types in parentheses pick one overload, <code>@[add(Duration, i32)]</code>; without them, the link means all of them. Operators are written as declared: <code>@[List.[]]</code>.</li><li>A link must be usable where the comment is: "'grow' is private to its type".</li><li>Mistakes are reported by the <code>Documentation</code> lint, a warning by default. The <code>MissingDocumentation</code> lint, off by default, reports <code>pub</code> declarations and their public members that have no comment. Comments in code that <a href="when.html"><code>when</code></a> leaves out aren't checked.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-941"></button><textarea hidden id="copy-941">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+/// A whole number of seconds.
+Duration: rec
+{
+	/// How many seconds, never negative.
+	seconds: i32
+}
+
+/// Adds time to a duration. To make one longer by a factor, use @[scale].
+///
+/// @first The duration to start from.
+/// @second The duration to add.
+add: fun(first: Duration, second: Duration) -&gt; Duration =&gt;
+	Duration(first.seconds + second.seconds)
+
+/// @use [add(Duration, Duration)]
+/// @seconds How many seconds to add.
+add: fun(first: Duration, seconds: i32) -&gt; Duration =&gt;
+	Duration(first.seconds + seconds)
+
+/// Makes a duration @[factor] times as long.
+///
+/// @panic If @[factor] is negative.
+scale: fun(duration: Duration, factor: i32) -&gt; Duration
+{
+	if factor &lt; 0
+		panic &quot;negative factor&quot;
+	ret Duration(duration.seconds * factor)
+}
+
+main: fun
+{
+	val total = scale(add(Duration(30), 15), 2)
+	printf(&quot;%d\n&quot;, total.seconds)
+}</textarea><pre><code><span class="line"><span class="c-comment">/// A whole number of seconds.</span></span><span class="line"><span class="c-type">Duration</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-comment">/// How many seconds, never negative.</span></span><span class="line">	<span class="c-field">seconds</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-comment">/// Adds time to a duration. To make one longer by a factor, use @[scale].</span></span><span class="line"><span class="c-comment">///</span></span><span class="line"><span class="c-comment">/// @first The duration to start from.</span></span><span class="line"><span class="c-comment">/// @second The duration to add.</span></span><span class="line"><span class="c-function">add</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">first</span>: <span class="c-type">Duration</span>, <span class="c-parameter">second</span>: <span class="c-type">Duration</span>) -&gt; <span class="c-type">Duration</span> =&gt;</span><span class="line">	<span class="c-type">Duration</span>(<span class="c-parameter">first</span>.<span class="c-field">seconds</span> + <span class="c-parameter">second</span>.<span class="c-field">seconds</span>)</span><span class="line"> </span><span class="line"><span class="c-comment">/// @use [add(Duration, Duration)]</span></span><span class="line"><span class="c-comment">/// @seconds How many seconds to add.</span></span><span class="line"><span class="c-function">add</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">first</span>: <span class="c-type">Duration</span>, <span class="c-parameter">seconds</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">Duration</span> =&gt;</span><span class="line">	<span class="c-type">Duration</span>(<span class="c-parameter">first</span>.<span class="c-field">seconds</span> + <span class="c-parameter">seconds</span>)</span><span class="line"> </span><span class="line"><span class="c-comment">/// Makes a duration @[factor] times as long.</span></span><span class="line"><span class="c-comment">///</span></span><span class="line"><span class="c-comment">/// @panic If @[factor] is negative.</span></span><span class="line"><span class="c-function">scale</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">duration</span>: <span class="c-type">Duration</span>, <span class="c-parameter">factor</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">Duration</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">factor</span> &lt; <span class="c-literal">0</span></span><span class="line">		<span class="c-function">panic</span> <span class="c-literal">"negative factor"</span></span><span class="line">	<span class="c-keyword">ret</span> <span class="c-type">Duration</span>(<span class="c-parameter">duration</span>.<span class="c-field">seconds</span> * <span class="c-parameter">factor</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> total = <span class="c-function">scale</span>(<span class="c-function">add</span>(<span class="c-type">Duration</span>(<span class="c-literal">30</span>), <span class="c-literal">15</span>), <span class="c-literal">2</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, total.<span class="c-field">seconds</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>90</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="project-settings.html#lints">Lints</a> in project settings</li><li><a href="comments.html">Comments</a></li><li><a href="source-files.html">Source files</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/comments.html"><span>Previous</span>Comments</a><a class="next" href="../language/keywords.html"><span>Next</span>Keywords</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html" class="current">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Templates</h1>
+<p>A string literal with holes in braces is either a template, which hands its pieces and values to a function that writes them out, or a constant string that the compiler joins.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1089"></button><textarea hidden id="copy-1089">&quot;text {expression} text&quot;
+&quot;text {expression:spec} text&quot;
+&quot;\{ text }&quot;</textarea><pre><code><span class="line">"text {expression} text"</span><span class="line">"text {expression:spec} text"</span><span class="line">"\{ text }"</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A <code>{</code> in a string starts a hole: an expression, up to its matching <code>}</code>. The hole must hold an expression and close in the same string: "Expected an expression after '{'", "Expected an expression", "Expected '}' to close this '{'".</li><li>A literal <code>{</code> is written <code>\{</code>. A <code>}</code> on its own is ordinary text, and <code>\}</code> is accepted too.</li><li>A hole may end in a spec: a <code>:</code> and any text up to the closing brace, spaces included. Escape sequences work in it, so <code>\}</code> puts a brace in a spec. A hole without <code>:</code>, or with nothing after it, has an empty spec.</li><li>Where an <a href="fstr.html"><code>fstr[K]</code></a> is expected, the string is a template. Every hole's value must implement the trait <code>K</code>: "'Point' doesn't implement 'Display'". Holes are evaluated left to right when the template is made, before the receiving function runs, and that function reads the template through <code>holes</code>, <code>piece</code>, <code>spec</code> and <code>value</code>.</li><li>A string without holes and a <code>str</code> value also become templates, with no holes. Nothing else does: "Cannot convert type 'cstr' to 'fstr[Display]'".</li><li>When a function has overloads for <code>str</code> and for a template, a string without holes goes to the <code>str</code> one, and a string with holes to the template, even when its holes are constants.</li><li>A template holds pointers to its holes' values, not the values. A value computed in a hole, such as a call's result, is kept until the end of the block. A template with holes can't outlive the function that made it: "Cannot return templates with holes", and a constructor can't keep one in <code>self</code>: "Cannot keep templates with holes".</li><li>Where no template is expected, a string with holes is a constant string. Each hole must hold a constant string: a literal, a <code>str</code> or <code>cstr</code> constant, <code>nameOf</code>, <code>+</code> of constant strings or another string with holes. The compiler joins the pieces into a literal usable as a <code>str</code> or a <code>cstr</code>. Other holes are errors: "'i32' is not a string", "'name' isn't a constant", "Cannot use format specs in constant strings".</li><li>A string with holes can't take a suffix: "Cannot use 'u8' on interpolated strings".</li></ul>
+<h2 id="specs-in-the-standard-library"><a class="anchor" href="#specs-in-the-standard-library">Specs in the standard library</a></h2>
+<p>The language passes a spec on as text, and the receiving code decides what it means. The standard library's <code>print</code>, <code>printLine</code> and <code>format</code> read a spec as <code>[[fill]arrow width][+][#][kind[digits]]</code>, as in <code>{price:&gt;10f2}</code> or <code>{mask:x8}</code>, and ignore a spec that doesn't fit that shape:</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>&lt;</code>, <code>&gt;</code>, <code>^</code> and a width</td><td>Pads the text to the width, aligned left, right or centered. The arrow and the width go together.</td></tr><tr><td>a character before the arrow</td><td>Pads with it instead of spaces: <code>*^9</code>.</td></tr><tr><td><code>+</code></td><td>Shows a <code>+</code> on numbers that aren't negative.</td></tr><tr><td><code>#</code></td><td>Adds <code>0x</code>, <code>0X</code>, <code>0b</code> or <code>0o</code> before hexadecimal, binary or octal digits.</td></tr><tr><td><code>d</code> and digits</td><td>Writes an integer in decimal, padded with zeros to at least that many digits.</td></tr><tr><td><code>x</code>, <code>X</code>, <code>b</code>, <code>o</code> and digits</td><td>Writes an integer in hexadecimal, lowercase or uppercase, in binary or in octal, padded with zeros to at least that many digits.</td></tr><tr><td><code>f</code> and digits</td><td>Writes a number with that many digits after the point, or as many as it needs without digits.</td></tr><tr><td><code>e</code>, <code>E</code> and digits</td><td>Writes a number with an exponent, <code>e</code> or <code>E</code>, and that many digits after the point.</td></tr></tbody></table></div>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1090"></button><textarea hidden id="copy-1090">mod example
+
+use std.io.printLine
+
+title: const str = &quot;Celvi&quot;
+banner: const str = &quot;{title} \{v1}&quot;
+
+main: fun
+{
+	printLine(banner)
+	val price = 3.14159
+	val mask = 255
+	printLine(&quot;{title} costs {price:f2}, [{price:&gt;10f2}]&quot;)
+	printLine(&quot;{mask:x8} {mask:#X} {mask:*^9} {mask:+}&quot;)
+}</textarea><pre><code><span class="line"><span class="c-keyword">use</span> <span class="c-module">std</span>.<span class="c-module">io</span>.<span class="c-function">printLine</span></span><span class="line"> </span><span class="line"><span class="c-constant">title</span>: <span class="c-keyword">const</span> <span class="c-type">str</span> = <span class="c-literal">"Celvi"</span></span><span class="line"><span class="c-constant">banner</span>: <span class="c-keyword">const</span> <span class="c-type">str</span> = <span class="c-literal">"{</span><span class="c-constant">title</span><span class="c-literal">} \{v1}"</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printLine</span>(banner)</span><span class="line">	<span class="c-keyword">val</span> price = <span class="c-literal">3.14159</span></span><span class="line">	<span class="c-keyword">val</span> mask = <span class="c-literal">255</span></span><span class="line">	<span class="c-function">printLine</span>(<span class="c-literal">"{</span><span class="c-constant">title</span><span class="c-literal">} costs {</span>price<span class="c-literal">:f2}, [{</span>price<span class="c-literal">:&gt;10f2}]"</span>)</span><span class="line">	<span class="c-function">printLine</span>(<span class="c-literal">"{</span>mask<span class="c-literal">:x8} {</span>mask<span class="c-literal">:#X} {</span>mask<span class="c-literal">:*^9} {</span>mask<span class="c-literal">:+}"</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>Celvi {v1}
+Celvi costs 3.14, [      3.14]
+000000ff 0XFF ***255*** +255</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../templates.html">String templates</a> in the guide</li><li><a href="../text.html#interpolated-strings">Interpolated strings</a> and <a href="../text.html#braces-in-strings">Braces in strings</a> in the guide</li><li><a href="fstr.html"><code>fstr</code></a>, <a href="str.html"><code>str</code> and <code>cstr</code></a>, <a href="literals.html">Literals</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/lambdas.html"><span>Previous</span>Lambdas</a><a class="next" href="../language/conversions.html"><span>Next</span>Conversions</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#specs-in-the-standard-library">Specs in the standard library</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

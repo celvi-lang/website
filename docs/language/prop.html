@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop, get and set - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html" class="current">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>prop</code>, <code>get</code> and <code>set</code></h1>
+<p>A property is a member that is used like a field, but runs a getter when it's read and a setter when it's written.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-980"></button><textarea hidden id="copy-980">name: prop Type
+{
+	get(self) =&gt; expression
+	set(mut self, value)
+	{
+		body
+	}
+}</textarea><pre><code><span class="line">name: prop Type</span><span class="line">{</span><span class="line">	get(self) =&gt; expression</span><span class="line">	set(mut self, value)</span><span class="line">	{</span><span class="line">		body</span><span class="line">	}</span><span class="line">}</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-981"></button><textarea hidden id="copy-981">name: get(self) -&gt; Type =&gt; expression
+name: set(mut self, value: Type) =&gt; expression
+name: get -&gt; Type =&gt; expression</textarea><pre><code><span class="line">name: get(self) -&gt; Type =&gt; expression</span><span class="line">name: set(mut self, value: Type) =&gt; expression</span><span class="line">name: get -&gt; Type =&gt; expression</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-982"></button><textarea hidden id="copy-982">name: const prop Type { accessors }
+name: const get(self) -&gt; Type =&gt; expression</textarea><pre><code><span class="line">name: const prop Type { accessors }</span><span class="line">name: const get(self) -&gt; Type =&gt; expression</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>Properties are members of types. Reading <code>value.name</code> calls the getter, <code>value.name = x</code> calls the setter with <code>x</code>, and a compound assignment such as <code>value.name += x</code> calls the getter, then the setter with the result.</li><li>A <code>prop</code> has a getter and a setter, each once: "'health' needs a setter", "'mana' needs a getter", "'get' is declared more than once in 'health'". Their types can be left out, since they come from the property's type, and types that are written must match it: "'get' must return 'i32'", "'value' must be 'i32'".</li><li>A property with one accessor is a standalone <code>get</code> or <code>set</code> member, with its types written out. A getter-only property can't be written, "Cannot reassign read-only properties", and a setter-only one can't be read, compound assignments included: "Cannot read write-only properties".</li><li>A name has one member: two standalone accessors with the same name, or a property and a field, are reported at both: "'hp' is declared more than once in 'Unit'".</li><li>A getter takes nothing but its receiver, and a setter takes exactly one value and returns nothing: "Getters cannot take parameters", "Setters must take one parameter", "Setters cannot return values".</li><li>An accessor's receiver is <code>self</code>, <code>mut self</code>, or <code>own self</code> for a type that copies. A getter with <code>mut self</code> can only be read on a value that can change: "Cannot modify values".</li><li>An accessor without a receiver is static and is used through the type's name, as in <code>Unit.count</code>. A <code>prop</code>'s two accessors are both static or both not: "Cannot combine static and instance accessors".</li><li>A property isn't stored, so it has no address, "Cannot take the address of properties", and an assignment to it gives no value: "'hero.health = 5' doesn't return a value".</li><li><code>pvt</code> or <code>mod</code> before <code>prop</code>, <code>get</code> or <code>set</code> restricts the whole member. In a <code>prop</code>, one accessor can be restricted instead: a <code>pvt set</code> makes the property read-only outside the type, and a <code>pvt get</code> makes it write-only. A field that should only be read outside its type needs no property: <code>count: pvt set usize</code> (see <a href="visibility.html">Visibility</a>).</li><li><code>const get</code> and <code>const set</code> make an accessor constant, so it can be used in constants and constant functions, and <code>const prop</code> makes both constant; <code>const</code> on an accessor of a <code>const prop</code> gets the hint "Redundant 'const'". A constant function can't use an accessor that isn't constant: "Cannot read 'Bits.low' in constant functions".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-983"></button><textarea hidden id="copy-983">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Unit: rec
+{
+	created: var i32 = 0
+
+	count: get -&gt; i32 =&gt; created
+
+	hp: pvt i32
+	maxHp: i32
+
+	health: prop i32
+	{
+		get(self) =&gt; self.hp
+		set(mut self, value)
+		{
+			if value &lt; 0
+				self.hp = 0
+			else if value &gt; self.maxHp
+				self.hp = self.maxHp
+			else
+				self.hp = value
+		}
+	}
+
+	isAlive: const get(self) -&gt; bool =&gt; self.hp &gt; 0
+
+	new: op(maxHp: i32)
+	{
+		self.hp = maxHp
+		self.maxHp = maxHp
+		created += 1
+	}
+}
+
+main: fun
+{
+	var hero = Unit(30)
+	hero.health -= 50
+	printf(&quot;%d %d\n&quot;, hero.health, i32(hero.isAlive))
+	hero.health = 500
+	printf(&quot;%d %d\n&quot;, hero.health, Unit.count)
+}</textarea><pre><code><span class="line"><span class="c-type">Unit</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	created: <span class="c-keyword">var</span> <span class="c-type">i32</span> = <span class="c-literal">0</span></span><span class="line"> </span><span class="line">	<span class="c-field">count</span>: <span class="c-keyword">get</span> -&gt; <span class="c-type">i32</span> =&gt; created</span><span class="line"> </span><span class="line">	<span class="c-field">hp</span>: <span class="c-keyword">pvt</span> <span class="c-type">i32</span></span><span class="line">	<span class="c-field">maxHp</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-field">health</span>: <span class="c-keyword">prop</span> <span class="c-type">i32</span></span><span class="line">	{</span><span class="line">		<span class="c-keyword">get</span>(<span class="c-keyword">self</span>) =&gt; <span class="c-keyword">self</span>.<span class="c-field">hp</span></span><span class="line">		<span class="c-keyword">set</span>(<span class="c-keyword">mut</span> <span class="c-keyword">self</span>, <span class="c-parameter">value</span>)</span><span class="line">		{</span><span class="line">			<span class="c-keyword">if</span> <span class="c-parameter">value</span> &lt; <span class="c-literal">0</span></span><span class="line">				<span class="c-keyword">self</span>.<span class="c-field">hp</span> = <span class="c-literal">0</span></span><span class="line">			<span class="c-keyword">else</span> <span class="c-keyword">if</span> <span class="c-parameter">value</span> &gt; <span class="c-keyword">self</span>.<span class="c-field">maxHp</span></span><span class="line">				<span class="c-keyword">self</span>.<span class="c-field">hp</span> = <span class="c-keyword">self</span>.<span class="c-field">maxHp</span></span><span class="line">			<span class="c-keyword">else</span></span><span class="line">				<span class="c-keyword">self</span>.<span class="c-field">hp</span> = <span class="c-parameter">value</span></span><span class="line">		}</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-field">isAlive</span>: <span class="c-keyword">const</span> <span class="c-keyword">get</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">bool</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">hp</span> &gt; <span class="c-literal">0</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">new</span>: <span class="c-keyword">op</span>(<span class="c-parameter">maxHp</span>: <span class="c-type">i32</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">hp</span> = <span class="c-parameter">maxHp</span></span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">maxHp</span> = <span class="c-parameter">maxHp</span></span><span class="line">		created += <span class="c-literal">1</span></span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> hero = <span class="c-type">Unit</span>(<span class="c-literal">30</span>)</span><span class="line">	hero.<span class="c-field">health</span> -= <span class="c-literal">50</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, hero.<span class="c-field">health</span>, <span class="c-type">i32</span>(hero.<span class="c-field">isAlive</span>))</span><span class="line">	hero.<span class="c-field">health</span> = <span class="c-literal">500</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, hero.<span class="c-field">health</span>, <span class="c-type">Unit</span>.<span class="c-field">count</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>0 0
+30 1</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../methods.html#properties">Properties</a> in the guide</li><li><a href="../constant-functions.html#properties">Constant properties</a> in the guide</li><li><a href="visibility.html">Visibility</a>, <a href="fun.html"><code>fun</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/op.html"><span>Previous</span>op</a><a class="next" href="../language/rec.html"><span>Next</span>rec</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

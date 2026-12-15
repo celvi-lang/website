@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>union - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html" class="current">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>union</code></h1>
+<p>A union stores all of its members in the same memory, so writing one member and reading another reads the same bytes as a different type, as in C.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-990"></button><textarea hidden id="copy-990">Name: union
+{
+	member: Type
+	member: Type
+	member declarations
+}
+
+Name: union impl Trait { ... }
+Name[T: ext + default]: union { ... }</textarea><pre><code><span class="line">Name: union</span><span class="line">{</span><span class="line">	member: Type</span><span class="line">	member: Type</span><span class="line">	member declarations</span><span class="line">}</span><span class="line"> </span><span class="line">Name: union impl Trait { ... }</span><span class="line">Name[T: ext + default]: union { ... }</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-991"></button><textarea hidden id="copy-991">Name()
+Name(value)
+value.member</textarea><pre><code><span class="line">Name()</span><span class="line">Name(value)</span><span class="line">value.member</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A union is declared like a <a href="rec.html">record</a>, with <code>union</code> in place of <code>rec</code>. Every member starts at offset 0, and nothing records which member was written last: every member can be read at any time.</li><li><code>Name()</code>, and a <code>var</code> declared without a value, give a union with every byte zero.</li><li><code>Name(value)</code> sets the member whose type is exactly the type of <code>value</code>, and zeroes the bytes it doesn't cover. The argument's type must be known, so a literal needs a suffix, as in <code>1u32</code>: "No constructor for 'Bits' accepts these arguments". With two members of that type: "Conversion to 'Twin' is ambiguous".</li><li>Members are read and written with <code>.</code>, like fields. Reading a <code>bool</code> member gives <code>true</code> for any byte that isn't zero, and reading a <code>char</code> member whose bytes aren't a valid character panics when overflow checks are on.</li><li>A union is as large as its largest member, rounded up to a multiple of its alignment, which is the largest alignment of its members.</li><li>A member holds plain data: integers, floats, <code>bool</code>, <code>char</code>, pointers, <code>str</code>, <code>cstr</code>, <code>ext enum</code> values, and arrays and records made of them. Anything else is an error:<ul><li>a type with a destructor: "Cannot store values with destructors in unions";</li><li>a type without an all-zero value, such as a function type: "Cannot store values without defaults in unions";</li><li>a plain enum, or a record with fields the union's module can't see or write: "Cannot store 'Color' values in unions".</li></ul></li><li>A type parameter used in a member needs the <code>ext</code> and <code>default</code> <a href="constraints.html">constraints</a>.</li><li>All members share one visibility: "Cannot make union members less visible than other members", "Cannot restrict writes to union members".</li><li>A union can declare constructors, methods, static functions, properties, static fields, constants and conversions. Declaring a constructor removes <code>Name()</code> and <code>Name(value)</code>, as for records. It can't have <code>req</code> members, "Cannot declare required fields in unions", or a destructor, "Cannot declare destructors in unions", and can't be <code>own</code>: "Cannot declare 'own' unions".</li><li>Reading a member of a union built from a constant is a constant, with the bits kept exactly.</li><li>A union has the layout of the C union with the same members in the same order, so it can be passed to C by value or through a pointer.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-992"></button><textarea hidden id="copy-992">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Bits: union
+{
+	float: f32
+	raw: u32
+	bytes: array[u8, 4]
+
+	isNegative: get(self) -&gt; bool =&gt; (self.raw &gt;&gt; 31) != 0
+}
+
+oneBits: const u32 = Bits(1.0f32).raw
+
+main: fun
+{
+	var bits = Bits()
+	bits.float = -2.0
+	printf(&quot;%x %x %d\n&quot;, bits.raw, bits.bytes[3], i32(bits.isNegative))
+	printf(&quot;%x %zu %zu\n&quot;, oneBits, sizeOf(Bits), alignOf(Bits))
+}</textarea><pre><code><span class="line"><span class="c-type">Bits</span>: <span class="c-keyword">union</span></span><span class="line">{</span><span class="line">	<span class="c-field">float</span>: <span class="c-type">f32</span></span><span class="line">	<span class="c-field">raw</span>: <span class="c-type">u32</span></span><span class="line">	<span class="c-field">bytes</span>: <span class="c-type">array</span>[<span class="c-type">u8</span>, <span class="c-literal">4</span>]</span><span class="line"> </span><span class="line">	<span class="c-field">isNegative</span>: <span class="c-keyword">get</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">bool</span> =&gt; (<span class="c-keyword">self</span>.<span class="c-field">raw</span> &gt;&gt; <span class="c-literal">31</span>) != <span class="c-literal">0</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-constant">oneBits</span>: <span class="c-keyword">const</span> <span class="c-type">u32</span> = <span class="c-type">Bits</span>(<span class="c-literal">1.0f32</span>).<span class="c-field">raw</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> bits = <span class="c-type">Bits</span>()</span><span class="line">	bits.<span class="c-field">float</span> = -<span class="c-literal">2.0</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%x %x %d\n"</span>, bits.<span class="c-field">raw</span>, bits.<span class="c-field">bytes</span>[<span class="c-literal">3</span>], <span class="c-type">i32</span>(bits.<span class="c-field">isNegative</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%x %zu %zu\n"</span>, <span class="c-constant">oneBits</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">Bits</span>), <span class="c-keyword">alignOf</span>(<span class="c-type">Bits</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>c0000000 c0 1
+3f800000 4 4</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../unions.html">Unions</a> in the guide</li><li><a href="rec.html"><code>rec</code></a>, <a href="enum.html"><code>enum</code></a>, <a href="ext.html"><code>ext</code></a></li><li><a href="../calling-c.html#records-and-unions">Records and unions</a> in Calling C</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/enum.html"><span>Previous</span>enum</a><a class="next" href="../language/trait.html"><span>Next</span>trait</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

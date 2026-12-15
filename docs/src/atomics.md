@@ -34,7 +34,7 @@ total 42
 
 The pointer can be any `ptr[T]` value, such as `@total` for a global or a local, or a pointer held in a variable or a field. The keyword covers only the dereference after it, so `atomic *p * 2` loads `*p` atomically and then multiplies the result as usual.
 
-An atomic store is a statement and has no value. Something other than a dereference after `atomic` is an error:
+Like any assignment, an atomic store gives the value it stored. Something other than a dereference after `atomic` is an error:
 
 ```celvi error
 ~ mod example

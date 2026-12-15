@@ -362,7 +362,7 @@ main: fun
 1.5 -1.5
 ```
 
-Operators bind as in C: prefix operators first, then `*`, `/` and `%`, then `+` and `-`, then shifts. One difference is that `&`, `^` and `|` bind tighter than comparisons, so `x & 1 == 0` means `(x & 1) == 0`. The [operator reference](operator-reference.md) lists every level.
+Operators bind as in C: prefix operators first, then `*`, `/` and `%`, then `+` and `-`, then shifts. One difference is that `&`, `^` and `|` bind tighter than comparisons, so `x & 1 == 0` means `(x & 1) == 0`. [Operators and precedence](language/operators.md#precedence) lists every level.
 
 `-` can't be applied to an unsigned value:
 

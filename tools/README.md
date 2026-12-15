@@ -54,6 +54,12 @@ A link to a standard library page is written `[List](celvi-std:std/containers/Li
 ~
 ```
 
+## The language reference
+
+Its pages are in `docs/src/language`, listed in `docs/src/language/SUMMARY.md`, and become `docs/language/`. Each page has the same order: one sentence, `## Forms`, `## Rules`, `## Example` and `## See also`, kept short. A page that lists many things, such as `keywords.md` or `operators.md`, has tables after its rules, and `project-settings.md` has a section for each setting. Its examples are checked like a chapter's. The guide links to these pages for keywords, operators, types and project settings instead of having chapters of its own.
+
+The guide, the language reference and the standard library each have their own menu, with buttons at the top of the menu to switch between them.
+
 ## The standard library reference
 
 Every build runs `celvi docs` on the standard library of the Celvi it uses, for Windows and Linux, into `tools/.cache/reference`, and turns those pages into `docs/std/`. Each module gets its own group in the menu. `--only std/containers/List.md` builds one of them. A problem in a documentation comment fails the build like a wrong example.

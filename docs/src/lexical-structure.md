@@ -120,7 +120,7 @@ main: fun
 1 2
 ```
 
-The compiler accepts any of these names, but by default it gives a hint for names that don't follow the usual style, such as a variable named `Count` or `_offset`. [Project settings](project-settings.md#naming) covers the rules and how to change them.
+The compiler accepts any of these names, but by default it gives a hint for names that don't follow the usual style, such as a variable named `Count` or `_offset`. [Project settings](language/project-settings.md#naming) covers the rules and how to change them.
 
 Names are compared after Unicode normalization (NFC), so a letter written as one character and the same letter written as a base letter and a combining mark are the same name.
 
@@ -150,8 +150,8 @@ Keywords are words with a meaning of their own. Reserved keywords can never be n
 alignOf  atomic   break    const    cont     default  defer    do
 drop     dyn      else     false    for      fun      if       imm
 in       is       loop     match    mut      nameOf   new      null
-own      panic    ret      self     sizeOf   true     undef    val
-var      when     while
+own      panic    ret      self     sizeOf   true     undef    use
+val      var      when     while
 ```
 
 ```celvi error
@@ -174,7 +174,6 @@ Contextual keywords mean something only in certain places, such as the start of 
 ```text
 as       copy     enum     ext      get      impl     mod      op
 prop     pub      pvt      rec      req      set      trait    union
-use
 ```
 
 ```celvi
@@ -202,7 +201,7 @@ main: fun
 1 2
 ```
 
-[Keywords](keywords.md) lists every keyword with what it does.
+[Keywords](language/keywords.md) lists every keyword with what it does.
 
 ## Lines and statements
 

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>own - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html" class="current">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>own</code></h1>
+<p><code>own</code> moves a value out of a place, stores a value into a place that holds none, marks a method that takes its value, and declares types whose values only move.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1084"></button><textarea hidden id="copy-1084">own place
+own place = value</textarea><pre><code><span class="line">own place</span><span class="line">own place = value</span></code></pre></div>
+<p>A receiver that takes the value, and types that only move:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1085"></button><textarea hidden id="copy-1085">name: fun(own self) -&gt; Type
+Name: own rec { fields }
+Name: own enum { cases }</textarea><pre><code><span class="line">name: fun(own self) -&gt; Type</span><span class="line">Name: own rec { fields }</span><span class="line">Name: own enum { cases }</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A value of a type that copies is copied wherever it's used by value, and the place stays usable. Numbers, <code>bool</code>, <code>char</code>, <code>str</code>, <code>cstr</code>, <code>fstr</code>, pointers, functions, unions, and records, arrays and enums whose contents all copy are such types, unless they're declared <code>own</code>.</li><li>Any other value moves where it's used by value: passed to a parameter, stored in a variable, field, element or payload, assigned, returned, or used as an <code>own self</code> receiver. Nothing is written at the move. Reading a field, taking an address with <code>@</code> and calling a <code>self</code> or <code>mut self</code> method move nothing.</li><li>A plain use moves out of a place the function owns: a local variable, a parameter, or a field or constant-index element of one. Through a pointer, it's an error: "Cannot move 'File' values implicitly".</li><li><code>own *p</code>, <code>own p.field</code> and <code>own p[i]</code> move a value out through a pointer. The place is left without a value, and the compiler doesn't keep track of it.</li><li><code>own place = value</code> stores through a pointer without destroying what the place held, for a place that holds no value. Anywhere else: "Cannot assign with 'own' except through pointers". It can't combine with an operator: "Cannot use 'own' on compound assignments".</li><li>A read-only pointer can't move its target: "Cannot move through read-only pointers".</li><li><code>own</code> takes a place, not a computed value: "Cannot move unstored values".</li><li><code>own</code> on a place a plain use would already move or copy from, such as a local variable or a parameter, is allowed and gets the hint "Redundant 'own'".</li><li>Some places can't be moved out of:<ul><li>a module variable: "Cannot move module variables";</li><li>a captured variable, inside the lambda: "Cannot move captured variables";</li><li>an array element at an index computed at run time: "Cannot move array elements at computed indices";</li><li>a field of a value whose type has a destructor: "Cannot move fields out of values with destructors". The type's own destructor and its <code>own self</code> methods can; in an <code>own self</code> method, the value's destructor then doesn't run.</li></ul></li><li>A <code>self</code> receiver is read-only: "Cannot move read-only parameters". A <code>mut self</code> method can move a field out of <code>self</code>, but must fill it again before it ends: "Cannot leave 'self' partly moved".</li><li>An <code>own self</code> method gets its own value: a copy for a type that copies, and otherwise the caller's value, which moves in. The value is destroyed when the method ends, unless the method moves it on.</li><li>Using a variable after its value moved is "Cannot use moved values", with a note giving the line of the move, or "Moved here in an earlier iteration" in a loop. Using a record whose field moved out is "Cannot use partly moved values". A <code>var</code> is usable again once it's given a new value.</li><li>A value moved on only some paths is destroyed at the end of its scope only when it wasn't moved, and the code after the paths join can't use it.</li><li><code>own rec</code> and <code>own enum</code> declare types whose values always move. A record with a destructor, or a record or enum that holds an owning value, must be declared that way; see <a href="rec.html"><code>rec</code></a> and <a href="enum.html"><code>enum</code></a>. Unions can't be: "Cannot declare 'own' unions".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1086"></button><textarea hidden id="copy-1086">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+File: own rec
+{
+	id: i32
+
+	send: fun(own self) -&gt; i32
+	{
+		printf(&quot;sending %d\n&quot;, self.id)
+		ret self.id
+	}
+
+	drop: op
+	{
+		printf(&quot;close %d\n&quot;, self.id)
+	}
+}
+
+swap: fun(a: ptr[File], b: ptr[File])
+{
+	val kept = own *a
+	own *a = own *b
+	own *b = kept
+}
+
+main: fun
+{
+	var first = File(1)
+	var second = File(2)
+	swap(@first, @second)
+	printf(&quot;%d %d\n&quot;, first.id, second.id)
+	val sent = first.send()
+	printf(&quot;sent %d\n&quot;, sent)
+	first = File(3)
+	printf(&quot;end\n&quot;)
+}</textarea><pre><code><span class="line"><span class="c-type">File</span>: <span class="c-keyword">own</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">id</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-function">send</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">own</span> <span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"sending %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>)</span><span class="line">		<span class="c-keyword">ret</span> <span class="c-keyword">self</span>.<span class="c-field">id</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-keyword">drop</span>: <span class="c-keyword">op</span></span><span class="line">	{</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"close %d\n"</span>, <span class="c-keyword">self</span>.<span class="c-field">id</span>)</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">swap</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>], <span class="c-parameter">b</span>: <span class="c-type">ptr</span>[<span class="c-type">File</span>])</span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> kept = <span class="c-keyword">own</span> *<span class="c-parameter">a</span></span><span class="line">	<span class="c-keyword">own</span> *<span class="c-parameter">a</span> = <span class="c-keyword">own</span> *<span class="c-parameter">b</span></span><span class="line">	<span class="c-keyword">own</span> *<span class="c-parameter">b</span> = kept</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> first = <span class="c-type">File</span>(<span class="c-literal">1</span>)</span><span class="line">	<span class="c-keyword">var</span> second = <span class="c-type">File</span>(<span class="c-literal">2</span>)</span><span class="line">	<span class="c-function">swap</span>(@first, @second)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, first.<span class="c-field">id</span>, second.<span class="c-field">id</span>)</span><span class="line">	<span class="c-keyword">val</span> sent = first.<span class="c-function">send</span>()</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"sent %d\n"</span>, sent)</span><span class="line">	first = <span class="c-type">File</span>(<span class="c-literal">3</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"end\n"</span>)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>2 1
+sending 2
+close 2
+sent 2
+end
+close 1
+close 3</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../ownership.html#moving-values">Moving values</a> in the guide</li><li><a href="../pointers.html#pointers-and-ownership">Pointers and ownership</a> and <a href="../methods.html#consuming-the-value">Consuming the value</a> in the guide</li><li><a href="../raw-memory.html#values-with-destructors">Values with destructors</a> in the guide</li><li><a href="drop.html"><code>drop</code></a>, <a href="rec.html"><code>rec</code></a>, <a href="enum.html"><code>enum</code></a>, <a href="address.html"><code>@</code> and <code>*</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/address.html"><span>Previous</span>@ and *</a><a class="next" href="../language/lambdas.html"><span>Next</span>Lambdas</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

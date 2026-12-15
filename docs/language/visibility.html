@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visibility - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html" class="current">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Visibility</h1>
+<p><code>pub</code>, <code>mod</code> and <code>pvt</code> decide where a declaration or a member can be used.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-958"></button><textarea hidden id="copy-958">name: pub declaration
+name: mod declaration
+name: pvt declaration</textarea><pre><code><span class="line">name: pub declaration</span><span class="line">name: mod declaration</span><span class="line">name: pvt declaration</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-959"></button><textarea hidden id="copy-959">field: pvt set Type
+field: mod set Type</textarea><pre><code><span class="line">field: pvt set Type</span><span class="line">field: mod set Type</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-960"></button><textarea hidden id="copy-960">pvt
+{
+	declarations
+}
+
+pvt ext
+{
+	declarations
+}
+
+pvt ext name: fun(parameters) -&gt; Type</textarea><pre><code><span class="line">pvt</span><span class="line">{</span><span class="line">	declarations</span><span class="line">}</span><span class="line"> </span><span class="line">pvt ext</span><span class="line">{</span><span class="line">	declarations</span><span class="line">}</span><span class="line"> </span><span class="line">pvt ext name: fun(parameters) -&gt; Type</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>The word goes after the colon, before what the declaration is: <code>helper: pvt fun</code>, <code>Point: pub rec</code>, <code>limit: mod const i32 = 4</code>.</li><li>A top-level declaration is visible in its project when it has no word. <code>pvt</code> keeps it to its file, <code>mod</code> to its module, in all of the module's files, and <code>pub</code> also exports it to every project that references this one.</li><li>Types, traits, functions, constants, module variables and <code>ext</code> declarations take a visibility. Local variables don't: "Cannot use 'pvt' on local variables".</li><li>Using a declaration where it isn't visible says which level hides it: "'helper' is private to its file", "'game.tool' is private to its module", "'shapes.scale' is private to its project". A nested module is a different module, so <code>mod</code> doesn't reach into it or out of it.</li><li>Only <code>pub</code> declarations cross to other projects. Members of a <code>pub</code> type go with it, except those restricted below.</li><li>A member of a type is visible wherever its type is, unless it's <code>pvt</code>, which keeps it to the type's own members, or <code>mod</code>, which keeps it to the module: "'cents' is private to its type", "'bonus' is private to its module". Members can't be <code>pub</code>: "Cannot declare 'pub' members".</li><li>A <code>pvt</code> constructor means only the type's own code can make values: "'new' is private to its type". A destructor can't be restricted: "Cannot declare 'pvt' destructors". Enum cases are always as visible as their enum.</li><li>A trait member with a body can be <code>pvt</code>, which keeps it to the trait's own bodies: "'helper' is private to its trait". A member that implements a trait in an <code>impl</code> block is as visible as the trait.</li><li><code>pvt set</code> and <code>mod set</code> let a field be read wherever it's visible but written only in its type or its module: "'cents' is read-only outside its type", "'deposits' is read-only outside its module". Its address there is an <code>imm</code>. They also work on <code>var</code> static fields, but not on <code>val</code> fields, functions or properties, or outside types: "Cannot use 'pvt set' on functions".</li><li>In a <code>prop</code>, one accessor can be <code>pvt</code> or <code>mod</code>, which makes the property read-only or write-only elsewhere: "'health' is read-only outside its type", "'level' is write-only outside its type". Restricting both is "Cannot restrict both accessors".</li><li>A visibility block gives its word to every declaration in it. <code>pvt { }</code>, <code>mod { }</code> and <code>pub { }</code> work at the top level, and <code>pvt { }</code> and <code>mod { }</code> in a type's body. <code>pvt ext { }</code> is an <code>ext</code> block inside a <code>pvt</code> block, and <code>pvt ext name: fun(...)</code> declares one C function; <code>mod ext</code> and <code>pub ext</code> work the same way. Inside a plain <code>ext</code> block, each declaration can have its own word.</li><li>A declaration in a block can't name a visibility of its own, and blocks can't be nested: "Cannot use 'pvt' in 'mod' blocks". A <code>mod</code> block can hold <code>pvt set</code> fields. Two words on one declaration are "Cannot combine 'pvt' and 'mod'".</li><li>A declaration can't mention a type that is less visible than itself, in its parameters, result, fields, payloads or the type of a module variable, including types built from it such as <code>ptr[Node]</code>: "'Node' is less visible than 'take'".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-961"></button><textarea hidden id="copy-961">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	var wallet = bank.Wallet.empty()
+	wallet.deposit(250)
+	wallet.deposit(100)
+	printf(&quot;%lld %d\n&quot;, wallet.cents, wallet.deposits)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> wallet = <span class="c-module">bank</span>.<span class="c-type">Wallet</span>.<span class="c-function">empty</span>()</span><span class="line">	wallet.<span class="c-function">deposit</span>(<span class="c-literal">250</span>)</span><span class="line">	wallet.<span class="c-function">deposit</span>(<span class="c-literal">100</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%lld %d\n"</span>, wallet.<span class="c-field">cents</span>, wallet.<span class="c-field">deposits</span>)</span><span class="line">}</span></code></pre></div>
+<div class="code celvi"><div class="code-title">bank.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-962"></button><textarea hidden id="copy-962">mod bank
+
+Wallet: pub rec
+{
+	cents: pvt set i64
+	deposits: mod set i32
+
+	new: pvt op(cents: i64)
+	{
+		self.cents = cents
+	}
+
+	empty: fun -&gt; Wallet =&gt; Wallet(0)
+
+	deposit: fun(mut self, cents: i64)
+	{
+		self.cents += cents - fee(cents)
+		count(@self)
+	}
+}
+
+pvt
+{
+	fee: fun(cents: i64) -&gt; i64 =&gt; cents / 50
+	count: fun(wallet: ptr[Wallet]) =&gt; wallet.deposits += 1
+}</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">bank</span></span><span class="line"> </span><span class="line"><span class="c-type">Wallet</span>: <span class="c-keyword">pub</span> <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">cents</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">set</span> <span class="c-type">i64</span></span><span class="line">	<span class="c-field">deposits</span>: <span class="c-keyword">mod</span> <span class="c-keyword">set</span> <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">new</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">op</span>(<span class="c-parameter">cents</span>: <span class="c-type">i64</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">cents</span> = <span class="c-parameter">cents</span></span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">empty</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">Wallet</span> =&gt; <span class="c-type">Wallet</span>(<span class="c-literal">0</span>)</span><span class="line"> </span><span class="line">	<span class="c-function">deposit</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-keyword">self</span>, <span class="c-parameter">cents</span>: <span class="c-type">i64</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">cents</span> += <span class="c-parameter">cents</span> - <span class="c-function">fee</span>(<span class="c-parameter">cents</span>)</span><span class="line">		<span class="c-function">count</span>(@<span class="c-keyword">self</span>)</span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-keyword">pvt</span></span><span class="line">{</span><span class="line">	<span class="c-function">fee</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">cents</span>: <span class="c-type">i64</span>) -&gt; <span class="c-type">i64</span> =&gt; <span class="c-parameter">cents</span> / <span class="c-literal">50</span></span><span class="line">	<span class="c-function">count</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">wallet</span>: <span class="c-type">ptr</span>[<span class="c-type">Wallet</span>]) =&gt; <span class="c-parameter">wallet</span>.<span class="c-field">deposits</span> += <span class="c-literal">1</span></span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>343 2</pre></div>
+<div class="code celvi error"><div class="code-title">main.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-963"></button><textarea hidden id="copy-963">mod example
+
+main: fun
+{
+	var wallet = bank.Wallet.empty()
+	wallet.cents = 5
+	wallet.deposits = 1
+	val fee = bank.fee(100)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> wallet = <span class="c-module">bank</span>.<span class="c-type">Wallet</span>.<span class="c-function">empty</span>()</span><span class="line">	wallet.<span class="c-field">cents</span> = <span class="c-literal">5</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:11ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:11ch">&#x27;cents&#x27; is read-only outside its type</span></span><span class="line">	wallet.<span class="c-field">deposits</span> = <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:11ch;width:8ch"></span><span class="diagnostic-text" style="margin-left:11ch">&#x27;deposits&#x27; is read-only outside its module</span></span><span class="line">	<span class="c-keyword">val</span> fee = <span class="c-module">bank</span>.fee(<span class="c-literal">100</span>)</span><span class="diagnostic"><span class="squiggle" style="margin-left:19ch;width:3ch"></span><span class="diagnostic-text" style="margin-left:19ch">&#x27;bank.fee&#x27; is private to its file</span></span><span class="line">}</span></code></pre></div>
+<div class="code celvi error"><div class="code-title">bank.ce</div><button class="copy" type="button" aria-label="Copy code" data-copy="copy-964"></button><textarea hidden id="copy-964">mod bank
+
+Wallet: rec
+{
+	cents: pvt set i64
+	deposits: mod set i32
+
+	empty: fun -&gt; Wallet =&gt; Wallet()
+}
+
+fee: pvt fun(cents: i64) -&gt; i64 =&gt; cents / 50</textarea><pre><code><span class="line"><span class="c-keyword">mod</span> <span class="c-module">bank</span></span><span class="line"> </span><span class="line"><span class="c-type">Wallet</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">cents</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">set</span> <span class="c-type">i64</span></span><span class="line">	<span class="c-field">deposits</span>: <span class="c-keyword">mod</span> <span class="c-keyword">set</span> <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-function">empty</span>: <span class="c-keyword">fun</span> -&gt; <span class="c-type">Wallet</span> =&gt; <span class="c-type">Wallet</span>()</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">fee</span>: <span class="c-keyword">pvt</span> <span class="c-keyword">fun</span>(<span class="c-parameter">cents</span>: <span class="c-type">i64</span>) -&gt; <span class="c-type">i64</span> =&gt; <span class="c-parameter">cents</span> / <span class="c-literal">50</span></span></code></pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../modules.html#visibility">Visibility</a> in the guide</li><li><a href="../methods.html#visibility">Member visibility</a> and <a href="../methods.html#read-only-fields">read-only fields</a> in the guide</li><li><a href="../modules.html#libraries">Libraries</a></li><li><a href="mod.html"><code>mod</code></a>, <a href="use.html"><code>use</code></a>, <a href="prop.html"><code>prop</code>, <code>get</code> and <code>set</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/use.html"><span>Previous</span>use</a><a class="next" href="../language/const.html"><span>Next</span>const</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

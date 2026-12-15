@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>for - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html" class="current">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>for</code></h1>
+<p><code>for</code> runs a statement once for each number in a range, or for each element of an array or another collection.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1054"></button><textarea hidden id="copy-1054">for name in start..end
+	body
+
+for name in start..=end
+	body
+
+for name in values
+	body
+
+for @name in values
+	body
+
+for name, count in source
+	body</textarea><pre><code><span class="line">for name in start..end</span><span class="line">	body</span><span class="line"> </span><span class="line">for name in start..=end</span><span class="line">	body</span><span class="line"> </span><span class="line">for name in values</span><span class="line">	body</span><span class="line"> </span><span class="line">for @name in values</span><span class="line">	body</span><span class="line"> </span><span class="line">for name, count in source</span><span class="line">	body</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li><code>start..end</code> counts up by one from <code>start</code> to just below <code>end</code>, and <code>start..=end</code> includes <code>end</code>. A range whose start is past its end gives no passes.</li><li>Range bounds are integers or <code>char</code> values, never floats. They are evaluated once, before the first pass, and the loop variable has the type <code>start + end</code> would have.</li><li>Over an array, <code>name</code> is each element by value: a copy, or the element moved out when it can't be copied, which uses up the array. <code>@name</code> is a pointer to each element instead: a <code>ptr[T]</code> when the array can be changed, and an <code>imm[T]</code> when it can't.</li><li>A type defines its own <code>for</code> loops with an <code>in</code> operator, and the same forms then work on its values.</li><li><code>for x, i in source</code> also counts the passes from 0, including the ones <code>cont</code> cuts short. The count's type comes from how it's used, and is <code>i32</code> when nothing settles it.</li><li>The loop variable and the count are new on each pass, read-only, and exist only in the body. A loop variable named <code>_</code> is one the body doesn't use; the count can't be <code>_</code>.</li><li><code>break</code> leaves the loop, and <code>cont</code> goes on with the next value. A label before <code>for</code> names the loop.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1055"></button><textarea hidden id="copy-1055">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+main: fun
+{
+	var total = 0
+	for i in 1..=4
+		total += i
+
+	var scores = [90, 75, 60]
+	for @score in scores
+		*score += 5
+
+	for score, i in scores
+		printf(&quot;%d: %d\n&quot;, i, score)
+
+	printf(&quot;total %d\n&quot;, total)
+}</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">1</span>..=<span class="c-literal">4</span></span><span class="line">		total += i</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> scores = [<span class="c-literal">90</span>, <span class="c-literal">75</span>, <span class="c-literal">60</span>]</span><span class="line">	<span class="c-keyword">for</span> @score <span class="c-keyword">in</span> scores</span><span class="line">		*score += <span class="c-literal">5</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">for</span> score, i <span class="c-keyword">in</span> scores</span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"%d: %d\n"</span>, i, score)</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"total %d\n"</span>, total)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>0: 95
+1: 80
+2: 65
+total 10</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../control-flow.html#for-over-ranges"><code>for</code> over ranges</a> and <a href="../control-flow.html#counting-passes">Counting passes</a> in the guide</li><li><a href="../arrays.html#looping-over-arrays">Looping over arrays</a></li><li><a href="break.html"><code>break</code> and <code>cont</code></a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/loop.html"><span>Previous</span>loop</a><a class="next" href="../language/break.html"><span>Next</span>break and cont</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

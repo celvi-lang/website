@@ -108,7 +108,7 @@ game.celp: Unknown setting 'Outputs'
 game.celp: Missing 'OutputType'
 ```
 
-[Project settings](project-settings.md) lists every setting.
+[Project settings](language/project-settings.md) lists every setting.
 
 ## Building
 
@@ -238,7 +238,7 @@ Hint at main.ce:10:6
 game -> bin\game.exe
 ```
 
-The [`[Lints]` setting](project-settings.md#lints) can turn such checks off or report them as warnings or errors instead.
+The [`[Lints]` setting](language/project-settings.md#lints) can turn such checks off or report them as warnings or errors instead.
 
 ## Running
 

@@ -296,7 +296,7 @@ hello, Bob
 
 Arguments fill parameters from the left, so a call can't skip a parameter and pass a later one. The rules for defaults:
 
-- A default must be a constant: a literal, a named `const`, an enum case, `null` or a function's name. It can't call a function.
+- A default must be a constant: a literal, a named `const`, an enum case, `null`, a function's name, or an expression made of them, such as `2 * limit` or `Point(3, 4)`. It can call a [constant function](constant-functions.md), but not an ordinary one.
 - Every parameter after one with a default needs a default too.
 
 ```celvi error

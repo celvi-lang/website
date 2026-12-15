@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>is and patterns - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html" class="current">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>is</code> and patterns</h1>
+<p><code>value is pattern</code> is <code>true</code> when the value fits the pattern, and the same patterns choose the arms of a <a href="match.html"><code>match</code></a>.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1076"></button><textarea hidden id="copy-1076">value is pattern
+
+match value
+{
+	pattern =&gt; statement
+	pattern, pattern =&gt; statement
+	pattern if condition =&gt; statement
+}</textarea><pre><code><span class="line">value is pattern</span><span class="line"> </span><span class="line">match value</span><span class="line">{</span><span class="line">	pattern =&gt; statement</span><span class="line">	pattern, pattern =&gt; statement</span><span class="line">	pattern if condition =&gt; statement</span><span class="line">}</span></code></pre></div>
+<p>Patterns:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1077"></button><textarea hidden id="copy-1077">value
+low..high
+low..=high
+&lt; value   &lt;= value   &gt; value   &gt;= value   != value
+_
+case
+case(pattern, pattern)
+Enum.case(pattern)
+Type(field: pattern, field: pattern)
+Type
+Type name
+Type @name</textarea><pre><code><span class="line">value</span><span class="line">low..high</span><span class="line">low..=high</span><span class="line">&lt; value   &lt;= value   &gt; value   &gt;= value   != value</span><span class="line">_</span><span class="line">case</span><span class="line">case(pattern, pattern)</span><span class="line">Enum.case(pattern)</span><span class="line">Type(field: pattern, field: pattern)</span><span class="line">Type</span><span class="line">Type name</span><span class="line">Type @name</span></code></pre></div>
+<p>Bindings, inside the parentheses of a case or record pattern:</p>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1078"></button><textarea hidden id="copy-1078">val name
+var name
+@name
+pattern val name
+Type(val field)
+Type(field: val name)</textarea><pre><code><span class="line">val name</span><span class="line">var name</span><span class="line">@name</span><span class="line">pattern val name</span><span class="line">Type(val field)</span><span class="line">Type(field: val name)</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>Patterns appear after <code>is</code> and in the arms of a <code>match</code>, nowhere else. Several patterns separated by commas and <code>if</code> guards exist only in <code>match</code> arms; with <code>is</code>, use <code>||</code> and <code>&amp;&amp;</code>.</li><li>A value pattern is any expression, and fits when the input is <code>==</code> to it. It works for every type whose <code>==</code> resolves, built in or declared: "No operation defined for '==' between 'Size' and 'Size'". A name in a pattern is always a value, such as a constant, a local, a parameter or a case, never a new variable.</li><li>A value pattern ends before a comparison, <code>is</code>, <code>&amp;&amp;</code> or <code>||</code>, so such an expression needs parentheses: <code>flag is (x &gt; 3)</code>. <code>|</code> in a pattern is bitwise or, so <code>x is 2 | 4</code> compares with 6.</li><li><code>low..high</code> fits values from <code>low</code> up to but not including <code>high</code>, and <code>low..=high</code> includes <code>high</code>. A range works for any type with <code>&lt;=</code> and <code>&lt;</code>, such as integers, <code>char</code> and floats: "No operation defined for '&lt;=' between 'W' and 'W'".</li><li><code>&lt; x</code>, <code>&lt;= x</code>, <code>&gt; x</code>, <code>&gt;= x</code> and <code>!= x</code> fit the values that compare that way. There is no <code>== x</code>; a value pattern does that.</li><li>A float compared exactly, by a value pattern or <code>!=</code>, gets the <code>FloatPattern</code> warning "Float patterns compare exactly".</li><li><code>_</code> fits anything and binds nothing.</li><li>A case name fits values of that case, bare or with its enum's name. A case with values takes one pattern for each, in order, and any pattern fits there, other cases included. The mistakes are "'Hit.hit' holds 1 value: amount", "'Hit.miss' holds no values", "Expected a case of 'Hit'" and "'Hit' has no case 'fly'". Payload values are positional: "Cannot name payload values".</li><li>A record pattern is the type's name with <code>field: pattern</code> pairs in parentheses, and fields left out aren't checked: "Type 'Point' has no member 'z'", "'secret' is private to its type", "Expected 'Point'". Parentheses with no field names and no bindings, as in <code>Point(1, 1)</code>, are a value pattern compared with <code>==</code>. Values without field names next to a binding are "Expected a field name".</li><li>On a <a href="dyn.html">trait object</a>, <code>Type</code> tests which type it holds, <code>Type name</code> binds a read-only pointer to it as that type, and <code>Type @name</code> binds one that can write when the object was reached through a <code>ptr</code>. A record pattern checks its fields as well. On any other value a type name isn't a pattern: "Cannot use types as values".</li><li>Bindings go inside the parentheses of a case or record pattern:<ul><li><code>val name</code> takes the part by value: a copy if it copies, and moved out otherwise.</li><li><code>var name</code> does the same, and can be changed without changing the input.</li><li><code>@name</code> is a pointer to the part, so writing through it changes the input. It's a <code>ptr</code> when the input can change and an <code>imm</code> otherwise.</li></ul></li><li><code>val field</code> in a record pattern binds the field under its own name, and <code>field: val name</code> under another. A pattern followed by a binding tests and binds at once: <code>hit(1..10 val n)</code>.</li><li>Outside parentheses only type tests bind, so <code>x is val n</code> and a <code>1..10 val n =&gt;</code> arm are errors. A name can be bound once per pattern: "'n' is bound more than once". An arm with several patterns can't bind: "Cannot bind names in arms with several patterns". A <code>val</code> binding can't be assigned: "Cannot reassign read-only pattern bindings".</li><li>A binding that moves a part out takes the whole input, which must be a value the function owns, such as a local, a parameter or a temporary. The parts left unbound are destroyed at the end of the arm, or of the body of the <code>if</code> with the <code>is</code>. Through a pointer it's "Cannot copy 'Buffer'", and in an arm with a guard "Cannot move values in arms with 'if'".</li><li>An <code>@</code> binding into a temporary input, such as the result of a call, keeps the temporary until the end of the block.</li><li>The bindings of a <code>match</code> arm exist in its guard and its body. Those of <code>is</code> exist where the test is known to have passed: on the right of <code>&amp;&amp;</code>, and in the body of the <code>if</code> or <code>while</code> whose condition holds it. Not in an <code>else</code>, after <code>||</code>, under <code>!</code>, or after the statement: "Symbol 'n' not found in this scope".</li><li>The input is evaluated once. A pattern's values are evaluated only when it's tried, from left to right, and a <code>match</code> tries its arms from top to bottom.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1079"></button><textarea hidden id="copy-1079">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Point: rec
+{
+	x: i32
+	y: i32
+}
+
+Shot: enum
+{
+	miss
+	hit(at: Point, damage: i32)
+}
+
+Node: enum
+{
+	end
+	link(value: i32, next: ptr[Node])
+}
+
+score: fun(shot: Shot) -&gt; i32 =&gt; match shot
+{
+	hit(Point(x: 0), &gt; 50) =&gt; 3
+	hit(Point(val x) val at, 1..=50 val damage) if x &gt; 0 =&gt; at.y + damage
+	hit(_, _) =&gt; 1
+	miss =&gt; 0
+}
+
+main: fun
+{
+	val n = 7
+	val c = &#x27;k&#x27;
+	printf(&quot;%d %d %d %d\n&quot;, n is 1..10, n is &gt; 7, n is != 3, c is &#x27;a&#x27;..=&#x27;z&#x27;)
+
+	val shot = Shot.hit(Point(2, 5), 10)
+	printf(&quot;%d %d\n&quot;, score(shot), score(Shot.hit(Point(0, 0), 60)))
+	if shot is hit(_, val damage) &amp;&amp; damage &gt; 5
+		printf(&quot;damage %d\n&quot;, damage)
+
+	var last = Node.end
+	var middle = Node.link(2, @last)
+	var current = Node.link(1, @middle)
+	var total = 0
+	while current is link(val value, val next)
+	{
+		total += value
+		current = *next
+	}
+
+	printf(&quot;total %d\n&quot;, total)
+}</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">y</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Shot</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">miss</span></span><span class="line">	<span class="c-case">hit</span>(<span class="c-field">at</span>: <span class="c-type">Point</span>, <span class="c-field">damage</span>: <span class="c-type">i32</span>)</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Node</span>: <span class="c-keyword">enum</span></span><span class="line">{</span><span class="line">	<span class="c-case">end</span></span><span class="line">	<span class="c-case">link</span>(<span class="c-field">value</span>: <span class="c-type">i32</span>, <span class="c-field">next</span>: <span class="c-type">ptr</span>[<span class="c-type">Node</span>])</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">score</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">shot</span>: <span class="c-type">Shot</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-keyword">match</span> <span class="c-parameter">shot</span></span><span class="line">{</span><span class="line">	<span class="c-case">hit</span>(<span class="c-type">Point</span>(<span class="c-field">x</span>: <span class="c-literal">0</span>), &gt; <span class="c-literal">50</span>) =&gt; <span class="c-literal">3</span></span><span class="line">	<span class="c-case">hit</span>(<span class="c-type">Point</span>(<span class="c-keyword">val</span> x) <span class="c-keyword">val</span> at, <span class="c-literal">1</span>..=<span class="c-literal">50</span> <span class="c-keyword">val</span> damage) <span class="c-keyword">if</span> x &gt; <span class="c-literal">0</span> =&gt; at.<span class="c-field">y</span> + damage</span><span class="line">	<span class="c-case">hit</span>(_, _) =&gt; <span class="c-literal">1</span></span><span class="line">	<span class="c-case">miss</span> =&gt; <span class="c-literal">0</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> n = <span class="c-literal">7</span></span><span class="line">	<span class="c-keyword">val</span> c = <span class="c-literal">'k'</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d %d\n"</span>, n <span class="c-keyword">is</span> <span class="c-literal">1</span>..<span class="c-literal">10</span>, n <span class="c-keyword">is</span> &gt; <span class="c-literal">7</span>, n <span class="c-keyword">is</span> != <span class="c-literal">3</span>, c <span class="c-keyword">is</span> <span class="c-literal">'a'</span>..=<span class="c-literal">'z'</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> shot = <span class="c-type">Shot</span>.<span class="c-case">hit</span>(<span class="c-type">Point</span>(<span class="c-literal">2</span>, <span class="c-literal">5</span>), <span class="c-literal">10</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">score</span>(shot), <span class="c-function">score</span>(<span class="c-type">Shot</span>.<span class="c-case">hit</span>(<span class="c-type">Point</span>(<span class="c-literal">0</span>, <span class="c-literal">0</span>), <span class="c-literal">60</span>)))</span><span class="line">	<span class="c-keyword">if</span> shot <span class="c-keyword">is</span> <span class="c-case">hit</span>(_, <span class="c-keyword">val</span> damage) &amp;&amp; damage &gt; <span class="c-literal">5</span></span><span class="line">		<span class="c-function">printf</span>(<span class="c-literal">"damage %d\n"</span>, damage)</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> last = <span class="c-type">Node</span>.<span class="c-case">end</span></span><span class="line">	<span class="c-keyword">var</span> middle = <span class="c-type">Node</span>.<span class="c-case">link</span>(<span class="c-literal">2</span>, @last)</span><span class="line">	<span class="c-keyword">var</span> current = <span class="c-type">Node</span>.<span class="c-case">link</span>(<span class="c-literal">1</span>, @middle)</span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">0</span></span><span class="line">	<span class="c-keyword">while</span> current <span class="c-keyword">is</span> <span class="c-case">link</span>(<span class="c-keyword">val</span> value, <span class="c-keyword">val</span> next)</span><span class="line">	{</span><span class="line">		total += value</span><span class="line">		current = *next</span><span class="line">	}</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"total %d\n"</span>, total)</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>1 0 1 1
+15 3
+damage 10
+total 3</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../pattern-matching.html">Pattern matching</a> and <a href="../pattern-matching.html#the-is-operator">The <code>is</code> operator</a> in the guide</li><li><a href="match.html"><code>match</code></a>, <a href="if.html"><code>if</code></a>, <a href="while.html"><code>while</code> and <code>do</code></a>, <a href="dyn.html"><code>dyn</code></a></li><li><a href="../trait-objects.html#testing-the-type">Testing the type</a> and <a href="../pattern-matching.html#moving-parts-out">Moving parts out</a> in the guide</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/assignment.html"><span>Previous</span>Assignment</a><a class="next" href="../language/question.html"><span>Next</span>?</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

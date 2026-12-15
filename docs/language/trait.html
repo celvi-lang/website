@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trait - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html" class="current">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>trait</code></h1>
+<p>A trait names a set of members that several types can provide, so that generic code can use them on any type that implements it.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-993"></button><textarea hidden id="copy-993">Name: trait
+{
+	method: fun(self, parameter: Type) -&gt; Type
+	function: fun(parameter: Type) -&gt; Self
+	property: get(self) -&gt; Type
+	operator: op(a: Self, b: Self) -&gt; Type
+	new: op(parameter: Type)
+	constant: const Type
+	constant: const Type = value
+	member: fun(self) -&gt; Type =&gt; body
+	helper: pvt fun(self) -&gt; Type =&gt; body
+}
+
+Name: trait req Trait + constraint { ... }
+Name: trait req Trait
+Name[T]: trait { ... }</textarea><pre><code><span class="line">Name: trait</span><span class="line">{</span><span class="line">	method: fun(self, parameter: Type) -&gt; Type</span><span class="line">	function: fun(parameter: Type) -&gt; Self</span><span class="line">	property: get(self) -&gt; Type</span><span class="line">	operator: op(a: Self, b: Self) -&gt; Type</span><span class="line">	new: op(parameter: Type)</span><span class="line">	constant: const Type</span><span class="line">	constant: const Type = value</span><span class="line">	member: fun(self) -&gt; Type =&gt; body</span><span class="line">	helper: pvt fun(self) -&gt; Type =&gt; body</span><span class="line">}</span><span class="line"> </span><span class="line">Name: trait req Trait + constraint { ... }</span><span class="line">Name: trait req Trait</span><span class="line">Name[T]: trait { ... }</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-994"></button><textarea hidden id="copy-994">[T: Trait]
+T.constant
+Trait(value).member()
+Trait(Type).function()</textarea><pre><code><span class="line">[T: Trait]</span><span class="line">T.constant</span><span class="line">Trait(value).member()</span><span class="line">Trait(Type).function()</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A trait's body lists its requirements, written like the members of a record without their bodies: methods, static functions, properties, operators, constructors, <a href="as.html">conversions</a> and constants. <code>Self</code> stands for the implementing type and exists only inside traits: "Type 'Self' not found in this scope".</li><li>A trait can't hold fields, static fields or a destructor: "Cannot declare fields in traits", "Cannot declare static fields in traits", "Cannot declare destructors in traits".</li><li>A requirement with a body is a default, which a type gets unless it writes its own. A <code>pvt</code> member is a helper that only the trait's own bodies can use. It needs a body, "'pvt' members need a body", and elsewhere it's hidden: "'mark' is private to its trait".</li><li>A constant requirement, <code>bits: const u32</code>, needs a value from every implementation, and <code>bytes: const u32 = bits / 8</code> is a default. An implementation's constant must have the requirement's type: "'bits' doesn't match 'Integer.bits'". A constant is read through a type, as in <code>T.bits</code>, or by its bare name inside the trait and its implementations, and folds to a constant for each type.</li><li>A type implements a trait only by saying so, as <a href="impl.html"><code>impl</code></a> describes. Members with the right names aren't enough: "'report' requires 'T: Shape'".</li><li>A bound <code>[T: Trait]</code> gives generic code every member of the trait: methods and properties on values, static functions and constants on <code>T</code>, operators, and constructors as <code>T(...)</code>.</li><li><code>req</code> lists what every implementing type must also have: other traits, and <a href="constraints.html">constraints</a> such as <code>copy</code> or <code>new(i32)</code>, joined with <code>+</code>. Implementing the trait implements the traits it requires too, in the same declaration or block, and requirements chain. A bound on the trait meets bounds on the traits it requires. A type that misses a constraint: "'Bounded' requires 'Self: copy'". A trait can't require itself: "'Even' requires itself".</li><li>A trait with nothing of its own to require needs no body.</li><li>A trait that requires another can declare one of that trait's members again, with the same signature and a body. That body is the default for the required trait's member everywhere it's used. When several traits on the way give one, the one from the trait that requires the others wins, and two unrelated ones are an error: "'Eq.==' has defaults in both 'Ranked' and 'Sized'".</li><li><code>req</code> before <code>fun</code> or <code>op</code> in such a redeclaration removes the default instead: "'Point' needs 'Eq.!='".</li><li>When a type has members of the same name from two traits, a call by that name is ambiguous: "Call to 'size' is ambiguous". <code>Area(s).size()</code> calls <code>Area</code>'s method, and <code>Area(Square).unit()</code> its static function. A trait on its own isn't a value: "Cannot use traits as values".</li><li>A trait can take type parameters, whose defaults can use <code>Self</code>, as in <code>Combine[Rhs = Self]: trait</code>.</li><li>A <code>K: trait</code> parameter takes a trait instead of a type; see <a href="constraints.html">Constraints</a>. <code>dyn[Trait]</code> is a value of any type that implements it, chosen at run time; see <a href="dyn.html"><code>dyn</code></a>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-995"></button><textarea hidden id="copy-995">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Eq: trait
+{
+	==: op(a: Self, b: Self) -&gt; bool
+}
+
+Shape: trait req Eq
+{
+	sides: const i32
+	area: fun(self) -&gt; f64
+	name: fun(self) -&gt; cstr =&gt; &quot;shape&quot;
+
+	==: op(a: Self, b: Self) -&gt; bool =&gt; a.area() == b.area()
+}
+
+Triangle: rec impl Shape
+{
+	base: f64
+	height: f64
+
+	sides: const i32 = 3
+	area: fun(self) -&gt; f64 =&gt; self.base * self.height / 2.0
+}
+
+same[T: Eq]: fun(a: T, b: T) -&gt; bool =&gt; a == b
+
+report[T: Shape]: fun(shape: T) =&gt; printf(&quot;%s: %d sides, area %.1f\n&quot;, shape.name(), T.sides, shape.area())
+
+main: fun
+{
+	report(Triangle(4.0, 3.0))
+	printf(&quot;%d %d\n&quot;, same(Triangle(4.0, 3.0), Triangle(6.0, 2.0)), Triangle(1.0, 1.0) == Triangle(2.0, 2.0))
+}</textarea><pre><code><span class="line"><span class="c-trait">Eq</span>: <span class="c-keyword">trait</span></span><span class="line">{</span><span class="line">	<span class="c-function">==</span>: <span class="c-keyword">op</span>(<span class="c-parameter">a</span>: <span class="c-typeparam">Self</span>, <span class="c-parameter">b</span>: <span class="c-typeparam">Self</span>) -&gt; <span class="c-type">bool</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-trait">Shape</span>: <span class="c-keyword">trait</span> <span class="c-keyword">req</span> <span class="c-trait">Eq</span></span><span class="line">{</span><span class="line">	<span class="c-constant">sides</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span></span><span class="line">	<span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">f64</span></span><span class="line">	<span class="c-function">name</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">cstr</span> =&gt; <span class="c-literal">"shape"</span></span><span class="line"> </span><span class="line">	<span class="c-function">==</span>: <span class="c-keyword">op</span>(<span class="c-parameter">a</span>: <span class="c-typeparam">Self</span>, <span class="c-parameter">b</span>: <span class="c-typeparam">Self</span>) -&gt; <span class="c-type">bool</span> =&gt; <span class="c-parameter">a</span>.<span class="c-function">area</span>() == <span class="c-parameter">b</span>.<span class="c-function">area</span>()</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">Triangle</span>: <span class="c-keyword">rec</span> <span class="c-keyword">impl</span> <span class="c-trait">Shape</span></span><span class="line">{</span><span class="line">	<span class="c-field">base</span>: <span class="c-type">f64</span></span><span class="line">	<span class="c-field">height</span>: <span class="c-type">f64</span></span><span class="line"> </span><span class="line">	<span class="c-constant">sides</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span> = <span class="c-literal">3</span></span><span class="line">	<span class="c-function">area</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">f64</span> =&gt; <span class="c-keyword">self</span>.<span class="c-field">base</span> * <span class="c-keyword">self</span>.<span class="c-field">height</span> / <span class="c-literal">2.0</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">same</span>[<span class="c-typeparam">T</span>: <span class="c-trait">Eq</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-typeparam">T</span>, <span class="c-parameter">b</span>: <span class="c-typeparam">T</span>) -&gt; <span class="c-type">bool</span> =&gt; <span class="c-parameter">a</span> <span class="c-function">==</span> <span class="c-parameter">b</span></span><span class="line"> </span><span class="line"><span class="c-function">report</span>[<span class="c-typeparam">T</span>: <span class="c-trait">Shape</span>]: <span class="c-keyword">fun</span>(<span class="c-parameter">shape</span>: <span class="c-typeparam">T</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"%s: %d sides, area %.1f\n"</span>, <span class="c-parameter">shape</span>.<span class="c-function">name</span>(), <span class="c-typeparam">T</span>.<span class="c-constant">sides</span>, <span class="c-parameter">shape</span>.<span class="c-function">area</span>())</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">report</span>(<span class="c-type">Triangle</span>(<span class="c-literal">4.0</span>, <span class="c-literal">3.0</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">same</span>(<span class="c-type">Triangle</span>(<span class="c-literal">4.0</span>, <span class="c-literal">3.0</span>), <span class="c-type">Triangle</span>(<span class="c-literal">6.0</span>, <span class="c-literal">2.0</span>)), <span class="c-type">Triangle</span>(<span class="c-literal">1.0</span>, <span class="c-literal">1.0</span>) <span class="c-function">==</span> <span class="c-type">Triangle</span>(<span class="c-literal">2.0</span>, <span class="c-literal">2.0</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>shape: 3 sides, area 6.0
+1 0</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../traits.html">Traits</a> in the guide</li><li><a href="impl.html"><code>impl</code></a>, <a href="constraints.html">Constraints</a>, <a href="dyn.html"><code>dyn</code></a></li><li><a href="../trait-objects.html">Trait objects</a>, <a href="../constant-functions.html#constant-traits">Constant traits</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/union.html"><span>Previous</span>union</a><a class="next" href="../language/impl.html"><span>Next</span>impl</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

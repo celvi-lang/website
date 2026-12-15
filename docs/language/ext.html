@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ext - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html" class="current">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>ext</code></h1>
+<p><code>ext</code> declares functions and globals that are defined in C, and marks Celvi functions, globals and types that C can use.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-999"></button><textarea hidden id="copy-999">ext
+{
+	name: fun(parameter: Type, parameter: Type) -&gt; Type
+	name: fun(parameter: Type, ...) -&gt; Type
+	name: ext(&quot;cName&quot;) fun(parameter: Type) -&gt; Type
+	name: var Type
+	name: ext(&quot;cName&quot;) val Type
+}
+
+ext name: fun(parameter: Type) -&gt; Type
+
+ext(&quot;library&quot;)
+{
+	declarations
+}
+
+pvt ext { ... }</textarea><pre><code><span class="line">ext</span><span class="line">{</span><span class="line">	name: fun(parameter: Type, parameter: Type) -&gt; Type</span><span class="line">	name: fun(parameter: Type, ...) -&gt; Type</span><span class="line">	name: ext("cName") fun(parameter: Type) -&gt; Type</span><span class="line">	name: var Type</span><span class="line">	name: ext("cName") val Type</span><span class="line">}</span><span class="line"> </span><span class="line">ext name: fun(parameter: Type) -&gt; Type</span><span class="line"> </span><span class="line">ext("library")</span><span class="line">{</span><span class="line">	declarations</span><span class="line">}</span><span class="line"> </span><span class="line">pvt ext { ... }</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1000"></button><textarea hidden id="copy-1000">name: ext fun(parameter: Type) -&gt; Type =&gt; body
+name: pub ext(&quot;cName&quot;) fun(parameter: Type) -&gt; Type =&gt; body
+name: pub ext(&quot;cName&quot;) var Type = value
+ext fun[Type, Type -&gt; Type]</textarea><pre><code><span class="line">name: ext fun(parameter: Type) -&gt; Type =&gt; body</span><span class="line">name: pub ext("cName") fun(parameter: Type) -&gt; Type =&gt; body</span><span class="line">name: pub ext("cName") var Type = value</span><span class="line">ext fun[Type, Type -&gt; Type]</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>An <code>ext</code> block declares functions and globals defined outside the program's Celvi code. A module can have any number of blocks, and a block with one member can drop the braces. The names are ordinary module names.</li><li>A signature is complete and has no body: "Cannot declare bodies for 'ext' functions". Every parameter has a name and a type, a C function that returns <code>void</code> has no <code>-&gt;</code>, and one that never returns is <code>-&gt; never</code>.</li><li><code>ext</code> functions can't be overloaded: "'ext' functions cannot be overloaded".</li><li>A parameter list that ends in <code>...</code> takes extra arguments, as C's <code>printf</code> does. It needs a parameter before it: "Expected a parameter before '...'". Extra arguments follow C's promotions, and records, arrays, <code>str</code> and plain enums can't be passed: "Cannot pass 'Point' values to variadic functions".</li><li>The C name is the declaration's own name, unless <code>ext("cName")</code> before <code>fun</code>, <code>val</code> or <code>var</code> gives it. It must be a plain identifier: "Cannot use 'app.counter' as an 'ext' name", "Cannot use empty 'ext' names".</li><li>Since the names are separate, one C function can be declared several times with different Celvi signatures, in one module or in several. Each call uses the signature of the declaration it names.</li><li><code>var</code> and <code>val</code> in a block declare C globals, without a value: "Cannot initialize values in 'ext' blocks".</li><li><code>ext("library")</code> on a block links that library, from the project's folder or the linker's library paths: <code>ext("user32")</code> links <code>user32.lib</code> on Windows, and <code>ext("m")</code> links <code>libm.so</code> or <code>libm.a</code> on Linux. A block without a library uses the C runtime and the system libraries every program links. A missing library: "Cannot find the library 'no_such_library'".</li><li>A <a href="visibility.html">visibility</a> word before the block applies to every member, which then can't have one of its own: "Cannot use 'mod' in 'pvt' blocks". In a plain block, each member can have its own, as in <code>puts: pvt fun(text: cstr) -&gt; i32</code>.</li><li>A top-level <code>ext fun</code> with a body is a Celvi function that uses the C calling convention. Made <code>pub</code>, it's exported under a plain C symbol, its own name or the one in <code>ext("cName")</code>, and so are <code>pub ext val</code> and <code>pub ext var</code> with a value. Two <code>ext</code> definitions of one C name: "'shared' is defined by more than one 'ext' declaration". Types can't have <code>ext</code> members: "Cannot declare 'ext' functions in types".</li><li><code>ext fun[A, B -&gt; R]</code> is the type of a C function pointer. Functions from <code>ext</code> blocks and <code>ext fun</code> definitions are values of it, and other functions named directly and lambdas without captures convert to it: "Cannot convert a lambda with captures to 'ext fun[i32 -&gt; i32]'". It converts to the matching <a href="function-types.html">function type</a>, but not the other way, and it can't be <code>null</code>.</li><li>What appears in an <code>ext</code> signature must have the same meaning in C: numbers, <code>bool</code>, <code>char</code>, <code>cstr</code>, pointers, <code>ext enum</code> values, <code>ext fun</code> types, and records and unions made of them. Pointers can point to anything but trait objects. Everything else is an error:<ul><li><code>str</code>: "Cannot use 'str' in 'ext' signatures";</li><li>a type with a destructor: "Cannot use types with destructors in 'ext' signatures";</li><li>a plain enum: "Cannot use plain enums in 'ext' signatures";</li><li>a function type, an array by value or a trait object: "Cannot use 'array[i32, 4]' in 'ext' signatures".</li></ul></li><li>A type parameter can appear in an <code>ext</code> signature only with the <code>ext</code> <a href="constraints.html">constraint</a>: "Cannot use 'T' in 'ext' signatures".</li><li><code>ext enum</code> declares a C enum, which can hold any value of its tag type; see <a href="enum.html"><code>enum</code></a>.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1001"></button><textarea hidden id="copy-1001">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+ext
+{
+	printLine: ext(&quot;puts&quot;) fun(text: cstr) -&gt; i32
+	clearInts: ext(&quot;memset&quot;) fun(target: ptr[array[i32, 4]], value: i32, count: usize) -&gt; ptr
+	qsort: fun(items: ptr, count: usize, size: usize, compare: ext fun[ptr, ptr -&gt; i32])
+}
+
+descending: ext fun(left: ptr, right: ptr) -&gt; i32 =&gt; *ptr[i32](right) - *ptr[i32](left)
+
+main: fun
+{
+	var values = [5, 3, 9, 1]
+	qsort(@values, 4, sizeOf(i32), descending)
+	printf(&quot;%d %d %d %d\n&quot;, values[0], values[1], values[2], values[3])
+
+	clearInts(@values, 0, sizeOf(array[i32, 4]))
+	printLine(&quot;cleared&quot;)
+	printf(&quot;%d\n&quot;, values[0])
+}</textarea><pre><code><span class="line"><span class="c-keyword">ext</span></span><span class="line">{</span><span class="line">	<span class="c-function">printLine</span>: <span class="c-keyword">ext</span>(<span class="c-literal">"puts"</span>) <span class="c-keyword">fun</span>(<span class="c-parameter">text</span>: <span class="c-type">cstr</span>) -&gt; <span class="c-type">i32</span></span><span class="line">	<span class="c-function">clearInts</span>: <span class="c-keyword">ext</span>(<span class="c-literal">"memset"</span>) <span class="c-keyword">fun</span>(<span class="c-parameter">target</span>: <span class="c-type">ptr</span>[<span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>]], <span class="c-parameter">value</span>: <span class="c-type">i32</span>, <span class="c-parameter">count</span>: <span class="c-type">usize</span>) -&gt; <span class="c-type">ptr</span></span><span class="line">	<span class="c-function">qsort</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">items</span>: <span class="c-type">ptr</span>, <span class="c-parameter">count</span>: <span class="c-type">usize</span>, <span class="c-parameter">size</span>: <span class="c-type">usize</span>, <span class="c-parameter">compare</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>[<span class="c-type">ptr</span>, <span class="c-type">ptr</span> -&gt; <span class="c-type">i32</span>])</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">descending</span>: <span class="c-keyword">ext</span> <span class="c-keyword">fun</span>(<span class="c-parameter">left</span>: <span class="c-type">ptr</span>, <span class="c-parameter">right</span>: <span class="c-type">ptr</span>) -&gt; <span class="c-type">i32</span> =&gt; *<span class="c-type">ptr</span>[<span class="c-type">i32</span>](<span class="c-parameter">right</span>) - *<span class="c-type">ptr</span>[<span class="c-type">i32</span>](<span class="c-parameter">left</span>)</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> values = [<span class="c-literal">5</span>, <span class="c-literal">3</span>, <span class="c-literal">9</span>, <span class="c-literal">1</span>]</span><span class="line">	<span class="c-function">qsort</span>(@values, <span class="c-literal">4</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">i32</span>), <span class="c-function">descending</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d %d\n"</span>, values[<span class="c-literal">0</span>], values[<span class="c-literal">1</span>], values[<span class="c-literal">2</span>], values[<span class="c-literal">3</span>])</span><span class="line"> </span><span class="line">	<span class="c-function">clearInts</span>(@values, <span class="c-literal">0</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>]))</span><span class="line">	<span class="c-function">printLine</span>(<span class="c-literal">"cleared"</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, values[<span class="c-literal">0</span>])</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>9 5 3 1
+cleared
+0</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../calling-c.html">Calling C</a> in the guide</li><li><a href="enum.html"><code>enum</code></a>, <a href="constraints.html">Constraints</a>, <a href="function-types.html">Function types</a>, <a href="visibility.html">Visibility</a></li><li><a href="../binding-c-libraries.html">Binding C libraries</a>, <a href="../variadics.html#c-variadics">C variadics</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/impl.html"><span>Previous</span>impl</a><a class="next" href="../language/new.html"><span>Next</span>new</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

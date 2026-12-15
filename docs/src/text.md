@@ -501,11 +501,11 @@ Cannot return addresses of locals
 
 Like the check for [returned pointers](pointers.md#storing-and-returning-pointers), this only sees mistakes in the returned expression itself.
 
-`==` and `+` don't work on `str` values. `+` works only on constant strings, described [below](#constant-strings).
+`==` and `!=` compare two `str` values byte by byte, and a `str` can be matched against string literals. `+` doesn't work on `str` values; it works only on constant strings, described [below](#constant-strings).
 
 ## `cstr`
 
-A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `ptr`, the untyped pointer described in [Raw memory](raw-memory.md#the-untyped-pointer).
+A `cstr` is a pointer to a zero-terminated string, which is what C functions take and return. It's 8 bytes on a 64-bit target and has no length; C functions such as `strlen` find the end by looking for the zero byte. `c[i]` reads byte `i` as a `u8`; with no length to compare against, the index isn't checked. A `cstr` can be `null`, and it converts implicitly to a plain `ptr` or `imm`, the untyped pointers described in [Raw memory](raw-memory.md#the-untyped-pointer), and to `imm[u8]` and `imm[i8]`.
 
 ```celvi
 ~ mod example

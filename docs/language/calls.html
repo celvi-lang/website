@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calls - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html" class="current">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Calls</h1>
+<p>A call runs a function, a method or a function value, passing it arguments in parentheses.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1071"></button><textarea hidden id="copy-1071">function(argument, argument)
+function()
+module.function(arguments)
+value.method(arguments)
+Type.function(arguments)
+Type.operator(operands)
+functionValue(arguments)
+function(arguments, ...values)</textarea><pre><code><span class="line">function(argument, argument)</span><span class="line">function()</span><span class="line">module.function(arguments)</span><span class="line">value.method(arguments)</span><span class="line">Type.function(arguments)</span><span class="line">Type.operator(operands)</span><span class="line">functionValue(arguments)</span><span class="line">function(arguments, ...values)</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>A call always has parentheses, even with no arguments. A function's name without them is a <a href="function-types.html">function value</a>.</li><li>Arguments fill the parameters from the left, by position; there are no named arguments. The count must match: "'area' takes 2 arguments", or "'greet' takes 0 to 2 arguments" with defaults. Each argument must convert to its parameter's type: "Cannot convert type 'string literal' to 'i32'".</li><li>An argument is passed by value: copied, or moved when its type can't be copied. To let a function change a variable, pass its address with <a href="address.html"><code>@</code></a> to a pointer parameter.</li><li>A call can leave out trailing parameters that have defaults, but can't skip one and pass a later one. A default is a constant, such as a literal, a named constant, an enum case, a call to a <a href="../constant-functions.html">constant function</a>, <code>null</code> or a function's name: "The default value of 'high' must be a constant". Every parameter after one with a default needs one too: "Cannot take parameters without defaults after parameters with defaults".</li><li>Among overloads, a call considers those that take that many arguments and accept each one, and picks the one whose arguments need the cheapest conversions: an exact match costs nothing, and a conversion to a narrower type costs less than one to a wider type. A literal takes the type of the overload it fits best, so <code>5</code> goes to an <code>i32</code> overload and <code>5000000000</code> to an <code>i64</code> one.</li><li>A plain overload whose parameter types match exactly wins over a generic one, and a generic overload wins over a plain one that needs a conversion.</li><li>When the best overloads tie: "Call to 'pick' is ambiguous", with a note for each candidate. When none fits: "No overload of 'scale' accepts these arguments".</li><li><code>value.method(arguments)</code> passes <code>value</code> as the receiver, without <code>@</code>. A <code>mut self</code> method needs a value that can change: "Cannot modify values", and one that is stored: "Cannot modify unstored values".</li><li>A method is called through a value and a static function through its type: "Cannot use static functions through values", "Cannot use methods through types". Inside a type, a static function needs no type name, but a method still needs a receiver: "Cannot call methods without a receiver".</li><li><code>.</code> looks through one pointer, so <code>pointer.method()</code> calls the method on the value it points to. Through an <code>imm</code>, a <code>mut self</code> method is "Cannot write through read-only pointers".</li><li>A function of another module is called through the module's name, as in <code>geometry.area(2, 3)</code>, unless a <a href="use.html"><code>use</code></a> line imports it.</li><li>A function value is called like a function. Defaults belong to the declaration, not the value, so such a call passes every argument: "'f' takes 2 arguments". Calling something that isn't a function: "Cannot call a value of type 'i32'".</li><li><code>Type.operator(operands)</code> calls a declared or built-in operator like a static function, as in <code>Point.-(p)</code> or <code>i32.+(1, 2)</code>. An operator can't be called through a value: "Cannot call '-' through a value".</li><li><code>...value</code> spreads a value into a typed variadic parameter, as the whole variadic part of the call.</li><li>The function or receiver is evaluated first, then the arguments from left to right, then the call runs. A receiver or an <code>@</code> argument runs its own expressions, such as an index, in its turn, but reaches its place only when the call starts, after all the arguments.</li><li>A call to a function with a result can stand as a statement, and its result is dropped. A call to one without a result isn't a value: "'show' doesn't return a value".</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1072"></button><textarea hidden id="copy-1072">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Counter: rec
+{
+	count: i32
+
+	add: fun(mut self, amount: i32 = 1) =&gt; self.count += amount
+}
+
+show: fun(n: i32) =&gt; printf(&quot;i32 %d\n&quot;, n)
+show: fun(n: i64) =&gt; printf(&quot;i64 %lld\n&quot;, n)
+show: fun(n: i32, width: i32) =&gt; printf(&quot;%*d\n&quot;, width, n)
+
+trace: fun(name: cstr, value: i32) -&gt; i32
+{
+	printf(&quot;%s &quot;, name)
+	ret value
+}
+
+sum: fun(a: i32, b: i32, c: i32) -&gt; i32 =&gt; a + b + c
+
+main: fun
+{
+	val small: i16 = 7
+	val count: u32 = 8
+	show(small)
+	show(count)
+	show(5000000000)
+	show(42, 6)
+
+	var counter = Counter(0)
+	counter.add()
+	val pointer = @counter
+	pointer.add(10)
+	printf(&quot;%d\n&quot;, counter.count)
+
+	val total = sum(trace(&quot;a&quot;, 1), trace(&quot;b&quot;, 2) * trace(&quot;c&quot;, 3), trace(&quot;d&quot;, 4))
+	printf(&quot;= %d\n&quot;, total)
+	val f = sum
+	printf(&quot;%d\n&quot;, f(1, 2, 3))
+}</textarea><pre><code><span class="line"><span class="c-type">Counter</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">count</span>: <span class="c-type">i32</span></span><span class="line"> </span><span class="line">	<span class="c-function">add</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">mut</span> <span class="c-keyword">self</span>, <span class="c-parameter">amount</span>: <span class="c-type">i32</span> = <span class="c-literal">1</span>) =&gt; <span class="c-keyword">self</span>.<span class="c-field">count</span> += <span class="c-parameter">amount</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"i32 %d\n"</span>, <span class="c-parameter">n</span>)</span><span class="line"><span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i64</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"i64 %lld\n"</span>, <span class="c-parameter">n</span>)</span><span class="line"><span class="c-function">show</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">n</span>: <span class="c-type">i32</span>, <span class="c-parameter">width</span>: <span class="c-type">i32</span>) =&gt; <span class="c-function">printf</span>(<span class="c-literal">"%*d\n"</span>, <span class="c-parameter">width</span>, <span class="c-parameter">n</span>)</span><span class="line"> </span><span class="line"><span class="c-function">trace</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">name</span>: <span class="c-type">cstr</span>, <span class="c-parameter">value</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%s "</span>, <span class="c-parameter">name</span>)</span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">value</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">sum</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">a</span>: <span class="c-type">i32</span>, <span class="c-parameter">b</span>: <span class="c-type">i32</span>, <span class="c-parameter">c</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-parameter">a</span> + <span class="c-parameter">b</span> + <span class="c-parameter">c</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> small: <span class="c-type">i16</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-keyword">val</span> count: <span class="c-type">u32</span> = <span class="c-literal">8</span></span><span class="line">	<span class="c-function">show</span>(small)</span><span class="line">	<span class="c-function">show</span>(count)</span><span class="line">	<span class="c-function">show</span>(<span class="c-literal">5000000000</span>)</span><span class="line">	<span class="c-function">show</span>(<span class="c-literal">42</span>, <span class="c-literal">6</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> counter = <span class="c-type">Counter</span>(<span class="c-literal">0</span>)</span><span class="line">	counter.<span class="c-function">add</span>()</span><span class="line">	<span class="c-keyword">val</span> pointer = @counter</span><span class="line">	pointer.<span class="c-function">add</span>(<span class="c-literal">10</span>)</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, counter.<span class="c-field">count</span>)</span><span class="line"> </span><span class="line">	<span class="c-keyword">val</span> total = <span class="c-function">sum</span>(<span class="c-function">trace</span>(<span class="c-literal">"a"</span>, <span class="c-literal">1</span>), <span class="c-function">trace</span>(<span class="c-literal">"b"</span>, <span class="c-literal">2</span>) * <span class="c-function">trace</span>(<span class="c-literal">"c"</span>, <span class="c-literal">3</span>), <span class="c-function">trace</span>(<span class="c-literal">"d"</span>, <span class="c-literal">4</span>))</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"= %d\n"</span>, total)</span><span class="line">	<span class="c-keyword">val</span> f = <span class="c-function">sum</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, f(<span class="c-literal">1</span>, <span class="c-literal">2</span>, <span class="c-literal">3</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>i32 7
+i64 8
+i64 5000000000
+    42
+11
+a b c d = 11
+6</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../functions.html">Functions</a> and <a href="../functions.html#evaluation-order">Evaluation order</a> in the guide</li><li><a href="fun.html"><code>fun</code></a>, <a href="function-types.html">Function types</a>, <a href="lambdas.html">Lambdas</a>, <a href="address.html"><code>@</code> and <code>*</code></a></li><li><a href="../functions.html#overloading">Overloading</a>, <a href="../methods.html#calling-through-pointers">Calling through pointers</a> and <a href="../variadics.html#spreading">Spreading</a> in the guide</li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/operators.html"><span>Previous</span>Operators and precedence</a><a class="next" href="../language/assignment.html"><span>Next</span>Assignment</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>

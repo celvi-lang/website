@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rec - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<link rel="stylesheet" href="../docs.css?v=6">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../index.html"><img src="../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="home" href="../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<div class="sections"><a href="../index.html">Guide</a><a href="../language/index.html" class="current">Language</a><a href="../std/index.html">Library</a></div><ul><li><a href="../language/index.html">Language reference</a></li><li class="part">Files and names</li><li><a href="../language/source-files.html">Source files</a></li><li><a href="../language/lines.html">Lines and separators</a></li><li><a href="../language/names.html">Names</a></li><li><a href="../language/comments.html">Comments</a></li><li><a href="../language/documentation-comments.html">Documentation comments</a></li><li><a href="../language/keywords.html">Keywords</a></li><li class="part">Declarations</li><li><a href="../language/mod.html">mod</a></li><li><a href="../language/use.html">use</a></li><li><a href="../language/visibility.html">Visibility</a></li><li><a href="../language/const.html">const</a></li><li><a href="../language/val.html">val and var</a></li><li><a href="../language/fun.html">fun</a></li><li><a href="../language/op.html">op</a></li><li><a href="../language/prop.html">prop, get and set</a></li><li><a href="../language/rec.html" class="current">rec</a></li><li><a href="../language/enum.html">enum</a></li><li><a href="../language/union.html">union</a></li><li><a href="../language/trait.html">trait</a></li><li><a href="../language/impl.html">impl</a></li><li><a href="../language/ext.html">ext</a></li><li><a href="../language/new.html">new</a></li><li><a href="../language/drop.html">drop</a></li><li><a href="../language/as.html">as</a></li><li class="part">Type parameters</li><li><a href="../language/type-parameters.html">Type parameters</a></li><li><a href="../language/value-parameters.html">Value parameters</a></li><li><a href="../language/constraints.html">Constraints</a></li><li class="part">Types</li><li><a href="../language/integers.html">Integers</a></li><li><a href="../language/floats.html">Floats</a></li><li><a href="../language/bool.html">bool</a></li><li><a href="../language/char.html">char</a></li><li><a href="../language/str.html">str and cstr</a></li><li><a href="../language/array.html">array</a></li><li><a href="../language/ptr.html">ptr and imm</a></li><li><a href="../language/function-types.html">Function types</a></li><li><a href="../language/dyn.html">dyn</a></li><li><a href="../language/fstr.html">fstr</a></li><li><a href="../language/never.html">never</a></li><li class="part">Statements</li><li><a href="../language/if.html">if</a></li><li><a href="../language/while.html">while and do</a></li><li><a href="../language/loop.html">loop</a></li><li><a href="../language/for.html">for</a></li><li><a href="../language/break.html">break and cont</a></li><li><a href="../language/match.html">match</a></li><li><a href="../language/defer.html">defer</a></li><li><a href="../language/when.html">when</a></li><li class="part">Expressions</li><li><a href="../language/literals.html">Literals</a></li><li><a href="../language/operators.html">Operators and precedence</a></li><li><a href="../language/calls.html">Calls</a></li><li><a href="../language/assignment.html">Assignment</a></li><li><a href="../language/is.html">is and patterns</a></li><li><a href="../language/question.html">?</a></li><li><a href="../language/address.html">@ and *</a></li><li><a href="../language/own.html">own</a></li><li><a href="../language/lambdas.html">Lambdas</a></li><li><a href="../language/templates.html">Templates</a></li><li><a href="../language/conversions.html">Conversions</a></li><li><a href="../language/sizeof.html">sizeOf, alignOf and nameOf</a></li><li><a href="../language/undef.html">undef</a></li><li><a href="../language/panic.html">panic</a></li><li><a href="../language/atomic.html">atomic</a></li><li><a href="../language/ret.html">ret</a></li><li class="part">Projects</li><li><a href="../language/project-settings.html">Project settings</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1><code>rec</code></h1>
+<p>A record groups named values, its fields, into one type, laid out like a C <code>struct</code>.</p>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-984"></button><textarea hidden id="copy-984">Name: rec
+{
+	field: Type
+	field: req Type
+	member declarations
+}
+
+Name: rec { field: Type, field: Type }
+
+Name: rec
+
+Name: own rec { ... }
+Name[T]: rec { ... }
+Name: rec impl Trait { ... }</textarea><pre><code><span class="line">Name: rec</span><span class="line">{</span><span class="line">	field: Type</span><span class="line">	field: req Type</span><span class="line">	member declarations</span><span class="line">}</span><span class="line"> </span><span class="line">Name: rec { field: Type, field: Type }</span><span class="line"> </span><span class="line">Name: rec</span><span class="line"> </span><span class="line">Name: own rec { ... }</span><span class="line">Name[T]: rec { ... }</span><span class="line">Name: rec impl Trait { ... }</span></code></pre></div>
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-985"></button><textarea hidden id="copy-985">Name(value, value)
+Name()
+value.field</textarea><pre><code><span class="line">Name(value, value)</span><span class="line">Name()</span><span class="line">value.field</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules">Rules</a></h2>
+<ul><li>Fields go one per line, or on one line separated by commas, each with a name and a type. A field can't have an initial value: "Cannot give fields initial values". Two fields can't share a name: "Field 'x' is declared more than once in 'Point'".</li><li>A record without fields is written with empty braces or with no body, and takes no space.</li><li>A record can't contain itself, directly or through an array: "Field 'next' of type 'Node' causes a cycle in the memory layout". A pointer to itself is fine.</li><li>A record that declares no constructor gets <code>Name(...)</code>, which takes one argument per field in declared order, and <code>Name()</code>, which zeroes every field. Arguments match fields by position only. Any other count: "No constructor for 'Point' accepts these arguments".</li><li><code>Name()</code> exists only when the record has a legal default: every field's type has one, no field is <code>req</code>, and the record declares no constructor and no destructor. A <code>var</code> of such a record declared without a value starts zeroed. Otherwise it starts uninitialized, and its fields must be set before the whole value is used: "Cannot use uninitialized values", "Cannot use partly initialized values".</li><li><code>req</code> before a field's type removes that field's default, so every value must set it. On a type that has no default, such as a function type, it gets the hint "Redundant 'req'".</li><li>Declaring a constructor replaces both built-in ones, as <a href="new.html"><code>new</code></a> describes.</li><li>Besides fields, a record can declare methods, static functions, properties, static fields, constants, operators, constructors and <a href="as.html">conversions</a>, and an <code>own rec</code> a <a href="drop.html">destructor</a>. Types can't be declared inside it: "Cannot nest 'rec' declarations".</li><li>Records have no built-in <code>==</code>: "No operation defined for '==' between 'Vec' and 'Vec'". Declare the operator to compare them.</li><li>A record copies when all of its fields copy. An <code>own rec</code> moves instead. A record with a destructor must be <code>own</code>: "Cannot declare 'drop' in records that aren't 'own'", and so must one with a field that owns a value: "Cannot store owning values in records that aren't 'own'".</li><li>A generic record whose fields have its type parameters' types needs no <code>own</code>: each instantiation copies or moves as its type arguments do. A field whose type owns a value whatever the arguments, such as <code>Option[File]</code>, still needs it. See <a href="type-parameters.html">Type parameters</a>.</li><li><code>rec impl Trait</code> implements traits in the declaration itself, as <a href="impl.html"><code>impl</code></a> describes.</li><li>Fields are laid out in declared order and never reordered. Each starts at a multiple of its alignment, and the size is rounded up to a multiple of the largest alignment.</li></ul>
+<h2 id="example"><a class="anchor" href="#example">Example</a></h2>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-986"></button><textarea hidden id="copy-986">mod example
+
+ext
+{
+	printf: fun(format: cstr, ...) -&gt; i32
+}
+
+Color: rec
+{
+	r: u8
+	g: u8
+	b: u8
+	alpha: f32
+
+	gray: fun(level: u8) -&gt; Color =&gt; Color(level, level, level, 1)
+	brightness: fun(self) -&gt; i32 =&gt; (i32(self.r) + i32(self.g) + i32(self.b)) / 3
+}
+
+File: rec
+{
+	handle: req i32
+	flags: i32
+}
+
+main: fun
+{
+	val orange = Color(255, 128, 0, 0.5)
+	val black = Color()
+	printf(&quot;%d %d %d\n&quot;, orange.brightness(), black.brightness(), Color.gray(90).brightness())
+
+	var file: File
+	file.handle = 7
+	file.flags = 2
+	printf(&quot;%d %d %zu\n&quot;, file.handle, file.flags, sizeOf(Color))
+}</textarea><pre><code><span class="line"><span class="c-type">Color</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">r</span>: <span class="c-type">u8</span></span><span class="line">	<span class="c-field">g</span>: <span class="c-type">u8</span></span><span class="line">	<span class="c-field">b</span>: <span class="c-type">u8</span></span><span class="line">	<span class="c-field">alpha</span>: <span class="c-type">f32</span></span><span class="line"> </span><span class="line">	<span class="c-function">gray</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">level</span>: <span class="c-type">u8</span>) -&gt; <span class="c-type">Color</span> =&gt; <span class="c-type">Color</span>(<span class="c-parameter">level</span>, <span class="c-parameter">level</span>, <span class="c-parameter">level</span>, <span class="c-literal">1</span>)</span><span class="line">	<span class="c-function">brightness</span>: <span class="c-keyword">fun</span>(<span class="c-keyword">self</span>) -&gt; <span class="c-type">i32</span> =&gt; (<span class="c-type">i32</span>(<span class="c-keyword">self</span>.<span class="c-field">r</span>) + <span class="c-type">i32</span>(<span class="c-keyword">self</span>.<span class="c-field">g</span>) + <span class="c-type">i32</span>(<span class="c-keyword">self</span>.<span class="c-field">b</span>)) / <span class="c-literal">3</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-type">File</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">handle</span>: <span class="c-keyword">req</span> <span class="c-type">i32</span></span><span class="line">	<span class="c-field">flags</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> orange = <span class="c-type">Color</span>(<span class="c-literal">255</span>, <span class="c-literal">128</span>, <span class="c-literal">0</span>, <span class="c-literal">0.5</span>)</span><span class="line">	<span class="c-keyword">val</span> black = <span class="c-type">Color</span>()</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d\n"</span>, orange.<span class="c-function">brightness</span>(), black.<span class="c-function">brightness</span>(), <span class="c-type">Color</span>.<span class="c-function">gray</span>(<span class="c-literal">90</span>).<span class="c-function">brightness</span>())</span><span class="line"> </span><span class="line">	<span class="c-keyword">var</span> file: <span class="c-type">File</span></span><span class="line">	file.<span class="c-field">handle</span> = <span class="c-literal">7</span></span><span class="line">	file.<span class="c-field">flags</span> = <span class="c-literal">2</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %zu\n"</span>, file.<span class="c-field">handle</span>, file.<span class="c-field">flags</span>, <span class="c-keyword">sizeOf</span>(<span class="c-type">Color</span>))</span><span class="line">}</span></code></pre></div>
+<div class="output"><div class="label">Output</div><pre>127 0 90
+7 2 8</pre></div>
+<h2 id="see-also"><a class="anchor" href="#see-also">See also</a></h2>
+<ul><li><a href="../records.html">Records</a> in the guide</li><li><a href="new.html"><code>new</code></a>, <a href="drop.html"><code>drop</code></a>, <a href="impl.html"><code>impl</code></a>, <a href="union.html"><code>union</code></a></li><li><a href="../methods.html">Methods and properties</a>, <a href="../ownership.html#owning-types">Ownership and destructors</a></li></ul>
+</article>
+<nav class="pager"><a class="previous" href="../language/prop.html"><span>Previous</span>prop, get and set</a><a class="next" href="../language/enum.html"><span>Next</span>enum</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-2"><a href="#rules">Rules</a></li><li class="level-2"><a href="#example">Example</a></li><li class="level-2"><a href="#see-also">See also</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../search-index.js"></script>
+<script src="../docs.js?v=6"></script>
+</body>
+</html>
