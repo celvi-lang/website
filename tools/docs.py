@@ -5,6 +5,7 @@ import html
 import json
 import os
 import pathlib
+import posixpath
 import re
 import shutil
 import subprocess
@@ -15,6 +16,7 @@ SITE = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = SITE / "docs" / "src"
 OUTPUT = SITE / "docs"
 CACHE = SITE / "tools" / ".cache"
+REFERENCE = CACHE / "reference"
 CACHE_VERSION = "4"
 
 DEFAULT_PROJECT = 'OutputType = "Executable"\nSystemLinkPreference = "Dynamic"\n'
@@ -22,7 +24,7 @@ DEFAULT_PROJECT = 'OutputType = "Executable"\nSystemLinkPreference = "Dynamic"\n
 RESERVED = {
     "true", "false", "null", "undef", "sizeOf", "alignOf", "nameOf", "ret", "var", "val", "const", "if", "else",
     "for", "in", "loop", "while", "do", "break", "cont", "match", "is", "mut", "own", "self", "fun", "dyn",
-    "atomic", "when", "new", "default", "drop", "defer", "panic",
+    "atomic", "when", "new", "default", "drop", "defer", "panic", "use",
 }
 
 TOKEN_KINDS = ["type", "struct", "enum", "interface", "typeParameter", "function", "method", "parameter", "variable",
@@ -576,11 +578,14 @@ def inline_text(text):
 
 
 class Page:
-    def __init__(self, path, title, part):
+    def __init__(self, path, title, part, base=SOURCE):
         self.path = path
         self.title = title
         self.part = part
-        self.slug = "index" if path.stem == "introduction" else path.stem
+        self.name = path.relative_to(base).as_posix()
+        self.slug = "index" if self.name == "introduction.md" else self.name[:-3]
+        self.root = "../" * self.slug.count("/")
+        self.reference = base != SOURCE
         self.html = ""
         self.headings = []
         self.examples = []
@@ -617,7 +622,10 @@ def parse_page(page):
                 body.append(lines[i])
                 i += 1
             i += 1
-            blocks.append(("code", language, attributes, "\n".join(body), start))
+            body = "\n".join(body)
+            if language == "celvi" and attributes.get("module"):
+                body = wrap_example(body)
+            blocks.append(("code", language, attributes, body, start))
             continue
         if not line.strip():
             i += 1
@@ -643,8 +651,10 @@ def parse_page(page):
             continue
         if re.match(r"^(\s*)([-*]|\d+\.)\s+", line):
             items = []
-            while i < len(lines) and lines[i].strip() and (re.match(r"^(\s*)([-*]|\d+\.)\s+", lines[i]) or
-                                                           lines[i].startswith("  ")):
+            while i < len(lines) and (lines[i].strip() and (re.match(r"^(\s*)([-*]|\d+\.)\s+", lines[i]) or
+                                                            lines[i].startswith("  ")) or
+                                      not lines[i].strip() and lines[i + 1:i + 2] and
+                                      lines[i + 1].startswith("  ") and lines[i + 1].strip()):
                 items.append(lines[i])
                 i += 1
             blocks.append(("list", items))
@@ -657,6 +667,42 @@ def parse_page(page):
             i += 1
         blocks.append(("paragraph", " ".join(paragraph)))
     return blocks
+
+
+def wrap_example(body):
+    lines = body.split("\n")
+    head = 0
+    while head < len(lines) and (lines[head].startswith("use ") or not lines[head].strip()):
+        head += 1
+    return "\n".join(["~ mod example", "~", *lines[:head], "~ main: fun", "~ {", *lines[head:], "~ }"])
+
+
+def find_types(pages):
+    found = {}
+    for page in pages:
+        blocks = parse_page(page) if page.reference else []
+        if len(blocks) > 1 and blocks[1][:2] == ("code", "celvi") and blocks[1][2].get("signature"):
+            found.setdefault(page.title, []).append(page.slug)
+    return {title: slugs[0] for title, slugs in found.items() if len(slugs) == 1}
+
+
+def link_types(text, page, types):
+    classes = [None] * len(text)
+    lex(text, classes)
+    tokens, start = [], 0
+    for number, line in enumerate(text.split("\n")):
+        for match in IDENTIFIER.finditer(line):
+            if match.group(0) in types and classes[start + match.start()] is None:
+                tokens.append((number, match.start(), len(match.group(0)), "type", []))
+        start += len(line) + 1
+
+    def link(match):
+        if types.get(match.group(1), page.slug) == page.slug:
+            return match.group(0)
+        target = posixpath.relpath(types[match.group(1)], posixpath.dirname(page.slug) or ".")
+        return f'<a href="{target}.html">{match.group(0)}</a>'
+
+    return [re.sub(r'<span class="c-type">(\w+)</span>', link, line) for line in highlight(text, tokens)]
 
 
 def render_list(items):
@@ -737,14 +783,14 @@ def prepare_examples(page, blocks):
         if block[0] != "code":
             continue
         _, language, attributes, body, start = block
-        if language == "celvi":
+        if language == "celvi" and not attributes.get("signature"):
             key = attributes.get("group")
             if key is None:
                 counter += 1
                 key = f"#{counter}"
             example = groups.get(key)
             if example is None:
-                example = Example(f"{page.path.name}", key)
+                example = Example(page.name, key)
                 example.line = start
                 groups[key] = example
                 page.examples.append(example)
@@ -754,13 +800,15 @@ def prepare_examples(page, blocks):
                 example.expects_error = True
             if attributes.get("norun"):
                 example.compile_only = True
+            if attributes.get("module"):
+                example.project = DEFAULT_PROJECT + f'Imports = ["{attributes["module"]}.*"]\n'
             example.add_file(name, compiled + "\n")
             last = example
         elif language == "celp" and attributes.get("group"):
             key = attributes["group"]
             example = groups.get(key)
             if example is None:
-                example = Example(f"{page.path.name}", key)
+                example = Example(page.name, key)
                 example.line = start
                 groups[key] = example
                 page.examples.append(example)
@@ -786,7 +834,7 @@ def prepare_examples(page, blocks):
     return groups
 
 
-def render_page(page, blocks, groups, copy_counter):
+def render_page(page, blocks, groups, copy_counter, types):
     out = []
     used = set()
     counter = 0
@@ -795,11 +843,13 @@ def render_page(page, blocks, groups, copy_counter):
         kind = block[0]
         if kind == "heading":
             level, text = block[1], block[2]
-            anchor = slugify(inline(text))
+            code = re.fullmatch(r"`([^`]+)`", text)
+            anchor = html.escape(code.group(1)) if page.reference and code else slugify(inline(text))
             base, n = anchor, 2
             while anchor in used:
                 anchor, n = f"{base}-{n}", n + 1
-            used.add(anchor)
+            if level > 1:
+                used.add(anchor)
             if level == 1:
                 out.append(f"<h1>{inline(text)}</h1>")
                 section = {"title": plain(text), "anchor": "", "text": []}
@@ -828,7 +878,10 @@ def render_page(page, blocks, groups, copy_counter):
                 section["text"].append(" ".join(plain(row) for row in block[1][2:]))
         elif kind == "code":
             _, language, attributes, body, start = block
-            if language == "celvi":
+            if language == "celvi" and attributes.get("signature"):
+                copy_counter[0] += 1
+                out.append(render_block(link_types(body, page, types), "celvi", None, body, copy_counter[0]))
+            elif language == "celvi":
                 key = attributes.get("group")
                 if key is None:
                     counter += 1
@@ -850,7 +903,8 @@ def render_page(page, blocks, groups, copy_counter):
                 copy_counter[0] += 1
                 lines = [html.escape(line, quote=False) for line in body.split("\n")]
                 out.append(render_block(lines, language or "text", attributes.get("file"), body, copy_counter[0]))
-    return "\n".join(out)
+    return re.sub(r'href="celvi-std:([^"#]*)', lambda match: f'href="{page.root}{match.group(1)}.html',
+                  "\n".join(out))
 
 
 def render_block(lines, language, title, raw, number, annotations=None):
@@ -899,10 +953,10 @@ def render_celvi(example, name, body, attributes, number):
 
 # ---------------------------------------------------------------- site
 
-def read_summary():
+def read_summary(path=SOURCE / "SUMMARY.md"):
     parts = []
     current = None
-    for line in (SOURCE / "SUMMARY.md").read_text(encoding="utf-8").split("\n"):
+    for line in path.read_text(encoding="utf-8").split("\n"):
         if line.startswith("# "):
             current = {"title": line[2:].strip(), "pages": []}
             parts.append(current)
@@ -912,22 +966,34 @@ def read_summary():
                 if current is None:
                     current = {"title": "", "pages": []}
                     parts.append(current)
-                current["pages"].append(Page(SOURCE / match.group(2), match.group(1), current["title"]))
+                current["pages"].append(Page(path.parent / match.group(2), match.group(1), current["title"],
+                                             path.parent))
     return parts
+
+
+def generate_reference(compiler):
+    command = [str(compiler), "docs", str(compiler.parent / "lib" / "std"), "--output", str(REFERENCE), "--rebuild",
+               "--target", "windows-x64-gnu", "--target", "linux-x64"]
+    build = subprocess.run(command, capture_output=True, timeout=600)
+    output = (build.stdout + build.stderr).decode("utf-8", "replace").replace("\r\n", "\n").strip()
+    problems = [f"Standard library reference:\n{output}"] if build.returncode else []
+    return (read_summary(REFERENCE / "index.md") if (REFERENCE / "index.md").exists() else []), problems
 
 
 def sidebar(parts, page):
     out = []
     number = 0
-    for part in parts:
+    for part in [part for part in parts if part["pages"][0].reference == page.reference]:
         if part["title"]:
             out.append(f'<li class="part">{html.escape(part["title"])}</li>')
         for entry in part["pages"]:
-            if entry.slug != "index":
+            numbered = entry.slug != "index" and not entry.reference
+            if numbered:
                 number += 1
-            label = f'<span class="number">{number}.</span> ' if entry.slug != "index" else ""
+            label = f'<span class="number">{number}.</span> ' if numbered else ""
             current = ' class="current"' if entry is page else ""
-            out.append(f'<li><a href="{entry.slug}.html"{current}>{label}{html.escape(entry.title)}</a></li>')
+            out.append(f'<li><a href="{page.root}{entry.slug}.html"{current}>{label}'
+                       f'{html.escape(entry.title)}</a></li>')
     return "<ul>" + "".join(out) + "</ul>"
 
 
@@ -935,15 +1001,15 @@ def write_pages(parts, selected, version, full):
     template = (SITE / "tools" / "page.html").read_text(encoding="utf-8")
     pages = [page for part in parts for page in part["pages"]]
     search = []
-    for k, page in enumerate(pages):
-        if page not in selected:
-            continue
-        previous = pages[k - 1] if k > 0 else None
-        following = pages[k + 1] if k + 1 < len(pages) else None
+    for page in selected:
+        siblings = [other for other in pages if other.reference == page.reference]
+        k = siblings.index(page)
+        previous = siblings[k - 1] if k > 0 else None
+        following = siblings[k + 1] if k + 1 < len(siblings) else None
         navigation = '<nav class="pager">'
-        navigation += (f'<a class="previous" href="{previous.slug}.html"><span>Previous</span>'
+        navigation += (f'<a class="previous" href="{page.root}{previous.slug}.html"><span>Previous</span>'
                        f'{html.escape(previous.title)}</a>' if previous else "<span></span>")
-        navigation += (f'<a class="next" href="{following.slug}.html"><span>Next</span>'
+        navigation += (f'<a class="next" href="{page.root}{following.slug}.html"><span>Next</span>'
                        f'{html.escape(following.title)}</a>' if following else "<span></span>")
         navigation += "</nav>"
         toc = "".join(f'<li class="level-{level}"><a href="#{anchor}">{html.escape(text)}</a></li>'
@@ -951,11 +1017,13 @@ def write_pages(parts, selected, version, full):
         toc = f'<div class="toc-title">On this page</div><ul>{toc}</ul>' if toc else ""
         title = "Celvi Documentation" if page.slug == "index" else f"{page.title} - Celvi Documentation"
         content = (template.replace("{{title}}", html.escape(title))
+                   .replace("{{root}}", page.root)
                    .replace("{{version}}", version)
                    .replace("{{sidebar}}", sidebar(parts, page))
                    .replace("{{content}}", page.html)
                    .replace("{{toc}}", toc)
                    .replace("{{pager}}", navigation))
+        (OUTPUT / f"{page.slug}.html").parent.mkdir(parents=True, exist_ok=True)
         (OUTPUT / f"{page.slug}.html").write_text(content, encoding="utf-8", newline="\n")
         for section in page.search:
             search.append({"page": page.title, "title": section["title"],
@@ -979,8 +1047,10 @@ def main():
     stamp = tool_stamp(compiler, server)
     CACHE.mkdir(parents=True, exist_ok=True)
     parts = read_summary()
+    reference, problems = generate_reference(compiler)
+    parts += reference
     pages = [page for part in parts for page in part["pages"]]
-    selected = [page for page in pages if not arguments.only or page.path.name in arguments.only]
+    selected = [page for page in pages if not arguments.only or page.name in arguments.only]
     for page in selected:
         if not page.path.exists():
             raise BuildError(f"Missing {page.path}")
@@ -1000,19 +1070,19 @@ def main():
         for output in [path for path in directory.rglob("*") if path.is_dir() and path.name in ("bin", "obj")]:
             shutil.rmtree(output, ignore_errors=True)
     if not arguments.only:
-        used = {pathlib.Path(example.result["directory"]).name for example in examples}
+        used = {pathlib.Path(example.result["directory"]).name for example in examples} | {REFERENCE.name}
         for entry in CACHE.iterdir():
             if entry.is_dir() and entry.name not in used:
                 shutil.rmtree(entry, ignore_errors=True)
 
-    problems = []
     for example in examples:
         problems.extend(check_example(example))
 
     copy_counter = [0]
+    types = find_types(pages)
     for page in selected:
         blocks, groups = parsed[page.path]
-        page.html = render_page(page, blocks, groups, copy_counter)
+        page.html = render_page(page, blocks, groups, copy_counter, types)
     write_pages(parts, selected, version, not arguments.only)
     if not arguments.only:
         problems.extend(check_links(pages))
@@ -1028,14 +1098,17 @@ def check_links(pages):
     problems = []
     for page in pages:
         for target in re.findall(r'href="([^"]+)"', page.html):
-            if re.match(r"[a-z]+:", target) or target.startswith("../"):
+            if re.match(r"[a-z]+:", target):
                 continue
             name, _, anchor = target.partition("#")
-            name = name or f"{page.slug}.html"
+            name = posixpath.normpath(posixpath.join(posixpath.dirname(page.slug), name)) if name else \
+                f"{page.slug}.html"
+            if name.startswith(".."):
+                continue
             if name not in anchors:
-                problems.append(f"{page.path.name}: link to missing page {target}")
+                problems.append(f"{page.name}: link to missing page {target}")
             elif anchor and anchor not in anchors[name]:
-                problems.append(f"{page.path.name}: link to missing anchor {target}")
+                problems.append(f"{page.name}: link to missing anchor {target}")
     return problems
 
 

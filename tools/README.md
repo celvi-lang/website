@@ -40,6 +40,8 @@ main: fun
 
 Other code blocks (`sh`, `powershell`, `text`, a `celp` block without `group`) are shown as they are and never checked.
 
+A link to a standard library page is written `[List](celvi-std:std/containers/List#add)` and becomes a link to that page of the reference.
+
 ### The usual setup lines
 
 ```
@@ -51,3 +53,9 @@ Other code blocks (`sh`, `powershell`, `text`, a `celp` block without `group`) a
 ~ }
 ~
 ```
+
+## The standard library reference
+
+Every build runs `celvi docs` on the standard library of the Celvi it uses, for Windows and Linux, into `tools/.cache/reference`, and turns those pages into `docs/std/`. Each module gets its own group in the menu. `--only std/containers/List.md` builds one of them. A problem in a documentation comment fails the build like a wrong example.
+
+An example in a documentation comment is the inside of a program: `use` lines first, then the statements. The script puts the statements in `main` and imports the module the comment belongs to, so `List[str]()` needs no `use` in `std.containers`. An `output` block after it is checked as in a chapter. Signatures are never compiled, and the type names in them link to their pages.

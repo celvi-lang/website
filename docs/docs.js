@@ -133,7 +133,7 @@
 		});
 		var html = scored.slice(0, 12).map(function (result) {
 			var entry = result.item.entry;
-			return "<a href=\"" + entry.url + "\"><div class=\"result-page\">" + escape(entry.page) +
+			return "<a href=\"" + document.body.dataset.root + entry.url + "\"><div class=\"result-page\">" + escape(entry.page) +
 				"</div><div class=\"result-title\">" + highlightTerms(entry.title, terms) +
 				"</div><div class=\"result-text\">" + highlightTerms(excerpt(entry.text, terms), terms) +
 				"</div></a>";

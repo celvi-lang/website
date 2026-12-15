@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attributes - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../../img/favicon.ico">
+<link rel="stylesheet" href="../../docs.css?v=4">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../../index.html"><img src="../../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="library" href="../../std/index.html">Library</a>
+	<a class="home" href="../../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<ul><li class="part">std</li><li><a href="../../std/index.html">std</a></li><li><a href="../../std/Cursor.html">Cursor</a></li><li><a href="../../std/Fnv1a.html">Fnv1a</a></li><li><a href="../../std/Hash.html">Hash</a></li><li><a href="../../std/HashBuilder.html">HashBuilder</a></li><li><a href="../../std/Option.html">Option</a></li><li><a href="../../std/Result.html">Result</a></li><li><a href="../../std/Span.html">Span</a></li><li><a href="../../std/SpanCursor.html">SpanCursor</a></li><li><a href="../../std/View.html">View</a></li><li><a href="../../std/ViewCursor.html">ViewCursor</a></li><li><a href="../../std/Wyhash.html">Wyhash</a></li><li class="part">std.cmp</li><li><a href="../../std/cmp/index.html">std.cmp</a></li><li><a href="../../std/cmp/ByValue.html">ByValue</a></li><li><a href="../../std/cmp/Eq.html">Eq</a></li><li><a href="../../std/cmp/Ord.html">Ord</a></li><li><a href="../../std/cmp/Ordering.html">Ordering</a></li><li class="part">std.containers</li><li><a href="../../std/containers/index.html">std.containers</a></li><li><a href="../../std/containers/EditableKeyValue.html">EditableKeyValue</a></li><li><a href="../../std/containers/Handle.html">Handle</a></li><li><a href="../../std/containers/HashMap.html">HashMap</a></li><li><a href="../../std/containers/HashMapCursor.html">HashMapCursor</a></li><li><a href="../../std/containers/HashMapEntryEditor.html">HashMapEntryEditor</a></li><li><a href="../../std/containers/HashMapKeys.html">HashMapKeys</a></li><li><a href="../../std/containers/HashMapValueEditor.html">HashMapValueEditor</a></li><li><a href="../../std/containers/HashMapValues.html">HashMapValues</a></li><li><a href="../../std/containers/HashSet.html">HashSet</a></li><li><a href="../../std/containers/HashSetCursor.html">HashSetCursor</a></li><li><a href="../../std/containers/KeyValue.html">KeyValue</a></li><li><a href="../../std/containers/List.html">List</a></li><li><a href="../../std/containers/ListCursor.html">ListCursor</a></li><li><a href="../../std/containers/ListEditor.html">ListEditor</a></li><li><a href="../../std/containers/ListTaker.html">ListTaker</a></li><li><a href="../../std/containers/Pool.html">Pool</a></li><li><a href="../../std/containers/PoolCursor.html">PoolCursor</a></li><li class="part">std.extensions</li><li><a href="../../std/extensions/index.html">std.extensions</a></li><li><a href="../../std/extensions/array.html">array</a></li><li><a href="../../std/extensions/cstr.html">cstr</a></li><li><a href="../../std/extensions/str.html">str</a></li><li class="part">std.fmt</li><li><a href="../../std/fmt/index.html">std.fmt</a></li><li><a href="../../std/fmt/Align.html">Align</a></li><li><a href="../../std/fmt/Display.html">Display</a></li><li><a href="../../std/fmt/Formatter.html">Formatter</a></li><li><a href="../../std/fmt/Spec.html">Spec</a></li><li><a href="../../std/fmt/TextWrite.html">TextWrite</a></li><li class="part">std.fs</li><li><a href="../../std/fs/index.html">std.fs</a></li><li><a href="../../std/fs/Attributes.html" class="current">Attributes</a></li><li><a href="../../std/fs/Entries.html">Entries</a></li><li><a href="../../std/fs/Entry.html">Entry</a></li><li><a href="../../std/fs/EntryKind.html">EntryKind</a></li><li><a href="../../std/fs/File.html">File</a></li><li><a href="../../std/fs/FileAccess.html">FileAccess</a></li><li><a href="../../std/fs/FileEncoding.html">FileEncoding</a></li><li><a href="../../std/fs/FileMode.html">FileMode</a></li><li><a href="../../std/fs/LinkCopy.html">LinkCopy</a></li><li><a href="../../std/fs/Metadata.html">Metadata</a></li><li><a href="../../std/fs/Walk.html">Walk</a></li><li><a href="../../std/fs/WalkEntry.html">WalkEntry</a></li><li><a href="../../std/fs/WalkOrder.html">WalkOrder</a></li><li class="part">std.io</li><li><a href="../../std/io/index.html">std.io</a></li><li><a href="../../std/io/ErrorKind.html">ErrorKind</a></li><li><a href="../../std/io/IoError.html">IoError</a></li><li><a href="../../std/io/Read.html">Read</a></li><li><a href="../../std/io/Seek.html">Seek</a></li><li><a href="../../std/io/SeekFrom.html">SeekFrom</a></li><li><a href="../../std/io/Stderr.html">Stderr</a></li><li><a href="../../std/io/Stdin.html">Stdin</a></li><li><a href="../../std/io/Stdout.html">Stdout</a></li><li><a href="../../std/io/Write.html">Write</a></li><li class="part">std.math</li><li><a href="../../std/math/index.html">std.math</a></li><li class="part">std.mem</li><li><a href="../../std/mem/index.html">std.mem</a></li><li><a href="../../std/mem/Alloc.html">Alloc</a></li><li><a href="../../std/mem/Allocator.html">Allocator</a></li><li><a href="../../std/mem/BitSet.html">BitSet</a></li><li><a href="../../std/mem/Box.html">Box</a></li><li><a href="../../std/mem/Bytes.html">Bytes</a></li><li><a href="../../std/mem/DebugHeap.html">DebugHeap</a></li><li><a href="../../std/mem/DynBox.html">DynBox</a></li><li><a href="../../std/mem/Heap.html">Heap</a></li><li><a href="../../std/mem/Layout.html">Layout</a></li><li class="part">std.num</li><li><a href="../../std/num/index.html">std.num</a></li><li><a href="../../std/num/Additive.html">Additive</a></li><li><a href="../../std/num/Float.html">Float</a></li><li><a href="../../std/num/Integer.html">Integer</a></li><li><a href="../../std/num/Multiplicative.html">Multiplicative</a></li><li><a href="../../std/num/Number.html">Number</a></li><li><a href="../../std/num/SignedInteger.html">SignedInteger</a></li><li><a href="../../std/num/SignedNumber.html">SignedNumber</a></li><li><a href="../../std/num/Transcendental.html">Transcendental</a></li><li><a href="../../std/num/UnsignedInteger.html">UnsignedInteger</a></li><li><a href="../../std/num/WrappedAdditive.html">WrappedAdditive</a></li><li><a href="../../std/num/WrappedMultiplicative.html">WrappedMultiplicative</a></li><li class="part">std.path</li><li><a href="../../std/path/index.html">std.path</a></li><li><a href="../../std/path/Component.html">Component</a></li><li><a href="../../std/path/Components.html">Components</a></li><li><a href="../../std/path/Path.html">Path</a></li><li><a href="../../std/path/PathBuffer.html">PathBuffer</a></li><li class="part">std.process</li><li><a href="../../std/process/index.html">std.process</a></li><li class="part">std.text</li><li><a href="../../std/text/index.html">std.text</a></li><li><a href="../../std/text/CString.html">CString</a></li><li><a href="../../std/text/CharCursor.html">CharCursor</a></li><li><a href="../../std/text/Encoding.html">Encoding</a></li><li><a href="../../std/text/FixedStringBuffer.html">FixedStringBuffer</a></li><li><a href="../../std/text/Malformed.html">Malformed</a></li><li><a href="../../std/text/NulError.html">NulError</a></li><li><a href="../../std/text/String.html">String</a></li><li><a href="../../std/text/StringBuffer.html">StringBuffer</a></li><li><a href="../../std/text/Text.html">Text</a></li><li><a href="../../std/text/TranscodeResult.html">TranscodeResult</a></li><li><a href="../../std/text/Utf16.html">Utf16</a></li><li><a href="../../std/text/Utf16Be.html">Utf16Be</a></li><li><a href="../../std/text/Utf16Le.html">Utf16Le</a></li><li><a href="../../std/text/Utf8.html">Utf8</a></li><li class="part">std.time</li><li><a href="../../std/time/index.html">std.time</a></li><li><a href="../../std/time/Duration.html">Duration</a></li><li><a href="../../std/time/Instant.html">Instant</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>Attributes</h1>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1230"></button><textarea hidden id="copy-1230">Attributes: rec</textarea><pre><code><span class="line"><span class="c-type">Attributes</span>: rec</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Properties</th><th></th></tr></thead><tbody><tr><td><a href="#archive"><code>archive</code></a> (Windows)</td><td></td></tr><tr><td><a href="#compressed"><code>compressed</code></a> (Windows)</td><td></td></tr><tr><td><a href="#encrypted"><code>encrypted</code></a> (Windows)</td><td></td></tr><tr><td><a href="#groupExecute"><code>groupExecute</code></a> (Linux)</td><td></td></tr><tr><td><a href="#groupRead"><code>groupRead</code></a> (Linux)</td><td></td></tr><tr><td><a href="#groupWrite"><code>groupWrite</code></a> (Linux)</td><td></td></tr><tr><td><a href="#hidden"><code>hidden</code></a> (Windows)</td><td></td></tr><tr><td><a href="#notContentIndexed"><code>notContentIndexed</code></a> (Windows)</td><td></td></tr><tr><td><a href="#offline"><code>offline</code></a> (Windows)</td><td></td></tr><tr><td><a href="#othersExecute"><code>othersExecute</code></a> (Linux)</td><td></td></tr><tr><td><a href="#othersRead"><code>othersRead</code></a> (Linux)</td><td></td></tr><tr><td><a href="#othersWrite"><code>othersWrite</code></a> (Linux)</td><td></td></tr><tr><td><a href="#ownerExecute"><code>ownerExecute</code></a> (Linux)</td><td></td></tr><tr><td><a href="#ownerRead"><code>ownerRead</code></a> (Linux)</td><td></td></tr><tr><td><a href="#ownerWrite"><code>ownerWrite</code></a> (Linux)</td><td></td></tr><tr><td><a href="#readOnly"><code>readOnly</code></a></td><td></td></tr><tr><td><a href="#setGroupId"><code>setGroupId</code></a> (Linux)</td><td></td></tr><tr><td><a href="#setUserId"><code>setUserId</code></a> (Linux)</td><td></td></tr><tr><td><a href="#sparse"><code>sparse</code></a> (Windows)</td><td></td></tr><tr><td><a href="#sticky"><code>sticky</code></a> (Linux)</td><td></td></tr><tr><td><a href="#system"><code>system</code></a> (Windows)</td><td></td></tr><tr><td><a href="#temporary"><code>temporary</code></a> (Windows)</td><td></td></tr></tbody></table></div>
+<h2 id="properties"><a class="anchor" href="#properties">Properties</a></h2>
+<h3 id="archive"><a class="anchor" href="#archive"><code>archive</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1231"></button><textarea hidden id="copy-1231">archive: prop bool</textarea><pre><code><span class="line">archive: prop bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="compressed"><a class="anchor" href="#compressed"><code>compressed</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1232"></button><textarea hidden id="copy-1232">compressed: get(self) -&gt; bool</textarea><pre><code><span class="line">compressed: get(<span class="c-keyword">self</span>) -&gt; bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="encrypted"><a class="anchor" href="#encrypted"><code>encrypted</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1233"></button><textarea hidden id="copy-1233">encrypted: get(self) -&gt; bool</textarea><pre><code><span class="line">encrypted: get(<span class="c-keyword">self</span>) -&gt; bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="groupExecute"><a class="anchor" href="#groupExecute"><code>groupExecute</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1234"></button><textarea hidden id="copy-1234">groupExecute: prop bool</textarea><pre><code><span class="line">groupExecute: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="groupRead"><a class="anchor" href="#groupRead"><code>groupRead</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1235"></button><textarea hidden id="copy-1235">groupRead: prop bool</textarea><pre><code><span class="line">groupRead: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="groupWrite"><a class="anchor" href="#groupWrite"><code>groupWrite</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1236"></button><textarea hidden id="copy-1236">groupWrite: prop bool</textarea><pre><code><span class="line">groupWrite: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="hidden"><a class="anchor" href="#hidden"><code>hidden</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1237"></button><textarea hidden id="copy-1237">hidden: prop bool</textarea><pre><code><span class="line">hidden: prop bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="notContentIndexed"><a class="anchor" href="#notContentIndexed"><code>notContentIndexed</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1238"></button><textarea hidden id="copy-1238">notContentIndexed: prop bool</textarea><pre><code><span class="line">notContentIndexed: prop bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="offline"><a class="anchor" href="#offline"><code>offline</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1239"></button><textarea hidden id="copy-1239">offline: prop bool</textarea><pre><code><span class="line">offline: prop bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="othersExecute"><a class="anchor" href="#othersExecute"><code>othersExecute</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1240"></button><textarea hidden id="copy-1240">othersExecute: prop bool</textarea><pre><code><span class="line">othersExecute: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="othersRead"><a class="anchor" href="#othersRead"><code>othersRead</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1241"></button><textarea hidden id="copy-1241">othersRead: prop bool</textarea><pre><code><span class="line">othersRead: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="othersWrite"><a class="anchor" href="#othersWrite"><code>othersWrite</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1242"></button><textarea hidden id="copy-1242">othersWrite: prop bool</textarea><pre><code><span class="line">othersWrite: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="ownerExecute"><a class="anchor" href="#ownerExecute"><code>ownerExecute</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1243"></button><textarea hidden id="copy-1243">ownerExecute: prop bool</textarea><pre><code><span class="line">ownerExecute: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="ownerRead"><a class="anchor" href="#ownerRead"><code>ownerRead</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1244"></button><textarea hidden id="copy-1244">ownerRead: prop bool</textarea><pre><code><span class="line">ownerRead: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="ownerWrite"><a class="anchor" href="#ownerWrite"><code>ownerWrite</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1245"></button><textarea hidden id="copy-1245">ownerWrite: prop bool</textarea><pre><code><span class="line">ownerWrite: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="readOnly"><a class="anchor" href="#readOnly"><code>readOnly</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1246"></button><textarea hidden id="copy-1246">readOnly: prop bool</textarea><pre><code><span class="line">readOnly: prop bool</span></code></pre></div>
+<h3 id="setGroupId"><a class="anchor" href="#setGroupId"><code>setGroupId</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1247"></button><textarea hidden id="copy-1247">setGroupId: prop bool</textarea><pre><code><span class="line">setGroupId: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="setUserId"><a class="anchor" href="#setUserId"><code>setUserId</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1248"></button><textarea hidden id="copy-1248">setUserId: prop bool</textarea><pre><code><span class="line">setUserId: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="sparse"><a class="anchor" href="#sparse"><code>sparse</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1249"></button><textarea hidden id="copy-1249">sparse: get(self) -&gt; bool</textarea><pre><code><span class="line">sparse: get(<span class="c-keyword">self</span>) -&gt; bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="sticky"><a class="anchor" href="#sticky"><code>sticky</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1250"></button><textarea hidden id="copy-1250">sticky: prop bool</textarea><pre><code><span class="line">sticky: prop bool</span></code></pre></div>
+<p><strong>Linux</strong></p>
+<h3 id="system"><a class="anchor" href="#system"><code>system</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1251"></button><textarea hidden id="copy-1251">system: prop bool</textarea><pre><code><span class="line">system: prop bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<h3 id="temporary"><a class="anchor" href="#temporary"><code>temporary</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1252"></button><textarea hidden id="copy-1252">temporary: prop bool</textarea><pre><code><span class="line">temporary: prop bool</span></code></pre></div>
+<p><strong>Windows</strong></p>
+</article>
+<nav class="pager"><a class="previous" href="../../std/fs/index.html"><span>Previous</span>std.fs</a><a class="next" href="../../std/fs/Entries.html"><span>Next</span>Entries</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#properties">Properties</a></li><li class="level-3"><a href="#archive">archive</a></li><li class="level-3"><a href="#compressed">compressed</a></li><li class="level-3"><a href="#encrypted">encrypted</a></li><li class="level-3"><a href="#groupExecute">groupExecute</a></li><li class="level-3"><a href="#groupRead">groupRead</a></li><li class="level-3"><a href="#groupWrite">groupWrite</a></li><li class="level-3"><a href="#hidden">hidden</a></li><li class="level-3"><a href="#notContentIndexed">notContentIndexed</a></li><li class="level-3"><a href="#offline">offline</a></li><li class="level-3"><a href="#othersExecute">othersExecute</a></li><li class="level-3"><a href="#othersRead">othersRead</a></li><li class="level-3"><a href="#othersWrite">othersWrite</a></li><li class="level-3"><a href="#ownerExecute">ownerExecute</a></li><li class="level-3"><a href="#ownerRead">ownerRead</a></li><li class="level-3"><a href="#ownerWrite">ownerWrite</a></li><li class="level-3"><a href="#readOnly">readOnly</a></li><li class="level-3"><a href="#setGroupId">setGroupId</a></li><li class="level-3"><a href="#setUserId">setUserId</a></li><li class="level-3"><a href="#sparse">sparse</a></li><li class="level-3"><a href="#sticky">sticky</a></li><li class="level-3"><a href="#system">system</a></li><li class="level-3"><a href="#temporary">temporary</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../../search-index.js"></script>
+<script src="../../docs.js?v=5"></script>
+</body>
+</html>

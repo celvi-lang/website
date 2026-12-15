@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Variables and constants - Celvi Documentation</title>
 <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
-<link rel="stylesheet" href="docs.css?v=3">
+<link rel="stylesheet" href="docs.css?v=4">
 <script>
 try {
 	var theme = localStorage.getItem("theme");
@@ -14,7 +14,7 @@ try {
 } catch (e) {}
 </script>
 </head>
-<body>
+<body data-root="">
 <header class="topbar">
 	<button class="menu-button" type="button" aria-label="Chapters"></button>
 	<a class="brand" href="index.html"><img src="../img/celvi.png" alt="">Celvi Documentation</a>
@@ -23,6 +23,7 @@ try {
 		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 		<div id="search-results" hidden></div>
 	</div>
+	<a class="library" href="std/index.html">Library</a>
 	<a class="home" href="../index.html">Home</a>
 	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
 	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
@@ -37,7 +38,7 @@ try {
 <p>Variables hold values a program works with. This chapter covers the three kinds of declaration, <code>val</code>, <code>var</code> and <code>const</code>, how a variable's type is chosen, variables that start without a value, assignment, scopes, and variables and constants declared at module level.</p>
 <h2 id="val-and-var"><a class="anchor" href="#val-and-var">val and var</a></h2>
 <p><code>val</code> declares a variable that can't be changed after it gets its value. <code>var</code> declares one that can:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-150"></button><textarea hidden id="copy-150">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-151"></button><textarea hidden id="copy-151">mod example
 
 ext
 {
@@ -54,7 +55,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> width = <span class="c-literal">4</span></span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">0</span></span><span class="line">	total = width * <span class="c-literal">3</span></span><span class="line">	total = total + <span class="c-literal">1</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, width, total)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>4 13</pre></div>
 <p>Assigning to a <code>val</code>, or to any part of one such as a field of a record or an element of an array, is an error:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-151"></button><textarea hidden id="copy-151">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-152"></button><textarea hidden id="copy-152">mod example
 
 Point: rec
 {
@@ -72,13 +73,13 @@ main: fun
 	values[0] = 4
 }</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">y</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> limit = <span class="c-literal">5</span></span><span class="line">	limit = <span class="c-literal">6</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot reassign values</span></span><span class="line">	<span class="c-keyword">val</span> origin = <span class="c-type">Point</span>(<span class="c-literal">0</span>, <span class="c-literal">0</span>)</span><span class="line">	origin.<span class="c-field">x</span> = <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:8ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot reassign values</span></span><span class="line">	<span class="c-keyword">val</span> values = [<span class="c-literal">1</span>, <span class="c-literal">2</span>, <span class="c-literal">3</span>]</span><span class="line">	values[<span class="c-literal">0</span>] = <span class="c-literal">4</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:9ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot reassign values</span></span><span class="line">}</span></code></pre></div>
 <p>Use <code>val</code> unless the variable needs to change. A <code>var</code> that is never changed gets a hint saying so, shown when the build is given <code>--hints</code> (see <a href="projects.html">Projects and building</a>):</p>
-<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-152"></button><textarea hidden id="copy-152">Hint at main.ce:5:6
+<div class="code text"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-153"></button><textarea hidden id="copy-153">Hint at main.ce:5:6
 4 │ {
 5 │     var count = 1
             ╘═══╛ &#x27;count&#x27; is never changed</textarea><pre><code><span class="line">Hint at main.ce:5:6</span><span class="line">4 │ {</span><span class="line">5 │     var count = 1</span><span class="line">            ╘═══╛ 'count' is never changed</span></code></pre></div>
 <h2 id="types"><a class="anchor" href="#types">Types</a></h2>
 <p>A type annotation after the name, separated by a colon, says what type the variable has. The value must convert to it:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-153"></button><textarea hidden id="copy-153">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-154"></button><textarea hidden id="copy-154">mod example
 
 ext
 {
@@ -93,7 +94,7 @@ main: fun
 	printf(&quot;%d %lld %.2f\n&quot;, small, wide, ratio)
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> small: <span class="c-type">u8</span> = <span class="c-literal">200</span></span><span class="line">	<span class="c-keyword">val</span> wide: <span class="c-type">i64</span> = <span class="c-literal">7</span></span><span class="line">	<span class="c-keyword">val</span> ratio: <span class="c-type">f32</span> = <span class="c-literal">0.25</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %lld %.2f\n"</span>, small, wide, ratio)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>200 7 0.25</pre></div>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-154"></button><textarea hidden id="copy-154">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-155"></button><textarea hidden id="copy-155">mod example
 
 main: fun
 {
@@ -103,7 +104,7 @@ main: fun
 <h3 id="inferred-types"><a class="anchor" href="#inferred-types">Inferred types</a></h3>
 <p>Without an annotation, the variable takes the type of its initial value. A value that already has a type, such as the result of a call or another variable, gives it that type.</p>
 <p>A literal on its own, like <code>10</code> or <code>0.5</code>, doesn't have a fixed type yet. A variable that starts from one takes its type from how the variable is used later in the function. When nothing decides it, an integer literal makes an <code>i32</code> and a float literal an <code>f64</code>:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-155"></button><textarea hidden id="copy-155">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-156"></button><textarea hidden id="copy-156">mod example
 
 ext
 {
@@ -129,7 +130,7 @@ main: fun
 <p>The rules are:</p>
 <ul><li>Where the variable is read as a certain type, such as an argument or the value of a typed variable, it takes that type. When it's read as several types, it takes the one of them that converts to all the others.</li><li>Values assigned to it must convert to that type.</li><li>A variable that is only assigned to takes the type that all the assigned values convert to.</li></ul>
 <p>When no type works, the declaration is an error that lists the types that disagree:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-156"></button><textarea hidden id="copy-156">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-157"></button><textarea hidden id="copy-157">mod example
 
 ext
 {
@@ -146,7 +147,7 @@ main: fun
 	signed(count)
 }</textarea><pre><code><span class="line"><span class="c-function">wide</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-type">u16</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">0</span></span><span class="line"><span class="c-function">signed</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">value</span>: <span class="c-type">i16</span>) -&gt; <span class="c-type">i32</span> =&gt; <span class="c-literal">0</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> count = <span class="c-literal">7</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot infer the type of &#x27;count&#x27; from &#x27;u16&#x27; and &#x27;i16&#x27;</span></span><span class="line">	<span class="c-function">wide</span>(count)</span><span class="line">	<span class="c-function">signed</span>(count)</span><span class="line">}</span></code></pre></div>
 <p>A declaration needs a type or a value. With neither, there is nothing to take a type from:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-157"></button><textarea hidden id="copy-157">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-158"></button><textarea hidden id="copy-158">mod example
 
 main: fun
 {
@@ -154,7 +155,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> total</span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:8ch">Cannot infer the type of &#x27;total&#x27;</span></span><span class="line">}</span></code></pre></div>
 <h2 id="variables-without-a-value"><a class="anchor" href="#variables-without-a-value">Variables without a value</a></h2>
 <p>A <code>var</code> declared with a type and no value starts as all zeros, when zeros are a valid value of its type. That holds for numbers, <code>bool</code>, pointers, arrays of such values, and records made of them that don't declare their own constructors:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-158"></button><textarea hidden id="copy-158">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-159"></button><textarea hidden id="copy-159">mod example
 
 ext
 {
@@ -179,7 +180,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-type">Point</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">x</span>: <span class="c-type">i32</span></span><span class="line">	<span class="c-field">y</span>: <span class="c-type">i32</span></span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> count: <span class="c-type">i32</span></span><span class="line">	<span class="c-keyword">var</span> ready: <span class="c-type">bool</span></span><span class="line">	<span class="c-keyword">var</span> origin: <span class="c-type">Point</span></span><span class="line">	<span class="c-keyword">var</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">3</span>]</span><span class="line">	count += <span class="c-literal">1</span></span><span class="line">	grid[<span class="c-literal">1</span>] = <span class="c-literal">5</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d %d %d %d %d\n"</span>, count, ready, origin.<span class="c-field">x</span>, origin.<span class="c-field">y</span>, grid[<span class="c-literal">0</span>], grid[<span class="c-literal">1</span>])</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>1 0 0 0 0 5</pre></div>
 <p>A type whose values are made by its own constructors has no zero value of its own (see <a href="records.html">Records</a>). A variable of that type starts uninitialized, and it must be assigned before it's used:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-159"></button><textarea hidden id="copy-159">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-160"></button><textarea hidden id="copy-160">mod example
 
 Celsius: rec
 {
@@ -198,7 +199,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-type">Celsius</span>: <span class="c-keyword">rec</span></span><span class="line">{</span><span class="line">	<span class="c-field">degrees</span>: <span class="c-type">f64</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">new</span>: <span class="c-keyword">op</span>(<span class="c-parameter">degrees</span>: <span class="c-type">f64</span>)</span><span class="line">	{</span><span class="line">		<span class="c-keyword">self</span>.<span class="c-field">degrees</span> = <span class="c-parameter">degrees</span></span><span class="line">	}</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> room: <span class="c-type">Celsius</span></span><span class="line">	<span class="c-keyword">val</span> reading = room.<span class="c-field">degrees</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:18ch;width:12ch"></span><span class="diagnostic-text" style="margin-left:18ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
 <h3 id="assigning-a-val-later"><a class="anchor" href="#assigning-a-val-later">Assigning a val later</a></h3>
 <p>A <code>val</code> declared without a value gets it from a later assignment. Every path through the function must assign it exactly once before it's read. Here the paths are the two branches of an <code>if</code> (<a href="control-flow.html">Control flow</a> covers <code>if</code>):</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-160"></button><textarea hidden id="copy-160">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-161"></button><textarea hidden id="copy-161">mod example
 
 ext
 {
@@ -222,7 +223,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">describe</span>: <span class="c-keyword">fun</span>(<span class="c-parameter">score</span>: <span class="c-type">i32</span>) -&gt; <span class="c-type">i32</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> bonus: <span class="c-type">i32</span></span><span class="line">	<span class="c-keyword">if</span> <span class="c-parameter">score</span> &gt; <span class="c-literal">50</span></span><span class="line">		bonus = <span class="c-literal">10</span></span><span class="line">	<span class="c-keyword">else</span></span><span class="line">		bonus = <span class="c-literal">0</span></span><span class="line"> </span><span class="line">	<span class="c-keyword">ret</span> <span class="c-parameter">score</span> + bonus</span><span class="line">}</span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, <span class="c-function">describe</span>(<span class="c-literal">70</span>), <span class="c-function">describe</span>(<span class="c-literal">20</span>))</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>80 20</pre></div>
 <p>Reading it before it's assigned, reading it when only some paths assign it, and assigning it twice are errors:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-161"></button><textarea hidden id="copy-161">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-162"></button><textarea hidden id="copy-162">mod example
 
 early: fun -&gt; i32
 {
@@ -253,7 +254,7 @@ main: fun
 <p>The last error also points at the first assignment, with a note "Assigned on line" and its line number.</p>
 <h3 id="undef"><a class="anchor" href="#undef">undef</a></h3>
 <p><code>undef</code> as the initial value leaves a variable uninitialized on purpose, even when its type has a zero value. It saves the cost of zeroing storage that is about to be filled anyway:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-162"></button><textarea hidden id="copy-162">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-163"></button><textarea hidden id="copy-163">mod example
 
 ext
 {
@@ -270,7 +271,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> squares: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-literal">4</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-keyword">for</span> i <span class="c-keyword">in</span> <span class="c-literal">0</span>..<span class="c-literal">4</span></span><span class="line">		squares[i] = <span class="c-type">i32</span>(i * i)</span><span class="line"> </span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d %d\n"</span>, squares[<span class="c-literal">1</span>], squares[<span class="c-literal">3</span>])</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>1 9</pre></div>
 <p>The compiler checks that <code>undef</code> storage is written before it's read:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-163"></button><textarea hidden id="copy-163">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-164"></button><textarea hidden id="copy-164">mod example
 
 main: fun
 {
@@ -278,7 +279,7 @@ main: fun
 	count += 1
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> count: <span class="c-type">i32</span> = <span class="c-keyword">undef</span></span><span class="line">	count += <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:4ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:4ch">Cannot use uninitialized values</span></span><span class="line">}</span></code></pre></div>
 <p><code>var x = undef</code> without a type takes its type from later uses, like a variable that starts from a literal. <code>undef</code> is only allowed as the initial value of a variable:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-164"></button><textarea hidden id="copy-164">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-165"></button><textarea hidden id="copy-165">mod example
 
 take: fun(value: i32)
 {
@@ -292,7 +293,7 @@ main: fun
 <h2 id="assignment"><a class="anchor" href="#assignment">Assignment</a></h2>
 <p><code>=</code> stores a new value in a variable, a field or an array element. The compound assignments <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code> and the others combine an operator with assignment: <code>total += 4</code> is <code>total = total + 4</code>, with <code>total</code> evaluated once. <a href="numbers.html">Numbers and arithmetic</a> lists them all.</p>
 <p>An assignment is also an expression. Its value is the variable after the assignment, so assignments can be chained and used as arguments:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-165"></button><textarea hidden id="copy-165">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-166"></button><textarea hidden id="copy-166">mod example
 
 ext
 {
@@ -313,7 +314,7 @@ main: fun
 <p>Assignment groups from the right, so <code>x = y = 10</code> assigns <code>10</code> to <code>y</code> and then <code>y</code> to <code>x</code>. Assigning a new value to a variable whose old value has a destructor runs that destructor; <a href="ownership.html">Ownership and destructors</a> covers that.</p>
 <h2 id="constants"><a class="anchor" href="#constants">Constants</a></h2>
 <p><code>const</code> declares a constant: a value computed while compiling. Its initial value must be built from literals, other constants, operators on them and calls to <a href="constant-functions.html">constant functions</a>:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-166"></button><textarea hidden id="copy-166">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-167"></button><textarea hidden id="copy-167">mod example
 
 ext
 {
@@ -329,7 +330,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">rows</span> = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">const</span> <span class="c-constant">cells</span> = <span class="c-constant">rows</span> * <span class="c-literal">4</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, <span class="c-constant">cells</span>] = <span class="c-keyword">undef</span></span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%zu\n"</span>, grid.<span class="c-field">length</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>12</pre></div>
 <p>Constants can be used where a value must be known while compiling, such as the length of an array type. A <code>val</code> can't, even when its value is a literal: a <code>val</code> is storage that holds a value at run time, and a constant isn't.</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-167"></button><textarea hidden id="copy-167">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-168"></button><textarea hidden id="copy-168">mod example
 
 main: fun
 {
@@ -337,7 +338,7 @@ main: fun
 	val grid: array[i32, rows] = undef
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">val</span> rows = <span class="c-literal">3</span></span><span class="line">	<span class="c-keyword">val</span> grid: <span class="c-type">array</span>[<span class="c-type">i32</span>, rows] = <span class="c-keyword">undef</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:25ch;width:4ch"></span><span class="diagnostic-text" style="margin-left:25ch">&#x27;rows&#x27; is not a constant</span></span><span class="line">}</span></code></pre></div>
 <p>A constant needs a value, the value must be a constant, and its type can't have a destructor:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-168"></button><textarea hidden id="copy-168">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-169"></button><textarea hidden id="copy-169">mod example
 
 Buffer: own rec
 {
@@ -358,7 +359,7 @@ main: fun
 <p>A constant is a value, not a place in memory. <code>@</code> on one gives the address of a read-only copy, which lasts until the end of the block (<a href="pointers.html#pointers-to-temporaries-and-constants">Pointers</a> covers this). For a large table whose address is needed, a module-level <code>val</code> is stored once and never copied.</p>
 <h2 id="scopes"><a class="anchor" href="#scopes">Scopes</a></h2>
 <p>A variable can be used from its declaration to the end of the block it's declared in. A block is a list of statements in <code>{ }</code>, such as a function body, the body of an <code>if</code> or a loop, or a block written on its own:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-169"></button><textarea hidden id="copy-169">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-170"></button><textarea hidden id="copy-170">mod example
 
 ext
 {
@@ -377,7 +378,7 @@ main: fun
 <p>When a block ends, its variables are dropped, in the reverse order of their declarations. <a href="ownership.html">Ownership and destructors</a> covers what that means for values with destructors.</p>
 <h3 id="shadowing"><a class="anchor" href="#shadowing">Shadowing</a></h3>
 <p>A variable in an inner block may have the same name as one outside it. Inside the block, the name means the inner variable. After the block, it means the outer one again. The inner variable doesn't have to have the same type:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-170"></button><textarea hidden id="copy-170">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-171"></button><textarea hidden id="copy-171">mod example
 
 ext
 {
@@ -404,7 +405,7 @@ main: fun
 1 8</pre></div>
 <p>A function's body is a block inside its parameters, so a variable in the body can reuse a parameter's name, as <code>double</code> does. The new variable's initial value still sees the old name, since the new one only starts after its declaration.</p>
 <p>Two variables with the same name in the same block are an error, reported at both:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-171"></button><textarea hidden id="copy-171">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-172"></button><textarea hidden id="copy-172">mod example
 
 main: fun
 {
@@ -413,7 +414,7 @@ main: fun
 }</textarea><pre><code><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">1</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:8ch">&#x27;total&#x27; is declared more than once in this scope</span></span><span class="line">	<span class="c-keyword">var</span> total = <span class="c-literal">2</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:8ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:8ch">&#x27;total&#x27; is declared more than once in this scope</span></span><span class="line">}</span></code></pre></div>
 <h2 id="module-level-variables-and-constants"><a class="anchor" href="#module-level-variables-and-constants">Module-level variables and constants</a></h2>
 <p>Variables and constants can also be declared at the top of a file, outside any function. They are written like other declarations, with the name first: <code>name: var Type = value</code>, <code>name: val Type = value</code> or <code>name: const Type = value</code>. The type and the value are both required. Every function in the module can use them:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-172"></button><textarea hidden id="copy-172">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-173"></button><textarea hidden id="copy-173">mod example
 
 ext
 {
@@ -439,7 +440,7 @@ main: fun
 <div class="output"><div class="label">Output</div><pre>2 of 4, 3 lives</pre></div>
 <ul><li>A <code>const</code> is a constant, as inside a function.</li><li>A <code>val</code> is storage that can't be written.</li><li>A <code>var</code> is storage that any function can change. It lives for the whole run of the program.</li></ul>
 <p>Their initial values are set before the program starts, so each one must be a constant, for a <code>var</code> and a <code>val</code> too:</p>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-173"></button><textarea hidden id="copy-173">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-174"></button><textarea hidden id="copy-174">mod example
 
 ext
 {
@@ -454,7 +455,7 @@ main: fun
 {
 }</textarea><pre><code><span class="line">seed: <span class="c-keyword">var</span> <span class="c-type">i32</span> = <span class="c-function">rand</span>()</span><span class="diagnostic"><span class="squiggle" style="margin-left:16ch;width:6ch"></span><span class="diagnostic-text" style="margin-left:16ch">The initial value of &#x27;seed&#x27; must be a constant</span></span><span class="line"><span class="c-constant">lives</span>: <span class="c-keyword">val</span> <span class="c-type">i32</span> = <span class="c-literal">3</span></span><span class="line"><span class="c-constant">doubled</span>: <span class="c-keyword">val</span> <span class="c-type">i32</span> = <span class="c-constant">lives</span> * <span class="c-literal">2</span></span><span class="diagnostic"><span class="squiggle" style="margin-left:19ch;width:5ch"></span><span class="diagnostic-text" style="margin-left:19ch">The initial value of &#x27;doubled&#x27; must be a constant</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">}</span></code></pre></div>
 <p>Declaration order doesn't matter at module level. A constant can use one declared further down, as long as no constant depends on its own value:</p>
-<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-174"></button><textarea hidden id="copy-174">mod example
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-175"></button><textarea hidden id="copy-175">mod example
 
 ext
 {
@@ -469,7 +470,7 @@ main: fun
 	printf(&quot;%d\n&quot;, doubled)
 }</textarea><pre><code><span class="line"><span class="c-constant">doubled</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span> = <span class="c-constant">base</span> * <span class="c-literal">2</span></span><span class="line"><span class="c-constant">base</span>: <span class="c-keyword">const</span> <span class="c-type">i32</span> = <span class="c-literal">3</span></span><span class="line"> </span><span class="line"><span class="c-function">main</span>: <span class="c-keyword">fun</span></span><span class="line">{</span><span class="line">	<span class="c-function">printf</span>(<span class="c-literal">"%d\n"</span>, <span class="c-constant">doubled</span>)</span><span class="line">}</span></code></pre></div>
 <div class="output"><div class="label">Output</div><pre>6</pre></div>
-<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-175"></button><textarea hidden id="copy-175">mod example
+<div class="code celvi error"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-176"></button><textarea hidden id="copy-176">mod example
 
 first: const i32 = second + 1
 second: const i32 = first + 1
@@ -488,6 +489,6 @@ main: fun
 </div>
 <div id="message"></div>
 <script src="search-index.js"></script>
-<script src="docs.js?v=4"></script>
+<script src="docs.js?v=5"></script>
 </body>
 </html>

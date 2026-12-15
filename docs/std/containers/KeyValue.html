@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyValue - Celvi Documentation</title>
+<link rel="icon" type="image/x-icon" href="../../../img/favicon.ico">
+<link rel="stylesheet" href="../../docs.css?v=4">
+<script>
+try {
+	var theme = localStorage.getItem("theme");
+	if (theme === "light" || (!theme && matchMedia("(prefers-color-scheme: light)").matches))
+		document.documentElement.classList.add("light-mode");
+} catch (e) {}
+</script>
+</head>
+<body data-root="../../">
+<header class="topbar">
+	<button class="menu-button" type="button" aria-label="Chapters"></button>
+	<a class="brand" href="../../index.html"><img src="../../../img/celvi.png" alt="">Celvi Documentation</a>
+	<span class="version">0.1.0-dev</span>
+	<div class="search">
+		<input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+		<div id="search-results" hidden></div>
+	</div>
+	<a class="library" href="../../std/index.html">Library</a>
+	<a class="home" href="../../../index.html">Home</a>
+	<a class="source" href="https://github.com/celvi-lang/celvi" target="_blank" rel="noopener">Source</a>
+	<button class="theme-button" type="button" aria-label="Toggle theme"></button>
+</header>
+<div class="layout">
+<nav class="chapters">
+<ul><li class="part">std</li><li><a href="../../std/index.html">std</a></li><li><a href="../../std/Cursor.html">Cursor</a></li><li><a href="../../std/Fnv1a.html">Fnv1a</a></li><li><a href="../../std/Hash.html">Hash</a></li><li><a href="../../std/HashBuilder.html">HashBuilder</a></li><li><a href="../../std/Option.html">Option</a></li><li><a href="../../std/Result.html">Result</a></li><li><a href="../../std/Span.html">Span</a></li><li><a href="../../std/SpanCursor.html">SpanCursor</a></li><li><a href="../../std/View.html">View</a></li><li><a href="../../std/ViewCursor.html">ViewCursor</a></li><li><a href="../../std/Wyhash.html">Wyhash</a></li><li class="part">std.cmp</li><li><a href="../../std/cmp/index.html">std.cmp</a></li><li><a href="../../std/cmp/ByValue.html">ByValue</a></li><li><a href="../../std/cmp/Eq.html">Eq</a></li><li><a href="../../std/cmp/Ord.html">Ord</a></li><li><a href="../../std/cmp/Ordering.html">Ordering</a></li><li class="part">std.containers</li><li><a href="../../std/containers/index.html">std.containers</a></li><li><a href="../../std/containers/EditableKeyValue.html">EditableKeyValue</a></li><li><a href="../../std/containers/Handle.html">Handle</a></li><li><a href="../../std/containers/HashMap.html">HashMap</a></li><li><a href="../../std/containers/HashMapCursor.html">HashMapCursor</a></li><li><a href="../../std/containers/HashMapEntryEditor.html">HashMapEntryEditor</a></li><li><a href="../../std/containers/HashMapKeys.html">HashMapKeys</a></li><li><a href="../../std/containers/HashMapValueEditor.html">HashMapValueEditor</a></li><li><a href="../../std/containers/HashMapValues.html">HashMapValues</a></li><li><a href="../../std/containers/HashSet.html">HashSet</a></li><li><a href="../../std/containers/HashSetCursor.html">HashSetCursor</a></li><li><a href="../../std/containers/KeyValue.html" class="current">KeyValue</a></li><li><a href="../../std/containers/List.html">List</a></li><li><a href="../../std/containers/ListCursor.html">ListCursor</a></li><li><a href="../../std/containers/ListEditor.html">ListEditor</a></li><li><a href="../../std/containers/ListTaker.html">ListTaker</a></li><li><a href="../../std/containers/Pool.html">Pool</a></li><li><a href="../../std/containers/PoolCursor.html">PoolCursor</a></li><li class="part">std.extensions</li><li><a href="../../std/extensions/index.html">std.extensions</a></li><li><a href="../../std/extensions/array.html">array</a></li><li><a href="../../std/extensions/cstr.html">cstr</a></li><li><a href="../../std/extensions/str.html">str</a></li><li class="part">std.fmt</li><li><a href="../../std/fmt/index.html">std.fmt</a></li><li><a href="../../std/fmt/Align.html">Align</a></li><li><a href="../../std/fmt/Display.html">Display</a></li><li><a href="../../std/fmt/Formatter.html">Formatter</a></li><li><a href="../../std/fmt/Spec.html">Spec</a></li><li><a href="../../std/fmt/TextWrite.html">TextWrite</a></li><li class="part">std.fs</li><li><a href="../../std/fs/index.html">std.fs</a></li><li><a href="../../std/fs/Attributes.html">Attributes</a></li><li><a href="../../std/fs/Entries.html">Entries</a></li><li><a href="../../std/fs/Entry.html">Entry</a></li><li><a href="../../std/fs/EntryKind.html">EntryKind</a></li><li><a href="../../std/fs/File.html">File</a></li><li><a href="../../std/fs/FileAccess.html">FileAccess</a></li><li><a href="../../std/fs/FileEncoding.html">FileEncoding</a></li><li><a href="../../std/fs/FileMode.html">FileMode</a></li><li><a href="../../std/fs/LinkCopy.html">LinkCopy</a></li><li><a href="../../std/fs/Metadata.html">Metadata</a></li><li><a href="../../std/fs/Walk.html">Walk</a></li><li><a href="../../std/fs/WalkEntry.html">WalkEntry</a></li><li><a href="../../std/fs/WalkOrder.html">WalkOrder</a></li><li class="part">std.io</li><li><a href="../../std/io/index.html">std.io</a></li><li><a href="../../std/io/ErrorKind.html">ErrorKind</a></li><li><a href="../../std/io/IoError.html">IoError</a></li><li><a href="../../std/io/Read.html">Read</a></li><li><a href="../../std/io/Seek.html">Seek</a></li><li><a href="../../std/io/SeekFrom.html">SeekFrom</a></li><li><a href="../../std/io/Stderr.html">Stderr</a></li><li><a href="../../std/io/Stdin.html">Stdin</a></li><li><a href="../../std/io/Stdout.html">Stdout</a></li><li><a href="../../std/io/Write.html">Write</a></li><li class="part">std.math</li><li><a href="../../std/math/index.html">std.math</a></li><li class="part">std.mem</li><li><a href="../../std/mem/index.html">std.mem</a></li><li><a href="../../std/mem/Alloc.html">Alloc</a></li><li><a href="../../std/mem/Allocator.html">Allocator</a></li><li><a href="../../std/mem/BitSet.html">BitSet</a></li><li><a href="../../std/mem/Box.html">Box</a></li><li><a href="../../std/mem/Bytes.html">Bytes</a></li><li><a href="../../std/mem/DebugHeap.html">DebugHeap</a></li><li><a href="../../std/mem/DynBox.html">DynBox</a></li><li><a href="../../std/mem/Heap.html">Heap</a></li><li><a href="../../std/mem/Layout.html">Layout</a></li><li class="part">std.num</li><li><a href="../../std/num/index.html">std.num</a></li><li><a href="../../std/num/Additive.html">Additive</a></li><li><a href="../../std/num/Float.html">Float</a></li><li><a href="../../std/num/Integer.html">Integer</a></li><li><a href="../../std/num/Multiplicative.html">Multiplicative</a></li><li><a href="../../std/num/Number.html">Number</a></li><li><a href="../../std/num/SignedInteger.html">SignedInteger</a></li><li><a href="../../std/num/SignedNumber.html">SignedNumber</a></li><li><a href="../../std/num/Transcendental.html">Transcendental</a></li><li><a href="../../std/num/UnsignedInteger.html">UnsignedInteger</a></li><li><a href="../../std/num/WrappedAdditive.html">WrappedAdditive</a></li><li><a href="../../std/num/WrappedMultiplicative.html">WrappedMultiplicative</a></li><li class="part">std.path</li><li><a href="../../std/path/index.html">std.path</a></li><li><a href="../../std/path/Component.html">Component</a></li><li><a href="../../std/path/Components.html">Components</a></li><li><a href="../../std/path/Path.html">Path</a></li><li><a href="../../std/path/PathBuffer.html">PathBuffer</a></li><li class="part">std.process</li><li><a href="../../std/process/index.html">std.process</a></li><li class="part">std.text</li><li><a href="../../std/text/index.html">std.text</a></li><li><a href="../../std/text/CString.html">CString</a></li><li><a href="../../std/text/CharCursor.html">CharCursor</a></li><li><a href="../../std/text/Encoding.html">Encoding</a></li><li><a href="../../std/text/FixedStringBuffer.html">FixedStringBuffer</a></li><li><a href="../../std/text/Malformed.html">Malformed</a></li><li><a href="../../std/text/NulError.html">NulError</a></li><li><a href="../../std/text/String.html">String</a></li><li><a href="../../std/text/StringBuffer.html">StringBuffer</a></li><li><a href="../../std/text/Text.html">Text</a></li><li><a href="../../std/text/TranscodeResult.html">TranscodeResult</a></li><li><a href="../../std/text/Utf16.html">Utf16</a></li><li><a href="../../std/text/Utf16Be.html">Utf16Be</a></li><li><a href="../../std/text/Utf16Le.html">Utf16Le</a></li><li><a href="../../std/text/Utf8.html">Utf8</a></li><li class="part">std.time</li><li><a href="../../std/time/index.html">std.time</a></li><li><a href="../../std/time/Duration.html">Duration</a></li><li><a href="../../std/time/Instant.html">Instant</a></li></ul>
+</nav>
+<main>
+<article class="content">
+<h1>KeyValue</h1>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1101"></button><textarea hidden id="copy-1101">KeyValue[K, V]: rec</textarea><pre><code><span class="line"><span class="c-type">KeyValue</span>[K, V]: rec</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Fields</th><th></th></tr></thead><tbody><tr><td><a href="#key"><code>key</code></a></td><td></td></tr><tr><td><a href="#value"><code>value</code></a></td><td></td></tr></tbody></table></div>
+<h2 id="fields"><a class="anchor" href="#fields">Fields</a></h2>
+<h3 id="key"><a class="anchor" href="#key"><code>key</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1102"></button><textarea hidden id="copy-1102">key: imm[K]</textarea><pre><code><span class="line">key: <span class="c-type">imm</span>[K]</span></code></pre></div>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<div class="code celvi"><button class="copy" type="button" aria-label="Copy code" data-copy="copy-1103"></button><textarea hidden id="copy-1103">value: imm[V]</textarea><pre><code><span class="line">value: <span class="c-type">imm</span>[V]</span></code></pre></div>
+</article>
+<nav class="pager"><a class="previous" href="../../std/containers/HashSetCursor.html"><span>Previous</span>HashSetCursor</a><a class="next" href="../../std/containers/List.html"><span>Next</span>List</a></nav>
+</main>
+<aside class="toc">
+<div class="toc-title">On this page</div><ul><li class="level-2"><a href="#fields">Fields</a></li><li class="level-3"><a href="#key">key</a></li><li class="level-3"><a href="#value">value</a></li></ul>
+</aside>
+</div>
+<div id="message"></div>
+<script src="../../search-index.js"></script>
+<script src="../../docs.js?v=5"></script>
+</body>
+</html>
